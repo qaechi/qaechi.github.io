@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {#- Search Console HTML-tag verification for https://qaechi.github.io/
+      (URL-prefix property; Google checks this home page only). -#}
+  {%- if config.extra.google_site_verification %}
+  <meta name="google-site-verification" content="{{ config.extra.google_site_verification | e }}">
+  {%- endif %}
+{% endblock %}

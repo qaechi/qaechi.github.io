@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap index: covers this site and every project docs sitemap (e.g. /qaechi-parser/latest/sitemap.xml)
+Sitemap: https://qaechi.github.io/sitemap.xml

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#- Root sitemap is a sitemap index: this site's own pages plus each project's docs sitemap.
+    Add one <sitemap> entry per project published under /<repo>/. -#}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <sitemap>
+         <loc>{{ config.site_url|e }}sitemap-pages.xml</loc>
+         <lastmod>{{ build_date_utc.strftime('%Y-%m-%d') }}</lastmod>
+    </sitemap>
+    <sitemap>
+         <loc>{{ config.site_url|e }}qaechi-parser/latest/sitemap.xml</loc>
+         <lastmod>{{ build_date_utc.strftime('%Y-%m-%d') }}</lastmod>
+    </sitemap>
+</sitemapindex>

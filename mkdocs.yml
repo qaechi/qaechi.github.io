@@ -1,0 +1,56 @@
+# Organization site: https://qaechi.github.io/
+# Project docs live in each repo (e.g. qaechi-parser -> /qaechi-parser/, served from that repo's gh-pages).
+site_name: Qaechi Foundation
+site_description: Open-source, evidence-first document tools. Every extracted value comes back with its quote and page.
+site_author: Taeyong Kang
+site_url: https://qaechi.github.io/
+repo_url: https://github.com/qaechi
+repo_name: qaechi
+copyright: Copyright &copy; 2026 Qaechi Foundation
+
+theme:
+  name: material
+  custom_dir: overrides
+  # Render overrides/sitemap-pages.xml as a page; overrides/sitemap.xml is the sitemap index.
+  static_templates: [sitemap-pages.xml]
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/brand/qaechi-avatar-64.png
+  font: { text: Inter, code: JetBrains Mono }
+  # Light by default: the first entry is used until a visitor picks another with the
+  # toggle (their choice is then remembered). No media queries, so OS dark mode does
+  # not switch the site on its own.
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Switch to dark mode }
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Switch to light mode }
+  features: [navigation.footer, content.code.copy]
+
+plugins:
+  - search
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.mark
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  # Search Console, URL-prefix property https://qaechi.github.io/.
+  # Google verifies it from THIS home page only, so the token lives here (not in a
+  # project repo). Value = content="..." from Settings > Ownership verification > HTML tag.
+  google_site_verification: ""   # paste the token Search Console gives for https://qaechi.github.io/
+  generator: false        # footer: drop the "Made with Material for MkDocs" credit
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/qaechi
+
+extra_css:
+  - stylesheets/extra.css

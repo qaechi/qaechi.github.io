@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@500;700;800&display=swap");
+/* Qaechi brand
+   ink      #101418  (mark background)
+   slate    #4a5562  (mark lines)
+   highlight#ffd84d  (the highlighter stroke: "this is the evidence") */
+
+:root {
+  --qaechi-ink: #101418;
+  --qaechi-slate: #4a5562;
+  --qaechi-highlight: #ffd84d;
+  --qaechi-highlight-soft: rgba(255, 216, 77, .38);
+}
+
+/* Light scheme: ink header, amber links (yellow on white fails contrast). */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--qaechi-ink);
+  --md-primary-fg-color--light: #2a323c;
+  --md-primary-fg-color--dark: #000;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, .7);
+  --md-accent-fg-color: #b07d00;
+  --md-accent-fg-color--transparent: rgba(176, 125, 0, .1);
+  --md-typeset-a-color: #8a6200;
+  --md-typeset-mark-color: var(--qaechi-highlight-soft);
+}
+
+/* Dark scheme: the mark's own colors. */
+[data-md-color-scheme="slate"] {
+  --md-hue: 210;
+  --md-default-bg-color: #101418;
+  --md-default-bg-color--light: #161b21;
+  --md-code-bg-color: #171d24;
+  --md-primary-fg-color: #0b0e11;
+  --md-primary-fg-color--light: #1b2128;
+  --md-primary-fg-color--dark: #000;
+  --md-primary-bg-color: #e8ebef;
+  --md-accent-fg-color: var(--qaechi-highlight);
+  --md-accent-fg-color--transparent: rgba(255, 216, 77, .12);
+  --md-typeset-a-color: var(--qaechi-highlight);
+  --md-typeset-mark-color: rgba(255, 216, 77, .28);
+  --md-footer-bg-color: #0b0e11;
+  --md-footer-bg-color--dark: #07090b;
+}
+
+.md-header, .md-tabs { background-color: var(--md-primary-fg-color); }
+.md-tabs__link--active, .md-tabs__item--active .md-tabs__link { color: var(--qaechi-highlight); }
+
+/* Buttons */
+.md-typeset .md-button { border-radius: .4rem; font-weight: 600; }
+.md-typeset .md-button--primary {
+  background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); color: var(--qaechi-ink);
+}
+.md-typeset .md-button--primary:hover, .md-typeset .md-button--primary:focus {
+  background: #ffe37a; border-color: #ffe37a; color: var(--qaechi-ink);
+}
+
+/* Highlighter look for ==marked== text, the brand motif */
+.md-typeset mark {
+  background: linear-gradient(100deg, transparent .2em, var(--md-typeset-mark-color) .3em,
+              var(--md-typeset-mark-color) calc(100% - .3em), transparent calc(100% - .2em));
+  color: inherit; padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+/* Home hero */
+/* A card with all four corners rounded: the site opens in light mode, so the hero
+   no longer sits flush under the dark header. */
+.qaechi-hero {
+  margin: .4rem 0 2rem; padding: clamp(2.2rem, 5vw, 3.5rem) 1rem clamp(2rem, 4vw, 3rem); text-align: center;
+  background: var(--qaechi-ink); color: #e8ebef; border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: 0 .8rem 2rem rgba(16, 20, 24, .18);
+}
+[data-md-color-scheme="slate"] .qaechi-hero { box-shadow: none; }
+@media screen and (max-width: 44.9375em) { .qaechi-hero { border-radius: .8rem; } }
+.qaechi-hero img.qaechi-mark { width: 96px; height: 96px; }
+.md-typeset .qaechi-hero h1 { color: #fff; font-weight: 800; font-size: 2.6rem; margin: .4rem 0 .6rem; letter-spacing: -.02em; }
+.qaechi-hero p { font-size: 1.1rem; color: #b9c0c8; max-width: 36rem; margin: 0 auto 1.4rem; }
+.qaechi-hero .md-button:not(.md-button--primary) { color: #e8ebef; border-color: #4a5562; }
+.qaechi-hero .md-button:not(.md-button--primary):hover { color: var(--qaechi-ink); background: #e8ebef; border-color: #e8ebef; }
+
+/* Evidence demo card on the home page */
+.qaechi-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; }
+.qaechi-demo > div { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; padding: .2rem 1rem; }
+@media screen and (max-width: 44.9375em) { .qaechi-demo { grid-template-columns: 1fr; } .qaechi-hero h1 { font-size: 2rem; } }
+
+.md-typeset .badge {
+  display: inline-block; font-size: .65rem; font-weight: 700; padding: .1em .6em; border-radius: 1em;
+  background: var(--qaechi-highlight); color: var(--qaechi-ink); vertical-align: middle; letter-spacing: .02em;
+}
+.md-typeset .badge--fix { background: var(--qaechi-slate); color: #fff; }
+
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-accent-fg-color); }
+
+/* Headings in the wordmark's geometric face */
+.md-typeset h1, .md-typeset h2, .md-header__topic:first-child { font-family: "Jost", var(--md-text-font-family), sans-serif; }
+.md-typeset h1 { font-weight: 700; }
+.md-typeset .qaechi-hero h1 { color: #f3f0ea; font-size: 3.2rem; }
+.qaechi-hero img.qaechi-mark { border-radius: 1.2rem; box-shadow: 0 0 0 1px #4a5562; }
+.md-header__button.md-logo img { height: 1.6rem; }
+.md-typeset h1 { color: var(--md-default-fg-color); }
+
+/* Pronunciation line under the wordmark */
+.md-typeset .qaechi-hero p.qaechi-say { margin: -.4rem auto 1rem; font-size: .8rem; letter-spacing: .02em; color: #9aa3ad; }
