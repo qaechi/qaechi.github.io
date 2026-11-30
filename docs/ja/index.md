@@ -18,6 +18,7 @@ hide: [navigation, toc]
 <div class="qaechi-actions" markdown>
 [スタック選定](stacks.md){ .md-button .md-button--primary }
 [qaechi-parser ドキュメント](https://qaechi.github.io/qaechi-parser/){ .md-button }
+[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
@@ -74,7 +75,7 @@ flowchart LR
 
 | リポジトリ | 役割 |
 |---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、PostgreSQL、Grafana、セキュリティスキャン、負荷テスト |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook に書き込み |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
