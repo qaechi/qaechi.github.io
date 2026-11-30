@@ -138,8 +138,8 @@ instead of guessed. [Architecture](how-it-works.md)
 | 0. Official release | qaechi-parser on PyPI with signed provenance | Done (2.0) |
 | A. Observability | OpenTelemetry metrics and traces, Lite stack with Grafana | Done (2.1) |
 | B. Scale | Kafka queue mode and workers (2.2); PostgreSQL, MySQL and MongoDB stores; contracts, sink and load test; then result cache and LLM rate limits | **In progress** |
-| C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Planned |
-| D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Planned |
+| C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Next |
+| D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Next |
 
 ## Contact
 
