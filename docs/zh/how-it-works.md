@@ -1,9 +1,9 @@
 ---
-title: 工作原理
+title: 系统架构
 description: Qaechi 解决的问题及方法：每个值的依据、先走解析器再用 LLM、面向大量处理的队列和 worker 池、面向业务事务的 outbox。
 ---
 
-# 工作原理
+# 系统架构
 
 ## 问题：无法核查的值
 
@@ -14,7 +14,7 @@ description: Qaechi 解决的问题及方法：每个值的依据、先走解析
 
 qaechi-parser 为每个值返回**原文引用和页码**，并核对该引用确实存在于文档中。无法给出依据的值会留空，绝不猜测。
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
 已知文档类型（账簿、对账单、你自己的格式）走**解析器路径**：精确、快速、不消耗 token。其他文档走
 **LLM 路径**，同样必须引用依据。
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 在队列模式下，API 只负责接收作业并发布到 Kafka。worker 进程并行领取作业；想更快就增加副本。
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 sequenceDiagram
@@ -91,7 +91,7 @@ sequenceDiagram
 轮询结果同样无法扩展。每个完成的作业都会发布为一个**结果事件**，**qaechi-sink** 把事件变成你正在使用的
 数据库中的行：PostgreSQL（包括 Supabase）、MySQL 或 MongoDB，或者调用你的 webhook。
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 flowchart LR
@@ -115,7 +115,7 @@ flowchart LR
 服务在一个本地事务中同时写入业务记录和 **outbox** 记录。CDC relay 读取 outbox 并发布到 Kafka。
 要么都发生，要么都不发生。
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 sequenceDiagram

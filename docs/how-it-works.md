@@ -1,9 +1,9 @@
 ---
-title: How it works
+title: Architecture
 description: The problems Qaechi solves and how: evidence for every value, a parser route before any LLM, a queue and worker pool for volume, and an outbox for business transactions.
 ---
 
-# How it works
+# Architecture
 
 ## The problem: values you cannot check
 

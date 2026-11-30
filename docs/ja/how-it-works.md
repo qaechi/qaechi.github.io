@@ -1,9 +1,9 @@
 ---
-title: 仕組み
+title: アーキテクチャ
 description: Qaechi が解く問題とその方法。すべての値の根拠、LLM より先にパーサー経路、大量処理のためのキューとワーカープール、業務トランザクションのための outbox。
 ---
 
-# 仕組み
+# アーキテクチャ
 
 ## 問題: 確かめられない値
 
@@ -16,7 +16,7 @@ description: Qaechi が解く問題とその方法。すべての値の根拠、
 qaechi-parser はすべての値を**原文の引用とページとともに**返し、その引用が本当に文書にあるかを確認
 します。根拠を示せない値は推測せずに空欄にします。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ flowchart LR
 既知の文書タイプ(元帳、明細書、自社の書式)は**パーサー経路**に進みます。正確で速く、トークンを
 使いません。それ以外は **LLM 経路**に進み、そこでも根拠の引用が必須です。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
@@ -60,7 +60,7 @@ flowchart LR
 キューモードでは、API はジョブを受け付けて Kafka に発行するだけです。ワーカープロセスが並列にジョブを
 取り、速くしたければレプリカを増やします。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 sequenceDiagram
@@ -99,7 +99,7 @@ sequenceDiagram
 それを運用中の DB の行に変えます。PostgreSQL(Supabase を含む)、MySQL、MongoDB、または自社の webhook
 です。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
@@ -125,7 +125,7 @@ DB と Kafka をまたぐ分散トランザクションは選択肢になりま�
 サービスは業務レコードと **outbox** レコードを 1 つのローカルトランザクションで書きます。CDC relay が
 outbox を読んで Kafka に発行します。両方起きるか、どちらも起きないかのどちらかです。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 sequenceDiagram

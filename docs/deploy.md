@@ -1,9 +1,9 @@
 ---
-title: Deploy
+title: Deployment
 description: How to prepare servers for Qaechi, where each module runs, minimum and recommended sizes per stack, and which databases are supported.
 ---
 
-# Deploy
+# Deployment
 
 ## Prepare the servers
 

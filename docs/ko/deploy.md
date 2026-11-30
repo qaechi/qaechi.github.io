@@ -1,9 +1,9 @@
 ---
-title: 설치와 서버
+title: 설치 및 서버 구성
 description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 최소 사양과 권장 사양, 지원하는 데이터베이스.
 ---
 
-# 설치와 서버
+# 설치 및 서버 구성
 
 ## 서버 준비
 
@@ -20,7 +20,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
 | 포트 | 서비스 | 열어 줄 대상 |
 |---|---|---|
-| 3100 | parser API | 내 앱만(loopback 또는 사설망). 인터넷에는 절대 열지 않음 |
+| 3100 | parser API | 업무 애플리케이션만(loopback 또는 사설망). 인터넷에는 절대 열지 않음 |
 | 3000 | Grafana | 운영자 |
 | 9092 | Kafka | 내부만 |
 | 5432, 3306, 27017 | PostgreSQL, MySQL, MongoDB | 내부만 |
@@ -30,25 +30,25 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
 | 모듈 | 종류 | 설치 | 일반적인 위치 |
 |---|---|---|---|
-| qaechi-parser(라이브러리) | 라이브러리 | `pip install qaechi-parser` | 내 Python 앱 안 |
+| qaechi-parser(라이브러리) | 라이브러리 | `pip install qaechi-parser` | Python 애플리케이션 안 |
 | parser API | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-parser[server,...]"` | 앱 네트워크, 게이트웨이 뒤 |
 | parser worker | 서버 | 같은 이미지, 명령 `qaechi-parser worker` | CPU 노드. 복제본으로 확장 |
-| qaechi-sink | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-sink[kafka,...]"` | 내 DB 근처 |
+| qaechi-sink | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-sink[kafka,...]"` | 운영 DB 근처 |
 | Kafka | 인프라 | Apache Kafka 4.4(KRaft) 또는 Amazon MSK 같은 관리형 서비스 | 사설 서브넷 |
 | 작업 저장소 | 인프라 | PostgreSQL, MySQL, MongoDB. 직접 운영 또는 관리형 | 사설 서브넷 |
-| 관측성 | 인프라 | VictoriaMetrics, Tempo, Grafana(qaechi-stack 포함) 또는 내 OTLP 백엔드 | 운영 네트워크 |
+| 관측성 | 인프라 | VictoriaMetrics, Tempo, Grafana(qaechi-stack 포함) 또는 기존 OTLP 백엔드 | 운영 네트워크 |
 
 ## 서버 사양
 
 파서 경로 기준의 출발점입니다. LLM 경로 작업은 대부분 모델 응답을 기다리므로 같은 하드웨어에서 더 많이
-병렬로 돌릴 수 있고, 아주 큰 PDF는 worker당 메모리가 더 필요합니다. 내 문서로 qaechi-stack의
+병렬로 돌릴 수 있고, 아주 큰 PDF는 worker당 메모리가 더 필요합니다. 실제 문서로 qaechi-stack의
 `scripts/loadtest.py`를 돌려 확인하세요.
 
 ### 스택별
 
 | 스택 | 최소 | 권장 | 비고 |
 |---|---|---|---|
-| Library | 1 vCPU, 1 GB RAM | 2 vCPU, 2 GB | 내 앱의 자원 안에서 |
+| Library | 1 vCPU, 1 GB RAM | 2 vCPU, 2 GB | 업무 애플리케이션의 자원 안에서 |
 | Lite(서버 1대) | 2 vCPU, 4 GB RAM, SSD 20 GB | 4 vCPU, 8 GB, 50 GB | 파서, VictoriaMetrics, Tempo, Grafana |
 | Scale(서버 1대) | 4 vCPU, 8 GB RAM, SSD 50 GB | 8 vCPU, 16 GB, 100 GB | Compose 하나로 전부. PoC와 중간 규모 |
 | Scale(운영) | 아래 표 | | 여러 서버나 클러스터로 분리 |
@@ -75,7 +75,7 @@ URL 스킴으로 고릅니다. 같은 DB를 parser의 작업 저장소(`QAECHI_D
 | Supabase | 대시보드의 연결 문자열에 `?sslmode=require`(직접 연결, pooler 모두) | 지원 | 지원 |
 | MySQL 8.4+, MariaDB 11+, Aurora MySQL | `mysql://user:pass@host:3306/db`(관리형은 `?ssl=true`) | 지원 | 지원 |
 | MongoDB 7+, MongoDB Atlas, Amazon DocumentDB | `mongodb://...` 또는 `mongodb+srv://...` | 지원 | 지원 |
-| HTTPS로 받는 내 애플리케이션 | `https://내-앱/hooks/qaechi`(HMAC 서명) | | 지원 |
+| HTTPS로 받는 업무 애플리케이션 | `https://my-app/hooks/qaechi`(HMAC 서명) | | 지원 |
 | 그 밖의 DB | 작은 `Store` 또는 `Target` 인터페이스 구현 | 플러그인 | 플러그인 |
 
 ## 스택 실행
@@ -89,7 +89,7 @@ scripts/smoke.sh scale
 
 ## 보안 점검
 
-- parser API를 인터넷에 열지 마세요. 내부 토큰을 가진 호출자를 믿으므로, 앞에 내 인증을 두세요.
+- parser API를 인터넷에 열지 마세요. 내부 토큰을 가진 호출자를 믿으므로, 앞에 자체 인증을 두세요.
 - 비밀번호와 토큰은 이미지나 Git이 아니라 비밀 관리 도구에 두세요.
 - qaechi-stack의 모든 이미지는 정확한 버전으로 고정되고 CI에서 스캔됩니다. 보안 업데이트가 담긴
   qaechi-stack 릴리스가 나오면 다시 빌드하세요.

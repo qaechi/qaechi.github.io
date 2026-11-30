@@ -1,28 +1,23 @@
 ---
 title: Enterprise
-description: Running Qaechi in core business flows - no lost requests, private models, Kubernetes and support. Contact us.
+description: Running Qaechi in core business processes - zero request loss, data residency, a scalable platform, integration and support. Send us an inquiry.
+template: enterprise.html
 ---
 
 # Enterprise
 
-Everything on this site is open source and free to run yourself. When Qaechi becomes part of a
-core business flow, we can help you plan, build and run it.
+Every Qaechi component is open source and free to run yourself. When Qaechi becomes part of a core
+business process, we support you from planning through build and operation.
 
-| What you need | How we approach it |
+| Requirement | What we provide |
 |---|---|
-| **No lost requests** | Transactional outbox for Spring Boot and Python, and a CDC relay (Eventuate or Debezium) |
-| **Data stays inside** | Local or private LLM endpoints, no outbound calls, air-gapped image mirrors |
-| **Kubernetes** | Helm chart, autoscaling workers on queue lag (KEDA), managed Kafka and databases |
-| **Your stack** | Integration with your ERP, document management system, search or RAG platform |
-| **Operations** | ELK or your observability platform, alerting, capacity planning with your documents |
-| **Assurance** | Architecture review, security review, support for production incidents |
+| **Zero request loss** (transactional) | Transactional outbox for Spring Boot and Python, and a CDC relay (Eventuate or Debezium) |
+| **Data residency** (on-premises, air-gapped) | In-house or dedicated LLM endpoints, no outbound calls, image mirrors for closed networks |
+| **Scalable platform** (Kubernetes) | Helm chart, workers that autoscale on queue backlog (KEDA), managed Kafka and databases |
+| **Enterprise system integration** | ERP, document management, search and RAG platforms |
+| **Operations and monitoring** | ELK or your observability platform, alerting, capacity planning on your own documents |
+| **Support and assurance** | Architecture review, security review, production incident support |
 
-## Contact
+## Inquiry { #inquiry }
 
-Tell us about your documents, volumes and systems:
-
-<div class="qaechi-actions" markdown style="justify-content:flex-start">
-[Email ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise){ .md-button .md-button--primary }
-[See the stacks](stacks.md){ .md-button }
-</div>
-
+The more we know about your documents, volumes and environment, the more concrete our first answer can be.

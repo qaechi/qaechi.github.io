@@ -1,14 +1,14 @@
 ---
-title: モジュール
+title: モジュール構成
 description: Qaechi のすべてのモジュール、ライブラリかサーバーか、どこで動くか、機能ごとに必要なモジュール。
 ---
 
-# モジュール
+# モジュール構成
 
 Qaechi は小さなモジュールの集まりです。**ライブラリ**はアプリケーションに依存関係として入り、**サーバー**は
 自社のマシンでコンテナやサービスとして動きます。必要な機能に合うものだけを選んでください。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart TB
