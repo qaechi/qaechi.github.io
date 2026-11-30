@@ -19,6 +19,7 @@ Every value comes back with the exact quote and page it was read from.
 <div class="qaechi-actions" markdown>
 [Choose a stack](stacks.md){ .md-button .md-button--primary }
 [qaechi-parser docs](https://qaechi.github.io/qaechi-parser/){ .md-button }
+[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
