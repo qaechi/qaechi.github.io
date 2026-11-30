@@ -1,6 +1,6 @@
 ---
 title: Qaechi Foundation
-description: Open-source, evidence-first document tools. Every extracted value comes back with the exact quote and page it was read from.
+description: Open-source, evidence-first document tools. Every extracted value comes back with the exact quote and page it was read from. Start with a library, grow to a Kafka stack, without rewriting your app.
 hide: [navigation, toc]
 ---
 
@@ -15,47 +15,139 @@ hide: [navigation, toc]
 Open-source tools for document extraction you can ==check==.
 Every value comes back with the exact quote and page it was read from.
 
-[qaechi-parser docs](https://qaechi.github.io/qaechi-parser/){ .md-button .md-button--primary }
+<div class="qaechi-actions" markdown>
+[Choose a stack](stacks.md){ .md-button .md-button--primary }
+[qaechi-parser docs](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
+</div>
 
 </div>
+
+## Start small, grow without rewriting
+
+Every stack speaks the same API and the same messages, so moving up is a configuration change,
+not a rewrite.
+
+<div class="qaechi-ladder" markdown>
+
+<div markdown>
+
+### Library
+
+<p class="qaechi-for">One app, a few documents at a time</p>
+
+`pip install qaechi-parser` and call it in your Python code. No server.
+
+[How](stacks.md#library)
+
+</div>
+
+<div markdown>
+
+### Lite
+
+<p class="qaechi-for">A team, up to thousands of documents a day</p>
+
+One parser service with metrics, traces and a Grafana dashboard. One small server.
+
+[How](stacks.md#lite)
+
+</div>
+
+<div markdown>
+
+### Scale
+
+<p class="qaechi-for">Continuous high volume, several systems</p>
+
+Kafka, a pool of workers, your database and results delivered by a sink.
+
+[How](stacks.md#scale)
+
+</div>
+
+<div class="qaechi-contact" markdown>
+
+### Enterprise
+
+<p class="qaechi-for">Core business flows, regulated data</p>
+
+Outbox and CDC so no request is lost, private LLMs, Kubernetes, support.
+
+[Contact us](enterprise.md)
+
+</div>
+
+</div>
+
+## How a document flows
+
+<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+
+```mermaid
+flowchart LR
+  A["Your app<br/>sends a document"] --> B["qaechi-parser<br/>reads and extracts"]
+  B --> C["Each value with<br/>its quote and page"]
+  C --> D{"You review<br/>or accept"}
+  D --> E["Your database,<br/>ERP or RAG index"]
+```
+
+</div>
+
+The parser **proposes**; your application decides. A value without evidence comes back empty
+instead of guessed. [How it works](how-it-works.md)
 
 ## Projects
 
 <div class="grid cards" markdown>
 
--   :material-marker:{ .lg .middle } **qaechi-parser**
+-   **qaechi-parser**
 
     ---
 
-    Evidence-first document extraction engine for RAG and business systems.
+    The extraction engine: library, CLI, HTTP service and Kafka worker.
     PDF, PPTX, XLSX and CSV in; values with `quote` and `page` out.
-    `pip install qaechi-parser`
 
-    [:simple-pypi: PyPI](https://pypi.org/project/qaechi-parser/) &nbsp;
-    [:octicons-book-24: Docs](https://qaechi.github.io/qaechi-parser/) &nbsp;
-    [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-parser) &nbsp;
-    [:octicons-tag-24: Releases](https://github.com/qaechi/qaechi-parser/releases)
+    [Docs](https://qaechi.github.io/qaechi-parser/)
+    [PyPI](https://pypi.org/project/qaechi-parser/)
+    [GitHub](https://github.com/qaechi/qaechi-parser)
 
--   :material-application-brackets:{ .lg .middle } **qaechi-examples**
+-   **qaechi-stack**
 
     ---
 
-    Runnable sample apps that use qaechi-parser from Python, Node.js, TypeScript and Java.
-    Copy one into your project; every sample is tested against the latest release.
+    Ready-to-run Lite and Scale stacks with Kafka, PostgreSQL, Grafana dashboards, security
+    scanning and a load test.
 
-    [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-examples) &nbsp;
-    [:octicons-book-24: Guide](https://qaechi.github.io/qaechi-parser/latest/use-from-your-app/)
+    [GitHub](https://github.com/qaechi/qaechi-stack)
+    [Deploy guide](deploy.md)
 
--   :material-chart-timeline-variant:{ .lg .middle } **qaechi-stack**
+-   **qaechi-sink**
 
     ---
 
-    Ready-to-run stacks: the parser with metrics, traces and Grafana dashboards for throughput,
-    latency and evidence quality. Lite for one service, Scale for Kafka and a pool of workers.
+    Delivers finished jobs, values and evidence into PostgreSQL, Supabase, MySQL, MongoDB or a
+    signed webhook.
 
-    [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-stack) &nbsp;
-    [:octicons-book-24: Observability](https://qaechi.github.io/qaechi-parser/latest/observability/)
+    [GitHub](https://github.com/qaechi/qaechi-sink)
+
+-   **qaechi-contracts**
+
+    ---
+
+    The message and API schemas every module speaks, as Python models and JSON Schema for any
+    language.
+
+    [GitHub](https://github.com/qaechi/qaechi-contracts)
+    [Schemas](schemas/v1/job-message.schema.json)
+
+-   **qaechi-examples**
+
+    ---
+
+    Runnable sample apps calling the parser from Python, Node.js, TypeScript and Java.
+
+    [GitHub](https://github.com/qaechi/qaechi-examples)
 
 </div>
 
@@ -63,9 +155,9 @@ Every value comes back with the exact quote and page it was read from.
 
 | Stage | What ships | Status |
 |---|---|---|
-| **0. Official release** | qaechi-parser on PyPI with signed provenance | **Done** (2.0.0) |
-| **A. Observability** | OpenTelemetry metrics and traces, Lite stack with Grafana | **Done** (2.1.0) |
-| **B. Scale** | Kafka workers and PostgreSQL with a Scale stack (done in 2.2.0), then a result cache, LLM rate limits and throughput benchmarks | **In progress** |
+| 0. Official release | qaechi-parser on PyPI with signed provenance | Done (2.0) |
+| A. Observability | OpenTelemetry metrics and traces, Lite stack with Grafana | Done (2.1) |
+| B. Scale | Kafka queue mode and workers (2.2); PostgreSQL, MySQL and MongoDB stores; contracts, sink and load test; then result cache and LLM rate limits | **In progress** |
 | C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Planned |
 | D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Planned |
 
@@ -74,3 +166,6 @@ Every value comes back with the exact quote and page it was read from.
 - Questions and ideas: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - Bugs and requests: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - Security: [private advisory](https://github.com/qaechi/qaechi-parser/security/advisories/new)
+- Enterprise use: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
+
+[한국어](ko/index.md)

@@ -9,9 +9,15 @@ evidence-backed data: every value comes with the quote and page it was read from
 
 | Repository | What it is | Status |
 |---|---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | Evidence-first extraction engine. Library, CLI and HTTP service. [Docs](https://qaechi.github.io/qaechi-parser/), [PyPI](https://pypi.org/project/qaechi-parser/) | Released |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | Evidence-first extraction engine: library, CLI, HTTP service and Kafka worker. Job store on PostgreSQL, MySQL or MongoDB. [Docs](https://qaechi.github.io/qaechi-parser/), [PyPI](https://pypi.org/project/qaechi-parser/) | Released |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | Ready-to-run Lite and Scale stacks: Kafka, PostgreSQL, sink, Grafana, Trivy-scanned images and a load test | Lite and Scale available |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | Loads finished jobs, values and evidence into PostgreSQL, Supabase, MySQL, MongoDB or a signed webhook | New |
+| [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | Message and API schemas shared by every module: Python models and JSON Schema | New |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Calling the parser from Python, TypeScript, Java and curl | Available |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | Ready-to-run stacks. Lite: one parser service with VictoriaMetrics, Tempo and Grafana. Scale: Kafka, a pool of workers and PostgreSQL | Lite and Scale available |
+
+The site explains which modules to run for which needs: [Choose a stack](https://qaechi.github.io/stacks/),
+[Modules](https://qaechi.github.io/modules/), [Deploy](https://qaechi.github.io/deploy/) (server
+preparation, sizes, databases) and [Enterprise](https://qaechi.github.io/enterprise/).
 
 ## Roadmap
 
@@ -19,7 +25,7 @@ evidence-backed data: every value comes with the quote and page it was read from
 |---|---|---|
 | 0. Official release | qaechi-parser on PyPI with signed provenance | Done (2.0.0) |
 | A. Observability | OpenTelemetry metrics and traces, Lite stack with Grafana dashboards | Done (2.1.0) |
-| B. Scale | B1: Kafka queue mode, worker pool, PostgreSQL store, Scale stack (2.2.0). B2: result cache, LLM rate limits. B3: contracts, result sink, throughput benchmarks | In progress (B1) |
+| B. Scale | Kafka queue mode and worker pool (2.2.0); PostgreSQL, MySQL and MongoDB stores; contracts, sink and load test (B3); then result cache and LLM rate limits (B2) | In progress |
 | C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Planned |
 | D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Planned |
 
@@ -33,5 +39,6 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-Pushing to `main` deploys the site with `.github/workflows/pages.yml`. Project documentation lives in
+Pushing to `main` deploys the site with `.github/workflows/pages.yml`. The site uses system fonts
+only and Mermaid diagrams; `docs/schemas/v1/` mirrors the JSON Schemas of qaechi-contracts. Project documentation lives in
 each project's repository.
