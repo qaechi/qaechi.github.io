@@ -112,6 +112,9 @@ extra:
   # Google verifies it from THIS home page only, so the token lives here (not in a
   # project repo). Value = content="..." from Settings > Ownership verification > HTML tag.
   google_site_verification: ""   # paste the token Search Console gives for https://qaechi.github.io/
+  # Naver Search Advisor (https://searchadvisor.naver.com), site https://qaechi.github.io.
+  # Primary check is the file docs/naverf07cd2eb986594c69cb0526b7ba17188.html; this meta tag is the fallback.
+  naver_site_verification: "79699b340cb1536483f27270798d53306ab67e27"
   # Enterprise inquiry form (overrides/partials/qaechi-inquiry.html) composes its email to this address.
   inquiry_email: ceo.cntsoft@gmail.com
   # Form service the inquiry form POSTs to (JSON). Formspree: https://formspree.io/f/<form-id>;
