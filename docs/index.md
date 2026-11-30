@@ -30,7 +30,9 @@ Every value comes back with the exact quote and page it was read from.
 
     Evidence-first document extraction engine for RAG and business systems.
     PDF, PPTX, XLSX and CSV in; values with `quote` and `page` out.
+    `pip install qaechi-parser`
 
+    [:simple-pypi: PyPI](https://pypi.org/project/qaechi-parser/) &nbsp;
     [:octicons-book-24: Docs](https://qaechi.github.io/qaechi-parser/) &nbsp;
     [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-parser) &nbsp;
     [:octicons-tag-24: Releases](https://github.com/qaechi/qaechi-parser/releases)
@@ -45,7 +47,27 @@ Every value comes back with the exact quote and page it was read from.
     [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-examples) &nbsp;
     [:octicons-book-24: Guide](https://qaechi.github.io/qaechi-parser/latest/use-from-your-app/)
 
+-   :material-chart-timeline-variant:{ .lg .middle } **qaechi-stack**
+
+    ---
+
+    Ready-to-run stacks: the parser with metrics, traces and Grafana dashboards for throughput,
+    latency and evidence quality. Lite today; Scale and Batch next.
+
+    [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-stack) &nbsp;
+    [:octicons-book-24: Observability](https://qaechi.github.io/qaechi-parser/latest/observability/)
+
 </div>
+
+## Roadmap
+
+| Stage | What ships | Status |
+|---|---|---|
+| **0. Official release** | qaechi-parser on PyPI with signed provenance | **Done** (2.0.0) |
+| **A. Observability** | OpenTelemetry metrics and traces, Lite stack with Grafana | **In progress** |
+| B. Scale | Kafka workers, Postgres, result cache, LLM rate limits, throughput benchmarks | Planned |
+| C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Planned |
+| D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Planned |
 
 ## Contact
 
