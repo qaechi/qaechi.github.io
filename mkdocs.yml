@@ -30,25 +30,60 @@ theme:
       primary: custom
       accent: custom
       toggle: { icon: material/weather-sunny, name: Switch to light mode }
-  features: [navigation.tabs, navigation.footer, navigation.top, content.code.copy, toc.follow]
+  features: [navigation.tabs, navigation.tabs.sticky, navigation.footer, navigation.top, content.code.copy, toc.follow]
 
 plugins:
   - search
 
+# One section per language; the header's language picker and the tabs (overrides/partials)
+# show only the current language. Inside each language, sub-sections are the tab groups
+# (overview, getting started, technical docs) and a top-level page (Enterprise) is the
+# call-to-action on the right. Keep the page list identical in every language.
 nav:
-  - Home: index.md
-  - Choose a stack: stacks.md
-  - How it works: how-it-works.md
-  - Modules: modules.md
-  - Deploy: deploy.md
-  - Enterprise: enterprise.md
+  - English:
+      - Overview:
+          - Home: index.md
+          - Why Qaechi: why.md
+      - Get started:
+          - Choosing a stack: stacks.md
+          - Deployment: deploy.md
+      - Technical docs:
+          - Architecture: how-it-works.md
+          - Modules: modules.md
+      - Enterprise: enterprise.md
   - 한국어:
-      - ko/index.md
-      - 스택 고르기: ko/stacks.md
-      - 동작 방식: ko/how-it-works.md
-      - 모듈: ko/modules.md
-      - 설치와 서버: ko/deploy.md
+      - 개요:
+          - 홈: ko/index.md
+          - 도입 효과: ko/why.md
+      - 도입 가이드:
+          - 스택 선정: ko/stacks.md
+          - 설치 및 서버 구성: ko/deploy.md
+      - 기술 문서:
+          - 아키텍처: ko/how-it-works.md
+          - 모듈 구성: ko/modules.md
       - 엔터프라이즈: ko/enterprise.md
+  - 日本語:
+      - 概要:
+          - ホーム: ja/index.md
+          - 導入効果: ja/why.md
+      - 導入ガイド:
+          - スタック選定: ja/stacks.md
+          - 導入・サーバー構成: ja/deploy.md
+      - 技術資料:
+          - アーキテクチャ: ja/how-it-works.md
+          - モジュール構成: ja/modules.md
+      - エンタープライズ: ja/enterprise.md
+  - 中文:
+      - 概览:
+          - 首页: zh/index.md
+          - 产品优势: zh/why.md
+      - 部署指南:
+          - 技术栈选型: zh/stacks.md
+          - 部署与服务器配置: zh/deploy.md
+      - 技术文档:
+          - 系统架构: zh/how-it-works.md
+          - 模块组成: zh/modules.md
+      - 企业版: zh/enterprise.md
 
 markdown_extensions:
   - attr_list
@@ -73,6 +108,17 @@ extra:
   # Google verifies it from THIS home page only, so the token lives here (not in a
   # project repo). Value = content="..." from Settings > Ownership verification > HTML tag.
   google_site_verification: ""   # paste the token Search Console gives for https://qaechi.github.io/
+  # Enterprise inquiry form (overrides/partials/qaechi-inquiry.html) composes its email to this address.
+  inquiry_email: ceo.cntsoft@gmail.com
+  # Form service the inquiry form POSTs to (JSON). Formspree: https://formspree.io/f/<form-id>;
+  # FormSubmit: https://formsubmit.co/ajax/<address or alias>. Empty = open the visitor's mail app.
+  inquiry_endpoint: "https://formspree.io/f/xaeogydo"
+  # Header language picker (overrides/partials/qaechi-language.html). English lives at the root.
+  languages:
+    - { code: en, lang: en, name: English }
+    - { code: ko, lang: ko, name: 한국어 }
+    - { code: ja, lang: ja, name: 日本語 }
+    - { code: zh, lang: zh-Hans, name: 中文 (简体) }
   generator: false        # footer: drop the "Made with Material for MkDocs" credit
   social:
     - icon: fontawesome/brands/github
