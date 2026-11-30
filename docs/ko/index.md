@@ -18,6 +18,7 @@ hide: [navigation, toc]
 <div class="qaechi-actions" markdown>
 [스택 선정](stacks.md){ .md-button .md-button--primary }
 [qaechi-parser 문서](https://qaechi.github.io/qaechi-parser/latest/ko/){ .md-button }
+[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
@@ -73,7 +74,7 @@ flowchart LR
 
 | 저장소 | 역할 |
 |---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/) |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, PostgreSQL, Grafana, 보안 스캔, 부하 테스트 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink/blob/main/README.ko.md) | 끝난 작업의 값과 근거를 PostgreSQL, Supabase, MySQL, MongoDB, webhook으로 적재 |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts/blob/main/README.ko.md) | 모든 모듈이 쓰는 메시지와 API 스키마(Python 모델, JSON Schema) |

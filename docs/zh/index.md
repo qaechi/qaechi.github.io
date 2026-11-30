@@ -18,6 +18,7 @@ hide: [navigation, toc]
 <div class="qaechi-actions" markdown>
 [技术栈选型](stacks.md){ .md-button .md-button--primary }
 [qaechi-parser 文档](https://qaechi.github.io/qaechi-parser/){ .md-button }
+[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
@@ -73,7 +74,7 @@ flowchart LR
 
 | 仓库 | 作用 |
 |---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、PostgreSQL、Grafana、安全扫描、压测 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB 或 webhook |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
