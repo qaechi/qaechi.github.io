@@ -152,4 +152,3 @@ Spring Boot와 Python용 outbox starter는 [엔터프라이즈](enterprise.md) �
 답합니다. 얼마나 많이, 얼마나 빨리, 그리고 **얼마나 정확하게**, 즉 근거가 확인된 값의 비율입니다. 모델이나
 프롬프트를 바꾼 뒤 비율이 떨어지면 바로 보입니다.
 
-[English](../how-it-works.md)

@@ -156,4 +156,3 @@ Every module exports OpenTelemetry metrics and traces. The bundled Grafana dashb
 questions: how much, how fast, and **how well**, meaning the share of values with verified evidence.
 A drop after a model or prompt change shows up at once.
 
-[한국어](ko/how-it-works.md)

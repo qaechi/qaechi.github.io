@@ -16,7 +16,21 @@ description: Python 라이브러리부터 worker 풀이 있는 Kafka 스택까�
 | **서버** | 내 앱의 서버 | 작은 서버 1대 | 큰 서버 1대 또는 여러 대 | 여러 대, 실행 동안만 | 내 플랫폼 |
 | **상태** | 사용 가능 | 사용 가능 | 사용 가능 | 예정 | [문의](enterprise.md) |
 
-스택별 서버 준비와 사양: [설치와 서버](deploy.md).
+## 최소 사양 { #requirements }
+
+| | Library | Lite | Scale, 서버 1대 | Scale, 운영 |
+|---|---|---|---|---|
+| **OS** | Linux, macOS, Windows | 64비트 Linux, x86_64 또는 arm64: Ubuntu 22.04+, Debian 12+, RHEL이나 Rocky 9+ (개발용으로 macOS, WSL 2의 Windows) | Lite와 같음 | 같음, 또는 Kubernetes 1.30+ |
+| **Python** | 3.11 이상 (3.11, 3.12, 3.13에서 테스트) | 필요 없음: 이미지에 Python 3.13 포함 | 필요 없음 | 필요 없음 |
+| **컨테이너** | 없음 | Docker Engine 27+와 Compose v2 | Docker Engine 27+와 Compose v2 | Docker 또는 Kubernetes 1.30+ |
+| **CPU** | 1 vCPU | 2 vCPU (권장 4) | 4 vCPU (권장 8) | 구성 요소별, [설치와 서버](deploy.md#by-component-production) 참고 |
+| **메모리** | 1 GB | 4 GB (권장 8) | 8 GB (권장 16) | 구성 요소별 |
+| **디스크** | 여유 1 GB | SSD 20 GB (권장 50) | SSD 50 GB (권장 100) | 구성 요소별, SSD |
+| **네트워크** | LLM 경로를 쓸 때만 LLM 엔드포인트 | 빌드할 때 PyPI와 Docker Hub 추가 | Lite와 같음 | 같음, 관리형 Kafka와 DB를 쓰면 그 주소 |
+
+파서 경로 기준의 출발점입니다. 큰 PDF는 worker당 메모리가 더 필요합니다. 내 문서로
+[qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `scripts/loadtest.py`를 돌려
+확인하세요. 포트, 배치, 운영 사양: [설치와 서버](deploy.md).
 
 ## Library { #library }
 
@@ -157,4 +171,3 @@ flowchart LR
 업무 변경과 파싱 요청이 함께 commit되고, CDC가 요청을 발행합니다. 이중 쓰기가 없으니 사라지는 요청도
 없습니다. 사내 LLM, 큐 적체에 따라 자동 확장되는 Kubernetes, ELK를 더합니다. [문의하기](enterprise.md).
 
-[English](../stacks.md)

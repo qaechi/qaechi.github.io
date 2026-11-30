@@ -98,4 +98,3 @@ scripts/smoke.sh scale
 - Documents may contain personal data: the parser deletes its temporary copies after each job, and
   logs never contain document text.
 
-[한국어](ko/deploy.md)

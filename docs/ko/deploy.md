@@ -53,7 +53,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | Scale(서버 1대) | 4 vCPU, 8 GB RAM, SSD 50 GB | 8 vCPU, 16 GB, 100 GB | Compose 하나로 전부. PoC와 중간 규모 |
 | Scale(운영) | 아래 표 | | 여러 서버나 클러스터로 분리 |
 
-### 구성 요소별, 운영 환경
+### 구성 요소별, 운영 환경 { #by-component-production }
 
 | 구성 요소 | 인스턴스당 | 개수 |
 |---|---|---|
@@ -97,4 +97,3 @@ scripts/smoke.sh scale
 - 문서에는 개인 정보가 있을 수 있습니다. 파서는 작업마다 임시 사본을 지우고, 로그에 문서 내용을 남기지
   않습니다.
 
-[English](../deploy.md)
