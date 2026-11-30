@@ -15,14 +15,14 @@ hide: [navigation, toc]
 ==確認できる==ドキュメント抽出のオープンソース。すべての値が、原文の引用とページとともに返ります。
 
 <div class="qaechi-actions" markdown>
-[スタックを選ぶ](stacks.md){ .md-button .md-button--primary }
+[スタック選定](stacks.md){ .md-button .md-button--primary }
 [qaechi-parser ドキュメント](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
 </div>
 
-## Qaechi を選ぶ理由
+## 導入効果
 
 AI はドキュメントを読めますが、どこを読んだのかは示せません。Qaechi は**すべての値を原文の引用と
 ページとともに**返し、その引用が本当に文書にあるかを確認し、根拠がなければ推測せずに空欄にします。
@@ -50,11 +50,11 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 
 </div>
 
-スタックごとの最小 CPU、メモリ、ディスク、OS、Python のバージョン: [スタックを選ぶ](stacks.md#requirements)
+スタックごとの最小 CPU、メモリ、ディスク、OS、Python のバージョン: [スタック選定](stacks.md#requirements)
 
 ## ドキュメントの流れ
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
@@ -67,7 +67,7 @@ flowchart LR
 </div>
 
 パーサーは**提案**し、決めるのはアプリケーションです。根拠のない値は推測せず空欄で返します。
-[仕組み](how-it-works.md)
+[アーキテクチャ](how-it-works.md)
 
 ## プロジェクト
 

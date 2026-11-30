@@ -1,27 +1,23 @@
 ---
 title: エンタープライズ
-description: 基幹業務で Qaechi を運用する。失われないリクエスト、社内モデル、Kubernetes、技術サポート。お問い合わせください。
+description: 基幹業務プロセスへの Qaechi 導入。リクエストの欠損防止、データの社内保持、スケーラブルな運用基盤、基幹システム連携、技術サポート。お問い合わせください。
+template: enterprise.html
 ---
 
 # エンタープライズ
 
-このサイトのすべてはオープンソースで、自社で無料で運用できます。Qaechi が基幹業務の一部になるときは、
-計画から構築、運用までお手伝いします。
+Qaechi のすべての構成要素はオープンソースで、無償で利用できます。Qaechi を基幹業務プロセスに適用する際は、
+導入計画から構築、運用までご支援します。
 
-| 必要なこと | 進め方 |
+| 要件 | ご提供内容 |
 |---|---|
-| **失われないリクエスト** | Spring Boot と Python 向け transactional outbox、CDC relay(Eventuate または Debezium) |
-| **データは社内に** | 社内または専用の LLM エンドポイント、外部通信なし、閉域網向けイメージミラー |
-| **Kubernetes** | Helm チャート、キューの滞留に応じたワーカーの自動スケール(KEDA)、マネージドの Kafka と DB |
-| **自社システムとの連携** | ERP、文書管理システム、検索や RAG 基盤との連携 |
-| **運用** | ELK または自社の可観測性基盤、アラート、自社文書に基づくキャパシティ計画 |
-| **信頼性の担保** | アーキテクチャレビュー、セキュリティレビュー、本番障害のサポート |
+| **リクエストの欠損防止** (トランザクション連携) | Spring Boot と Python 向け transactional outbox、CDC relay (Eventuate または Debezium) |
+| **データの社内保持** (オンプレミス、閉域網) | 社内または専用の LLM エンドポイント、外部通信なし、閉域網向けイメージミラー |
+| **スケーラブルな運用基盤** (Kubernetes) | Helm チャート、キューの滞留量に応じたワーカーの自動拡張 (KEDA)、マネージド Kafka と DB |
+| **基幹システム連携** | ERP、文書管理システム、検索・RAG 基盤との連携 |
+| **運用管理・監視** | ELK または既存の監視基盤、アラート、実際の文書に基づくキャパシティ計画 |
+| **技術サポート・品質保証** | アーキテクチャレビュー、セキュリティレビュー、本番障害対応 |
 
-## お問い合わせ
+## お問い合わせ { #inquiry }
 
-文書の種類、処理量、連携したいシステムを教えてください。
-
-<div class="qaechi-actions" markdown style="justify-content:flex-start">
-[ceo.cntsoft@gmail.com にメール](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise){ .md-button .md-button--primary }
-[スタックを見る](stacks.md){ .md-button }
-</div>
+文書の種類、処理規模、運用環境を具体的にお知らせいただくほど、初回のご回答でより具体的な構成とスケジュールをご提案できます。

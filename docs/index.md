@@ -43,7 +43,7 @@ not a rewrite.
 
 <div class="qaechi-stack-table" markdown>
 
-| Stack | For | You run |
+| Stack | Best for | Components |
 |---|---|---|
 | [Library](stacks.md#library) | One Python app | Nothing: `pip install qaechi-parser` |
 | [Lite](stacks.md#lite) | A team, up to thousands of documents a day | One parser service and dashboards on one small server |
@@ -52,7 +52,7 @@ not a rewrite.
 
 </div>
 
-Minimum CPU, memory, disk, OS and Python versions for each: [Choose a stack](stacks.md#requirements).
+Minimum CPU, memory, disk, OS and Python versions for each: [Choosing a stack](stacks.md#requirements).
 
 ## How a document flows
 
@@ -69,7 +69,7 @@ flowchart LR
 </div>
 
 The parser **proposes**; your application decides. A value without evidence comes back empty
-instead of guessed. [How it works](how-it-works.md)
+instead of guessed. [Architecture](how-it-works.md)
 
 ## Projects
 
@@ -94,7 +94,7 @@ instead of guessed. [How it works](how-it-works.md)
     scanning and a load test.
 
     [GitHub](https://github.com/qaechi/qaechi-stack)
-    [Deploy guide](deploy.md)
+    [Deployment guide](deploy.md)
 
 -   **qaechi-sink**
 

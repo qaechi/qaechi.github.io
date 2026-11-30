@@ -1,0 +1,329 @@
+{#- Enterprise inquiry form (used by overrides/enterprise.html).
+    The site is static (GitHub Pages), so answers go to a form service: with
+    config.extra.inquiry_endpoint set (a Formspree form URL, or FormSubmit's /ajax/ URL), the form
+    POSTs the answers there as JSON and the service emails them on. Without an endpoint it falls
+    back to composing an email to config.extra.inquiry_email in the visitor's mail app, with a
+    "Copy" button for webmail users.
+    Strings live below, one block per language; the language comes from the page URL prefix. -#}
+{%- set codes = config.extra.languages | map(attribute="code") | list -%}
+{%- set head = (page.url or "").split("/")[0] -%}
+{%- set lc = head if head in codes else "en" -%}
+{%- set to = config.extra.inquiry_email -%}
+{%- set endpoint = config.extra.inquiry_endpoint or "" -%}
+
+{%- set T = {
+  "ko": {
+    "aside_title": "도입 상담 절차",
+    "steps": [["문의 접수", "아래 양식을 작성해 보내 주십시오."], ["요건 검토", "문서 유형, 처리 규모, 운영 환경을 검토합니다."], ["구성 제안", "권장 스택, 서버 구성, 진행 일정을 회신드립니다."]],
+    "direct": "메일로 직접 문의",
+    "stacks_link": "스택 비교 보기",
+    "s_contact": "담당자 정보", "s_company": "회사 정보", "s_req": "도입 요건", "s_msg": "상세 문의",
+    "company": "회사명", "name": "담당자명", "dept": "부서 / 직책", "email": "업무용 이메일", "phone": "연락처",
+    "size": "회사 규모", "size_o": ["50인 미만", "50~299인", "300~999인", "1,000인 이상", "공공기관"],
+    "industry": "업종", "industry_o": ["금융·보험", "제조", "유통·물류", "공공·행정", "의료·제약", "건설·부동산", "IT·서비스", "기타"],
+    "docs": "처리 대상 문서", "docs_o": ["청구서·세금계산서", "계약서", "재무제표·원장", "보험 청구·심사", "주문·발주서", "의료 문서", "기술 문서·보고서", "기타"],
+    "formats": "문서 형식", "formats_o": ["PDF(텍스트)", "PDF(스캔)", "이미지", "XLSX", "PPTX", "CSV", "기타"],
+    "volume": "월 처리량", "volume_o": ["1천 건 미만", "1천~1만 건", "1만~10만 건", "10만~100만 건", "100만 건 이상"],
+    "sla": "처리 시한", "sla_o": ["실시간(수 초 이내)", "수 분 이내", "당일 처리", "야간·주기적 일괄"],
+    "stack": "관심 스택", "stack_o": ["추천 요청", "Lite", "Scale", "Batch", "Enterprise"],
+    "env": "운영 환경", "env_o": ["퍼블릭 클라우드(AWS, Azure, GCP)", "프라이빗 클라우드", "온프레미스", "폐쇄망", "미정"],
+    "systems": "연계 대상 시스템", "systems_ph": "예: SAP ERP, 그룹웨어, EDMS, RAG 검색",
+    "security": "보안·규제 요건", "security_o": ["개인정보 포함", "외부 LLM 사용 불가", "데이터 국내 보관", "감사 로그 필요", "인증·규제 준수(ISMS 등)"],
+    "llm": "LLM 활용 계획", "llm_o": ["외부 상용 API", "사내 LLM", "파서만 사용", "미정"],
+    "timeline": "도입 희망 시기", "timeline_o": ["3개월 이내", "6개월 이내", "1년 이내", "정보 수집 단계"],
+    "budget": "예산", "budget_o": ["확보됨", "편성 중", "미정"],
+    "message": "문의 내용", "message_ph": "현재 업무 방식, 해결하려는 문제, 정확도·처리 시간 목표 등을 자유롭게 적어 주십시오.",
+    "choose": "선택", "required": "필수",
+    "consent": "문의 회신을 위한 개인정보(이름, 이메일, 연락처) 수집·이용에 동의합니다.",
+    "submit": "문의 보내기", "sending": "보내는 중…", "sent": "문의가 접수되었습니다. 검토 후 입력하신 이메일로 회신드리겠습니다.",
+    "failed": "전송하지 못했습니다. 잠시 후 다시 시도하시거나 아래 주소로 메일을 보내 주십시오.",
+    "submit_mail": "메일로 보내기", "copy": "내용 복사", "copied": "복사했습니다",
+    "how": "입력하신 내용은 Qaechi 도입 담당자에게 바로 전달됩니다.",
+    "how_mail": "보내기를 누르면 메일 앱이 열리고 입력한 내용이 본문에 채워집니다. 메일 앱을 쓰지 않으면 ‘내용 복사’ 후 아래 주소로 보내 주십시오.",
+    "subject": "Qaechi 도입 문의",
+    "note": "엔터프라이즈 도입 시 업무 도메인 진단과 아키텍처 설계에 대한 협의에 따라 별도 공수 비용이 발생할 수 있음."
+  },
+  "en": {
+    "aside_title": "How it works",
+    "steps": [["Send the form", "Fill in what you know; every field but four is optional."], ["Requirements review", "We look at your documents, volumes and environment."], ["Proposal", "We reply with a recommended stack, server layout and timeline."]],
+    "direct": "Email us directly",
+    "stacks_link": "Compare stacks",
+    "s_contact": "Contact", "s_company": "Company", "s_req": "Requirements", "s_msg": "Details",
+    "company": "Company", "name": "Name", "dept": "Department / title", "email": "Work email", "phone": "Phone",
+    "size": "Company size", "size_o": ["Under 50", "50 to 299", "300 to 999", "1,000 or more", "Public sector"],
+    "industry": "Industry", "industry_o": ["Finance and insurance", "Manufacturing", "Retail and logistics", "Government", "Healthcare and pharma", "Construction and real estate", "IT and services", "Other"],
+    "docs": "Documents to process", "docs_o": ["Invoices", "Contracts", "Financial statements, ledgers", "Insurance claims", "Purchase orders", "Medical records", "Technical documents, reports", "Other"],
+    "formats": "Formats", "formats_o": ["PDF (text)", "PDF (scanned)", "Images", "XLSX", "PPTX", "CSV", "Other"],
+    "volume": "Monthly volume", "volume_o": ["Under 1,000", "1,000 to 10,000", "10,000 to 100,000", "100,000 to 1 million", "Over 1 million"],
+    "sla": "Turnaround", "sla_o": ["Real time (seconds)", "Within minutes", "Same day", "Nightly or scheduled batch"],
+    "stack": "Stack of interest", "stack_o": ["Please recommend", "Lite", "Scale", "Batch", "Enterprise"],
+    "env": "Environment", "env_o": ["Public cloud (AWS, Azure, GCP)", "Private cloud", "On-premises", "Air-gapped", "Not decided"],
+    "systems": "Systems to integrate", "systems_ph": "e.g. SAP ERP, document management, RAG search",
+    "security": "Security and compliance", "security_o": ["Personal data", "No external LLMs", "Data residency", "Audit logging", "Certifications (ISO 27001, SOC 2, ...)"],
+    "llm": "LLM plans", "llm_o": ["Commercial API", "In-house LLM", "Parsers only", "Not decided"],
+    "timeline": "Timeline", "timeline_o": ["Within 3 months", "Within 6 months", "Within a year", "Researching"],
+    "budget": "Budget", "budget_o": ["Approved", "In planning", "Not decided"],
+    "message": "Message", "message_ph": "How the work is done today, the problem to solve, accuracy and turnaround targets.",
+    "choose": "Select", "required": "required",
+    "consent": "I agree that my name, email and phone are used to answer this inquiry.",
+    "submit": "Send inquiry", "sending": "Sending…", "sent": "Thank you. Your inquiry was received; we will reply to the email you entered.",
+    "failed": "The inquiry could not be sent. Please try again later or email us at the address below.",
+    "submit_mail": "Send by email", "copy": "Copy text", "copied": "Copied",
+    "how": "Your answers go straight to the Qaechi enterprise team.",
+    "how_mail": "Send opens your mail app with your answers in the body. If you use webmail, copy the text and send it to the address below.",
+    "subject": "Qaechi enterprise inquiry",
+    "note": "Separate consulting fees for business domain assessment and architecture design may apply to enterprise engagements, as agreed."
+  },
+  "ja": {
+    "aside_title": "ご相談の流れ",
+    "steps": [["お問い合わせ", "以下のフォームにご記入のうえ送信してください。"], ["要件の確認", "文書の種類、処理規模、運用環境を確認します。"], ["構成のご提案", "推奨スタック、サーバー構成、スケジュールをご回答します。"]],
+    "direct": "メールで直接問い合わせる",
+    "stacks_link": "スタックを比較する",
+    "s_contact": "ご担当者情報", "s_company": "会社情報", "s_req": "導入要件", "s_msg": "ご相談内容",
+    "company": "会社名", "name": "ご担当者名", "dept": "部署 / 役職", "email": "業務用メールアドレス", "phone": "電話番号",
+    "size": "従業員規模", "size_o": ["50 名未満", "50〜299 名", "300〜999 名", "1,000 名以上", "公共機関"],
+    "industry": "業種", "industry_o": ["金融・保険", "製造", "流通・物流", "官公庁・自治体", "医療・製薬", "建設・不動産", "IT・サービス", "その他"],
+    "docs": "対象文書", "docs_o": ["請求書", "契約書", "財務諸表・元帳", "保険金請求・査定", "注文書・発注書", "医療文書", "技術文書・報告書", "その他"],
+    "formats": "文書形式", "formats_o": ["PDF (テキスト)", "PDF (スキャン)", "画像", "XLSX", "PPTX", "CSV", "その他"],
+    "volume": "月間処理量", "volume_o": ["1 千件未満", "1 千〜1 万件", "1 万〜10 万件", "10 万〜100 万件", "100 万件以上"],
+    "sla": "処理期限", "sla_o": ["リアルタイム (数秒)", "数分以内", "当日中", "夜間・定期バッチ"],
+    "stack": "関心のあるスタック", "stack_o": ["推奨してほしい", "Lite", "Scale", "Batch", "Enterprise"],
+    "env": "運用環境", "env_o": ["パブリッククラウド (AWS、Azure、GCP)", "プライベートクラウド", "オンプレミス", "閉域網", "未定"],
+    "systems": "連携対象システム", "systems_ph": "例: SAP ERP、文書管理システム、RAG 検索",
+    "security": "セキュリティ・規制要件", "security_o": ["個人情報を含む", "外部 LLM 利用不可", "国内でのデータ保管", "監査ログが必要", "認証・規制対応 (ISMS など)"],
+    "llm": "LLM の活用予定", "llm_o": ["外部の商用 API", "社内 LLM", "パーサーのみ", "未定"],
+    "timeline": "導入希望時期", "timeline_o": ["3 か月以内", "6 か月以内", "1 年以内", "情報収集段階"],
+    "budget": "予算", "budget_o": ["確保済み", "計画中", "未定"],
+    "message": "ご相談内容", "message_ph": "現在の業務の進め方、解決したい課題、精度や処理時間の目標などをご自由にご記入ください。",
+    "choose": "選択", "required": "必須",
+    "consent": "お問い合わせへの回答のため、個人情報 (氏名、メールアドレス、電話番号) の取得・利用に同意します。",
+    "submit": "送信する", "sending": "送信中…", "sent": "お問い合わせを受け付けました。内容を確認のうえ、ご入力のメールアドレスへご連絡します。",
+    "failed": "送信できませんでした。時間をおいて再度お試しいただくか、下記アドレスへメールでお送りください。",
+    "submit_mail": "メールで送信", "copy": "内容をコピー", "copied": "コピーしました",
+    "how": "ご入力内容は Qaechi の導入担当者へ直接届きます。",
+    "how_mail": "送信するとメールアプリが開き、入力内容が本文に入ります。メールアプリを使わない場合は「内容をコピー」して下記アドレスへお送りください。",
+    "subject": "Qaechi 導入のご相談",
+    "note": "エンタープライズ導入では、業務ドメインの診断とアーキテクチャ設計について、協議により別途工数費用が発生する場合があります。"
+  },
+  "zh": {
+    "aside_title": "咨询流程",
+    "steps": [["提交咨询", "请填写下方表单并发送。"], ["需求评估", "我们评估您的文档类型、处理规模和运行环境。"], ["方案建议", "回复推荐的技术栈、服务器配置和实施计划。"]],
+    "direct": "直接发送邮件",
+    "stacks_link": "对比技术栈",
+    "s_contact": "联系人信息", "s_company": "公司信息", "s_req": "实施需求", "s_msg": "详细说明",
+    "company": "公司名称", "name": "联系人", "dept": "部门 / 职位", "email": "工作邮箱", "phone": "联系电话",
+    "size": "公司规模", "size_o": ["50 人以下", "50 至 299 人", "300 至 999 人", "1,000 人以上", "公共机构"],
+    "industry": "行业", "industry_o": ["金融与保险", "制造", "零售与物流", "政府与公共", "医疗与医药", "建筑与地产", "IT 与服务", "其他"],
+    "docs": "待处理文档", "docs_o": ["发票", "合同", "财务报表与账簿", "保险理赔", "订单与采购单", "医疗文书", "技术文档与报告", "其他"],
+    "formats": "文档格式", "formats_o": ["PDF（文本）", "PDF（扫描）", "图片", "XLSX", "PPTX", "CSV", "其他"],
+    "volume": "月处理量", "volume_o": ["1 千份以下", "1 千至 1 万份", "1 万至 10 万份", "10 万至 100 万份", "100 万份以上"],
+    "sla": "处理时效", "sla_o": ["实时（数秒内）", "数分钟内", "当日完成", "夜间或定期批处理"],
+    "stack": "关注的技术栈", "stack_o": ["请推荐", "Lite", "Scale", "Batch", "Enterprise"],
+    "env": "运行环境", "env_o": ["公有云（AWS、Azure、GCP）", "私有云", "本地部署", "内网隔离", "未定"],
+    "systems": "需对接的系统", "systems_ph": "例如：SAP ERP、文档管理系统、RAG 检索",
+    "security": "安全与合规要求", "security_o": ["含个人信息", "不可使用外部 LLM", "数据境内存储", "需要审计日志", "认证与合规（等保等）"],
+    "llm": "LLM 使用计划", "llm_o": ["外部商用 API", "内部 LLM", "仅使用解析器", "未定"],
+    "timeline": "期望实施时间", "timeline_o": ["3 个月内", "6 个月内", "1 年内", "调研阶段"],
+    "budget": "预算", "budget_o": ["已落实", "规划中", "未定"],
+    "message": "咨询内容", "message_ph": "请描述当前的业务方式、希望解决的问题、准确率与处理时间目标等。",
+    "choose": "请选择", "required": "必填",
+    "consent": "我同意为答复本次咨询而收集和使用个人信息（姓名、邮箱、电话）。",
+    "submit": "提交咨询", "sending": "正在提交…", "sent": "咨询已提交。我们审阅后将回复至您填写的邮箱。",
+    "failed": "提交失败。请稍后重试，或发送邮件至下方地址。",
+    "submit_mail": "通过邮件发送", "copy": "复制内容", "copied": "已复制",
+    "how": "您填写的内容将直接发送给 Qaechi 企业版团队。",
+    "how_mail": "点击发送后将打开邮件应用，并自动填入所填内容。若使用网页邮箱，请复制内容后发送至下方地址。",
+    "subject": "Qaechi 企业版咨询",
+    "note": "企业版实施时，业务领域诊断与架构设计可能根据协商另行产生工作量费用。"
+  }
+} -%}
+{%- set t = T[lc] -%}
+
+{%- macro field(key, type="text", req=false, wide=false, ph="") -%}
+  <label class="qaechi-form__field{% if wide %} qaechi-form__field--wide{% endif %}">
+    <span class="qaechi-form__label">{{ t[key] }}{% if req %} <em title="{{ t.required }}">*</em>{% endif %}</span>
+    <input type="{{ type }}" name="{{ key }}" data-label="{{ t[key] }}"{% if req %} required{% endif %}{% if ph %} placeholder="{{ ph }}"{% endif %}
+      {%- if type == "email" %} autocomplete="email"{% elif key == "name" %} autocomplete="name"{% elif key == "company" %} autocomplete="organization"{% elif type == "tel" %} autocomplete="tel"{% endif %}>
+  </label>
+{%- endmacro -%}
+{%- macro select(key) -%}
+  <label class="qaechi-form__field">
+    <span class="qaechi-form__label">{{ t[key] }}</span>
+    <select name="{{ key }}" data-label="{{ t[key] }}">
+      <option value="">{{ t.choose }}</option>
+      {%- for o in t[key ~ "_o"] %}<option>{{ o }}</option>{% endfor %}
+    </select>
+  </label>
+{%- endmacro -%}
+{%- macro chips(key) -%}
+  <fieldset class="qaechi-form__field qaechi-form__field--wide" data-label="{{ t[key] }}" data-group="{{ key }}">
+    <legend class="qaechi-form__label">{{ t[key] }}</legend>
+    <div class="qaechi-form__chips">
+      {%- for o in t[key ~ "_o"] %}
+        <label class="qaechi-chip"><input type="checkbox" name="{{ key }}" value="{{ o }}"><span>{{ o }}</span></label>
+      {%- endfor %}
+    </div>
+  </fieldset>
+{%- endmacro -%}
+
+<div class="qaechi-inquiry">
+  <aside class="qaechi-inquiry__aside">
+    <p class="qaechi-inquiry__aside-title">{{ t.aside_title }}</p>
+    <ol class="qaechi-inquiry__steps">
+      {%- for s in t.steps %}
+        <li><strong>{{ s[0] }}</strong><span>{{ s[1] }}</span></li>
+      {%- endfor %}
+    </ol>
+    <p class="qaechi-inquiry__direct">{{ t.direct }}<br><a href="mailto:{{ to }}?subject={{ t.subject | urlencode }}">{{ to }}</a></p>
+    <p class="qaechi-inquiry__direct"><a href="../stacks/">{{ t.stacks_link }} →</a></p>
+  </aside>
+
+  <form class="qaechi-form" id="qaechi-inquiry" data-to="{{ to }}" data-endpoint="{{ endpoint }}" data-subject="{{ t.subject }}"
+        data-copied="{{ t.copied }}" data-sending="{{ t.sending }}" data-sent="{{ t.sent }}" data-failed="{{ t.failed }}" novalidate>
+    {#- Spam trap: people never see or fill it; bots that do are dropped. -#}
+    <input type="text" name="_gotcha" class="qaechi-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="qaechi-form__section">{{ t.s_contact }}</p>
+    <div class="qaechi-form__grid">
+      {{ field("company", req=true) }}
+      {{ field("name", req=true) }}
+      {{ field("dept") }}
+      {{ field("email", "email", req=true) }}
+      {{ field("phone", "tel") }}
+    </div>
+
+    <p class="qaechi-form__section">{{ t.s_company }}</p>
+    <div class="qaechi-form__grid">
+      {{ select("size") }}
+      {{ select("industry") }}
+    </div>
+
+    <p class="qaechi-form__section">{{ t.s_req }}</p>
+    <div class="qaechi-form__grid">
+      {{ chips("docs") }}
+      {{ chips("formats") }}
+      {{ select("volume") }}
+      {{ select("sla") }}
+      {{ select("stack") }}
+      {{ select("env") }}
+      {{ field("systems", wide=true, ph=t.systems_ph) }}
+      {{ chips("security") }}
+      {{ select("llm") }}
+      {{ select("timeline") }}
+      {{ select("budget") }}
+    </div>
+
+    <p class="qaechi-form__section">{{ t.s_msg }}</p>
+    <label class="qaechi-form__field qaechi-form__field--wide">
+      <span class="qaechi-form__label">{{ t.message }}</span>
+      <textarea name="message" rows="6" data-label="{{ t.message }}" placeholder="{{ t.message_ph }}"></textarea>
+    </label>
+
+    <label class="qaechi-form__consent">
+      <input type="checkbox" name="consent" required>
+      <span>{{ t.consent }} <em title="{{ t.required }}">*</em></span>
+    </label>
+
+    <div class="qaechi-form__actions">
+      {%- if endpoint %}
+      <button type="submit" class="md-button md-button--primary">{{ t.submit }}</button>
+      {%- else %}
+      <button type="submit" class="md-button md-button--primary">{{ t.submit_mail }}</button>
+      <button type="button" class="md-button" data-action="copy">{{ t["copy"] }}</button>
+      {%- endif %}
+      <span class="qaechi-form__status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="qaechi-form__how">{{ t.how if endpoint else t.how_mail }} <a href="mailto:{{ to }}">{{ to }}</a></p>
+  </form>
+</div>
+
+<p class="qaechi-inquiry__note">※ {{ t.note }}</p>
+
+<script>
+  (function () {
+    var form = document.getElementById("qaechi-inquiry");
+    if (!form) return;
+    var status = form.querySelector(".qaechi-form__status");
+
+    // One "Label: value" line per answered field, in form order; checkbox groups joined by commas.
+    function compose() {
+      var lines = [], seen = {};
+      form.querySelectorAll("[data-label]").forEach(function (el) {
+        var label = el.getAttribute("data-label"), value = "";
+        if (el.tagName === "FIELDSET") {
+          var group = el.getAttribute("data-group");
+          if (seen[group]) return;
+          seen[group] = true;
+          value = Array.prototype.map.call(el.querySelectorAll("input:checked"), function (i) { return i.value; }).join(", ");
+        } else {
+          value = (el.value || "").trim();
+        }
+        if (!value) return;
+        lines.push(el.name === "message" ? "\n" + label + ":\n" + value : label + ": " + value);
+      });
+      return lines.join("\n");
+    }
+    function subject() {
+      var company = (form.elements.company.value || "").trim();
+      return form.getAttribute("data-subject") + (company ? " - " + company : "");
+    }
+
+    function say(text, kind) {
+      status.textContent = text;
+      status.className = "qaechi-form__status" + (kind ? " qaechi-form__status--" + kind : "");
+    }
+
+    var endpoint = form.getAttribute("data-endpoint");
+    var button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      if (!endpoint) {
+        window.location.href = "mailto:" + form.getAttribute("data-to") +
+          "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(compose());
+        return;
+      }
+      if (form.elements._gotcha.value) { say(form.getAttribute("data-sent"), "ok"); return; }
+
+      // Field names the services understand (_subject, email/_replyto for Reply-To, _gotcha/_honey
+      // for spam, _template for FormSubmit's table layout), then every answer under its label.
+      var email = form.elements.email.value.trim();
+      var data = { _subject: subject(), email: email, _replyto: email };
+      if (/formsubmit\.co/.test(endpoint)) { data._template = "table"; data._captcha = "false"; }
+      form.querySelectorAll("[data-label]").forEach(function (el) {
+        var label = el.getAttribute("data-label"), value;
+        if (el.tagName === "FIELDSET") {
+          value = Array.prototype.map.call(el.querySelectorAll("input:checked"), function (i) { return i.value; }).join(", ");
+        } else {
+          value = (el.value || "").trim();
+        }
+        if (value) data[label] = value;
+      });
+      data["page"] = location.href.split("#")[0];
+
+      button.disabled = true;
+      say(form.getAttribute("data-sending"));
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        say(form.getAttribute("data-sent"), "ok");
+      }).catch(function () {
+        say(form.getAttribute("data-failed"), "error");
+      }).then(function () { button.disabled = false; });
+    });
+
+    var copy = form.querySelector('[data-action="copy"]');
+    if (copy) copy.addEventListener("click", function () {
+      var text = subject() + "\n\n" + compose();
+      var done = function () { say(form.getAttribute("data-copied"), "ok"); setTimeout(function () { say(""); }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
+    });
+  })();
+</script>

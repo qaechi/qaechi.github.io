@@ -1,14 +1,14 @@
 ---
-title: 模块
+title: 模块组成
 description: Qaechi 的所有模块，是库还是服务器，在哪里运行，以及每项功能需要哪些模块。
 ---
 
-# 模块
+# 模块组成
 
 Qaechi 由一组小模块组成。**库**作为依赖加入你的应用；**服务器**以容器或服务的形式运行在你的机器上。
 只选择你的功能需要的部分。
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 flowchart TB

@@ -1,26 +1,22 @@
 ---
 title: 企业版
-description: 在核心业务中运行 Qaechi：不丢失的请求、私有模型、Kubernetes 和技术支持。欢迎联系我们。
+description: 在核心业务流程中引入 Qaechi：请求零丢失、数据本地化、可扩展运行平台、核心系统集成与技术支持。欢迎提交咨询。
+template: enterprise.html
 ---
 
 # 企业版
 
-本站的一切都是开源的，你可以免费自行运行。当 Qaechi 成为核心业务的一部分时，我们可以帮你规划、构建和运维。
+Qaechi 的所有组件均为开源，可免费使用。将 Qaechi 应用于核心业务流程时，我们提供从规划、建设到运维的全程支持。
 
-| 你需要 | 我们的做法 |
+| 需求 | 提供方案 |
 |---|---|
-| **请求不丢失** | 面向 Spring Boot 和 Python 的 transactional outbox，以及 CDC relay（Eventuate 或 Debezium） |
-| **数据留在内部** | 本地或私有 LLM 端点，无出站调用，隔离网络的镜像仓库 |
-| **Kubernetes** | Helm chart，按队列积压自动扩缩 worker（KEDA），托管的 Kafka 和数据库 |
-| **对接你的系统** | 对接 ERP、文档管理系统、搜索或 RAG 平台 |
-| **运维** | ELK 或你的可观测性平台、告警、基于你自己文档的容量规划 |
-| **可靠性保障** | 架构评审、安全评审、生产事故支持 |
+| **请求零丢失**（事务级） | 面向 Spring Boot 和 Python 的 transactional outbox，以及 CDC relay（Eventuate 或 Debezium） |
+| **数据本地化**（本地部署、内网隔离） | 内部或专用 LLM 端点，无外部调用，内网隔离环境的镜像仓库 |
+| **可扩展运行平台**（Kubernetes） | Helm Chart，按队列积压自动扩缩 worker（KEDA），托管 Kafka 与数据库 |
+| **核心系统集成** | 对接 ERP、文档管理系统、搜索与 RAG 平台 |
+| **运维管理与监控** | ELK 或现有可观测性平台、告警、基于实际文档的容量规划 |
+| **技术支持与质量保障** | 架构评审、安全评审、生产故障支持 |
 
-## 联系我们
+## 咨询 { #inquiry }
 
-告诉我们你的文档类型、处理量和需要对接的系统：
-
-<div class="qaechi-actions" markdown style="justify-content:flex-start">
-[发邮件至 ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise){ .md-button .md-button--primary }
-[查看技术栈](stacks.md){ .md-button }
-</div>
+您提供的文档类型、处理规模和运行环境越具体，我们的首次答复就能给出越具体的架构与计划。

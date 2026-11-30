@@ -1,13 +1,13 @@
 ---
-title: 왜 Qaechi인가
-description: AI는 문서를 읽지만 무엇을 읽었는지 증명하지 못합니다. Qaechi는 모든 값을 인용과 페이지와 함께 돌려주고, 원문과 대조하며, 내 인프라에서 실행됩니다.
+title: 도입 효과
+description: AI는 문서를 읽지만 무엇을 읽었는지 증명하지 못합니다. Qaechi는 모든 값을 인용과 페이지와 함께 반환하고, 원문과 대조하며, 자체 인프라에서 실행됩니다.
 ---
 
-# 왜 Qaechi인가
+# Qaechi 도입 효과
 
 ## AI는 문서를 읽습니다. 하지만 무엇을 읽었는지 증명하지 못합니다.
 
-추출은 시연하기는 쉽고 믿기는 어렵습니다. 모델이 합계, 날짜, 거래처 이름을 돌려주면 누군가는 여전히
+추출은 시연하기는 쉽고 믿기는 어렵습니다. 모델이 합계, 날짜, 거래처 이름을 반환하면 누군가는 여전히
 PDF를 열어 확인해야 합니다. 아무도 확인하지 않으면 틀린 숫자가 청구서, 계약 시스템, RAG 답변으로
 들어갑니다. **업무 데이터에서 "아마 맞을 것"은 충분하지 않습니다.**
 
@@ -44,11 +44,11 @@ Qaechi는 반대로 설계했습니다. **근거 없는 값은 없습니다.**
     Python 라이브러리, HTTP 서비스, Kafka worker 풀에서 요청과 결과의 형식이 같습니다. 키우는 일은
     설정 변경이지 재개발이 아닙니다.
 
--   **내 인프라**
+-   **자체 인프라**
 
     ---
 
-    내 DB(PostgreSQL, Supabase, MySQL, MongoDB), 내 클라우드나 데이터센터, 사내 모델을 포함한 내 모델.
+    운영 DB(PostgreSQL, Supabase, MySQL, MongoDB), 자체 클라우드나 데이터센터, 사내 모델을 포함한 자체 모델.
     Apache-2.0이라 특정 벤더에 묶이지 않습니다.
 
 -   **측정할 수 있는 품질**
@@ -110,8 +110,8 @@ PyPI Trusted Publishing과 출처 증명
 | 근거를 원문과 대조 | **함** | 안 함 | 해당 없음 | 드묾 |
 | 새 양식에 템플릿 없이 대응 | **가능** (LLM 경로) | 가능 | 불가: 양식마다 템플릿 | 학습이 필요한 경우 많음 |
 | 이미 아는 양식의 비용 | **토큰 0** (파서 경로) | 문서마다 토큰 | 낮음 | 페이지당 요금 |
-| 내 네트워크 안에서 실행 | **가능**, 사내 모델로 | 자체 호스팅 모델일 때만 | 가능 | 불가 |
-| 결과를 내 DB로 | **기본 제공** (sink) | 직접 구현 | 직접 구현 | 그 서비스의 API로 |
+| 사내 네트워크 안에서 실행 | **가능**, 사내 모델로 | 자체 호스팅 모델일 때만 | 가능 | 불가 |
+| 결과를 운영 DB로 | **기본 제공** (sink) | 직접 구현 | 직접 구현 | 그 서비스의 API로 |
 | 정확도 모니터링 | **기본 제공** (근거 대시보드) | 직접 구현 | 드묾 | 그 서비스의 콘솔에서 |
 | 종속성 | **없음**, Apache-2.0 | 모델 벤더 | 템플릿 도구 | 높음 |
 
@@ -121,7 +121,7 @@ PyPI Trusted Publishing과 출처 증명
 
 - **잃지도, 중복되지도 않습니다.** 작업은 원자적으로 선점되고, 결과를 저장한 뒤에만 오프셋을 commit하며,
   읽을 수 없는 메시지는 사유와 함께 dead-letter 토픽으로 갑니다.
-- **결과는 내 시스템이 이미 보는 곳으로.** sink가 작업, 값, 페이지, 인용을 내 DB에 upsert하거나 서명된
+- **결과는 기존 시스템이 이미 보는 곳으로.** sink가 작업, 값, 페이지, 인용을 운영 DB에 upsert하거나 서명된
   webhook을 호출합니다.
 - **안전한 공급망.** 릴리스는 CI에서 빌드하고 서명합니다. 모든 컨테이너 이미지는 버전이 고정되고
   스캔되며, 수정 가능한 HIGH, CRITICAL 취약점이 있으면 빌드가 실패합니다.
@@ -130,7 +130,7 @@ PyPI Trusted Publishing과 출처 증명
 - **처음부터 끝까지 보입니다.** OpenTelemetry trace 하나가 API에서 Kafka를 거쳐 모든 파이프라인 단계까지
   문서를 따라갑니다.
 
-## 내 스택에 맞습니다
+## 기존 기술 스택과의 호환성
 
 | | 함께 쓰는 것 |
 |---|---|
@@ -141,10 +141,10 @@ PyPI Trusted Publishing과 출처 증명
 | 관측성 | OpenTelemetry: Grafana, Prometheus, VictoriaMetrics, Tempo, Elastic, Datadog 등 |
 | 배포 | 지금은 Docker Compose, 엔터프라이즈는 Helm과 자동 확장을 갖춘 Kubernetes |
 
-## 검토해 보시겠어요?
+## 도입을 검토하고 계신가요?
 
 <div class="qaechi-actions" markdown style="justify-content:flex-start">
-[스택 고르기](stacks.md){ .md-button .md-button--primary }
-[파서 써 보기](https://qaechi.github.io/qaechi-parser/latest/ko/){ .md-button }
+[스택 선정](stacks.md){ .md-button .md-button--primary }
+[qaechi-parser 체험하기](https://qaechi.github.io/qaechi-parser/latest/ko/){ .md-button }
 [문의하기](enterprise.md){ .md-button }
 </div>

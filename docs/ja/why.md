@@ -1,9 +1,9 @@
 ---
-title: Qaechi を選ぶ理由
+title: 導入効果
 description: AI はドキュメントを読めても、何を読んだかを証明できません。Qaechi はすべての値を引用とページとともに返し、原文と照合し、自社のインフラで動きます。
 ---
 
-# Qaechi を選ぶ理由
+# Qaechi の導入効果
 
 ## AI はドキュメントを読めます。でも、何を読んだかは証明できません。
 
@@ -146,7 +146,7 @@ PyPI Trusted Publishing と来歴証明
 ## 評価してみませんか
 
 <div class="qaechi-actions" markdown style="justify-content:flex-start">
-[スタックを選ぶ](stacks.md){ .md-button .md-button--primary }
+[スタック選定](stacks.md){ .md-button .md-button--primary }
 [パーサーを試す](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [お問い合わせ](enterprise.md){ .md-button }
 </div>

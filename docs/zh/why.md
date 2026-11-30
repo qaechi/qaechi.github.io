@@ -1,9 +1,9 @@
 ---
-title: 为什么选择 Qaechi
+title: 产品优势
 description: AI 能读文档，却无法证明它读到了什么。Qaechi 为每个值返回引用和页码，与原文核对，并运行在你自己的基础设施上。
 ---
 
-# 为什么选择 Qaechi
+# Qaechi 产品优势
 
 ## AI 能读你的文档，却无法证明它读到了什么。
 
@@ -133,7 +133,7 @@ PyPI Trusted Publishing 和来源证明
 ## 准备评估了吗？
 
 <div class="qaechi-actions" markdown style="justify-content:flex-start">
-[选择技术栈](stacks.md){ .md-button .md-button--primary }
+[技术栈选型](stacks.md){ .md-button .md-button--primary }
 [试用解析器](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [联系我们](enterprise.md){ .md-button }
 </div>

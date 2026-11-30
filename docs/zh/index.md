@@ -15,14 +15,14 @@ hide: [navigation, toc]
 ==可核查==的文档抽取开源工具。每个值都附带它所出自的原文引用和页码。
 
 <div class="qaechi-actions" markdown>
-[选择技术栈](stacks.md){ .md-button .md-button--primary }
+[技术栈选型](stacks.md){ .md-button .md-button--primary }
 [qaechi-parser 文档](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
 </div>
 
-## 为什么选择 Qaechi
+## 产品优势
 
 AI 能读文档，却无法告诉你它读的是哪里。Qaechi **为每个值返回原文引用和页码**，核对引用确实存在于
 文档中，没有依据时宁可留空也不猜测。
@@ -49,11 +49,11 @@ AI 能读文档，却无法告诉你它读的是哪里。Qaechi **为每个值�
 
 </div>
 
-各技术栈的最低 CPU、内存、磁盘、操作系统和 Python 版本：[选择技术栈](stacks.md#requirements)
+各技术栈的最低 CPU、内存、磁盘、操作系统和 Python 版本：[技术栈选型](stacks.md#requirements)
 
 ## 文档如何流转
 
-<div class="qaechi-diagram" data-hint="左右滑动查看完整图示" markdown>
+<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ flowchart LR
 </div>
 
 解析器负责**提议**，由你的应用来决定。没有依据的值会留空返回，而不是被猜出来。
-[工作原理](how-it-works.md)
+[系统架构](how-it-works.md)
 
 ## 项目
 

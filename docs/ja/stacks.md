@@ -1,174 +1,250 @@
 ---
-title: スタックの選び方
-description: Python ライブラリからワーカープールを持つ Kafka スタックまで、どの Qaechi モジュールを動かすか、そしてエンタープライズ導入の相談のタイミング。
+title: スタック選定
+description: 処理量と運用環境に合わせた Qaechi スタックの選定基準。スタックごとの最小要件、必要なモジュールとサーバー配置、エンタープライズ導入の相談時期。
 ---
 
-# スタックの選び方
+# スタック選定
 
-今の用途に合う、いちばん小さなスタックを選んでください。どのスタックも同じ API と同じメッセージ
-([qaechi-contracts](modules.md#contracts))を使うので、上の段階へ移ってもアプリケーションのコードは
-変わりません。
+現在の要件を満たす最小のスタックから始めてください。すべてのスタックが同じ API と同じメッセージ仕様
+([qaechi-contracts](modules.md#contracts))を使うため、上位のスタックへ移行してもアプリケーションのコードは変わりません。
 
-| | Library | Lite | Scale | Batch | Enterprise |
-|---|---|---|---|---|---|
-| **対象** | Python アプリ 1 つ | チーム、PoC、社内ツール | 複数システム、常時大量 | 大量の一括処理や夜間処理 | 基幹業務 |
-| **処理量** | 数件ずつ | 1 日数千件まで | 1 日数万件以上 | 1 回数十万件 | 制限なし |
-| **動かすもの** | なし | パーサー 1 つとダッシュボード | API、ワーカー、Kafka、DB、sink | コーディネーター、ワーカー、Kafka、ストレージ | Scale に outbox、CDC、Kubernetes |
-| **サーバー** | アプリと同じ | 小さなサーバー 1 台 | 大きなサーバー 1 台または複数 | 複数、実行中のみ | 自社基盤 |
-| **状態** | 利用可能 | 利用可能 | 利用可能 | 予定 | [お問い合わせ](enterprise.md) |
+## スタック比較と最小要件 { #requirements }
 
-## 最小要件 { #requirements }
+<div class="qaechi-matrix" markdown="0">
+<table>
+<thead>
+<tr><th>項目</th><th><a href="#library">Library</a></th><th><a href="#lite">Lite</a></th><th><a href="#scale">Scale</a></th><th><a href="#batch">Batch</a></th><th><a href="#enterprise">Enterprise</a></th></tr>
+</thead>
+<tbody>
+<tr class="qaechi-matrix__group"><th colspan="6">概要</th></tr>
+<tr><th>適用対象</th><td>単一の Python<br>アプリケーション</td><td>チーム業務、PoC、<br>社内ツール</td><td>複数システム連携、<br>常時大量処理</td><td>大量一括処理、<br>夜間取り込み</td><td>基幹業務プロセス</td></tr>
+<tr><th>処理規模</th><td>都度処理</td><td>1 日数千件</td><td>1 日数万件以上</td><td>1 回数十万件</td><td>制限なし</td></tr>
+<tr><th>構成要素</th><td>なし (ライブラリ)</td><td>パーサーサービス 1 つ、<br>ダッシュボード</td><td>API、ワーカー、Kafka、<br>DB、sink</td><td>コーディネーター、ワーカー、<br>Kafka、ストレージ</td><td>Scale 構成 + outbox、<br>CDC、Kubernetes</td></tr>
+<tr><th>サーバー構成</th><td>既存のアプリケーション<br>サーバー</td><td>小型サーバー 1 台</td><td>大型サーバー 1 台、<br>または役割別の複数台</td><td>複数台<br>(実行中のみ)</td><td>自社基盤</td></tr>
+<tr><th>提供状況</th><td>提供中</td><td>提供中</td><td>提供中</td><td>予定</td><td><a href="../enterprise/">個別相談</a></td></tr>
+<tr class="qaechi-matrix__group"><th colspan="6">最小要件 <span class="qaechi-matrix__note">(括弧内は推奨)</span></th></tr>
+<tr><th>OS</th><td>Linux、macOS、Windows</td><td>64 ビット Linux<br>(x86_64、arm64)<br>Ubuntu 22.04+、<br>Debian 12+、Rocky 9+</td><td>Lite と同じ</td><td>Scale と同じ</td><td>Scale と同じ</td></tr>
+<tr><th>Python</th><td>3.11 以上<br>(3.11〜3.13 で検証)</td><td>不要<br>(イメージに 3.13 を同梱)</td><td>不要</td><td>不要</td><td>不要</td></tr>
+<tr><th>コンテナ</th><td>不要</td><td>Docker Engine 27+、<br>Compose v2</td><td>単一サーバー: Compose v2<br>本番: Kubernetes 1.30+</td><td>Docker または<br>Kubernetes 1.30+</td><td>Kubernetes 1.30+</td></tr>
+<tr><th>CPU</th><td>1 vCPU (2)</td><td>2 vCPU (4)</td><td>単一サーバー: 4 vCPU (8)<br>本番: <a href="#scale-placement">コンポーネント別</a></td><td>コンポーネント別</td><td>コンポーネント別</td></tr>
+<tr><th>メモリ</th><td>1 GB (2)</td><td>4 GB (8)</td><td>単一サーバー: 8 GB (16)<br>本番: コンポーネント別</td><td>コンポーネント別</td><td>コンポーネント別</td></tr>
+<tr><th>ディスク</th><td>空き 1 GB</td><td>SSD 20 GB (50)</td><td>単一サーバー: SSD 50 GB (100)<br>本番: コンポーネント別</td><td>SSD、オブジェクト<br>ストレージ</td><td>SSD、永続ボリューム</td></tr>
+<tr><th>ネットワーク</th><td>LLM エンドポイント<br>(LLM 経路のみ)</td><td>+ ビルド時に<br>PyPI、Docker Hub</td><td>Lite と同じ、<br>マネージド Kafka・DB</td><td>Scale と同じ</td><td>閉域網に対応<br>(イメージミラー)</td></tr>
+</tbody>
+</table>
+</div>
 
-| | Library | Lite | Scale、サーバー 1 台 | Scale、本番 |
-|---|---|---|---|---|
-| **OS** | Linux、macOS、Windows | 64 ビット Linux、x86_64 または arm64: Ubuntu 22.04+、Debian 12+、RHEL や Rocky 9+(開発用に macOS、WSL 2 の Windows) | Lite と同じ | 同じ、または Kubernetes 1.30+ |
-| **Python** | 3.11 以上(3.11、3.12、3.13 でテスト) | 不要: イメージに Python 3.13 を同梱 | 不要 | 不要 |
-| **コンテナ** | なし | Docker Engine 27+ と Compose v2 | Docker Engine 27+ と Compose v2 | Docker または Kubernetes 1.30+ |
-| **CPU** | 1 vCPU | 2 vCPU(推奨 4) | 4 vCPU(推奨 8) | コンポーネントごと、[導入とサーバー](deploy.md#by-component-production)を参照 |
-| **メモリ** | 1 GB | 4 GB(推奨 8) | 8 GB(推奨 16) | コンポーネントごと |
-| **ディスク** | 空き 1 GB | SSD 20 GB(推奨 50) | SSD 50 GB(推奨 100) | コンポーネントごと、SSD |
-| **ネットワーク** | LLM 経路を使うときだけ LLM エンドポイント | ビルド時に PyPI と Docker Hub を追加 | Lite と同じ | 同じ、マネージドの Kafka と DB を使うならその接続先 |
+パーサー経路を基準にした目安です。大きな PDF はワーカーあたりのメモリが多く必要なため、実際の文書で
+[qaechi-stack](https://github.com/qaechi/qaechi-stack) の `scripts/loadtest.py` を実行して容量を見積もってください。
+ポート、セキュリティ、コンポーネント別の本番サイジング: [導入・サーバー構成](deploy.md)。
 
-パーサー経路を基準にした目安です。大きな PDF はワーカーあたりのメモリが多く必要です。自社の文書で
-[qaechi-stack](https://github.com/qaechi/qaechi-stack) の `scripts/loadtest.py` を実行して確認してください。
-ポート、配置、本番の構成: [導入とサーバー](deploy.md)
+## スタック別の必要モジュールと設置場所 { #modules-by-stack }
+
+各セルは、そのモジュールを**どのサーバーに設置するか**を示します。`-` はそのスタックで使わないモジュールです。
+
+<div class="qaechi-matrix" markdown="0">
+<table>
+<thead>
+<tr><th>モジュール</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th><th>Enterprise</th></tr>
+</thead>
+<tbody>
+<tr><th>qaechi-parser ライブラリ<span class="qaechi-matrix__kind">ライブラリ</span></th><td>アプリケーションサーバー<br>(プロセス内)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><th>parser API<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>パーサーサーバー</td><td>API サーバー 2 台以上<br>(ロードバランサー配下)</td><td>API サーバー</td><td>Kubernetes Pod</td></tr>
+<tr><th>parser worker<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>API に内蔵<br>(バックグラウンド処理)</td><td>ワーカーノード N 台</td><td>ワーカーノード<br>(実行中に拡張)</td><td>Kubernetes Pod<br>(KEDA で自動拡張)</td></tr>
+<tr><th>qaechi-sink<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>DB に近いサーバー</td><td>DB に近いサーバー</td><td>Kubernetes Pod</td></tr>
+<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">ライブラリ</span></th><td>-</td><td>任意<br>(呼び出し側アプリ)</td><td>ジョブを発行する<br>サービス</td><td>ジョブを発行する<br>サービス</td><td>業務サービス</td></tr>
+<tr><th>Kafka<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>-</td><td>メッセージングサーバー 3 台<br>またはマネージド (MSK)</td><td>Scale と共用</td><td>マネージド Kafka</td></tr>
+<tr><th>ジョブストア DB<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>任意: パーサーサーバー<br>またはマネージド DB</td><td>DB サーバー<br>(プライマリ + スタンバイ)</td><td>Scale と共用</td><td>マネージド DB</td></tr>
+<tr><th>オブザーバビリティ<span class="qaechi-matrix__kind">インフラ: VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>パーサーサーバー</td><td>監視サーバー</td><td>監視サーバー</td><td>ELK または<br>自社の監視基盤</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー (予定)</span></th><td>-</td><td>-</td><td>-</td><td>実行ごとにコンテナ 1 つ</td><td>-</td></tr>
+<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">ライブラリ・サーバー (予定)</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>業務サービスサーバー、<br>CDC サーバー</td></tr>
+</tbody>
+</table>
+</div>
+
+モジュールごとのインストール方法と拡張方法: [モジュール構成](modules.md)。
 
 ## Library { #library }
 
-**使う場面:** Python アプリケーション 1 つが自分で文書を解析し、結果を待ちます。
+**推奨環境:** 単一の Python アプリケーションが自ら文書を解析し、結果を同期的に受け取ります。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
-  app["Python アプリ"] -- "qp.parse(file)" --> lib["qaechi-parser<br/>(同じプロセス内)"]
-  lib --> res["引用とページ<br/>つきの値"]
+  app["業務アプリケーション<br/>(Python)"] -- "parse_file(path)" --> lib["qaechi-parser<br/>(同一プロセス)"]
+  lib --> res["引用とページ付きの値"]
   res --> app
 ```
 
 </div>
 
-1. `pip install "qaechi-parser[parse]"`(LLM 抽出には `llm` を追加)。
-2. `qaechi.parser.parse_file(path, doc_type)` を呼ぶと `Extraction` が返ります。
-3. 好きな場所に保存します。
+1. `pip install "qaechi-parser[parse]"` でインストールします。LLM 抽出には `llm` を追加します。
+2. `qaechi.parser.parse_file(path, doc_type)` を呼び出すと `Extraction` が返ります。
+3. 結果を業務システムのストレージに保存します。
 
-ほかに動かすものはありません。ほかの言語やサービスから使いたいとき、処理量や品質をダッシュボードで
-見たいときは Lite に移りましょう。
+### サーバー配置 { #library-placement }
+
+| サーバー | 設置モジュール | 備考 |
+|---|---|---|
+| 既存のアプリケーションサーバー | 業務アプリケーション + `qaechi-parser[parse]` | 追加サーバー不要。アプリケーションのリソース内で動作 |
+| LLM エンドポイント (任意) | クラウドまたは社内 LLM | LLM 経路を使う場合のみ |
+
+他言語のサービスから呼び出す必要がある場合や、処理量と品質をダッシュボードで管理したい場合は Lite へ移行してください。
 
 ## Lite { #lite }
 
-**使う場面:** 複数のアプリや小さなチームが HTTP で文書を送り、パーサーの動きを見たいとき。
+**推奨環境:** 複数のアプリケーションや小規模チームが HTTP で文書を送信し、処理状況を監視する必要があります。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
-  subgraph yours["自社側"]
-    app["任意の言語のアプリ"]
+  subgraph yours["業務システム"]
+    app["業務アプリケーション<br/>(言語不問)"]
   end
-  subgraph lite["Lite スタック、サーバー 1 台"]
+  subgraph lite["Lite スタック (サーバー 1 台)"]
     api["qaechi-parser<br/>HTTP サービス"]
     obs["メトリクス、トレース、<br/>Grafana ダッシュボード"]
   end
   app -- "1. POST /jobs" --> api
-  api -- "2. すぐに jobId" --> app
+  api -- "2. jobId を即時返却" --> app
   app -- "3. GET /jobs/{id}, /results/{id}" --> api
   api -. "メトリクスとトレース" .-> obs
 ```
 
 </div>
 
-1. アプリがジョブを送るとすぐにジョブ ID が返り、解析はバックグラウンドで進みます。
-2. ジョブの状態を確認してから結果を読みます。すべての値に引用とページがついています。
-3. ダッシュボードで毎分のジョブ数、p95、根拠が確認された値の割合を見られます。
+1. アプリケーションがジョブを登録するとジョブ ID がすぐに返り、解析はバックグラウンドで進みます。
+2. ジョブの状態を確認してから結果を取得します。すべての値に引用とページが付きます。
+3. ダッシュボードで毎分の処理件数、p95 レイテンシ、根拠確認済みの値の割合を監視します。
 
-**実行:** [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/lite`。結果は初期設定では
-メモリに置かれ、`QAECHI_DATABASE_URL` を設定すると PostgreSQL、MySQL、MongoDB に保存します。
+### サーバー配置 { #lite-placement }
+
+| サーバー | 設置モジュール | 仕様 |
+|---|---|---|
+| パーサーサーバー (1 台) | parser API (`qaechi-parser serve`)、VictoriaMetrics、Tempo、Grafana | 2 vCPU、4 GB、SSD 20 GB (推奨 4 vCPU、8 GB) |
+| DB (任意) | PostgreSQL、MySQL、MongoDB のいずれか | パーサーサーバーに同居、またはマネージド DB |
+| 業務アプリケーションサーバー | 既存のアプリケーション (HTTP 呼び出しのみ) | 追加インストールなし |
+
+**構築方法:** [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/lite`。結果は初期設定ではメモリに
+保持され、`QAECHI_DATABASE_URL` を設定すると PostgreSQL、MySQL、MongoDB に永続化されます。
 
 ## Scale { #scale }
 
-**使う場面:** 複数のシステムから一日中文書が届き、1 プロセスでは追いつかない、または結果をポーリング
-なしで自社 DB に入れたいとき。
+**推奨環境:** 複数のシステムから文書が常時流入し 1 プロセスでは処理が追いつかない場合、または結果を
+ポーリングなしで業務 DB に直接取り込む必要がある場合。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
-flowchart LR
-  app["自社アプリ"]
-  db[("自社データベース<br/>PostgreSQL, Supabase,<br/>MySQL, MongoDB<br/>または webhook")]
-  subgraph scale["Scale スタック"]
-    api["parser API"]
-    jobs[("Kafka<br/>ジョブ")]
-    w["ワーカー x N"]
-    results[("Kafka<br/>結果")]
-    sink["qaechi-sink"]
+flowchart TB
+  subgraph intake["① ジョブ受付"]
+    direction LR
+    app["業務アプリケーション"] -- "POST /jobs" --> api["parser API"] -- "発行" --> jobs[("Kafka<br/>ジョブトピック")]
   end
-  app -- "1. POST /jobs" --> api
-  api -- "2. 発行" --> jobs
-  jobs --> w
-  w -- "3. 結果イベント" --> results
-  results --> sink
-  sink -- "4. 値と根拠" --> db
+  subgraph proc["② 並列処理と結果の取り込み"]
+    direction LR
+    w["parser worker × N"] -- "結果イベント" --> results[("Kafka<br/>結果トピック")] --> sink["qaechi-sink"] -- "値と根拠" --> db[("業務 DB<br/>PostgreSQL、Supabase、<br/>MySQL、MongoDB、webhook")]
+  end
+  intake --> proc
 ```
 
 </div>
 
-1. アプリはこれまでどおりジョブを送ります。API がジョブを保存して Kafka に発行します。
-2. ワーカープロセスが並列に解析します。速くしたければレプリカを増やします。
-3. 完了したジョブごとに結果イベントが出ます。どのサービスでも購読できます。
-4. **qaechi-sink** が値、ページ、引用を自社 DB に書き込むか、webhook を呼び出します。
-5. アプリはいつもデータを読んでいる場所で結果を読みます。
+1. アプリケーションは Lite と同じ方法でジョブを登録します。API がジョブを保存し、Kafka に発行します。
+2. ワーカープロセスが並列で解析します。処理量はレプリカ数で調整します。
+3. ジョブが完了するたびに結果イベントが発行され、他のサービスも購読できます。
+4. **qaechi-sink** が値、ページ、引用を業務 DB に書き込むか、webhook を呼び出します。
+5. アプリケーションは普段データを参照している場所から結果を参照します。
 
-再配信されたメッセージはスキップし、処理中に落ちたジョブは決まった回数だけ再試行し、読めない
-メッセージは dead-letter トピックへ送ります。詳しくは [仕組み](how-it-works.md#scale)。
+再配信されたメッセージはスキップし、処理中に中断したジョブは決められた回数まで再試行し、処理できない
+メッセージは dead-letter トピックへ送ります。詳細: [アーキテクチャ](how-it-works.md#scale)。
 
-**実行:** [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/scale`。本番ではマネージドの
-Kafka(例: Amazon MSK)とマネージド DB に接続してください。
+### サーバー配置 (本番環境) { #scale-placement }
+
+| サーバーの役割 | 設置モジュール | インスタンスあたり | 台数 |
+|---|---|---|---|
+| API サーバー | parser API | 1 vCPU、1 GB | 2 台以上、ロードバランサー配下 |
+| ワーカーノード | parser worker (`qaechi-parser worker`) | プロセスあたり 1 vCPU、1〜2 GB | 必要数 (ジョブトピックのパーティション数まで) |
+| メッセージングサーバー | Kafka 4.4 (KRaft) | 2 vCPU、8 GB、SSD 100 GB | 3 台、またはマネージド (Amazon MSK) |
+| DB サーバー | PostgreSQL、MySQL、MongoDB (ジョブストアと取り込み先) | 2 vCPU、8 GB、SSD 50 GB | プライマリ + スタンバイ、またはマネージド |
+| 取り込みサーバー | qaechi-sink (DB と同じネットワーク) | 0.5 vCPU、512 MB | 1〜2 台 |
+| 監視サーバー | VictoriaMetrics、Tempo、Grafana | 2 vCPU、4 GB、SSD 50 GB | 1 台 |
+
+PoC や中規模であれば、上記すべてを 1 台のサーバー (4 vCPU、8 GB、SSD 50 GB 以上) 上の Compose 1 つで運用できます。
+
+**構築方法:** [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/scale`。本番環境ではマネージド
+Kafka (例: Amazon MSK) とマネージド DB の利用を推奨します。
 
 ## Batch <span class="badge badge--plan">予定</span> { #batch }
 
-**使う場面:** 大量の文書を一度に、または毎晩取り込むとき。例: RAG インデックスの構築。
+**推奨環境:** 大量の文書を一括で、または毎晩取り込みます。例: RAG インデックスの構築。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
 flowchart LR
-  m["マニフェスト<br/>(10 万ファイル)"] --> c["バッチコーディネーター"]
+  m["マニフェスト<br/>(10 万ファイル)"] --> c["batch coordinator"]
   c -- "分割" --> jobs[("Kafka ジョブ")]
-  jobs --> w["ワーカー x N<br/>(実行中だけ拡張)"]
+  jobs --> w["ワーカー × N<br/>(実行中に拡張)"]
   w --> results[("結果")]
   results --> c
-  results --> sink["sink"] --> out[("Parquet, pgvector,<br/>自社 DB")]
+  results --> sink["sink"] --> out[("Parquet、pgvector、<br/>業務 DB")]
   c --> rep["進捗と<br/>最終レポート"]
 ```
 
 </div>
 
-Scale と同じワーカーと sink に、マニフェストを分割して進捗を追い、レポートを書くコーディネーターを
-加えます。段階 C で提供します。
+Scale と同じワーカーと sink に、マニフェストを分割し、進捗を追跡し、レポートを作成するコーディネーターを
+加えます。ロードマップの段階 C で提供予定です。
+
+### サーバー配置 { #batch-placement }
+
+| サーバーの役割 | 設置モジュール | 備考 |
+|---|---|---|
+| コーディネーター | batch coordinator (`qaechi-batch serve`) | 実行ごとにコンテナ 1 つ |
+| ワーカーノード | parser worker | 実行中のみ拡張し、終了後に縮小 |
+| メッセージング、DB、取り込み | Kafka、DB、qaechi-sink | Scale 構成と共用可能 |
+| ストレージ | オブジェクトストレージ、Parquet、pgvector | 元文書と取り込み結果を保管 |
 
 ## Enterprise { #enterprise }
 
-**使う場面:** 解析リクエストが業務トランザクション(注文、請求、契約)の一部で絶対に失えないとき、
-またはデータを社外に出せないとき。
+**推奨環境:** 解析リクエストが業務トランザクション (注文、請求、契約) の一部で欠落が許されない場合、または
+データを社内ネットワークの外に出せない場合。
 
-<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
 ```mermaid
-flowchart LR
-  subgraph svc["自社サービス、1 トランザクション"]
-    biz["業務レコード<br/>(注文、請求)"]
-    out["outbox レコード<br/>(解析リクエスト)"]
+flowchart TB
+  subgraph svc["① 業務トランザクション (単一コミット)"]
+    direction LR
+    biz["業務データ<br/>(注文、請求)"] ~~~ out["outbox レコード<br/>(解析リクエスト)"]
   end
-  svc --> cdc["CDC relay<br/>(Eventuate, Debezium)"]
-  cdc --> jobs[("Kafka ジョブ")]
-  jobs --> w["ワーカー x N"]
-  w --> results[("結果")]
-  results --> sink["sink"] --> back[("自社 DB")]
+  subgraph relay["② リクエストの中継"]
+    direction LR
+    cdc["CDC relay<br/>(Eventuate、Debezium)"] --> jobs[("Kafka<br/>ジョブトピック")]
+  end
+  subgraph proc["③ 処理と取り込み"]
+    direction LR
+    w["parser worker × N"] --> results[("結果トピック")] --> sink["qaechi-sink"] --> back[("業務 DB")]
+  end
+  svc --> relay --> proc
 ```
 
 </div>
 
-業務の変更と解析リクエストが一緒にコミットされ、CDC がリクエストを発行します。二重書き込みがないので、
-失われるリクエストもありません。社内 LLM、キューの滞留に応じて自動スケールする Kubernetes、ELK を
-加えます。[お問い合わせ](enterprise.md)
+業務データの変更と解析リクエストが 1 つのトランザクションでコミットされ、CDC がリクエストを発行します。
+二重書き込みがないため、リクエストが失われません。さらに社内 LLM、キューの滞留に応じて自動拡張する
+Kubernetes、ELK を加えます。[お問い合わせ](enterprise.md)
+
+### サーバー配置 { #enterprise-placement }
+
+| サーバーの役割 | 設置モジュール | 備考 |
+|---|---|---|
+| 業務サービスサーバー | 業務アプリケーション + qaechi-outbox (予定) | outbox テーブルは業務 DB と同じトランザクション |
+| CDC サーバー | Eventuate または Debezium | 業務 DB の outbox を Kafka へ中継 |
+| Kubernetes クラスター | parser API、parser worker (KEDA)、qaechi-sink | Helm チャート (予定) |
+| メッセージング、DB | マネージド Kafka、マネージド DB | 自社クラウドまたはデータセンター |
+| 推論サーバー | 社内 LLM (GPU または CPU) | 外部への通信なし |
+| 監視 | ELK または自社の監視基盤 | OpenTelemetry で連携 |

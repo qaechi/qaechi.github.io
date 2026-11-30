@@ -30,6 +30,7 @@ body, input { -webkit-font-smoothing: antialiased; }
   --md-accent-fg-color--transparent: rgba(176, 125, 0, .1);
   --md-typeset-a-color: #8a6200;
   --md-typeset-mark-color: var(--qaechi-highlight-soft);
+  --qaechi-panel: #fafbfc;
 }
 
 /* Dark scheme: the mark's own colors. */
@@ -48,60 +49,97 @@ body, input { -webkit-font-smoothing: antialiased; }
   --md-typeset-mark-color: rgba(255, 216, 77, .28);
   --md-footer-bg-color: #0b0e11;
   --md-footer-bg-color--dark: #07090b;
+  --qaechi-panel: #141a20;
 }
 
-.md-header, .md-tabs { background-color: var(--md-primary-fg-color); }
-.md-tabs__link--active, .md-tabs__item--active .md-tabs__link { color: var(--qaechi-highlight); }
-.md-header__button.md-logo img { height: 1.6rem; }
+/* Wider page, so tables and diagrams get room (Material's default is 61rem). */
+.md-grid { max-width: 68rem; }
 
-/* Type: simple sans, medium-weight headings, comfortable body size. */
-.md-typeset { font-size: .78rem; line-height: 1.65; }
-.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-header__topic {
-  font-family: var(--md-text-font-family); letter-spacing: -.01em;
-}
-.md-typeset h1 { font-weight: 500; color: var(--md-default-fg-color); font-size: 1.9em; margin-bottom: .8em; }
-.md-typeset h2 { font-weight: 500; font-size: 1.4em; margin-top: 2em; }
-.md-typeset h3 { font-weight: 500; font-size: 1.15em; }
-.md-typeset table:not([class]) { font-size: .74rem; }
-.md-typeset table:not([class]) th { font-weight: 600; }
-
-/* Buttons */
-.md-typeset .md-button { border-radius: .4rem; font-weight: 600; padding: .55em 1.4em; }
-.md-typeset .md-button--primary {
-  background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); color: var(--qaechi-ink);
-}
-.md-typeset .md-button--primary:hover, .md-typeset .md-button--primary:focus {
-  background: #ffe37a; border-color: #ffe37a; color: var(--qaechi-ink);
+/* From the width where the tab bar shows, the tabs are the navigation: drop the duplicate left
+   sidebar so content, tables and diagrams get the room. Below it the drawer still has the nav. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { display: none; }
 }
 
-/* Highlighter look for ==marked== text, the brand motif */
-.md-typeset mark {
-  background: linear-gradient(100deg, transparent .2em, var(--md-typeset-mark-color) .3em,
-              var(--md-typeset-mark-color) calc(100% - .3em), transparent calc(100% - .2em));
-  color: inherit; padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+/* ---------- Header ----------
+   One dark band (header + tabs, sticky), slightly translucent with a blur, a hairline at the
+   bottom and a single highlighter-yellow accent on the current tab. */
+.md-header {
+  background-color: rgba(16, 20, 24, .94);
+  -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+[data-md-color-scheme="slate"] .md-header { background-color: rgba(11, 14, 17, .92); }
+/* Material's shadow class */
+.md-header--shadow { box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+.md-header__inner { align-items: center; }
+.md-header__button.md-logo { margin: .3rem .3rem .3rem .4rem; }
+.md-header__button.md-logo img { height: 1.5rem; }
+.md-header__topic:first-child { font-weight: 700; letter-spacing: -.01em; }
+/* Every control on the right sits on the same center line. */
+.md-header__option { display: flex; align-items: center; align-self: center; }
+.md-header__button.md-icon:hover { color: var(--qaechi-highlight); opacity: 1; }
+
+/* Search: a quiet rounded field that lights up on focus. */
+@media screen and (min-width: 60em) {
+  .md-search__form { border-radius: .6rem; background-color: rgba(255, 255, 255, .07);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background-color .2s, box-shadow .2s; }
+  .md-search__form:hover { background-color: rgba(255, 255, 255, .11); }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: .6rem .6rem 0 0; }
 }
 
-/* Home hero: light, centered, no card. */
-.qaechi-hero { margin: 1rem 0 1.5rem; padding: 1.5rem 0 2rem; text-align: center;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest); }
-.qaechi-hero img.qaechi-mark { width: 72px; height: 72px; border-radius: 1rem; }
-.md-typeset .qaechi-hero h1 { font-size: 2.6rem; font-weight: 700; margin: .5rem 0 0; letter-spacing: -.02em; }
-.md-typeset .qaechi-hero p { max-width: 36rem; margin: .6rem auto 0; font-size: 1.05rem; color: var(--md-default-fg-color--light); }
-.md-typeset .qaechi-hero p.qaechi-say { font-size: .8rem; margin-top: .2rem; }
+/* Site menu in the header row (overrides/partials/qaechi-menu.html): group triggers that open
+   a dropdown panel listing each page with a one-line summary, and an Enterprise pill. */
+.qaechi-menu { display: none; }
+@media screen and (min-width: 76.25em) {
+  .qaechi-menu { display: flex; align-self: stretch; flex-shrink: 0; margin: 0 .6rem 0 .4rem; }
+  .md-header__title { flex-grow: 1; margin-right: .4rem; }
+}
+.qaechi-menu__list { display: flex; align-items: stretch; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.qaechi-menu__item { position: relative; display: flex; align-items: center; }
+.qaechi-menu__trigger { display: inline-flex; align-items: center; gap: .1rem; height: 1.8rem; padding: 0 .45rem 0 .65rem;
+  border-radius: .45rem; font: inherit; font-size: .7rem; font-weight: 600; color: var(--md-primary-bg-color);
+  opacity: .85; background: transparent; cursor: pointer; white-space: nowrap; transition: background-color .2s, opacity .2s; }
+.qaechi-menu__trigger svg { width: .9rem; height: .9rem; fill: currentColor; transition: transform .2s; }
+.qaechi-menu__item:hover .qaechi-menu__trigger, .qaechi-menu__item:focus-within .qaechi-menu__trigger {
+  opacity: 1; background: rgba(255, 255, 255, .08); }
+.qaechi-menu__item:hover .qaechi-menu__trigger svg, .qaechi-menu__item:focus-within .qaechi-menu__trigger svg { transform: rotate(180deg); }
+.qaechi-menu__item--active .qaechi-menu__trigger { opacity: 1; color: var(--qaechi-highlight); }
+.qaechi-menu__item--active::after { content: ""; position: absolute; left: .65rem; right: .65rem; bottom: 0; height: 2px;
+  border-radius: 2px 2px 0 0; background: var(--qaechi-highlight); }
 
-/* Button rows: even gaps that wrap, never touching. */
-.qaechi-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.4rem; }
-/* Markdown wraps the links in one <p>; take it out of the layout so each button is a flex item. */
-.md-typeset .qaechi-actions > p { display: contents; }
-.md-typeset .qaechi-actions .md-button { margin: 0; }
+/* The panel hangs from the bottom of the header; a transparent strip on top keeps the hover
+   alive while the pointer travels down into it. */
+.qaechi-menu__panel { position: absolute; top: 100%; left: -.4rem; z-index: 5; min-width: 10rem; padding: .4rem;
+  border-radius: 0 0 .8rem .8rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lightest); border-top: 2px solid var(--qaechi-highlight);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .18); opacity: 0; visibility: hidden; transform: translateY(-.35rem);
+  transition: opacity .18s, transform .18s, visibility 0s linear .18s; }
+.qaechi-menu__item:hover .qaechi-menu__panel, .qaechi-menu__item:focus-within .qaechi-menu__panel {
+  opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .18s; }
+.qaechi-menu__panel ul { margin: 0; padding: 0; list-style: none; }
+.qaechi-menu__link { display: block; padding: .5rem .7rem; border-radius: .45rem; font-size: .72rem; font-weight: 600;
+  white-space: nowrap; color: var(--md-default-fg-color); transition: background-color .15s, color .15s; }
+.qaechi-menu__link:hover, .qaechi-menu__link:focus { background: var(--md-accent-fg-color--transparent); color: var(--md-default-fg-color); }
+.qaechi-menu__link--active, .qaechi-menu__link--active:hover { color: var(--md-accent-fg-color); }
+.qaechi-menu__item--cta { margin-left: .5rem; }
+.qaechi-menu__cta { display: inline-flex; align-items: center; height: 1.6rem; padding: 0 .85rem; border-radius: 1rem;
+  border: 1px solid rgba(255, 216, 77, .55); color: var(--qaechi-highlight); font-size: .68rem; font-weight: 700;
+  white-space: nowrap; transition: background-color .2s, color .2s; }
+.qaechi-menu__cta:hover, .qaechi-menu__cta:focus, .qaechi-menu__cta--active {
+  background: var(--qaechi-highlight); color: var(--qaechi-ink); border-color: var(--qaechi-highlight); }
 
-/* Header language picker (overrides/partials/qaechi-language.html): a small "KO v" pill. */
-.qaechi-lang__button { display: inline-flex; align-items: center; gap: .1rem; width: auto; height: auto;
-  margin: .5rem .3rem; padding: .2rem .35rem .2rem .6rem; border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 1rem; font-size: .65rem; font-weight: 700; letter-spacing: .06em; color: inherit;
-  cursor: pointer; background: transparent; }
+/* Header language picker (overrides/partials/qaechi-language.html): a small "KO v" pill,
+   vertically centered on the header line like the icons next to it. */
+.qaechi-lang .md-select { display: flex; align-items: center; height: 2.4rem; }
+.qaechi-lang .md-select__inner { top: calc(100% - .3rem); }
+.md-header__button.qaechi-lang__button { display: inline-flex; align-items: center; gap: .15rem; width: auto;
+  height: 1.5rem; margin: 0 .3rem; padding: 0 .35rem 0 .65rem; border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 1rem; font-size: .62rem; font-weight: 700; line-height: 1; letter-spacing: .06em;
+  color: inherit; cursor: pointer; background: rgba(255, 255, 255, .04); transition: border-color .2s, color .2s; }
 .qaechi-lang__button:hover, .qaechi-lang__button:focus { border-color: var(--qaechi-highlight); color: var(--qaechi-highlight); }
-.qaechi-lang__button svg { width: .9rem; height: .9rem; fill: currentColor; }
+.qaechi-lang__button span { display: block; line-height: 1; }
+.qaechi-lang__button svg { display: block; width: .9rem; height: .9rem; fill: currentColor; }
 .qaechi-lang .md-select__inner { min-width: 8.5rem; }
 .qaechi-lang .md-select__link { white-space: nowrap; }
 .qaechi-lang__code { display: inline-block; width: 1.9em; font-size: .85em; opacity: .55; }
@@ -111,6 +149,97 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-stack-table table td:first-child { font-weight: 600; white-space: nowrap; }
 /* Korean breaks between words, not syllables; long tokens may still wrap. */
 .md-typeset .qaechi-keep-words td { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Comparison matrices (stacks page): header column and header row stay on one line, cells get
+   a sensible minimum width and break only where the text has <br> or between words, and the
+   whole table scrolls sideways on narrow screens instead of squeezing the cells. */
+.md-typeset .qaechi-matrix { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1em 0 1.4em;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; }
+.md-typeset .qaechi-matrix table { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse;
+  font-size: .72rem; line-height: 1.5; box-shadow: none; }
+.md-typeset .qaechi-matrix th, .md-typeset .qaechi-matrix td { padding: .55em .8em; vertical-align: top;
+  text-align: left; border-top: 1px solid var(--md-default-fg-color--lightest); word-break: keep-all; }
+.md-typeset .qaechi-matrix td { white-space: nowrap; }
+.md-typeset .qaechi-matrix .md-typeset__scrollwrap { margin: 0; padding: 0; overflow: visible; }
+.md-typeset .qaechi-matrix .md-typeset__table { display: block; padding: 0; }
+.md-typeset .qaechi-matrix thead th { position: sticky; top: 0; border-top: 0; white-space: nowrap;
+  background: var(--qaechi-panel); font-weight: 700; }
+.md-typeset .qaechi-matrix thead th a { color: var(--md-default-fg-color); border-bottom: 2px solid var(--qaechi-highlight); }
+.md-typeset .qaechi-matrix tbody th { font-weight: 600; white-space: nowrap; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-matrix__group th { padding-top: .9em; background: var(--qaechi-panel); color: var(--md-default-fg-color) !important;
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
+.md-typeset .qaechi-matrix__kind { display: block; font-size: .85em; font-weight: 400; opacity: .75; }
+.md-typeset .qaechi-matrix__note { font-weight: 400; color: var(--md-default-fg-color--light); letter-spacing: 0; }
+.md-typeset .qaechi-matrix tbody tr:not(.qaechi-matrix__group):hover { background: var(--md-accent-fg-color--transparent); }
+/* The row labels stay in view while the table scrolls sideways on a phone. */
+.md-typeset .qaechi-matrix tbody tr:not(.qaechi-matrix__group) th, .md-typeset .qaechi-matrix thead th:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--md-default-bg-color); }
+.md-typeset .qaechi-matrix thead th:first-child { z-index: 2; background: var(--qaechi-panel); }
+/* Plain markdown tables on the same pages: no mid-word Korean breaks either. */
+.md-typeset table:not([class]) td { word-break: keep-all; }
+
+/* Enterprise inquiry (overrides/partials/qaechi-inquiry.html): process steps on the left,
+   the form in a card on the right; one column on tablets and phones. */
+.qaechi-inquiry { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.6rem; margin: 1.2rem 0 1rem; }
+.md-typeset .qaechi-inquiry__aside-title { margin: 0 0 .8rem; font-size: .8rem; font-weight: 700; }
+.md-typeset .qaechi-inquiry__steps { margin: 0 0 1.2rem; padding: 0; list-style: none; counter-reset: step; }
+.md-typeset .qaechi-inquiry__steps li { position: relative; margin: 0 0 .9rem; padding-left: 2rem; counter-increment: step; }
+.md-typeset .qaechi-inquiry__steps li::before { content: counter(step); position: absolute; left: 0; top: .05rem;
+  display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  background: var(--qaechi-highlight); color: var(--qaechi-ink); font-size: .62rem; font-weight: 700; }
+.md-typeset .qaechi-inquiry__steps strong { display: block; font-size: .74rem; }
+.md-typeset .qaechi-inquiry__steps span { display: block; font-size: .68rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-inquiry__direct { margin: 0 0 .6rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
+
+.qaechi-form { padding: 1.2rem 1.4rem 1.1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .8rem;
+  background: var(--qaechi-panel); }
+.md-typeset .qaechi-form__section { margin: 1.1rem 0 .55rem; padding-top: .9rem; border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-form__section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.qaechi-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+.qaechi-form__field { display: flex; flex-direction: column; gap: .25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.qaechi-form__field--wide { grid-column: 1 / -1; }
+.md-typeset .qaechi-form__label { padding: 0; font-size: .66rem; font-weight: 600; color: var(--md-default-fg-color); }
+.qaechi-form__label em, .qaechi-form__consent em { font-style: normal; color: #d1495b; }
+.qaechi-form input[type=text], .qaechi-form input[type=email], .qaechi-form input[type=tel], .qaechi-form select, .qaechi-form textarea {
+  width: 100%; padding: .5rem .65rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .45rem;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); font: inherit; font-size: .72rem; line-height: 1.4;
+  transition: border-color .15s, box-shadow .15s; }
+.qaechi-form textarea { resize: vertical; min-height: 7rem; }
+.qaechi-form input:focus, .qaechi-form select:focus, .qaechi-form textarea:focus { outline: none;
+  border-color: var(--md-accent-fg-color); box-shadow: 0 0 0 3px var(--md-accent-fg-color--transparent); }
+.qaechi-form__chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.qaechi-chip { position: relative; cursor: pointer; }
+.qaechi-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.qaechi-chip span { display: inline-block; padding: .3rem .7rem; border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem; background: var(--md-default-bg-color); font-size: .66rem; transition: all .15s; }
+.qaechi-chip:hover span { border-color: var(--md-accent-fg-color); }
+.qaechi-chip input:checked + span { background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); color: var(--qaechi-ink); font-weight: 600; }
+.qaechi-chip input:focus-visible + span { box-shadow: 0 0 0 3px var(--md-accent-fg-color--transparent); }
+.qaechi-form__consent { display: flex; gap: .5rem; align-items: flex-start; margin: 1rem 0 .2rem; font-size: .68rem; cursor: pointer; }
+.qaechi-form__consent input { margin-top: .2rem; }
+.qaechi-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .9rem; }
+.md-typeset .qaechi-form__actions .md-button { margin: 0; cursor: pointer; font-family: inherit; font-size: .74rem; line-height: 1.4; }
+.md-typeset .qaechi-form__actions .md-button--primary { background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); color: var(--qaechi-ink); }
+.md-typeset .qaechi-form__actions .md-button--primary:hover { background: #ffe37a; border-color: #ffe37a; color: var(--qaechi-ink); }
+.md-typeset .qaechi-form__actions .md-button:not(.md-button--primary) { background: transparent; color: var(--md-default-fg-color); border-color: var(--md-default-fg-color--light); }
+.qaechi-form__status { flex-basis: 100%; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.qaechi-form__status:empty { display: none; }
+.qaechi-form__status--ok { color: #2e7d4f; font-weight: 600; }
+.qaechi-form__status--error { color: #d1495b; font-weight: 600; }
+[data-md-color-scheme="slate"] .qaechi-form__status--ok { color: #6fcf97; }
+.qaechi-form__trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.md-typeset .qaechi-form__actions .md-button[disabled] { opacity: .6; cursor: progress; }
+.md-typeset .qaechi-form__how { margin: .7rem 0 0; font-size: .64rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-inquiry__note { margin: 1.2rem 0 0; font-size: .56rem; line-height: 1.5;
+  color: var(--md-default-fg-color--light); opacity: .85; }
+@media screen and (max-width: 60em) {
+  .qaechi-inquiry { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+@media screen and (max-width: 37.5em) {
+  .qaechi-form { padding: 1rem .9rem; }
+  .qaechi-form__grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Why page: a row of facts. */
 .qaechi-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
@@ -128,8 +257,13 @@ body, input { -webkit-font-smoothing: antialiased; }
 
 /* Diagrams: centered; on narrow screens they keep a readable size and scroll sideways
    (the wrapper scrolls; Material draws the diagram inside a shadow root). */
-.md-typeset .mermaid { text-align: center; margin: 1.2em 0; }
-.md-typeset .qaechi-diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* Diagrams are drawn at mermaid's natural size, which reads small; each one sits in a soft
+   panel and is scaled up (zoom keeps the layout box in step, so it still fits the column). */
+.md-typeset .qaechi-diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.4em 0 1.6em;
+  padding: 1rem 1.2rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .7rem;
+  background: var(--qaechi-panel); }
+.md-typeset .mermaid { text-align: center; margin: 0; }
+.md-typeset .qaechi-diagram .mermaid { zoom: 1.25; }
 .md-typeset .qaechi-figure { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .5rem;
   padding: .4rem 1rem; margin: 1rem 0 1.5rem; }
 .md-typeset .qaechi-figure > p:first-child { font-weight: 600; margin-bottom: 0; }
@@ -151,8 +285,9 @@ body, input { -webkit-font-smoothing: antialiased; }
   .qaechi-actions { flex-direction: column; align-items: stretch; gap: .6rem; padding: 0 .2rem; }
   .md-typeset .qaechi-actions .md-button { display: block; width: 100%; text-align: center; }
   .qaechi-facts { grid-template-columns: minmax(0, 1fr); }
-  .qaechi-lang__button { margin: .5rem .1rem; }
-  .md-typeset .qaechi-diagram .mermaid { min-width: 36rem; }
+  .md-header__button.qaechi-lang__button { margin: 0 .1rem; }
+  .md-typeset .qaechi-diagram { padding: .6rem; }
+  .md-typeset .qaechi-diagram .mermaid { zoom: 1; min-width: 36rem; }
   .md-typeset .qaechi-diagram::after { content: attr(data-hint); position: sticky; left: 0;
     display: block; text-align: center; font-size: .65rem; color: var(--md-default-fg-color--light); }
   .md-typeset .grid.cards > ul > li { padding: .6rem .8rem; }
