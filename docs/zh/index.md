@@ -1,6 +1,6 @@
 ---
 title: qaechi Foundation
-og_title: qaechi — 可验证的文档抽取
+og_title: qaechi — 依据校验型文档抽取引擎
 description: 带依据的文档抽取开源工具。抽取的每个值都附带原文引用和页码。从一个库开始，无需重写应用即可扩展到 Kafka 技术栈。
 hide: [navigation, toc]
 ---
@@ -13,7 +13,7 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">读作 "catchy"</p>
 
-==可核查==的文档抽取开源工具。每个值都附带它所出自的原文引用和页码。
+==依据校验型==文档抽取引擎，开源。每个值都附带它所出自的原文引用和页码。
 
 <div class="qaechi-actions" markdown>
 [技术栈选型](stacks.md){ .md-button .md-button--primary }
@@ -30,11 +30,15 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 文档中，没有依据时宁可留空也不猜测。
 
 - **每个值都有依据**，并与原文核对
-- 解析器能处理的文档**零 token**，其余才交给 LLM
+- **结构化或非结构化**，同一个引擎、同一种结果格式
 - 从 Python 库到 Kafka worker 池，**同一套 API**
 - **你自己的基础设施**：你的数据库、云和模型，Apache-2.0
 
 [为什么选择 qaechi](why.md)
+
+<div class="qaechi-overview">
+<img src="../assets/concept/qaechi-overview-zh.svg" alt="qaechi 概览：结构化与非结构化文档由 qaechi-parser 抽取，每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库" width="1090" height="600" loading="lazy">
+</div>
 
 ## 从小处开始，无需重写即可扩展
 

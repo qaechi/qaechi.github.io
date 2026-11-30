@@ -12,7 +12,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | **操作系统** | 64 位 Linux，x86_64 或 arm64：Ubuntu 24.04 LTS、Debian 13、RHEL 或 Rocky 9 等。开发可用 macOS、Windows（WSL 2） |
 | **容器** | 单台服务器用 Docker Engine 27+ 和 Compose v2；集群用 Kubernetes 1.30+（Helm chart 计划中） |
 | **Python** | 3.11 至 3.13，仅在不使用镜像、直接安装软件包时需要 |
-| **出站网络** | 构建时访问 PyPI 和 Docker Hub；使用 LLM 路径时访问 LLM 端点。除此之外无需其他 |
+| **出站网络** | 构建时访问 PyPI 和 Docker Hub；使用 LLM 时访问 LLM 端点。除此之外无需其他 |
 | **存储** | SSD。Kafka 和数据库需要持久卷 |
 | **时间** | 所有服务器启用 NTP（用于链路追踪和 Kafka 时间戳） |
 
@@ -40,8 +40,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 
 ## 服务器规格
 
-以下是以解析器路径为基准的起点。LLM 路径的作业大部分时间都在等待模型响应，所以同样的硬件可以并行运行更多；
-非常大的 PDF 每个 worker 需要更多内存。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。
+以下是参考起点；非常大的 PDF 每个 worker 需要更多内存。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。
 
 ### 按技术栈
 

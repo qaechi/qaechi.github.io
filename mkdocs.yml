@@ -137,3 +137,4 @@ extra_css:
 # Home hero: animated background and logo intro (does nothing on pages without .qaechi-hero).
 extra_javascript:
   - javascripts/qaechi-hero.js
+  - javascripts/qaechi-overview.js

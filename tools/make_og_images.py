@@ -23,10 +23,10 @@ MARK = (255, 216, 77)
 # (code, font file, font index, [(text, highlighted), ...]) - keep in sync with og_title in
 # the front matter of docs/<code>/index.md.
 TAGLINES = [
-    ("en", "seguisb.ttf", 0, [("Document extraction you can ", False), ("check", True), (".", False)]),
-    ("ko", "malgunbd.ttf", 0, [("확인할 수 있는", True), (" 문서 추출", False)]),
-    ("ja", "YuGothB.ttc", 0, [("確認できる", True), ("ドキュメント抽出", False)]),
-    ("zh", "msyhbd.ttc", 0, [("可验证", True), ("的文档抽取", False)]),
+    ("en", "seguisb.ttf", 0, [("Evidence-verified", True), (" document extraction engine", False)]),
+    ("ko", "malgunbd.ttf", 0, [("근거 검증형", True), (" 문서 추출 엔진", False)]),
+    ("ja", "YuGothB.ttc", 0, [("根拠検証型", True), ("ドキュメント抽出エンジン", False)]),
+    ("zh", "msyhbd.ttc", 0, [("依据校验型", True), ("文档抽取引擎", False)]),
 ]
 
 X, Y_CENTER, SIZE = 486, 339, 34

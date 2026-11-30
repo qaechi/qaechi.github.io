@@ -29,12 +29,12 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <tr><th>CPU</th><td>1 vCPU (2)</td><td>2 vCPU (4)</td><td>単一サーバー: 4 vCPU (8)<br>本番: <a href="#scale-placement">コンポーネント別</a></td><td>コンポーネント別</td><td>コンポーネント別</td></tr>
 <tr><th>メモリ</th><td>1 GB (2)</td><td>4 GB (8)</td><td>単一サーバー: 8 GB (16)<br>本番: コンポーネント別</td><td>コンポーネント別</td><td>コンポーネント別</td></tr>
 <tr><th>ディスク</th><td>空き 1 GB</td><td>SSD 20 GB (50)</td><td>単一サーバー: SSD 50 GB (100)<br>本番: コンポーネント別</td><td>SSD、オブジェクト<br>ストレージ</td><td>SSD、永続ボリューム</td></tr>
-<tr><th>ネットワーク</th><td>LLM エンドポイント<br>(LLM 経路のみ)</td><td>+ ビルド時に<br>PyPI、Docker Hub</td><td>Lite と同じ、<br>マネージド Kafka・DB</td><td>Scale と同じ</td><td>閉域網に対応<br>(イメージミラー)</td></tr>
+<tr><th>ネットワーク</th><td>LLM エンドポイント<br>(任意)</td><td>+ ビルド時に<br>PyPI、Docker Hub</td><td>Lite と同じ、<br>マネージド Kafka・DB</td><td>Scale と同じ</td><td>閉域網に対応<br>(イメージミラー)</td></tr>
 </tbody>
 </table>
 </div>
 
-パーサー経路を基準にした目安です。大きな PDF はワーカーあたりのメモリが多く必要なため、実際の文書で
+目安です。大きな PDF はワーカーあたりのメモリが多く必要なため、実際の文書で
 [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `scripts/loadtest.py` を実行して容量を見積もってください。
 ポート、セキュリティ、コンポーネント別の本番サイジング: [導入・サーバー構成](deploy.md)。
 
@@ -88,7 +88,7 @@ flowchart LR
 | サーバー | 設置モジュール | 備考 |
 |---|---|---|
 | 既存のアプリケーションサーバー | 業務アプリケーション + `qaechi-parser[parse]` | 追加サーバー不要。アプリケーションのリソース内で動作 |
-| LLM エンドポイント (任意) | クラウドまたは社内 LLM | LLM 経路を使う場合のみ |
+| LLM エンドポイント (任意) | クラウドまたは社内 LLM | LLM を使う場合のみ |
 
 他言語のサービスから呼び出す必要がある場合や、処理量と品質をダッシュボードで管理したい場合は Lite へ移行してください。
 

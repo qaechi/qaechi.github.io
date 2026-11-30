@@ -12,7 +12,7 @@ description: How to prepare servers for qaechi, where each module runs, minimum 
 | **OS** | 64-bit Linux, x86_64 or arm64: Ubuntu 24.04 LTS, Debian 13, RHEL or Rocky 9 and similar. macOS and Windows (WSL 2) for development |
 | **Containers** | Docker Engine 27+ with Compose v2 for a single host; Kubernetes 1.30+ for clusters (Helm chart planned) |
 | **Python** | 3.11 to 3.13, only if you install the packages directly instead of using the images |
-| **Outbound network** | PyPI and Docker Hub while building; your LLM endpoint if you use the LLM route. Nothing else |
+| **Outbound network** | PyPI and Docker Hub while building; your LLM endpoint if you use one. Nothing else |
 | **Storage** | SSD. Kafka and the databases need persistent volumes |
 | **Time** | NTP on every host (traces and Kafka timestamps) |
 
@@ -40,8 +40,7 @@ Ports, all on the internal network unless you publish them:
 
 ## Server sizes
 
-Starting points for the parser route. LLM-route jobs spend most of their time waiting for the model,
-so the same hardware runs more of them in parallel; very large PDFs need more memory per worker.
+Starting points; very large PDFs need more memory per worker.
 Measure your own documents with `scripts/loadtest.py` in qaechi-stack.
 
 ### By stack

@@ -29,12 +29,12 @@ Start with the smallest stack that meets today's needs. Every stack uses the sam
 <tr><th>CPU</th><td>1 vCPU (2)</td><td>2 vCPU (4)</td><td>One host: 4 vCPU (8)<br>Production: <a href="#scale-placement">per component</a></td><td>Per component</td><td>Per component</td></tr>
 <tr><th>Memory</th><td>1 GB (2)</td><td>4 GB (8)</td><td>One host: 8 GB (16)<br>Production: per component</td><td>Per component</td><td>Per component</td></tr>
 <tr><th>Disk</th><td>1 GB free</td><td>20 GB SSD (50)</td><td>One host: 50 GB SSD (100)<br>Production: per component</td><td>SSD, object storage</td><td>SSD, persistent volumes</td></tr>
-<tr><th>Network</th><td>LLM endpoint<br>(LLM route only)</td><td>+ PyPI, Docker Hub<br>while building</td><td>Same as Lite, plus<br>managed Kafka and DB</td><td>Same as Scale</td><td>Air-gapped possible<br>(image mirror)</td></tr>
+<tr><th>Network</th><td>LLM endpoint<br>(optional)</td><td>+ PyPI, Docker Hub<br>while building</td><td>Same as Lite, plus<br>managed Kafka and DB</td><td>Same as Scale</td><td>Air-gapped possible<br>(image mirror)</td></tr>
 </tbody>
 </table>
 </div>
 
-These are starting points for the parser route. Large PDFs need more memory per worker; size your deployment by
+These are starting points. Large PDFs need more memory per worker; size your deployment by
 running `scripts/loadtest.py` from [qaechi-stack](https://github.com/qaechi/qaechi-stack) on your own documents.
 Ports, security and per-component production sizes: [Deployment](deploy.md).
 
@@ -88,7 +88,7 @@ flowchart LR
 | Server | Installed | Notes |
 |---|---|---|
 | Your existing application server | Your application + `qaechi-parser[parse]` | No extra server; runs within your application's resources |
-| LLM endpoint (optional) | A cloud or in-house LLM | Only for the LLM route |
+| LLM endpoint (optional) | A cloud or in-house LLM | Only if you use one |
 
 Move to Lite when services in other languages need to call it, or when you want throughput and quality on a dashboard.
 

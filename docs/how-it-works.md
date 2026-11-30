@@ -1,6 +1,6 @@
 ---
 title: Architecture
-description: The problems qaechi solves and how: evidence for every value, a parser route before any LLM, a queue and worker pool for volume, and an outbox for business transactions.
+description: The problems qaechi solves and how: evidence for every value, structured and unstructured documents in one engine, a queue and worker pool for volume, and an outbox for business transactions.
 ---
 
 # Architecture
@@ -32,21 +32,17 @@ flowchart LR
 Your application decides what to accept: verified values can flow straight through, the rest go to
 a person.
 
-## Parser first, LLM only when needed
+## Any document, one result
 
-Known document types (ledgers, statements, your own formats) go through a **parser route**: exact,
-fast, no tokens. Everything else goes through the **LLM route**, which still has to cite its
-evidence.
+Fixed forms and free-form documents go into the same engine and come back in the same shape: every
+value with its quote and page, checked against the source.
 
 <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
 ```mermaid
 flowchart LR
-  in["Document and doc type"] --> q{"A parser for<br/>this type?"}
-  q -- "yes" --> p["Parser route<br/>exact, zero tokens"]
-  q -- "no" --> l["LLM route<br/>cites quote and page"]
-  p --> r["Result with evidence"]
-  l --> g["Quote check and<br/>groundedness grade"] --> r
+  in["Structured or<br/>unstructured document"] --> x["qaechi-parser<br/>extracts"]
+  x --> g["Evidence check"] --> r["Result with evidence"]
 ```
 
 </div>

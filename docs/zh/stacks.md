@@ -29,12 +29,12 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <tr><th>CPU</th><td>1 vCPU (2)</td><td>2 vCPU (4)</td><td>单机：4 vCPU (8)<br>生产：<a href="#scale-placement">按组件</a></td><td>按组件</td><td>按组件</td></tr>
 <tr><th>内存</th><td>1 GB (2)</td><td>4 GB (8)</td><td>单机：8 GB (16)<br>生产：按组件</td><td>按组件</td><td>按组件</td></tr>
 <tr><th>磁盘</th><td>可用空间 1 GB</td><td>SSD 20 GB (50)</td><td>单机：SSD 50 GB (100)<br>生产：按组件</td><td>SSD、对象存储</td><td>SSD、持久卷</td></tr>
-<tr><th>网络</th><td>LLM 端点<br>（仅 LLM 路径）</td><td>+ 构建时访问<br>PyPI、Docker Hub</td><td>与 Lite 相同，<br>托管 Kafka 和数据库</td><td>与 Scale 相同</td><td>支持内网隔离部署<br>（镜像仓库镜像）</td></tr>
+<tr><th>网络</th><td>LLM 端点<br>（可选）</td><td>+ 构建时访问<br>PyPI、Docker Hub</td><td>与 Lite 相同，<br>托管 Kafka 和数据库</td><td>与 Scale 相同</td><td>支持内网隔离部署<br>（镜像仓库镜像）</td></tr>
 </tbody>
 </table>
 </div>
 
-以上为解析器路径下的参考起点。大型 PDF 每个 worker 需要更多内存，请用实际文档运行
+以上为参考起点。大型 PDF 每个 worker 需要更多内存，请用实际文档运行
 [qaechi-stack](https://github.com/qaechi/qaechi-stack) 中的 `scripts/loadtest.py` 进行容量评估。
 端口、安全和按组件的生产规格：[部署与服务器配置](deploy.md)。
 
@@ -88,7 +88,7 @@ flowchart LR
 | 服务器 | 部署模块 | 说明 |
 |---|---|---|
 | 现有应用服务器 | 业务应用 + `qaechi-parser[parse]` | 无需额外服务器，在应用资源内运行 |
-| LLM 端点（可选） | 云端或内部 LLM | 仅在使用 LLM 路径时需要 |
+| LLM 端点（可选） | 云端或内部 LLM | 仅在使用 LLM 时需要 |
 
 如果需要被其他语言的服务调用，或需要通过仪表盘管理处理量与质量，请升级到 Lite。
 

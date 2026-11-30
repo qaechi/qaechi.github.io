@@ -59,7 +59,7 @@ flowchart TB
 
 | Extra | 추가되는 것 |
 |---|---|
-| *(없음)* | 엔진: CSV와 텍스트, 파서 플러그인 |
+| *(없음)* | 엔진: CSV와 텍스트, 플러그인 |
 | `parse` | PDF, PPTX, XLSX, HTTP 소스 |
 | `llm` | LLM 추출과 등급 판정(사내 모델을 포함한 OpenAI 호환 엔드포인트) |
 | `server` | HTTP API |

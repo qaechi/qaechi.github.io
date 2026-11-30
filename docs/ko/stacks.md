@@ -29,12 +29,12 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 <tr><th>CPU</th><td>1 vCPU (2)</td><td>2 vCPU (4)</td><td>단일 서버: 4 vCPU (8)<br>운영: <a href="#scale-placement">구성 요소별</a></td><td>구성 요소별</td><td>구성 요소별</td></tr>
 <tr><th>메모리</th><td>1 GB (2)</td><td>4 GB (8)</td><td>단일 서버: 8 GB (16)<br>운영: 구성 요소별</td><td>구성 요소별</td><td>구성 요소별</td></tr>
 <tr><th>디스크</th><td>여유 공간 1 GB</td><td>SSD 20 GB (50)</td><td>단일 서버: SSD 50 GB<br>(100), 운영: 구성 요소별</td><td>SSD, 객체 저장소</td><td>SSD, 영구 볼륨</td></tr>
-<tr><th>네트워크</th><td>LLM 엔드포인트<br>(LLM 경로 사용 시)</td><td>+ 빌드 시 PyPI,<br>Docker Hub</td><td>Lite와 동일,<br>관리형 Kafka·DB 주소</td><td>Scale과 동일</td><td>폐쇄망 구성 가능<br>(이미지 미러)</td></tr>
+<tr><th>네트워크</th><td>LLM 엔드포인트<br>(선택)</td><td>+ 빌드 시 PyPI,<br>Docker Hub</td><td>Lite와 동일,<br>관리형 Kafka·DB 주소</td><td>Scale과 동일</td><td>폐쇄망 구성 가능<br>(이미지 미러)</td></tr>
 </tbody>
 </table>
 </div>
 
-파서 경로 기준의 출발점입니다. 대용량 PDF는 worker당 메모리가 더 필요하므로, 실제 문서로
+출발점입니다. 대용량 PDF는 worker당 메모리가 더 필요하므로, 실제 문서로
 [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `scripts/loadtest.py`를 실행해
 용량을 산정하십시오. 포트, 보안, 구성 요소별 운영 사양은 [설치 및 서버 구성](deploy.md)을 참고하십시오.
 
@@ -88,7 +88,7 @@ flowchart LR
 | 서버 | 설치 모듈 | 비고 |
 |---|---|---|
 | 기존 애플리케이션 서버 | 업무 애플리케이션 + `qaechi-parser[parse]` | 별도 서버 불필요. 애플리케이션 자원 안에서 동작 |
-| LLM 엔드포인트 (선택) | 클라우드 또는 사내 LLM | LLM 경로를 사용할 때만 필요 |
+| LLM 엔드포인트 (선택) | 클라우드 또는 사내 LLM | LLM을 쓸 때만 필요 |
 
 다른 언어의 서비스에서 호출해야 하거나 처리량과 품질을 대시보드로 관리해야 한다면 Lite로 전환하십시오.
 

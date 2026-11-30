@@ -1,6 +1,6 @@
 ---
 title: qaechi Foundation
-og_title: qaechi — 확인할 수 있는 문서 추출
+og_title: qaechi — 근거 검증형 문서 추출 엔진
 description: 근거가 붙는 문서 추출 오픈소스. 추출한 모든 값이 원문의 인용과 페이지와 함께 돌아옵니다. 라이브러리로 시작해 앱을 다시 짜지 않고 Kafka 스택까지 키울 수 있습니다.
 hide: [navigation, toc]
 ---
@@ -13,7 +13,7 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">"캐치"라고 읽습니다</p>
 
-==확인할 수 있는== 문서 추출 오픈소스. 모든 값이 원문의 인용과 페이지와 함께 돌아옵니다.
+==근거 검증형== 문서 추출 엔진, 오픈소스. 모든 값이 원문의 인용과 페이지와 함께 돌아옵니다.
 
 <div class="qaechi-actions" markdown>
 [스택 선정](stacks.md){ .md-button .md-button--primary }
@@ -30,11 +30,15 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 페이지와 함께** 반환하고, 그 인용이 실제로 문서에 있는지 확인하며, 근거가 없으면 추측하지 않고 비워 둡니다.
 
 - **모든 값에 근거**, 원문과 대조해 확인
-- 파서가 맞는 문서는 **토큰 0**, 나머지만 LLM
+- **정형이든 비정형이든** 하나의 엔진, 하나의 결과 형식
 - Python 라이브러리부터 Kafka worker 풀까지 **API 하나**
 - **자체 인프라**: 운영 DB, 자체 클라우드, 자체 모델, Apache-2.0
 
 [도입 효과 자세히 보기](why.md)
+
+<div class="qaechi-overview">
+<img src="../assets/concept/qaechi-overview-ko.svg" alt="qaechi 개요: 정형 문서와 비정형 문서를 qaechi-parser가 추출하고, 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다" width="1090" height="600" loading="lazy">
+</div>
 
 ## 단계적 확장, 재개발 없이
 

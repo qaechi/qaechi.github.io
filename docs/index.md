@@ -1,6 +1,6 @@
 ---
 title: qaechi Foundation
-og_title: qaechi — Document extraction you can check
+og_title: qaechi — Evidence-verified document extraction engine
 description: Open-source, evidence-first document tools. Every extracted value comes back with the exact quote and page it was read from. Start with a library, grow to a Kafka stack, without rewriting your app.
 hide: [navigation, toc]
 ---
@@ -13,7 +13,7 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">pronounced <em>"catchy"</em></p>
 
-Open-source tools for document extraction you can ==check==.
+An open-source, ==evidence-verified== document extraction engine.
 Every value comes back with the exact quote and page it was read from.
 
 <div class="qaechi-actions" markdown>
@@ -32,11 +32,15 @@ the exact quote and page**, checks that the quote is really in the document, and
 empty rather than guess it.
 
 - **Evidence on every value**, checked against the source
-- **Zero tokens** when a parser fits the document; the LLM only for the rest
+- **Structured or unstructured**: one engine, one result shape
 - **One API** from a Python library to a Kafka worker pool
 - **Your infrastructure**: your database, your cloud, your model, Apache-2.0
 
 [Why qaechi](why.md)
+
+<div class="qaechi-overview">
+<img src="assets/concept/qaechi-overview-en.svg" alt="qaechi overview: structured and unstructured documents are extracted by qaechi-parser, every value passes an evidence check, and only verified values reach the RAG index and your database" width="1090" height="600" loading="lazy">
+</div>
 
 ## Start small, grow without rewriting
 

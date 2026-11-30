@@ -12,7 +12,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | **OS** | 64비트 Linux, x86_64 또는 arm64: Ubuntu 24.04 LTS, Debian 13, RHEL이나 Rocky 9 등. 개발용으로 macOS, Windows(WSL 2) |
 | **컨테이너** | 서버 1대는 Docker Engine 27+와 Compose v2, 클러스터는 Kubernetes 1.30+(Helm 차트 예정) |
 | **Python** | 3.11에서 3.13. 이미지 대신 패키지를 직접 설치할 때만 |
-| **외부 통신** | 빌드할 때 PyPI와 Docker Hub, LLM 경로를 쓰면 LLM 엔드포인트. 그 외에는 없음 |
+| **외부 통신** | 빌드할 때 PyPI와 Docker Hub, LLM을 쓰면 LLM 엔드포인트. 그 외에는 없음 |
 | **저장 장치** | SSD. Kafka와 DB는 영구 볼륨 필요 |
 | **시간** | 모든 서버에 NTP(trace와 Kafka 타임스탬프) |
 
@@ -40,8 +40,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
 ## 서버 사양
 
-파서 경로 기준의 출발점입니다. LLM 경로 작업은 대부분 모델 응답을 기다리므로 같은 하드웨어에서 더 많이
-병렬로 돌릴 수 있고, 아주 큰 PDF는 worker당 메모리가 더 필요합니다. 실제 문서로 qaechi-stack의
+출발점입니다. 아주 큰 PDF는 worker당 메모리가 더 필요합니다. 실제 문서로 qaechi-stack의
 `scripts/loadtest.py`를 돌려 확인하세요.
 
 ### 스택별

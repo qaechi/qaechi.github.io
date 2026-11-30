@@ -1,0 +1,211 @@
+"""Build the one-page qaechi overview diagram for every site language.
+
+Writes docs/assets/concept/qaechi-overview-<lang>.svg. Same layout for every language; only
+the strings in TEXT differ. Keep it a flow: short labels, no sub-lines, and do not name how
+extraction works inside (no route names): it is "extract", then "evidence check".
+qaechi modules have a brand-yellow border; everything else (documents, apps, Kafka, RAG,
+databases) is grey with a common symbol.
+
+The file is a still picture on its own. On the home page, javascripts/qaechi-overview.js
+inlines it and stylesheets/extra.css animates it through these hooks, so keep them:
+  .ov-n  a node, --i = its step in the flow (reveal order); its inner .ov-b floats
+  .ov-f  a flow line (pathLength 1, drawn in at step --i); .ov-s is its moving stream band
+  .ov-fill  parts of the JSON card that fill in one by one (--i); .ov-hl the highlighted row
+  .ov-pulse  the evidence check glow
+All selectors are scoped to svg.qov, so inlining does not restyle the rest of the page.
+Run: python tools/make_overview.py
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/assets/concept"
+
+TEXT = {
+    "en": dict(
+        title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
+        structured="Structured", unstructured="Unstructured", apps="Your apps",
+        extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
+        rag="RAG index", db="Your DB",
+    ),
+    "ko": dict(
+        title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
+        structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
+        extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
+        rag="RAG 인덱스", db="업무 DB",
+    ),
+    "ja": dict(
+        title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
+        structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
+        extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
+        rag="RAG 索引", db="業務 DB",
+    ),
+    "zh": dict(
+        title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
+        structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
+        extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
+        rag="RAG 索引", db="业务数据库",
+    ),
+}
+
+W, H = 1090, 600
+GREY = "#8b96a3"
+
+# 28x28 symbols, drawn at the origin.
+ICONS = {
+    "doc": f'<rect x="4" y="1" width="20" height="26" rx="3" fill="none" stroke="{GREY}" stroke-width="2"/>'
+           f'<path d="M8,8 h12 M8,13 h12 M8,18 h8" stroke="{GREY}" stroke-width="2" stroke-linecap="round"/>',
+    "doc2": f'<rect x="4" y="1" width="20" height="26" rx="3" fill="none" stroke="{GREY}" stroke-width="2"/>'
+            f'<path d="M8,8 h7 M8,13 h12 M8,18 h5 M15,18 h5" stroke="{GREY}" stroke-width="2" stroke-linecap="round"/>',
+    "app": f'<rect x="1" y="3" width="26" height="18" rx="3" fill="none" stroke="{GREY}" stroke-width="2"/>'
+           f'<path d="M9,26 h10 M14,21 v5" stroke="{GREY}" stroke-width="2" stroke-linecap="round"/>',
+    # Kafka-style broker graph
+    "kafka": f'<g fill="none" stroke="{GREY}" stroke-width="2"><path d="M9,6 V22 M9,14 L20,8 M9,14 L20,20"/>'
+             f'<circle cx="9" cy="4" r="3"/><circle cx="9" cy="14" r="3.4"/><circle cx="9" cy="24" r="3"/>'
+             f'<circle cx="22" cy="7" r="3"/><circle cx="22" cy="21" r="3"/></g>',
+    "db": f'<g fill="none" stroke="{GREY}" stroke-width="2"><ellipse cx="14" cy="5" rx="11" ry="4"/>'
+          f'<path d="M3,5 V23 A11,4 0 0 0 25,23 V5 M3,14 A11,4 0 0 0 25,14"/></g>',
+    # vector search: points and a lens
+    "rag": f'<g fill="{GREY}"><circle cx="5" cy="6" r="2.2"/><circle cx="13" cy="3" r="2.2"/><circle cx="4" cy="15" r="2.2"/>'
+           f'<circle cx="21" cy="5" r="2.2"/></g><g fill="none" stroke="{GREY}" stroke-width="2.2">'
+           f'<circle cx="15" cy="15" r="6.5"/><path d="M20,20 L26,26" stroke-linecap="round"/></g>',
+    "admin": f'<g fill="none" stroke="{GREY}" stroke-width="2"><circle cx="14" cy="8" r="5"/>'
+             f'<path d="M4,26 C4,19 9,16 14,16 C19,16 24,19 24,26"/></g>',
+}
+
+
+def node(i, x, y, w, h, label, kind="ext", icon=None, tcls="h", mono=False, extra=""):
+    """kind: ext (grey, not ours), mod (a qaechi module, yellow border), dash."""
+    cls = {"ext": "box", "mod": "mod", "dash": "dash"}[kind] + extra
+    font = " mono" if mono else ""
+    parts = [f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/>']
+    if icon:
+        parts.append(f'<g transform="translate({x + 16},{y + h / 2 - 14:g})">{ICONS[icon]}</g>')
+        parts.append(f'<text class="{tcls}{font}" x="{x + 56}" y="{y + h / 2:g}" dominant-baseline="central">{label}</text>')
+    else:
+        parts.append(f'<text class="{tcls}{font}" x="{x + w / 2:g}" y="{y + h / 2:g}" text-anchor="middle" dominant-baseline="central">{label}</text>')
+    return f'<g class="ov-n" style="--i:{i}"><g class="ov-b">{"".join(parts)}</g></g>'
+
+
+def flow(i, d, gold=False):
+    c = "gl" if gold else "ln"
+    m = "qov-ay" if gold else "qov-ah"
+    return (f'<path class="ov-s{" ov-s--gold" if gold else ""}" style="--i:{i}" d="{d}" pathLength="1"/>'
+            f'<path class="{c} ov-f" style="--i:{i}" d="{d}" pathLength="1" marker-end="url(#{m})"/>')
+
+
+def svg(lang: str, t: dict) -> str:
+    title = f"qaechi{t['title_rest']}{t['title_hl']}{t['title_tail']}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" class="qov" viewBox="0 0 {W} {H}" width="{W}" height="{H}" lang="{lang}" role="img" aria-labelledby="qov-t-{lang}">
+  <title id="qov-t-{lang}">{title}</title>
+  <!-- Generated by tools/make_overview.py: edit TEXT there, not this file. -->
+  <defs>
+    <marker id="qov-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{GREY}"/></marker>
+    <marker id="qov-ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd84d"/></marker>
+    <filter id="qov-soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+    <style>
+      svg.qov text {{ font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+        "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #e8ebef; }}
+      svg.qov .h  {{ font-size: 18px; font-weight: 700; }}
+      svg.qov .hy {{ font-size: 19px; font-weight: 700; fill: #ffd84d; }}
+      svg.qov .hm {{ font-size: 17px; font-weight: 700; fill: #aeb6c0; }}
+      svg.qov .lb {{ font-size: 15px; fill: {GREY}; }}
+      svg.qov .mono {{ font-family: "SFMono-Regular", Consolas, Menlo, monospace; }}
+      svg.qov .box  {{ fill: #161b21; stroke: #2a323c; stroke-width: 1.5; }}
+      svg.qov .mod  {{ fill: #161b21; stroke: #ffd84d; stroke-width: 2; }}
+      svg.qov .gold {{ fill: #1d1a0e; stroke: #ffd84d; stroke-width: 2.5; }}
+      svg.qov .dash {{ fill: none; stroke: #4a5562; stroke-width: 1.5; stroke-dasharray: 6 6; }}
+      svg.qov .ln {{ stroke: {GREY}; stroke-width: 2; fill: none; }}
+      svg.qov .gl {{ stroke: #ffd84d; stroke-width: 2.5; fill: none; }}
+      svg.qov .ov-s {{ fill: none; stroke: none; }}
+    </style>
+  </defs>
+  <rect width="{W}" height="{H}" fill="#101418"/>
+
+  <!-- Title -->
+  <g transform="translate(40,44)">
+    <rect x="0" y="0" width="48" height="9" rx="4.5" fill="#4a5562"/>
+    <rect x="-3" y="13" width="56" height="14" rx="3.5" fill="#ffd84d" transform="rotate(-2 25 20)"/>
+    <rect x="0" y="16.5" width="38" height="7" rx="3.5" fill="#101418"/>
+    <rect x="0" y="31" width="30" height="9" rx="4.5" fill="#4a5562"/>
+  </g>
+  <text x="108" y="76" style="font-size:32px;font-weight:700">qaechi<tspan style="font-weight:400;fill:#c9d0d8">{t['title_rest']}</tspan><tspan style="fill:#ffd84d">{t['title_hl']}</tspan><tspan style="font-weight:400;fill:#c9d0d8">{t['title_tail']}</tspan></text>
+
+  <!-- qaechi-parser (a module: yellow border) -->
+  <g class="ov-n" style="--i:1"><rect class="mod" x="250" y="128" width="380" height="196" rx="16" style="fill:#13171c"/>
+  <text x="272" y="160" class="mono" style="font-size:17px;font-weight:700;fill:#ffd84d">qaechi-parser</text></g>
+
+  <!-- flows (under the nodes) -->
+  {flow(1, "M218,186 C240,186 246,214 270,214")}
+  {flow(1, "M218,286 C240,286 246,254 270,254")}
+  {flow(2, "M404,234 L432,234")}
+  {flow(3, "M523,270 L523,352")}
+  {flow(3, "M612,234 L666,234", gold=True)}
+  {flow(5, "M830,206 C850,206 848,180 866,180", gold=True)}
+  {flow(5, "M830,262 C850,262 848,280 866,280", gold=True)}
+  {flow(7, "M210,472 L236,472")}
+  {flow(8, "M396,472 L422,472")}
+  {flow(9, "M562,472 L588,472")}
+  {flow(10, "M768,472 L794,472")}
+  {flow(11, "M954,472 C1000,472 1004,440 1004,316")}
+
+  <text class="lb ov-n" x="533" y="343" style="--i:4">{t['no']}</text>
+  <text class="lb ov-n" x="636" y="222" style="--i:4;fill:#ffd84d">{t['yes']}</text>
+
+  <!-- documents -->
+  {node(0, 40, 154, 178, 64, t['structured'], icon="doc")}
+  {node(0, 40, 254, 178, 64, t['unstructured'], icon="doc2")}
+
+  <!-- inside qaechi-parser -->
+  {node(2, 274, 198, 130, 72, t['extract'])}
+  {node(3, 436, 198, 176, 72, t['check'], kind="ext", tcls="hy", extra=" gold ov-pulse")}
+  {node(4, 433, 356, 180, 56, t['review'], kind="dash", icon="admin", tcls="hm")}
+
+  <!-- example JSON -->
+  <g class="ov-n" style="--i:4"><g class="ov-b">
+    <rect class="box" x="670" y="168" width="160" height="132" rx="12"/>
+    <text class="mono lb" x="812" y="190" text-anchor="end" style="font-size:12px">JSON</text>
+    <text class="mono ov-fill" x="688" y="196" style="--i:0;font-size:18px;fill:#c9d0d8">{{</text>
+    <rect class="ov-fill" x="702" y="208" width="36" height="9" rx="4.5" fill="#4a5562" style="--i:1"/>
+    <rect class="ov-fill" x="744" y="208" width="58" height="9" rx="4.5" fill="#c9d0d8" style="--i:1"/>
+    <rect class="ov-fill ov-hl" x="698" y="225" width="114" height="17" rx="4" fill="#ffd84d" style="--i:2"/>
+    <rect class="ov-fill" x="702" y="229" width="36" height="9" rx="4.5" fill="#101418" fill-opacity=".55" style="--i:2"/>
+    <rect class="ov-fill" x="744" y="229" width="50" height="9" rx="4.5" fill="#101418" fill-opacity=".8" style="--i:2"/>
+    <rect class="ov-fill" x="702" y="250" width="36" height="9" rx="4.5" fill="#4a5562" style="--i:3"/>
+    <rect class="ov-fill" x="744" y="250" width="22" height="9" rx="4.5" fill="#c9d0d8" style="--i:3"/>
+    <text class="mono ov-fill" x="688" y="284" style="--i:3;font-size:18px;fill:#c9d0d8">}}</text>
+  </g></g>
+
+  <!-- destinations -->
+  {node(6, 870, 148, 180, 64, t['rag'], icon="rag")}
+  {node(6, 870, 248, 180, 64, t['db'], icon="db")}
+
+  <!-- how it runs -->
+  {node(7, 40, 440, 170, 64, t['apps'], icon="app")}
+  {node(8, 240, 440, 156, 64, "parser API", kind="mod")}
+  {node(9, 426, 440, 136, 64, "Kafka", icon="kafka")}
+  {node(10, 592, 440, 176, 64, "parser workers", kind="mod")}
+  {node(11, 798, 440, 156, 64, "qaechi-sink", kind="mod", mono=True)}
+
+  <!-- footer: the other modules -->
+  <line x1="40" y1="534" x2="1050" y2="534" stroke="#2a323c"/>
+  <g class="ov-n" style="--i:12">
+    <rect class="mod" x="40" y="550" width="150" height="30" rx="8" style="stroke-width:1.5"/>
+    <text class="mono" x="115" y="565" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
+    <rect class="mod" x="200" y="550" width="122" height="30" rx="8" style="stroke-width:1.5"/>
+    <text class="mono" x="261" y="565" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+  </g>
+  <text x="1050" y="570" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
+</svg>
+"""
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for lang, t in TEXT.items():
+        path = OUT / f"qaechi-overview-{lang}.svg"
+        path.write_text(svg(lang, t), encoding="utf-8", newline="\n")
+        print(path.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

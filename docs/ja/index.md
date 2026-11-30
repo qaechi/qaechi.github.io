@@ -1,6 +1,6 @@
 ---
 title: qaechi Foundation
-og_title: qaechi — 確認できるドキュメント抽出
+og_title: qaechi — 根拠検証型ドキュメント抽出エンジン
 description: 根拠つきのドキュメント抽出オープンソース。抽出したすべての値が、原文の引用とページとともに返ります。ライブラリから始めて、アプリを書き直さずに Kafka スタックまで拡張できます。
 hide: [navigation, toc]
 ---
@@ -13,7 +13,7 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">読み方は「キャッチー」</p>
 
-==確認できる==ドキュメント抽出のオープンソース。すべての値が、原文の引用とページとともに返ります。
+==根拠検証型==のドキュメント抽出エンジン、オープンソース。すべての値が、原文の引用とページとともに返ります。
 
 <div class="qaechi-actions" markdown>
 [スタック選定](stacks.md){ .md-button .md-button--primary }
@@ -30,11 +30,15 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 ページとともに**返し、その引用が本当に文書にあるかを確認し、根拠がなければ推測せずに空欄にします。
 
 - **すべての値に根拠**、原文と照合して確認
-- パーサーで読める文書は**トークン 0**、残りだけ LLM
+- **定型でも非定型でも**、ひとつのエンジン、ひとつの結果形式
 - Python ライブラリから Kafka ワーカープールまで**同じ API**
 - **自社のインフラ**: 自社の DB、クラウド、モデル。Apache-2.0
 
 [qaechi を選ぶ理由](why.md)
+
+<div class="qaechi-overview">
+<img src="../assets/concept/qaechi-overview-ja.svg" alt="qaechi の概要: 定型文書と非定型文書を qaechi-parser が抽出し、すべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります" width="1090" height="600" loading="lazy">
+</div>
 
 ## 小さく始めて、書き直さずに拡張
 

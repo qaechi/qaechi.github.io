@@ -31,12 +31,12 @@ qaechi is built the other way round: **no value without evidence.**
     qaechi checks that each quote really is in the source. Quotes the model invented are flagged,
     and a value it cannot support comes back empty, never guessed.
 
--   **Zero tokens when a parser fits**
+-   **Efficient by design**
 
     ---
 
-    Known formats go through exact parsers: no LLM, no cost, same answer every time. The LLM handles
-    only what parsers cannot, and still has to cite its evidence.
+    Each document is read in the most efficient way qaechi has for it, so cost stays low and results
+    stay consistent. Every value still has to cite its evidence.
 
 -   **One API, from laptop to cluster**
 
@@ -72,9 +72,9 @@ carries a quote and a page, or is empty
 </div>
 
 <div markdown>
-**0 tokens**
+**Any document**
 
-on the parser route
+structured or unstructured
 </div>
 
 <div markdown>
@@ -109,8 +109,8 @@ PyPI trusted publishing with provenance
 |---|---|---|---|---|
 | Evidence for each value | **Quote and page** | No | Field position | Varies by service |
 | Checks the evidence against the source | **Yes** | No | Not applicable | Rarely |
-| New layouts without new templates | **Yes** (LLM route) | Yes | No: a template per layout | Often needs training |
-| Cost on formats you know | **Zero tokens** (parser route) | Tokens on every document | Low | Fee per page |
+| New layouts without new templates | **Yes** | Yes | No: a template per layout | Often needs training |
+| Cost on formats you know | **Low**, optimized per format | Tokens on every document | Low | Fee per page |
 | Runs inside your network | **Yes**, with a local model | Only with a self-hosted model | Yes | No |
 | Results in your own database | **Built in** (sink) | You build it | You build it | Through their API |
 | Accuracy you can watch | **Built in** (evidence dashboard) | You build it | Rarely | In their console |

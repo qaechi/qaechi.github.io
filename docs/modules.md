@@ -59,7 +59,7 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 
 | Extra | Adds |
 |---|---|
-| *(none)* | The engine: CSV and text, parser plugins |
+| *(none)* | The engine: CSV and text, plugins |
 | `parse` | PDF, PPTX, XLSX, HTTP sources |
 | `llm` | LLM extraction and grading (any OpenAI-compatible endpoint, including local models) |
 | `server` | The HTTP API |

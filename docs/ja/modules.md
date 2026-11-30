@@ -59,7 +59,7 @@ flowchart TB
 
 | Extra | 追加されるもの |
 |---|---|
-| *(なし)* | エンジン: CSV とテキスト、パーサープラグイン |
+| *(なし)* | エンジン: CSV とテキスト、プラグイン |
 | `parse` | PDF、PPTX、XLSX、HTTP ソース |
 | `llm` | LLM 抽出と判定(社内モデルを含む OpenAI 互換エンドポイント) |
 | `server` | HTTP API |

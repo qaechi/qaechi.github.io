@@ -59,7 +59,7 @@ flowchart TB
 
 | Extra | 增加的内容 |
 |---|---|
-| *（无）* | 引擎：CSV 和文本、解析器插件 |
+| *（无）* | 引擎：CSV 和文本、插件 |
 | `parse` | PDF、PPTX、XLSX、HTTP 来源 |
 | `llm` | LLM 抽取和评级（任何 OpenAI 兼容端点，包括本地模型） |
 | `server` | HTTP API |
