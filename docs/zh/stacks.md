@@ -21,7 +21,6 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <tr><th>处理规模</th><td>按需逐份处理</td><td>每天数千份</td><td>每天数万份以上</td><td>每次数十万份</td><td>不限</td></tr>
 <tr><th>组成部分</th><td>无（库）</td><td>1 个解析服务、<br>监控仪表盘</td><td>API、worker、Kafka、<br>数据库、sink</td><td>协调器、worker、<br>Kafka、存储</td><td>Scale 配置 + outbox、<br>CDC、Kubernetes</td></tr>
 <tr><th>服务器配置</th><td>现有应用服务器</td><td>1 台小型服务器</td><td>1 台大型服务器，<br>或按角色拆分多台</td><td>多台<br>（仅运行期间）</td><td>客户自有平台</td></tr>
-<tr><th>提供状态</th><td>可用</td><td>可用</td><td>可用</td><td>计划中</td><td><a href="../enterprise/">单独洽谈</a></td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">最低配置 <span class="qaechi-matrix__note">（括号内为推荐值）</span></th></tr>
 <tr><th>操作系统</th><td>Linux、macOS、Windows</td><td>64 位 Linux<br>（x86_64、arm64）<br>Ubuntu 22.04+、<br>Debian 12+、Rocky 9+</td><td>与 Lite 相同</td><td>与 Scale 相同</td><td>与 Scale 相同</td></tr>
 <tr><th>Python</th><td>3.11 及以上<br>（已验证 3.11 至 3.13）</td><td>不需要<br>（镜像内置 3.13）</td><td>不需要</td><td>不需要</td><td>不需要</td></tr>
@@ -56,8 +55,8 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <tr><th>Kafka<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>-</td><td>3 台消息服务器<br>或托管服务（MSK）</td><td>与 Scale 共用</td><td>托管 Kafka</td></tr>
 <tr><th>作业存储数据库<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>可选：解析服务器<br>或托管数据库</td><td>数据库服务器<br>（主 1 台 + 备 1 台）</td><td>与 Scale 共用</td><td>托管数据库</td></tr>
 <tr><th>可观测性<span class="qaechi-matrix__kind">基础设施：VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>解析服务器</td><td>监控服务器</td><td>监控服务器</td><td>ELK 或<br>客户自有监控平台</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">服务（计划中）</span></th><td>-</td><td>-</td><td>-</td><td>每次运行 1 个容器</td><td>-</td></tr>
-<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">库与服务（计划中）</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>业务服务服务器、<br>CDC 服务器</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>-</td><td>每次运行 1 个容器</td><td>-</td></tr>
+<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">库与服务</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>业务服务服务器、<br>CDC 服务器</td></tr>
 </tbody>
 </table>
 </div>
@@ -176,7 +175,7 @@ PoC 或中等规模时，以上全部可以用一个 Compose 文件运行在 1 �
 **部署方式：** [qaechi-stack](https://github.com/qaechi/qaechi-stack) 中的 `stacks/scale`。生产环境建议使用托管
 Kafka（例如 Amazon MSK）和托管数据库。
 
-## Batch <span class="badge badge--plan">计划中</span> { #batch }
+## Batch { #batch }
 
 **推荐场景：** 一次性或每晚导入大量文档，例如构建 RAG 索引。
 
@@ -195,7 +194,7 @@ flowchart LR
 
 </div>
 
-在 Scale 的 worker 和 sink 基础上，增加一个负责拆分清单、跟踪进度并生成报告的协调器。计划在路线图阶段 C 提供。
+在 Scale 的 worker 和 sink 基础上，增加一个负责拆分清单、跟踪进度并生成报告的协调器。在路线图阶段 C 提供。
 
 ### 服务器部署 { #batch-placement }
 
@@ -238,9 +237,9 @@ flowchart TB
 
 | 服务器角色 | 部署模块 | 说明 |
 |---|---|---|
-| 业务服务服务器 | 业务应用 + qaechi-outbox（计划中） | outbox 表与业务数据库处于同一事务 |
+| 业务服务服务器 | 业务应用 + qaechi-outbox | outbox 表与业务数据库处于同一事务 |
 | CDC 服务器 | Eventuate 或 Debezium | 将业务数据库的 outbox 转发到 Kafka |
-| Kubernetes 集群 | parser API、parser worker（KEDA）、qaechi-sink | Helm Chart（计划中） |
+| Kubernetes 集群 | parser API、parser worker（KEDA）、qaechi-sink | Helm Chart |
 | 消息、数据库 | 托管 Kafka、托管数据库 | 位于客户的云或数据中心 |
 | 推理服务器 | 内部 LLM（GPU 或 CPU） | 无外部调用 |
 | 监控 | ELK 或客户自有监控平台 | 通过 OpenTelemetry 对接 |

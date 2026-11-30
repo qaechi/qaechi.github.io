@@ -10,7 +10,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | | 요구 사항 |
 |---|---|
 | **OS** | 64비트 Linux, x86_64 또는 arm64: Ubuntu 24.04 LTS, Debian 13, RHEL이나 Rocky 9 등. 개발용으로 macOS, Windows(WSL 2) |
-| **컨테이너** | 서버 1대는 Docker Engine 27+와 Compose v2, 클러스터는 Kubernetes 1.30+(Helm 차트 예정) |
+| **컨테이너** | 서버 1대는 Docker Engine 27+와 Compose v2, 클러스터는 Kubernetes 1.30+ |
 | **Python** | 3.11에서 3.13. 이미지 대신 패키지를 직접 설치할 때만 |
 | **외부 통신** | 빌드할 때 PyPI와 Docker Hub, LLM을 쓰면 LLM 엔드포인트. 그 외에는 없음 |
 | **저장 장치** | SSD. Kafka와 DB는 영구 볼륨 필요 |

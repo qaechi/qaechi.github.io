@@ -10,7 +10,7 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | | 要件 |
 |---|---|
 | **OS** | 64 ビット Linux、x86_64 または arm64: Ubuntu 24.04 LTS、Debian 13、RHEL や Rocky 9 など。開発用に macOS、Windows(WSL 2) |
-| **コンテナ** | サーバー 1 台なら Docker Engine 27+ と Compose v2、クラスターなら Kubernetes 1.30+(Helm チャートは予定) |
+| **コンテナ** | サーバー 1 台なら Docker Engine 27+ と Compose v2、クラスターなら Kubernetes 1.30+ |
 | **Python** | 3.11 から 3.13。イメージを使わずパッケージを直接インストールする場合のみ |
 | **外部通信** | ビルド時に PyPI と Docker Hub、LLM を使うなら LLM エンドポイント。ほかにはなし |
 | **ストレージ** | SSD。Kafka と DB には永続ボリュームが必要 |

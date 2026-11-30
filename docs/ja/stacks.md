@@ -21,7 +21,6 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <tr><th>処理規模</th><td>都度処理</td><td>1 日数千件</td><td>1 日数万件以上</td><td>1 回数十万件</td><td>制限なし</td></tr>
 <tr><th>構成要素</th><td>なし (ライブラリ)</td><td>パーサーサービス 1 つ、<br>ダッシュボード</td><td>API、ワーカー、Kafka、<br>DB、sink</td><td>コーディネーター、ワーカー、<br>Kafka、ストレージ</td><td>Scale 構成 + outbox、<br>CDC、Kubernetes</td></tr>
 <tr><th>サーバー構成</th><td>既存のアプリケーション<br>サーバー</td><td>小型サーバー 1 台</td><td>大型サーバー 1 台、<br>または役割別の複数台</td><td>複数台<br>(実行中のみ)</td><td>自社基盤</td></tr>
-<tr><th>提供状況</th><td>提供中</td><td>提供中</td><td>提供中</td><td>予定</td><td><a href="../enterprise/">個別相談</a></td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">最小要件 <span class="qaechi-matrix__note">(括弧内は推奨)</span></th></tr>
 <tr><th>OS</th><td>Linux、macOS、Windows</td><td>64 ビット Linux<br>(x86_64、arm64)<br>Ubuntu 22.04+、<br>Debian 12+、Rocky 9+</td><td>Lite と同じ</td><td>Scale と同じ</td><td>Scale と同じ</td></tr>
 <tr><th>Python</th><td>3.11 以上<br>(3.11〜3.13 で検証)</td><td>不要<br>(イメージに 3.13 を同梱)</td><td>不要</td><td>不要</td><td>不要</td></tr>
@@ -56,8 +55,8 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <tr><th>Kafka<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>-</td><td>メッセージングサーバー 3 台<br>またはマネージド (MSK)</td><td>Scale と共用</td><td>マネージド Kafka</td></tr>
 <tr><th>ジョブストア DB<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>任意: パーサーサーバー<br>またはマネージド DB</td><td>DB サーバー<br>(プライマリ + スタンバイ)</td><td>Scale と共用</td><td>マネージド DB</td></tr>
 <tr><th>オブザーバビリティ<span class="qaechi-matrix__kind">インフラ: VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>パーサーサーバー</td><td>監視サーバー</td><td>監視サーバー</td><td>ELK または<br>自社の監視基盤</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー (予定)</span></th><td>-</td><td>-</td><td>-</td><td>実行ごとにコンテナ 1 つ</td><td>-</td></tr>
-<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">ライブラリ・サーバー (予定)</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>業務サービスサーバー、<br>CDC サーバー</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>-</td><td>実行ごとにコンテナ 1 つ</td><td>-</td></tr>
+<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">ライブラリ・サーバー</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>業務サービスサーバー、<br>CDC サーバー</td></tr>
 </tbody>
 </table>
 </div>
@@ -177,7 +176,7 @@ PoC や中規模であれば、上記すべてを 1 台のサーバー (4 vCPU�
 **構築方法:** [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/scale`。本番環境ではマネージド
 Kafka (例: Amazon MSK) とマネージド DB の利用を推奨します。
 
-## Batch <span class="badge badge--plan">予定</span> { #batch }
+## Batch { #batch }
 
 **推奨環境:** 大量の文書を一括で、または毎晩取り込みます。例: RAG インデックスの構築。
 
@@ -197,7 +196,7 @@ flowchart LR
 </div>
 
 Scale と同じワーカーと sink に、マニフェストを分割し、進捗を追跡し、レポートを作成するコーディネーターを
-加えます。ロードマップの段階 C で提供予定です。
+加えます。ロードマップの段階 C で提供します。
 
 ### サーバー配置 { #batch-placement }
 
@@ -242,9 +241,9 @@ Kubernetes、ELK を加えます。[お問い合わせ](enterprise.md)
 
 | サーバーの役割 | 設置モジュール | 備考 |
 |---|---|---|
-| 業務サービスサーバー | 業務アプリケーション + qaechi-outbox (予定) | outbox テーブルは業務 DB と同じトランザクション |
+| 業務サービスサーバー | 業務アプリケーション + qaechi-outbox | outbox テーブルは業務 DB と同じトランザクション |
 | CDC サーバー | Eventuate または Debezium | 業務 DB の outbox を Kafka へ中継 |
-| Kubernetes クラスター | parser API、parser worker (KEDA)、qaechi-sink | Helm チャート (予定) |
+| Kubernetes クラスター | parser API、parser worker (KEDA)、qaechi-sink | Helm チャート |
 | メッセージング、DB | マネージド Kafka、マネージド DB | 自社クラウドまたはデータセンター |
 | 推論サーバー | 社内 LLM (GPU または CPU) | 外部への通信なし |
 | 監視 | ELK または自社の監視基盤 | OpenTelemetry で連携 |

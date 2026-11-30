@@ -91,8 +91,8 @@ flowchart LR
 | 0. 정식 배포 | qaechi-parser PyPI 배포와 서명된 출처 증명 | 완료 (2.0) |
 | A. 관측성 | OpenTelemetry 지표와 trace, Grafana가 포함된 Lite 스택 | 완료 (2.1) |
 | B. 확장 | Kafka 큐 모드와 worker(2.2), PostgreSQL, MySQL, MongoDB 저장소, contracts, sink, 부하 테스트, 이어서 결과 캐시와 LLM 호출 한도 | **진행 중** |
-| C. 배치 | 배치 coordinator, 진행률과 리포트, Parquet와 pgvector 출력 | 예정 |
-| D. 엔터프라이즈 | Spring Boot, Python용 transactional outbox, CDC, Kibana, Helm, Maven Central | 예정 |
+| C. 배치 | 배치 coordinator, 진행률과 리포트, Parquet와 pgvector 출력 | 다음 단계 |
+| D. 엔터프라이즈 | Spring Boot, Python용 transactional outbox, CDC, Kibana, Helm, Maven Central | 다음 단계 |
 
 ## 문의처
 

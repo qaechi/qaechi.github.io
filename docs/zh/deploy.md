@@ -10,7 +10,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | | 要求 |
 |---|---|
 | **操作系统** | 64 位 Linux，x86_64 或 arm64：Ubuntu 24.04 LTS、Debian 13、RHEL 或 Rocky 9 等。开发可用 macOS、Windows（WSL 2） |
-| **容器** | 单台服务器用 Docker Engine 27+ 和 Compose v2；集群用 Kubernetes 1.30+（Helm chart 计划中） |
+| **容器** | 单台服务器用 Docker Engine 27+ 和 Compose v2；集群用 Kubernetes 1.30+ |
 | **Python** | 3.11 至 3.13，仅在不使用镜像、直接安装软件包时需要 |
 | **出站网络** | 构建时访问 PyPI 和 Docker Hub；使用 LLM 时访问 LLM 端点。除此之外无需其他 |
 | **存储** | SSD。Kafka 和数据库需要持久卷 |

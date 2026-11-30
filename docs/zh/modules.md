@@ -41,8 +41,8 @@ flowchart TB
 |---|---|---|
 | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 在进程内解析：`parse_file(path, doc_type)` 返回附带引用和页码的值 |
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 消息和 API 模型（Python），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
-| qaechi-client <span class="badge badge--plan">计划中</span> | PyPI、Maven、npm | HTTP 和 Kafka 用同一个客户端；一项设置即可从 Lite 切换到 Scale |
-| qaechi-outbox <span class="badge badge--plan">计划中</span> | Spring Boot starter、PyPI | 在一个事务中保存业务变更和解析请求 |
+| qaechi-client | PyPI、Maven、npm | HTTP 和 Kafka 用同一个客户端；一项设置即可从 Lite 切换到 Scale |
+| qaechi-outbox | Spring Boot starter、PyPI | 在一个事务中保存业务变更和解析请求 |
 
 ## 服务器
 
@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | 靠近你的应用、位于网关之后的容器或服务 | 负载均衡器后的副本（使用数据库时无状态） |
 | **parser worker** | `qaechi-parser worker --processes N` | CPU 节点上的容器 | 每副本进程数 x 副本数，最多为主题分区数 |
 | **qaechi-sink** | `qaechi-sink run` | 靠近你的数据库的容器 | 副本（同一消费者组） |
-| 批处理协调器 <span class="badge badge--plan">计划中</span> | `qaechi-batch serve` | 运行期间的容器 | 每次运行一个 |
+| 批处理协调器 | `qaechi-batch serve` | 运行期间的容器 | 每次运行一个 |
 
 预先连接好全部组件的技术栈：[qaechi-stack](https://github.com/qaechi/qaechi-stack)
 
@@ -79,6 +79,6 @@ flowchart TB
 | 用大量 worker 处理大批量 | `[kafka]` 加一个数据库 extra | Kafka、数据库 | Scale |
 | 自动把结果送入我的数据库或应用 | qaechi-sink | Kafka、你的数据库或 webhook | Scale |
 | 从其他服务或语言发布作业 | qaechi-contracts（模式） | Kafka | Scale |
-| 绝不丢失属于业务事务的请求 | outbox 和 CDC relay <span class="badge badge--plan">计划中</span> | Kafka、CDC | Enterprise |
-| 一次性或每晚导入大量文档 | 批处理协调器 <span class="badge badge--plan">计划中</span> | Kafka、对象存储 | Batch |
+| 绝不丢失属于业务事务的请求 | outbox 和 CDC relay | Kafka、CDC | Enterprise |
+| 一次性或每晚导入大量文档 | 批处理协调器 | Kafka、对象存储 | Batch |
 | 让文档和模型留在我的网络内 | `[llm]` 加本地模型 | GPU 或 CPU 推理服务器 | Enterprise |

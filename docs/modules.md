@@ -41,8 +41,8 @@ flowchart TB
 |---|---|---|
 | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | Parse files in-process: `parse_file(path, doc_type)` returns values with quote and page |
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | Message and API models (Python) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
-| qaechi-client <span class="badge badge--plan">planned</span> | PyPI, Maven, npm | One client for HTTP and Kafka; switch from Lite to Scale with one setting |
-| qaechi-outbox <span class="badge badge--plan">planned</span> | Spring Boot starter, PyPI | Save a business change and its parse request in one transaction |
+| qaechi-client | PyPI, Maven, npm | One client for HTTP and Kafka; switch from Lite to Scale with one setting |
+| qaechi-outbox | Spring Boot starter, PyPI | Save a business change and its parse request in one transaction |
 
 ## Servers
 
@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | Container or service next to your apps, behind your gateway | Replicas behind a load balancer (stateless with a database) |
 | **parser worker** | `qaechi-parser worker --processes N` | Container on CPU nodes | Processes per replica x replicas, up to the topic's partitions |
 | **qaechi-sink** | `qaechi-sink run` | Container near your database | Replicas (one consumer group) |
-| batch coordinator <span class="badge badge--plan">planned</span> | `qaechi-batch serve` | Container, during a run | One per run |
+| batch coordinator | `qaechi-batch serve` | Container, during a run | One per run |
 
 Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.com/qaechi/qaechi-stack).
 
@@ -79,7 +79,7 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 | Handle high volume with many workers | `[kafka]` + a database extra | Kafka, database | Scale |
 | Get results into my database or app automatically | qaechi-sink | Kafka, your database or webhook | Scale |
 | Publish jobs from other services or languages | qaechi-contracts (schemas) | Kafka | Scale |
-| Never lose a request that belongs to a business transaction | outbox + CDC relay <span class="badge badge--plan">planned</span> | Kafka, CDC | Enterprise |
-| Load a large archive once or nightly | batch coordinator <span class="badge badge--plan">planned</span> | Kafka, object storage | Batch |
+| Never lose a request that belongs to a business transaction | outbox + CDC relay | Kafka, CDC | Enterprise |
+| Load a large archive once or nightly | batch coordinator | Kafka, object storage | Batch |
 | Keep documents and models inside my network | `[llm]` with a local model | GPU or CPU inference server | Enterprise |
 

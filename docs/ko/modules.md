@@ -41,8 +41,8 @@ flowchart TB
 |---|---|---|
 | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 프로세스 안에서 파싱: `parse_file(path, doc_type)`이 인용과 페이지가 붙은 값을 돌려줌 |
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 메시지와 API 모델(Python), 어떤 언어든 쓸 수 있는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
-| qaechi-client <span class="badge badge--plan">예정</span> | PyPI, Maven, npm | HTTP와 Kafka를 같은 클라이언트로. 설정 하나로 Lite에서 Scale로 |
-| qaechi-outbox <span class="badge badge--plan">예정</span> | Spring Boot starter, PyPI | 업무 변경과 파싱 요청을 하나의 트랜잭션으로 |
+| qaechi-client | PyPI, Maven, npm | HTTP와 Kafka를 같은 클라이언트로. 설정 하나로 Lite에서 Scale로 |
+| qaechi-outbox | Spring Boot starter, PyPI | 업무 변경과 파싱 요청을 하나의 트랜잭션으로 |
 
 ## 서버
 
@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | 업무 애플리케이션 근처, 게이트웨이 뒤의 컨테이너나 서비스 | 로드밸런서 뒤 복제본(DB를 쓰면 상태 없음) |
 | **parser worker** | `qaechi-parser worker --processes N` | CPU 노드의 컨테이너 | 복제본당 프로세스 수 x 복제본 수, 최대 토픽 파티션 수 |
 | **qaechi-sink** | `qaechi-sink run` | 운영 DB 근처의 컨테이너 | 복제본(같은 consumer group) |
-| batch coordinator <span class="badge badge--plan">예정</span> | `qaechi-batch serve` | 실행 동안의 컨테이너 | 실행당 하나 |
+| batch coordinator | `qaechi-batch serve` | 실행 동안의 컨테이너 | 실행당 하나 |
 
 모두 연결해 둔 스택: [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md).
 
@@ -79,7 +79,7 @@ flowchart TB
 | 여러 worker로 대용량 처리 | `[kafka]`와 DB extra | Kafka, DB | Scale |
 | 결과를 운영 DB나 앱으로 자동 전달 | qaechi-sink | Kafka, 운영 DB 또는 webhook | Scale |
 | 다른 서비스나 언어에서 작업 발행 | qaechi-contracts(스키마) | Kafka | Scale |
-| 업무 트랜잭션에 속한 요청을 절대 잃지 않기 | outbox와 CDC relay <span class="badge badge--plan">예정</span> | Kafka, CDC | Enterprise |
-| 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator <span class="badge badge--plan">예정</span> | Kafka, 객체 저장소 | Batch |
+| 업무 트랜잭션에 속한 요청을 절대 잃지 않기 | outbox와 CDC relay | Kafka, CDC | Enterprise |
+| 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator | Kafka, 객체 저장소 | Batch |
 | 문서와 모델을 사내 네트워크 안에 두기 | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
 

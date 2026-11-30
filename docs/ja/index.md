@@ -92,8 +92,8 @@ flowchart LR
 | 0. 正式リリース | qaechi-parser を PyPI で公開、署名つきの来歴証明 | 完了 (2.0) |
 | A. 可観測性 | OpenTelemetry のメトリクスとトレース、Grafana つき Lite スタック | 完了 (2.1) |
 | B. スケール | Kafka キューモードとワーカー (2.2)、PostgreSQL、MySQL、MongoDB ストア、contracts、sink、負荷テスト、続いて結果キャッシュと LLM 呼び出し制限 | **進行中** |
-| C. バッチ | バッチコーディネーター、進捗とレポート、Parquet と pgvector 出力 | 予定 |
-| D. エンタープライズ | Spring Boot と Python 向け transactional outbox、CDC、Kibana、Helm、Maven Central | 予定 |
+| C. バッチ | バッチコーディネーター、進捗とレポート、Parquet と pgvector 出力 | 次の段階 |
+| D. エンタープライズ | Spring Boot と Python 向け transactional outbox、CDC、Kibana、Helm、Maven Central | 次の段階 |
 
 ## 連絡先
 
