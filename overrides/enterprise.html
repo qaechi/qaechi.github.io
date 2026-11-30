@@ -1,0 +1,8 @@
+{#- Enterprise page: the page's markdown, then the inquiry form and the consulting-cost note.
+    Pages opt in with `template: enterprise.html` in their front matter. -#}
+{% extends "main.html" %}
+
+{% block content %}
+  {{ super() }}
+  {% include "partials/qaechi-inquiry.html" %}
+{% endblock %}

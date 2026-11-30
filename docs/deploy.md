@@ -1,9 +1,9 @@
 ---
-title: Deploy
+title: Deployment
 description: How to prepare servers for Qaechi, where each module runs, minimum and recommended sizes per stack, and which databases are supported.
 ---
 
-# Deploy
+# Deployment
 
 ## Prepare the servers
 
@@ -98,4 +98,3 @@ scripts/smoke.sh scale
 - Documents may contain personal data: the parser deletes its temporary copies after each job, and
   logs never contain document text.
 
-[한국어](ko/deploy.md)

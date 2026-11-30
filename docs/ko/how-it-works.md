@@ -1,9 +1,9 @@
 ---
-title: 동작 방식
+title: 아키텍처
 description: Qaechi가 푸는 문제와 방법. 모든 값의 근거, LLM보다 먼저 파서 경로, 대용량을 위한 큐와 worker 풀, 업무 트랜잭션을 위한 outbox.
 ---
 
-# 동작 방식
+# 아키텍처
 
 ## 문제: 확인할 수 없는 값
 
@@ -13,10 +13,10 @@ description: Qaechi가 푸는 문제와 방법. 모든 값의 근거, LLM보다 
 
 ## 근거 우선
 
-qaechi-parser는 모든 값을 **원문 인용과 페이지와 함께** 돌려주고, 그 인용이 실제로 문서에 있는지
+qaechi-parser는 모든 값을 **원문 인용과 페이지와 함께** 반환하고, 그 인용이 실제로 문서에 있는지
 확인합니다. 근거를 댈 수 없는 값은 추측하지 않고 비워 둡니다.
 
-<div class="qaechi-diagram" data-hint="옆으로 밀어 전체 그림 보기" markdown>
+<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
 ```mermaid
 flowchart LR
@@ -29,15 +29,15 @@ flowchart LR
 
 </div>
 
-무엇을 받아들일지는 내 애플리케이션이 정합니다. 확인된 값은 바로 흘려보내고, 나머지는 사람에게
+무엇을 받아들일지는 업무 애플리케이션이 정합니다. 확인된 값은 바로 흘려보내고, 나머지는 사람에게
 넘기면 됩니다.
 
 ## 파서 먼저, LLM은 필요할 때만
 
-알려진 문서 유형(원장, 명세서, 내 양식)은 **파서 경로**로 갑니다. 정확하고 빠르며 토큰을 쓰지
+알려진 문서 유형(원장, 명세서, 자체 양식)은 **파서 경로**로 갑니다. 정확하고 빠르며 토큰을 쓰지
 않습니다. 나머지는 **LLM 경로**로 가며, 여기서도 근거를 인용해야 합니다.
 
-<div class="qaechi-diagram" data-hint="옆으로 밀어 전체 그림 보기" markdown>
+<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
 ```mermaid
 flowchart LR
@@ -61,11 +61,11 @@ flowchart LR
 큐 모드에서 API는 작업을 받아 Kafka에 발행하기만 합니다. worker 프로세스들이 병렬로 작업을 가져가고,
 더 빠르게 하려면 복제본을 늘립니다.
 
-<div class="qaechi-diagram" data-hint="옆으로 밀어 전체 그림 보기" markdown>
+<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
 ```mermaid
 sequenceDiagram
-  participant App as 내 앱
+  participant App as 업무 애플리케이션
   participant API as parser API
   participant K as Kafka
   participant W as Worker
@@ -93,19 +93,19 @@ sequenceDiagram
 - **trace 하나.** W3C `traceparent`가 메시지에 실려 가므로, 요청부터 큐, 모든 파이프라인 단계까지 trace
   하나로 보입니다.
 
-## 결과를 내 시스템으로
+## 결과를 기존 시스템으로
 
 결과를 polling하는 방식도 확장되지 않습니다. 끝난 작업마다 **결과 이벤트**가 발행되고,
 **qaechi-sink**가 이를 이미 운영 중인 DB의 행으로 바꿉니다. PostgreSQL(Supabase 포함), MySQL, MongoDB,
-또는 내 webhook입니다.
+또는 고객 webhook입니다.
 
-<div class="qaechi-diagram" data-hint="옆으로 밀어 전체 그림 보기" markdown>
+<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
 ```mermaid
 flowchart LR
   r[("결과 이벤트")] --> s["qaechi-sink"]
   s -- "GET /results/{id}" --> p["parser API"]
-  s -- "upsert" --> db[("내 테이블:<br/>extractions,<br/>extraction_values")]
+  s -- "upsert" --> db[("업무 테이블:<br/>extractions,<br/>extraction_values")]
   r --> other["다른 구독자:<br/>검색 색인, 알림"]
 ```
 
@@ -125,12 +125,12 @@ flowchart LR
 서비스는 업무 행과 **outbox** 행을 하나의 로컬 트랜잭션으로 씁니다. CDC relay가 outbox를 읽어 Kafka에
 발행합니다. 둘 다 일어나거나, 둘 다 일어나지 않습니다.
 
-<div class="qaechi-diagram" data-hint="옆으로 밀어 전체 그림 보기" markdown>
+<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
 ```mermaid
 sequenceDiagram
-  participant S as 내 서비스
-  participant DB as 내 DB
+  participant S as 업무 서비스
+  participant DB as 운영 DB
   participant R as CDC relay
   participant K as Kafka
   S->>DB: BEGIN
@@ -152,4 +152,3 @@ Spring Boot와 Python용 outbox starter는 [엔터프라이즈](enterprise.md) �
 답합니다. 얼마나 많이, 얼마나 빨리, 그리고 **얼마나 정확하게**, 즉 근거가 확인된 값의 비율입니다. 모델이나
 프롬프트를 바꾼 뒤 비율이 떨어지면 바로 보입니다.
 
-[English](../how-it-works.md)

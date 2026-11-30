@@ -1,29 +1,23 @@
 ---
 title: 엔터프라이즈
-description: 핵심 업무 흐름에서 Qaechi 운영. 사라지지 않는 요청, 사내 모델, Kubernetes, 기술 지원. 문의하세요.
+description: 핵심 업무 프로세스에 Qaechi 도입. 요청 무손실 처리, 데이터 내부 보관, 확장형 운영 인프라, 기간 시스템 연계, 기술 지원. 도입 문의를 남겨 주십시오.
+template: enterprise.html
 ---
 
 # 엔터프라이즈
 
-이 사이트의 모든 것은 오픈소스이고 직접 무료로 운영할 수 있습니다. Qaechi가 핵심 업무 흐름의 일부가
-될 때, 계획부터 구축과 운영까지 도와드립니다.
+Qaechi의 모든 구성 요소는 오픈소스로 무상 사용할 수 있습니다. Qaechi를 핵심 업무 프로세스에 적용할 때는
+도입 계획부터 구축, 운영까지 지원합니다.
 
-| 필요한 것 | 접근 방법 |
+| 요구 사항 | 제공 방안 |
 |---|---|
-| **사라지지 않는 요청** | Spring Boot와 Python용 transactional outbox, CDC relay(Eventuate 또는 Debezium) |
-| **데이터는 내부에** | 사내 또는 전용 LLM 엔드포인트, 외부 호출 없음, 폐쇄망 이미지 미러 |
-| **Kubernetes** | Helm 차트, 큐 적체에 따른 worker 자동 확장(KEDA), 관리형 Kafka와 DB |
-| **내 시스템과 연동** | ERP, 문서 관리 시스템, 검색이나 RAG 플랫폼 연동 |
-| **운영** | ELK 또는 내 관측성 플랫폼, 경보, 내 문서 기준의 용량 산정 |
-| **신뢰성 보증** | 아키텍처 검토, 보안 검토, 운영 장애 지원 |
+| **요청 무손실 처리** (트랜잭션 연계) | Spring Boot, Python용 transactional outbox와 CDC relay(Eventuate 또는 Debezium) |
+| **데이터 내부 보관** (온프레미스, 폐쇄망) | 사내 또는 전용 LLM 엔드포인트, 외부 통신 차단, 폐쇄망용 이미지 미러 |
+| **확장형 운영 인프라** (Kubernetes) | Helm 차트, 큐 적체량에 따른 worker 자동 확장(KEDA), 관리형 Kafka와 DB |
+| **기간 시스템 연계** | ERP, 문서관리시스템(EDMS), 검색·RAG 플랫폼 연계 |
+| **운영 관리·모니터링** | ELK 또는 기존 관측성 플랫폼, 경보, 실제 문서 기준의 용량 산정 |
+| **기술 지원·품질 보증** | 아키텍처 검토, 보안 검토, 운영 장애 대응 |
 
-## 문의
+## 도입 문의 { #inquiry }
 
-문서 종류, 처리량, 연동할 시스템을 알려 주세요.
-
-<div class="qaechi-actions" markdown style="justify-content:flex-start">
-[ceo.cntsoft@gmail.com으로 메일](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise){ .md-button .md-button--primary }
-[스택 보기](stacks.md){ .md-button }
-</div>
-
-[English](../enterprise.md)
+문서 유형, 처리 규모, 운영 환경을 구체적으로 알려 주실수록 첫 회신에서 더 정확한 구성과 일정을 제안드릴 수 있습니다.

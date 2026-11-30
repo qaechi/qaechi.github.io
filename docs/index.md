@@ -23,62 +23,36 @@ Every value comes back with the exact quote and page it was read from.
 
 </div>
 
+## Why Qaechi
+
+AI can read documents. It cannot show you where it read them. Qaechi returns **every value with
+the exact quote and page**, checks that the quote is really in the document, and leaves a value
+empty rather than guess it.
+
+- **Evidence on every value**, checked against the source
+- **Zero tokens** when a parser fits the document; the LLM only for the rest
+- **One API** from a Python library to a Kafka worker pool
+- **Your infrastructure**: your database, your cloud, your model, Apache-2.0
+
+[Why Qaechi](why.md)
+
 ## Start small, grow without rewriting
 
 Every stack speaks the same API and the same messages, so moving up is a configuration change,
 not a rewrite.
 
-<div class="qaechi-ladder" markdown>
+<div class="qaechi-stack-table" markdown>
 
-<div markdown>
-
-### Library
-
-<p class="qaechi-for">One app, a few documents at a time</p>
-
-`pip install qaechi-parser` and call it in your Python code. No server.
-
-[How](stacks.md#library)
+| Stack | Best for | Components |
+|---|---|---|
+| [Library](stacks.md#library) | One Python app | Nothing: `pip install qaechi-parser` |
+| [Lite](stacks.md#lite) | A team, up to thousands of documents a day | One parser service and dashboards on one small server |
+| [Scale](stacks.md#scale) | Many systems, steady high volume | API, workers, Kafka, your database and the sink |
+| [Enterprise](enterprise.md) | Core business flows, regulated data | Scale plus outbox, CDC, private LLM, Kubernetes |
 
 </div>
 
-<div markdown>
-
-### Lite
-
-<p class="qaechi-for">A team, up to thousands of documents a day</p>
-
-One parser service with metrics, traces and a Grafana dashboard. One small server.
-
-[How](stacks.md#lite)
-
-</div>
-
-<div markdown>
-
-### Scale
-
-<p class="qaechi-for">Continuous high volume, several systems</p>
-
-Kafka, a pool of workers, your database and results delivered by a sink.
-
-[How](stacks.md#scale)
-
-</div>
-
-<div class="qaechi-contact" markdown>
-
-### Enterprise
-
-<p class="qaechi-for">Core business flows, regulated data</p>
-
-Outbox and CDC so no request is lost, private LLMs, Kubernetes, support.
-
-[Contact us](enterprise.md)
-
-</div>
-
-</div>
+Minimum CPU, memory, disk, OS and Python versions for each: [Choosing a stack](stacks.md#requirements).
 
 ## How a document flows
 
@@ -95,7 +69,7 @@ flowchart LR
 </div>
 
 The parser **proposes**; your application decides. A value without evidence comes back empty
-instead of guessed. [How it works](how-it-works.md)
+instead of guessed. [Architecture](how-it-works.md)
 
 ## Projects
 
@@ -120,7 +94,7 @@ instead of guessed. [How it works](how-it-works.md)
     scanning and a load test.
 
     [GitHub](https://github.com/qaechi/qaechi-stack)
-    [Deploy guide](deploy.md)
+    [Deployment guide](deploy.md)
 
 -   **qaechi-sink**
 
@@ -168,4 +142,3 @@ instead of guessed. [How it works](how-it-works.md)
 - Security: [private advisory](https://github.com/qaechi/qaechi-parser/security/advisories/new)
 - Enterprise use: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
 
-[한국어](ko/index.md)

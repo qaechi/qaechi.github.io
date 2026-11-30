@@ -15,7 +15,8 @@ evidence-backed data: every value comes with the quote and page it was read from
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | Message and API schemas shared by every module: Python models and JSON Schema | New |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Calling the parser from Python, TypeScript, Java and curl | Available |
 
-The site explains which modules to run for which needs: [Choose a stack](https://qaechi.github.io/stacks/),
+The site is in English, Korean, Japanese and Simplified Chinese (header language picker), and explains why
+Qaechi ([Why Qaechi](https://qaechi.github.io/why/)) and which modules to run for which needs: [Choose a stack](https://qaechi.github.io/stacks/),
 [Modules](https://qaechi.github.io/modules/), [Deploy](https://qaechi.github.io/deploy/) (server
 preparation, sizes, databases) and [Enterprise](https://qaechi.github.io/enterprise/).
 
@@ -40,5 +41,10 @@ mkdocs serve
 ```
 
 Pushing to `main` deploys the site with `.github/workflows/pages.yml`. The site uses system fonts
-only and Mermaid diagrams; `docs/schemas/v1/` mirrors the JSON Schemas of qaechi-contracts. Project documentation lives in
+only and Mermaid diagrams; `docs/schemas/v1/` mirrors the JSON Schemas of qaechi-contracts.
+
+Languages: English at the root, `docs/ko/`, `docs/ja/`, `docs/zh/` with the same page list. The nav has
+one section per language; `overrides/partials/qaechi-language.html` draws the picker next to the
+theme toggle and `overrides/partials/tabs.html` shows the current language's pages as tabs. Add a page
+in every language and to every nav section. Project documentation lives in
 each project's repository.

@@ -83,4 +83,3 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 | Load a large archive once or nightly | batch coordinator <span class="badge badge--plan">planned</span> | Kafka, object storage | Batch |
 | Keep documents and models inside my network | `[llm]` with a local model | GPU or CPU inference server | Enterprise |
 
-[한국어](ko/modules.md)

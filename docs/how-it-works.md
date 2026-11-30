@@ -1,9 +1,9 @@
 ---
-title: How it works
+title: Architecture
 description: The problems Qaechi solves and how: evidence for every value, a parser route before any LLM, a queue and worker pool for volume, and an outbox for business transactions.
 ---
 
-# How it works
+# Architecture
 
 ## The problem: values you cannot check
 
@@ -156,4 +156,3 @@ Every module exports OpenTelemetry metrics and traces. The bundled Grafana dashb
 questions: how much, how fast, and **how well**, meaning the share of values with verified evidence.
 A drop after a model or prompt change shows up at once.
 
-[한국어](ko/how-it-works.md)
