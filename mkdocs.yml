@@ -1,12 +1,12 @@
 # Organization site: https://qaechi.github.io/
 # Project docs live in each repo (e.g. qaechi-parser -> /qaechi-parser/, served from that repo's gh-pages).
-site_name: Qaechi Foundation
+site_name: qaechi Foundation
 site_description: Open-source, evidence-first document tools. Every extracted value comes back with its quote and page.
 site_author: Taeyong Kang
 site_url: https://qaechi.github.io/
 repo_url: https://github.com/qaechi
 repo_name: qaechi
-copyright: Copyright &copy; 2026 Qaechi Foundation
+copyright: Copyright &copy; 2026 qaechi Foundation
 
 theme:
   name: material
@@ -45,7 +45,7 @@ nav:
   - English:
       - Overview:
           - Home: index.md
-          - Why Qaechi: why.md
+          - Why qaechi: why.md
       - Get started:
           - Choosing a stack: stacks.md
           - Deployment: deploy.md
@@ -106,6 +106,8 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra:
+  # Name shown in the header bar (site_name stays the full name for <title>, search and SEO).
+  header_name: qaechi
   # Search Console, URL-prefix property https://qaechi.github.io/.
   # Google verifies it from THIS home page only, so the token lives here (not in a
   # project repo). Value = content="..." from Settings > Ownership verification > HTML tag.
@@ -128,3 +130,7 @@ extra:
 
 extra_css:
   - stylesheets/extra.css
+
+# Home hero: animated background and logo intro (does nothing on pages without .qaechi-hero).
+extra_javascript:
+  - javascripts/qaechi-hero.js

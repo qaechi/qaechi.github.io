@@ -1,8 +1,8 @@
 # qaechi.github.io
 
-Source of <https://qaechi.github.io/>, the Qaechi Foundation landing page.
+Source of <https://qaechi.github.io/>, the qaechi Foundation landing page.
 
-Qaechi (pronounced "catchy") builds open-source tools that turn unstructured documents into
+qaechi (pronounced "catchy") builds open-source tools that turn unstructured documents into
 evidence-backed data: every value comes with the quote and page it was read from.
 
 ## Projects
@@ -16,7 +16,7 @@ evidence-backed data: every value comes with the quote and page it was read from
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Calling the parser from Python, TypeScript, Java and curl | Available |
 
 The site is in English, Korean, Japanese and Simplified Chinese (header language picker), and explains why
-Qaechi ([Why Qaechi](https://qaechi.github.io/why/)) and which modules to run for which needs: [Choose a stack](https://qaechi.github.io/stacks/),
+qaechi ([Why qaechi](https://qaechi.github.io/why/)) and which modules to run for which needs: [Choose a stack](https://qaechi.github.io/stacks/),
 [Modules](https://qaechi.github.io/modules/), [Deploy](https://qaechi.github.io/deploy/) (server
 preparation, sizes, databases) and [Enterprise](https://qaechi.github.io/enterprise/).
 

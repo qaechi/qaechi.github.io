@@ -1,6 +1,6 @@
 ---
 title: 系统架构
-description: Qaechi 解决的问题及方法：每个值的依据、先走解析器再用 LLM、面向大量处理的队列和 worker 池、面向业务事务的 outbox。
+description: qaechi 解决的问题及方法：每个值的依据、先走解析器再用 LLM、面向大量处理的队列和 worker 池、面向业务事务的 outbox。
 ---
 
 # 系统架构

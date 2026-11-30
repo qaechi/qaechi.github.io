@@ -1,6 +1,6 @@
 ---
 title: Choosing a stack
-description: How to choose a Qaechi stack for your volume and environment, with minimum requirements, the modules each stack needs and which server each one runs on, and when to talk to us about enterprise use.
+description: How to choose a qaechi stack for your volume and environment, with minimum requirements, the modules each stack needs and which server each one runs on, and when to talk to us about enterprise use.
 ---
 
 # Choosing a stack

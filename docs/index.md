@@ -1,5 +1,5 @@
 ---
-title: Qaechi Foundation
+title: qaechi Foundation
 description: Open-source, evidence-first document tools. Every extracted value comes back with the exact quote and page it was read from. Start with a library, grow to a Kafka stack, without rewriting your app.
 hide: [navigation, toc]
 ---
@@ -23,9 +23,9 @@ Every value comes back with the exact quote and page it was read from.
 
 </div>
 
-## Why Qaechi
+## Why qaechi
 
-AI can read documents. It cannot show you where it read them. Qaechi returns **every value with
+AI can read documents. It cannot show you where it read them. qaechi returns **every value with
 the exact quote and page**, checks that the quote is really in the document, and leaves a value
 empty rather than guess it.
 
@@ -34,7 +34,7 @@ empty rather than guess it.
 - **One API** from a Python library to a Kafka worker pool
 - **Your infrastructure**: your database, your cloud, your model, Apache-2.0
 
-[Why Qaechi](why.md)
+[Why qaechi](why.md)
 
 ## Start small, grow without rewriting
 
@@ -140,5 +140,5 @@ instead of guessed. [Architecture](how-it-works.md)
 - Questions and ideas: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - Bugs and requests: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - Security: [private advisory](https://github.com/qaechi/qaechi-parser/security/advisories/new)
-- Enterprise use: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
+- Enterprise use: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)
 

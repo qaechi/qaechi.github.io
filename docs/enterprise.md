@@ -1,12 +1,12 @@
 ---
 title: Enterprise
-description: Running Qaechi in core business processes - zero request loss, data residency, a scalable platform, integration and support. Send us an inquiry.
+description: Running qaechi in core business processes - zero request loss, data residency, a scalable platform, integration and support. Send us an inquiry.
 template: enterprise.html
 ---
 
 # Enterprise
 
-Every Qaechi component is open source and free to run yourself. When Qaechi becomes part of a core
+Every qaechi component is open source and free to run yourself. When qaechi becomes part of a core
 business process, we support you from planning through build and operation.
 
 | Requirement | What we provide |

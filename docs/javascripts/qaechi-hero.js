@@ -1,8 +1,7 @@
 /* Home hero (.qaechi-hero): the mark drawn in pieces for the CSS intro, and a canvas behind it.
    The canvas is a field of document lines drifting upward in three depths. Every so often the
    highlighter catches one line: a yellow stroke is pulled across it and the line turns ink, the
-   way the mark itself looks. The pointer bends nearby lines like a lens, leaves fading rings,
-   and catches the line it passes over. Paused off screen and in hidden tabs; reduced motion
+   way the mark itself looks. It does not react to the pointer. Paused off screen and in hidden tabs; reduced motion
    draws one still frame. Pages without the hero are left alone. */
 (() => {
   const hero = document.querySelector(".qaechi-hero");
@@ -61,10 +60,7 @@
   const TILT = -0.035;           // the field leans like the highlighter in the mark (-2 deg)
   const DEPTHS = [0.42, 0.68, 1]; // far, middle, near
   const FILL = 0.55, HOLD = 1.6, FADE = 1.0; // a catch: stroke drawn, held, faded (seconds)
-  const LENS = 170;              // pointer lens radius (px)
   let W = 0, H = 0, dpr = 1, lines = [], span = 0, pad = 0;
-  const rings = [];
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, k: 0, lastX: 0, lastY: 0 };
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -103,10 +99,6 @@
     const raw = l.y - (t * 9 + scrollOff * 0.35) * l.z;
     return (((raw % span) + span) % span) - pad;
   };
-  const toField = (x, y) => { // screen -> tilted field space
-    const cx = W / 2, cy = H / 2, c = Math.cos(-TILT), s = Math.sin(-TILT);
-    return { x: cx + (x - cx) * c - (y - cy) * s, y: cy + (x - cx) * s + (y - cy) * c };
-  };
   const catchLine = (l) => { if (l.c < 0 || t - l.c > FILL + HOLD + FADE) l.c = t; };
 
   function frame() {
@@ -116,32 +108,12 @@
     ctx.translate(W / 2, H / 2); ctx.rotate(TILT); ctx.translate(-W / 2, -H / 2);
 
     const show = reduce ? 1 : smooth(0, 1.8, t);
-    const p = toField(ptr.x, ptr.y);
-    const lensK = ptr.k;
-
-    // soft light under the pointer
-    if (lensK > 0.01) {
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, LENS * 1.6);
-      g.addColorStop(0, `rgba(${HL}, ${0.07 * lensK})`);
-      g.addColorStop(1, `rgba(${HL}, 0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(p.x - LENS * 1.6, p.y - LENS * 1.6, LENS * 3.2, LENS * 3.2);
-    }
 
     const visible = [];
     for (const l of lines) {
-      let y = posY(l);
+      const y = posY(l);
       if (y < -40 || y > H + 40) continue;
-      let x = l.x, a = (0.1 + 0.3 * l.z) * clear(x + l.w / 2, y) * show, f = 0;
-      if (lensK > 0.01) { // lens: bulge away from the pointer, brighter inside
-        const nx = Math.min(Math.max(p.x, x), x + l.w), d = Math.hypot(nx - p.x, y - p.y);
-        if (d < LENS) {
-          f = (1 - d / LENS) ** 2 * lensK;
-          y += Math.sign(y - p.y || 1) * f * 16 * l.z;
-          a = Math.min(1, a + f * 0.55);
-          if (l.z === 1 && ptr.on && d < l.h * 1.5) catchLine(l); // the pointer catches what it passes over
-        }
-      }
+      const x = l.x, a = (0.1 + 0.3 * l.z) * clear(x + l.w / 2, y) * show;
       if (l.z > 0.6 && clear(x + l.w / 2, y) > 0.75 && y > 20 && y < H - 20) visible.push(l);
 
       // highlighter catch
@@ -169,17 +141,6 @@
       roundRect(x, y, l.w, l.h, l.h / 2);
     }
 
-    // rings left by the pointer
-    for (let i = rings.length - 1; i >= 0; i--) {
-      const r = rings[i], age = t - r.t;
-      if (age > 1.4) { rings.splice(i, 1); continue; }
-      const life = 1 - age / 1.4;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, 8 + age * 110, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${HL}, ${0.28 * life * life})`;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
     ctx.restore();
 
     // the highlighter's own rhythm
@@ -220,29 +181,10 @@
     return;
   }
 
-  // pointer (mouse and pen; touch scrolls the page, so it is left out)
-  hero.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    const r = hero.getBoundingClientRect();
-    ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top;
-    if (!ptr.on) { ptr.x = ptr.tx; ptr.y = ptr.ty; }
-    ptr.on = 1;
-    const q = toField(ptr.tx, ptr.ty);
-    if (Math.hypot(ptr.tx - ptr.lastX, ptr.ty - ptr.lastY) > 46) {
-      rings.push({ x: q.x, y: q.y, t });
-      if (rings.length > 24) rings.shift();
-      ptr.lastX = ptr.tx; ptr.lastY = ptr.ty;
-    }
-  });
-  hero.addEventListener("pointerleave", () => { ptr.on = 0; });
-
   let running = false, onScreen = true, last = 0, raf = 0;
   const loop = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now; t += dt;
-    const follow = 1 - Math.exp(-14 * dt);
-    ptr.x += (ptr.tx - ptr.x) * follow; ptr.y += (ptr.ty - ptr.y) * follow;
-    ptr.k += (ptr.on - ptr.k) * (1 - Math.exp(-(ptr.on ? 8 : 2.5) * dt));
     scrollOff = window.scrollY;
     frame();
     raf = requestAnimationFrame(loop);

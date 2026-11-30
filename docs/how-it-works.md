@@ -1,6 +1,6 @@
 ---
 title: Architecture
-description: The problems Qaechi solves and how: evidence for every value, a parser route before any LLM, a queue and worker pool for volume, and an outbox for business transactions.
+description: The problems qaechi solves and how: evidence for every value, a parser route before any LLM, a queue and worker pool for volume, and an outbox for business transactions.
 ---
 
 # Architecture

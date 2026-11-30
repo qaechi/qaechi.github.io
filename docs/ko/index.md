@@ -1,5 +1,5 @@
 ---
-title: Qaechi Foundation
+title: qaechi Foundation
 description: 근거가 붙는 문서 추출 오픈소스. 추출한 모든 값이 원문의 인용과 페이지와 함께 돌아옵니다. 라이브러리로 시작해 앱을 다시 짜지 않고 Kafka 스택까지 키울 수 있습니다.
 hide: [navigation, toc]
 ---
@@ -24,7 +24,7 @@ hide: [navigation, toc]
 
 ## 도입 효과
 
-AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 못합니다. Qaechi는 **모든 값을 원문 인용과
+AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 못합니다. qaechi는 **모든 값을 원문 인용과
 페이지와 함께** 반환하고, 그 인용이 실제로 문서에 있는지 확인하며, 근거가 없으면 추측하지 않고 비워 둡니다.
 
 - **모든 값에 근거**, 원문과 대조해 확인
@@ -93,5 +93,5 @@ flowchart LR
 - 질문과 아이디어: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - 버그와 요청: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - 보안: [비공개 보고](https://github.com/qaechi/qaechi-parser/security/advisories/new)
-- 엔터프라이즈 도입: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
+- 엔터프라이즈 도입: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)
 

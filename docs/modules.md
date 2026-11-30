@@ -1,11 +1,11 @@
 ---
 title: Modules
-description: Every Qaechi module, whether it is a library or a server, where it runs, and which modules each feature needs.
+description: Every qaechi module, whether it is a library or a server, where it runs, and which modules each feature needs.
 ---
 
 # Modules
 
-Qaechi is a set of small modules. **Libraries** go into your application as a dependency.
+qaechi is a set of small modules. **Libraries** go into your application as a dependency.
 **Servers** run on your machines as containers or services. Pick only what your features need.
 
 <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>

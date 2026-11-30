@@ -1,5 +1,5 @@
 ---
-title: Qaechi Foundation
+title: qaechi Foundation
 description: 根拠つきのドキュメント抽出オープンソース。抽出したすべての値が、原文の引用とページとともに返ります。ライブラリから始めて、アプリを書き直さずに Kafka スタックまで拡張できます。
 hide: [navigation, toc]
 ---
@@ -24,7 +24,7 @@ hide: [navigation, toc]
 
 ## 導入効果
 
-AI はドキュメントを読めますが、どこを読んだのかは示せません。Qaechi は**すべての値を原文の引用と
+AI はドキュメントを読めますが、どこを読んだのかは示せません。qaechi は**すべての値を原文の引用と
 ページとともに**返し、その引用が本当に文書にあるかを確認し、根拠がなければ推測せずに空欄にします。
 
 - **すべての値に根拠**、原文と照合して確認
@@ -32,7 +32,7 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 - Python ライブラリから Kafka ワーカープールまで**同じ API**
 - **自社のインフラ**: 自社の DB、クラウド、モデル。Apache-2.0
 
-[Qaechi を選ぶ理由](why.md)
+[qaechi を選ぶ理由](why.md)
 
 ## 小さく始めて、書き直さずに拡張
 
@@ -94,4 +94,4 @@ flowchart LR
 - 質問とアイデア: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - バグと要望: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - セキュリティ: [非公開で報告](https://github.com/qaechi/qaechi-parser/security/advisories/new)
-- エンタープライズ導入: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
+- エンタープライズ導入: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)

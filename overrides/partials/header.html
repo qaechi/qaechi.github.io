@@ -1,4 +1,4 @@
-{#- Material's header (9.x) with the site menu in the header row: Qaechi's grouped dropdown
+{#- Material's header (9.x) with the site menu in the header row: qaechi's grouped dropdown
     menu (partials/qaechi-menu.html) sits after the title, and the tab bar below is dropped.
     Keep navigation.tabs + navigation.tabs.sticky in mkdocs.yml so base.html does not add tabs. -#}
 {% set class = "md-header" %}
@@ -19,17 +19,16 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
+          {#- Short brand in the bar ("qaechi Foundation" was cut off next to the menu). -#}
+          {%- set short_name = config.extra.header_name | d(config.site_name) %}
           <span class="md-ellipsis">
-            {{ config.site_name }}
+            {{ short_name }}
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
-            {% if page.meta and page.meta.title %}
-              {{ page.meta.title }}
-            {% else %}
-              {{ page.title }}
-            {% endif %}
+            {%- set topic = page.meta.title if page.meta and page.meta.title else page.title %}
+            {{ short_name if topic == config.site_name else topic }}
           </span>
         </div>
       </div>

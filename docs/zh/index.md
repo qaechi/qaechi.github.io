@@ -1,5 +1,5 @@
 ---
-title: Qaechi Foundation
+title: qaechi Foundation
 description: 带依据的文档抽取开源工具。抽取的每个值都附带原文引用和页码。从一个库开始，无需重写应用即可扩展到 Kafka 技术栈。
 hide: [navigation, toc]
 ---
@@ -24,7 +24,7 @@ hide: [navigation, toc]
 
 ## 产品优势
 
-AI 能读文档，却无法告诉你它读的是哪里。Qaechi **为每个值返回原文引用和页码**，核对引用确实存在于
+AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值返回原文引用和页码**，核对引用确实存在于
 文档中，没有依据时宁可留空也不猜测。
 
 - **每个值都有依据**，并与原文核对
@@ -32,7 +32,7 @@ AI 能读文档，却无法告诉你它读的是哪里。Qaechi **为每个值�
 - 从 Python 库到 Kafka worker 池，**同一套 API**
 - **你自己的基础设施**：你的数据库、云和模型，Apache-2.0
 
-[为什么选择 Qaechi](why.md)
+[为什么选择 qaechi](why.md)
 
 ## 从小处开始，无需重写即可扩展
 
@@ -93,4 +93,4 @@ flowchart LR
 - 问题和想法：[GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - 缺陷和需求：[Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - 安全：[私下报告](https://github.com/qaechi/qaechi-parser/security/advisories/new)
-- 企业采用：[ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
+- 企业采用：[ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)

@@ -1,9 +1,9 @@
 ---
-title: Why Qaechi
-description: AI can read documents but cannot prove what it read. Qaechi returns every value with its quote and page, checks it against the source, and runs on your own infrastructure.
+title: Why qaechi
+description: AI can read documents but cannot prove what it read. qaechi returns every value with its quote and page, checks it against the source, and runs on your own infrastructure.
 ---
 
-# Why Qaechi
+# Why qaechi
 
 ## AI can read your documents. It cannot prove what it read.
 
@@ -11,9 +11,9 @@ Extraction is easy to demo and hard to trust. A model returns a total, a date or
 someone still has to open the PDF to check it, or nobody does and a wrong number reaches an
 invoice, a contract system or a RAG answer. **"Probably right" is not good enough for business data.**
 
-Qaechi is built the other way round: **no value without evidence.**
+qaechi is built the other way round: **no value without evidence.**
 
-## What sets Qaechi apart
+## What sets qaechi apart
 
 <div class="grid cards" markdown>
 
@@ -28,7 +28,7 @@ Qaechi is built the other way round: **no value without evidence.**
 
     ---
 
-    Qaechi checks that each quote really is in the source. Quotes the model invented are flagged,
+    qaechi checks that each quote really is in the source. Quotes the model invented are flagged,
     and a value it cannot support comes back empty, never guessed.
 
 -   **Zero tokens when a parser fits**
@@ -103,9 +103,9 @@ PyPI trusted publishing with provenance
 
 </div>
 
-## Qaechi and the usual ways
+## qaechi and the usual ways
 
-| | **Qaechi** | Prompting an LLM yourself | OCR and templates | Cloud document AI services |
+| | **qaechi** | Prompting an LLM yourself | OCR and templates | Cloud document AI services |
 |---|---|---|---|---|
 | Evidence for each value | **Quote and page** | No | Field position | Varies by service |
 | Checks the evidence against the source | **Yes** | No | Not applicable | Rarely |
