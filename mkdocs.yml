@@ -12,7 +12,9 @@ theme:
   name: material
   custom_dir: overrides
   # Render overrides/sitemap-pages.xml as a page; overrides/sitemap.xml is the sitemap index.
-  static_templates: [sitemap-pages.xml]
+  static_templates:
+    - sitemap.xml
+    - sitemap-pages.xml
   language: en
   logo: assets/logo.svg
   favicon: assets/brand/qaechi-avatar-64.png
