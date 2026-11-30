@@ -16,7 +16,8 @@ theme:
   language: en
   logo: assets/logo.svg
   favicon: assets/brand/qaechi-avatar-64.png
-  font: { text: Inter, code: JetBrains Mono }
+  # System fonts (see stylesheets/extra.css): nothing is downloaded from a font CDN.
+  font: false
   # Light by default: the first entry is used until a visitor picks another with the
   # toggle (their choice is then remembered). No media queries, so OS dark mode does
   # not switch the site on its own.
@@ -29,15 +30,40 @@ theme:
       primary: custom
       accent: custom
       toggle: { icon: material/weather-sunny, name: Switch to light mode }
-  features: [navigation.footer, content.code.copy]
+  features: [navigation.tabs, navigation.footer, navigation.top, content.code.copy, toc.follow]
 
 plugins:
   - search
 
+nav:
+  - Home: index.md
+  - Choose a stack: stacks.md
+  - How it works: how-it-works.md
+  - Modules: modules.md
+  - Deploy: deploy.md
+  - Enterprise: enterprise.md
+  - 한국어:
+      - ko/index.md
+      - 스택 고르기: ko/stacks.md
+      - 동작 방식: ko/how-it-works.md
+      - 모듈: ko/modules.md
+      - 설치와 서버: ko/deploy.md
+      - 엔터프라이즈: ko/enterprise.md
+
 markdown_extensions:
   - attr_list
   - md_in_html
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
   - pymdownx.mark
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg

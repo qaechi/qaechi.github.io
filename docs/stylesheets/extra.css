@@ -1,18 +1,26 @@
-@import url("https://fonts.googleapis.com/css2?family=Jost:wght@500;700;800&display=swap");
-/* Qaechi brand
-   ink      #101418  (mark background)
-   slate    #4a5562  (mark lines)
-   highlight#ffd84d  (the highlighter stroke: "this is the evidence") */
+/* Qaechi site style: plain and quiet, system fonts, a single highlight color.
+   ink        #101418   header, text on highlight
+   slate      #4a5562   secondary lines
+   highlight  #ffd84d   the highlighter stroke: "this is the evidence" */
 
 :root {
   --qaechi-ink: #101418;
   --qaechi-slate: #4a5562;
   --qaechi-highlight: #ffd84d;
   --qaechi-highlight-soft: rgba(255, 216, 77, .38);
+  /* System fonts only, no web font download. Korean falls back to the OS face. */
+  --md-text-font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic",
+                         "Noto Sans KR", sans-serif;
+  --md-code-font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  /* The variables Material itself reads (font: false in mkdocs.yml). */
+  --md-text-font: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR";
+  --md-code-font: "SFMono-Regular", Menlo, Consolas, "Liberation Mono";
 }
+body, input { -webkit-font-smoothing: antialiased; }
 
 /* Light scheme: ink header, amber links (yellow on white fails contrast). */
 [data-md-color-scheme="default"] {
+  --md-default-fg-color: #333;
   --md-primary-fg-color: var(--qaechi-ink);
   --md-primary-fg-color--light: #2a323c;
   --md-primary-fg-color--dark: #000;
@@ -44,9 +52,21 @@
 
 .md-header, .md-tabs { background-color: var(--md-primary-fg-color); }
 .md-tabs__link--active, .md-tabs__item--active .md-tabs__link { color: var(--qaechi-highlight); }
+.md-header__button.md-logo img { height: 1.6rem; }
+
+/* Type: simple sans, medium-weight headings, comfortable body size. */
+.md-typeset { font-size: .78rem; line-height: 1.65; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-header__topic {
+  font-family: var(--md-text-font-family); letter-spacing: -.01em;
+}
+.md-typeset h1 { font-weight: 500; color: var(--md-default-fg-color); font-size: 1.9em; margin-bottom: .8em; }
+.md-typeset h2 { font-weight: 500; font-size: 1.4em; margin-top: 2em; }
+.md-typeset h3 { font-weight: 500; font-size: 1.15em; }
+.md-typeset table:not([class]) { font-size: .74rem; }
+.md-typeset table:not([class]) th { font-weight: 600; }
 
 /* Buttons */
-.md-typeset .md-button { border-radius: .4rem; font-weight: 600; }
+.md-typeset .md-button { border-radius: .4rem; font-weight: 600; padding: .55em 1.4em; }
 .md-typeset .md-button--primary {
   background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); color: var(--qaechi-ink);
 }
@@ -61,43 +81,67 @@
   color: inherit; padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 
-/* Home hero */
-/* A card with all four corners rounded: the site opens in light mode, so the hero
-   no longer sits flush under the dark header. */
-.qaechi-hero {
-  margin: .4rem 0 2rem; padding: clamp(2.2rem, 5vw, 3.5rem) 1rem clamp(2rem, 4vw, 3rem); text-align: center;
-  background: var(--qaechi-ink); color: #e8ebef; border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, .06);
-  box-shadow: 0 .8rem 2rem rgba(16, 20, 24, .18);
-}
-[data-md-color-scheme="slate"] .qaechi-hero { box-shadow: none; }
-@media screen and (max-width: 44.9375em) { .qaechi-hero { border-radius: .8rem; } }
-.qaechi-hero img.qaechi-mark { width: 96px; height: 96px; }
-.md-typeset .qaechi-hero h1 { color: #fff; font-weight: 800; font-size: 2.6rem; margin: .4rem 0 .6rem; letter-spacing: -.02em; }
-.qaechi-hero p { font-size: 1.1rem; color: #b9c0c8; max-width: 36rem; margin: 0 auto 1.4rem; }
-.qaechi-hero .md-button:not(.md-button--primary) { color: #e8ebef; border-color: #4a5562; }
-.qaechi-hero .md-button:not(.md-button--primary):hover { color: var(--qaechi-ink); background: #e8ebef; border-color: #e8ebef; }
+/* Home hero: light, centered, no card. */
+.qaechi-hero { margin: 1rem 0 1.5rem; padding: 1.5rem 0 2rem; text-align: center;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.qaechi-hero img.qaechi-mark { width: 72px; height: 72px; border-radius: 1rem; }
+.md-typeset .qaechi-hero h1 { font-size: 2.6rem; font-weight: 700; margin: .5rem 0 0; letter-spacing: -.02em; }
+.md-typeset .qaechi-hero p { max-width: 36rem; margin: .6rem auto 0; font-size: 1.05rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-hero p.qaechi-say { font-size: .8rem; margin-top: .2rem; }
 
-/* Evidence demo card on the home page */
-.qaechi-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; }
-.qaechi-demo > div { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; padding: .2rem 1rem; }
-@media screen and (max-width: 44.9375em) { .qaechi-demo { grid-template-columns: 1fr; } .qaechi-hero h1 { font-size: 2rem; } }
+/* Button rows: even gaps that wrap, never touching. */
+.qaechi-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.4rem; }
+/* Markdown wraps the links in one <p>; take it out of the layout so each button is a flex item. */
+.md-typeset .qaechi-actions > p { display: contents; }
+.md-typeset .qaechi-actions .md-button { margin: 0; }
+
+/* Stack ladder: Library -> Lite -> Scale -> Enterprise */
+/* minmax(0, 1fr) and min-width: 0 let long code wrap instead of widening the page. */
+.qaechi-ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
+.qaechi-ladder > div { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .5rem;
+  padding: .2rem 1rem .9rem; display: flex; flex-direction: column; min-width: 0; }
+.qaechi-ladder code { white-space: normal; overflow-wrap: anywhere; }
+.qaechi-ladder > div > :last-child { margin-top: auto; }
+.qaechi-ladder h3 { margin-top: .8em; }
+.qaechi-ladder .qaechi-for { color: var(--md-default-fg-color--light); font-size: .72rem; }
+.qaechi-ladder .qaechi-contact { border-color: var(--md-accent-fg-color); }
 
 .md-typeset .badge {
-  display: inline-block; font-size: .65rem; font-weight: 700; padding: .1em .6em; border-radius: 1em;
+  display: inline-block; font-size: .62rem; font-weight: 700; padding: .1em .6em; border-radius: 1em;
   background: var(--qaechi-highlight); color: var(--qaechi-ink); vertical-align: middle; letter-spacing: .02em;
 }
-.md-typeset .badge--fix { background: var(--qaechi-slate); color: #fff; }
+.md-typeset .badge--plan { background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color); }
 
 .md-typeset .grid.cards > ul > li:hover { border-color: var(--md-accent-fg-color); }
 
-/* Headings in the wordmark's geometric face */
-.md-typeset h1, .md-typeset h2, .md-header__topic:first-child { font-family: "Jost", var(--md-text-font-family), sans-serif; }
-.md-typeset h1 { font-weight: 700; }
-.md-typeset .qaechi-hero h1 { color: #f3f0ea; font-size: 3.2rem; }
-.qaechi-hero img.qaechi-mark { border-radius: 1.2rem; box-shadow: 0 0 0 1px #4a5562; }
-.md-header__button.md-logo img { height: 1.6rem; }
-.md-typeset h1 { color: var(--md-default-fg-color); }
+/* Diagrams: centered; on narrow screens they keep a readable size and scroll sideways
+   (the wrapper scrolls; Material draws the diagram inside a shadow root). */
+.md-typeset .mermaid { text-align: center; margin: 1.2em 0; }
+.md-typeset .qaechi-diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.md-typeset .qaechi-figure { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .5rem;
+  padding: .4rem 1rem; margin: 1rem 0 1.5rem; }
+.md-typeset .qaechi-figure > p:first-child { font-weight: 600; margin-bottom: 0; }
 
-/* Pronunciation line under the wordmark */
-.md-typeset .qaechi-hero p.qaechi-say { margin: -.4rem auto 1rem; font-size: .8rem; letter-spacing: .02em; color: #9aa3ad; }
+/* Tablets */
+@media screen and (max-width: 60em) {
+  .qaechi-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones */
+@media screen and (max-width: 37.5em) {
+  .md-typeset { font-size: .8rem; }
+  .md-typeset h1 { font-size: 1.6em; }
+  .md-typeset h2 { font-size: 1.3em; }
+  .qaechi-hero { padding: .5rem 0 1.5rem; margin-top: .4rem; }
+  .md-typeset .qaechi-hero h1 { font-size: 2.1rem; }
+  .md-typeset .qaechi-hero p { font-size: .95rem; }
+  /* Buttons stack, full width, with space between them. */
+  .qaechi-actions { flex-direction: column; align-items: stretch; gap: .6rem; padding: 0 .2rem; }
+  .md-typeset .qaechi-actions .md-button { display: block; width: 100%; text-align: center; }
+  .qaechi-ladder { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .qaechi-diagram .mermaid { min-width: 36rem; }
+  .md-typeset .qaechi-diagram::after { content: attr(data-hint); position: sticky; left: 0;
+    display: block; text-align: center; font-size: .65rem; color: var(--md-default-fg-color--light); }
+  .md-typeset .grid.cards > ul > li { padding: .6rem .8rem; }
+  .md-typeset .grid.cards a { display: inline-block; margin: .15rem .4rem .15rem 0; }
+}
