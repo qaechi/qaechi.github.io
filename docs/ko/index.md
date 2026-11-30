@@ -22,61 +22,34 @@ hide: [navigation, toc]
 
 </div>
 
+## 왜 Qaechi인가
+
+AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 못합니다. Qaechi는 **모든 값을 원문 인용과
+페이지와 함께** 돌려주고, 그 인용이 실제로 문서에 있는지 확인하며, 근거가 없으면 추측하지 않고 비워 둡니다.
+
+- **모든 값에 근거**, 원문과 대조해 확인
+- 파서가 맞는 문서는 **토큰 0**, 나머지만 LLM
+- Python 라이브러리부터 Kafka worker 풀까지 **API 하나**
+- **내 인프라**: 내 DB, 내 클라우드, 내 모델, Apache-2.0
+
+[왜 Qaechi인가](why.md)
+
 ## 작게 시작해서, 다시 짜지 않고 키우기
 
 모든 스택이 같은 API와 같은 메시지를 쓰므로, 위 단계로 옮기는 일은 설정 변경이지 재개발이 아닙니다.
 
-<div class="qaechi-ladder" markdown>
+<div class="qaechi-stack-table qaechi-keep-words" markdown>
 
-<div markdown>
-
-### Library
-
-<p class="qaechi-for">앱 하나, 문서 몇 건씩</p>
-
-`pip install qaechi-parser` 후 Python 코드에서 호출. 서버 없음.
-
-[방법](stacks.md#library)
+| 스택 | 대상 | 띄우는 것 |
+|---|---|---|
+| [Library](stacks.md#library) | Python 앱 하나 | 없음: `pip install qaechi-parser` |
+| [Lite](stacks.md#lite) | 팀 단위, 하루 수천 건까지 | 작은 서버 1대에 파서 서비스와 대시보드 |
+| [Scale](stacks.md#scale) | 여러 시스템, 상시 대용량 | API, worker, Kafka, 내 DB, sink |
+| [Enterprise](enterprise.md) | 핵심 업무 흐름, 규제 데이터 | Scale에 outbox, CDC, 사내 LLM, Kubernetes |
 
 </div>
 
-<div markdown>
-
-### Lite
-
-<p class="qaechi-for">팀 단위, 하루 수천 건까지</p>
-
-파서 서비스 하나와 지표, trace, Grafana 대시보드. 작은 서버 한 대.
-
-[방법](stacks.md#lite)
-
-</div>
-
-<div markdown>
-
-### Scale
-
-<p class="qaechi-for">여러 시스템, 상시 대용량</p>
-
-Kafka, worker 풀, 내 데이터베이스, sink가 결과를 전달.
-
-[방법](stacks.md#scale)
-
-</div>
-
-<div class="qaechi-contact" markdown>
-
-### Enterprise
-
-<p class="qaechi-for">핵심 업무 흐름, 규제 데이터</p>
-
-요청이 사라지지 않는 outbox와 CDC, 사내 LLM, Kubernetes, 기술 지원.
-
-[문의하기](enterprise.md)
-
-</div>
-
-</div>
+스택별 최소 CPU, 메모리, 디스크, OS, Python 버전: [스택 고르기](stacks.md#requirements).
 
 ## 문서가 흘러가는 길
 
@@ -122,4 +95,3 @@ flowchart LR
 - 보안: [비공개 보고](https://github.com/qaechi/qaechi-parser/security/advisories/new)
 - 엔터프라이즈 도입: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)
 
-[English](../index.md)

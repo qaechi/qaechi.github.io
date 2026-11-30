@@ -26,4 +26,3 @@ description: 핵심 업무 흐름에서 Qaechi 운영. 사라지지 않는 요�
 [스택 보기](stacks.md){ .md-button }
 </div>
 
-[English](../enterprise.md)

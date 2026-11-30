@@ -1,0 +1,97 @@
+---
+title: Qaechi Foundation
+description: 根拠つきのドキュメント抽出オープンソース。抽出したすべての値が、原文の引用とページとともに返ります。ライブラリから始めて、アプリを書き直さずに Kafka スタックまで拡張できます。
+hide: [navigation, toc]
+---
+
+<div class="qaechi-hero" markdown>
+
+<img class="qaechi-mark" src="../assets/brand/qaechi-avatar.svg" alt="">
+
+# qaechi
+
+<p class="qaechi-say">読み方は「キャッチー」</p>
+
+==確認できる==ドキュメント抽出のオープンソース。すべての値が、原文の引用とページとともに返ります。
+
+<div class="qaechi-actions" markdown>
+[スタックを選ぶ](stacks.md){ .md-button .md-button--primary }
+[qaechi-parser ドキュメント](https://qaechi.github.io/qaechi-parser/){ .md-button }
+[:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
+</div>
+
+</div>
+
+## Qaechi を選ぶ理由
+
+AI はドキュメントを読めますが、どこを読んだのかは示せません。Qaechi は**すべての値を原文の引用と
+ページとともに**返し、その引用が本当に文書にあるかを確認し、根拠がなければ推測せずに空欄にします。
+
+- **すべての値に根拠**、原文と照合して確認
+- パーサーで読める文書は**トークン 0**、残りだけ LLM
+- Python ライブラリから Kafka ワーカープールまで**同じ API**
+- **自社のインフラ**: 自社の DB、クラウド、モデル。Apache-2.0
+
+[Qaechi を選ぶ理由](why.md)
+
+## 小さく始めて、書き直さずに拡張
+
+どのスタックも同じ API と同じメッセージを使うので、上の段階への移行は設定の変更であり、作り直しでは
+ありません。
+
+<div class="qaechi-stack-table" markdown>
+
+| スタック | 対象 | 動かすもの |
+|---|---|---|
+| [Library](stacks.md#library) | Python アプリ 1 つ | なし: `pip install qaechi-parser` |
+| [Lite](stacks.md#lite) | チーム、1 日数千件まで | 小さなサーバー 1 台でパーサーとダッシュボード |
+| [Scale](stacks.md#scale) | 複数システム、常時大量 | API、ワーカー、Kafka、自社 DB、sink |
+| [Enterprise](enterprise.md) | 基幹業務、規制データ | Scale に outbox、CDC、社内 LLM、Kubernetes |
+
+</div>
+
+スタックごとの最小 CPU、メモリ、ディスク、OS、Python のバージョン: [スタックを選ぶ](stacks.md#requirements)
+
+## ドキュメントの流れ
+
+<div class="qaechi-diagram" data-hint="横にスクロールして図全体を表示" markdown>
+
+```mermaid
+flowchart LR
+  A["アプリが<br/>文書を送る"] --> B["qaechi-parser が<br/>読んで抽出"]
+  B --> C["値ごとに<br/>引用とページ"]
+  C --> D{"確認または<br/>承認"}
+  D --> E["自社 DB、<br/>ERP、RAG インデックス"]
+```
+
+</div>
+
+パーサーは**提案**し、決めるのはアプリケーションです。根拠のない値は推測せず空欄で返します。
+[仕組み](how-it-works.md)
+
+## プロジェクト
+
+| リポジトリ | 役割 |
+|---|---|
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、PostgreSQL、Grafana、セキュリティスキャン、負荷テスト |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook に書き込み |
+| [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリ |
+
+## ロードマップ
+
+| 段階 | 内容 | 状態 |
+|---|---|---|
+| 0. 正式リリース | qaechi-parser を PyPI で公開、署名つきの来歴証明 | 完了 (2.0) |
+| A. 可観測性 | OpenTelemetry のメトリクスとトレース、Grafana つき Lite スタック | 完了 (2.1) |
+| B. スケール | Kafka キューモードとワーカー (2.2)、PostgreSQL、MySQL、MongoDB ストア、contracts、sink、負荷テスト、続いて結果キャッシュと LLM 呼び出し制限 | **進行中** |
+| C. バッチ | バッチコーディネーター、進捗とレポート、Parquet と pgvector 出力 | 予定 |
+| D. エンタープライズ | Spring Boot と Python 向け transactional outbox、CDC、Kibana、Helm、Maven Central | 予定 |
+
+## 連絡先
+
+- 質問とアイデア: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
+- バグと要望: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
+- セキュリティ: [非公開で報告](https://github.com/qaechi/qaechi-parser/security/advisories/new)
+- エンタープライズ導入: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=Qaechi%20enterprise)

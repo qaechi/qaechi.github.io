@@ -16,7 +16,21 @@ Pick the smallest stack that fits today. Each one uses the same API and the same
 | **Servers** | Your app's | 1 small server | 1 large or several | Several, temporary | Your platform |
 | **Status** | Available | Available | Available | Planned | [Contact us](enterprise.md) |
 
-Sizing and server preparation for each: [Deploy](deploy.md).
+## Minimum requirements { #requirements }
+
+| | Library | Lite | Scale, one host | Scale, production |
+|---|---|---|---|---|
+| **OS** | Linux, macOS or Windows | 64-bit Linux, x86_64 or arm64: Ubuntu 22.04+, Debian 12+, RHEL or Rocky 9+ (macOS, Windows with WSL 2 for development) | Same as Lite | Same, or Kubernetes 1.30+ |
+| **Python** | 3.11 or later (tested on 3.11, 3.12, 3.13) | Not needed: the images include Python 3.13 | Not needed | Not needed |
+| **Containers** | None | Docker Engine 27+ with Compose v2 | Docker Engine 27+ with Compose v2 | Docker or Kubernetes 1.30+ |
+| **CPU** | 1 vCPU | 2 vCPU (4 recommended) | 4 vCPU (8 recommended) | Per component, see [Deploy](deploy.md#by-component-production) |
+| **Memory** | 1 GB | 4 GB (8 recommended) | 8 GB (16 recommended) | Per component |
+| **Disk** | 1 GB free | 20 GB SSD (50 recommended) | 50 GB SSD (100 recommended) | Per component, SSD |
+| **Network** | Your LLM endpoint, only for the LLM route | Plus PyPI and Docker Hub while building | Same as Lite | Same, plus a managed Kafka and database if you use them |
+
+These are starting points for the parser route. Large PDFs need more memory per worker; measure
+your own documents with `scripts/loadtest.py` in [qaechi-stack](https://github.com/qaechi/qaechi-stack).
+Ports, placement and production sizes: [Deploy](deploy.md).
 
 ## Library { #library }
 
@@ -159,4 +173,3 @@ The business change and the parse request commit together, and change data captu
 request. No dual write, no lost request. Add a private LLM, Kubernetes with autoscaling on queue
 lag, and ELK. [Talk to us](enterprise.md).
 
-[한국어](ko/stacks.md)

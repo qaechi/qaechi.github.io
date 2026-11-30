@@ -83,4 +83,3 @@ flowchart TB
 | 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator <span class="badge badge--plan">예정</span> | Kafka, 객체 저장소 | Batch |
 | 문서와 모델을 내 네트워크 안에 두기 | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
 
-[English](../modules.md)

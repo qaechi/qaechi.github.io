@@ -35,20 +35,41 @@ theme:
 plugins:
   - search
 
+# One section per language; the header's language picker and the tabs (overrides/partials)
+# show only the current language. Keep the page list identical in every language.
 nav:
-  - Home: index.md
-  - Choose a stack: stacks.md
-  - How it works: how-it-works.md
-  - Modules: modules.md
-  - Deploy: deploy.md
-  - Enterprise: enterprise.md
+  - English:
+      - Home: index.md
+      - Why Qaechi: why.md
+      - Choose a stack: stacks.md
+      - How it works: how-it-works.md
+      - Modules: modules.md
+      - Deploy: deploy.md
+      - Enterprise: enterprise.md
   - 한국어:
-      - ko/index.md
+      - 홈: ko/index.md
+      - 왜 Qaechi인가: ko/why.md
       - 스택 고르기: ko/stacks.md
       - 동작 방식: ko/how-it-works.md
       - 모듈: ko/modules.md
       - 설치와 서버: ko/deploy.md
       - 엔터프라이즈: ko/enterprise.md
+  - 日本語:
+      - ホーム: ja/index.md
+      - Qaechiを選ぶ理由: ja/why.md
+      - スタックの選び方: ja/stacks.md
+      - 仕組み: ja/how-it-works.md
+      - モジュール: ja/modules.md
+      - 導入とサーバー: ja/deploy.md
+      - エンタープライズ: ja/enterprise.md
+  - 中文:
+      - 首页: zh/index.md
+      - 为什么选择 Qaechi: zh/why.md
+      - 选择技术栈: zh/stacks.md
+      - 工作原理: zh/how-it-works.md
+      - 模块: zh/modules.md
+      - 部署与服务器: zh/deploy.md
+      - 企业版: zh/enterprise.md
 
 markdown_extensions:
   - attr_list
@@ -73,6 +94,12 @@ extra:
   # Google verifies it from THIS home page only, so the token lives here (not in a
   # project repo). Value = content="..." from Settings > Ownership verification > HTML tag.
   google_site_verification: ""   # paste the token Search Console gives for https://qaechi.github.io/
+  # Header language picker (overrides/partials/qaechi-language.html). English lives at the root.
+  languages:
+    - { code: en, lang: en, name: English }
+    - { code: ko, lang: ko, name: 한국어 }
+    - { code: ja, lang: ja, name: 日本語 }
+    - { code: zh, lang: zh-Hans, name: 中文 (简体) }
   generator: false        # footer: drop the "Made with Material for MkDocs" credit
   social:
     - icon: fontawesome/brands/github

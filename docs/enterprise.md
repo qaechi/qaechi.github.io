@@ -26,4 +26,3 @@ Tell us about your documents, volumes and systems:
 [See the stacks](stacks.md){ .md-button }
 </div>
 
-[한국어](ko/enterprise.md)
