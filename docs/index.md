@@ -52,7 +52,7 @@ Every value comes back with the exact quote and page it was read from.
     ---
 
     Ready-to-run stacks: the parser with metrics, traces and Grafana dashboards for throughput,
-    latency and evidence quality. Lite today; Scale and Batch next.
+    latency and evidence quality. Lite for one service, Scale for Kafka and a pool of workers.
 
     [:fontawesome-brands-github: Repository](https://github.com/qaechi/qaechi-stack) &nbsp;
     [:octicons-book-24: Observability](https://qaechi.github.io/qaechi-parser/latest/observability/)
@@ -64,8 +64,8 @@ Every value comes back with the exact quote and page it was read from.
 | Stage | What ships | Status |
 |---|---|---|
 | **0. Official release** | qaechi-parser on PyPI with signed provenance | **Done** (2.0.0) |
-| **A. Observability** | OpenTelemetry metrics and traces, Lite stack with Grafana | **In progress** |
-| B. Scale | Kafka workers, Postgres, result cache, LLM rate limits, throughput benchmarks | Planned |
+| **A. Observability** | OpenTelemetry metrics and traces, Lite stack with Grafana | **Done** (2.1.0) |
+| **B. Scale** | Kafka workers and PostgreSQL with a Scale stack (done in 2.2.0), then a result cache, LLM rate limits and throughput benchmarks | **In progress** |
 | C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Planned |
 | D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Planned |
 
