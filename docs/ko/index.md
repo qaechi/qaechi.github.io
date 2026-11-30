@@ -1,5 +1,6 @@
 ---
 title: qaechi Foundation
+og_title: qaechi — 확인할 수 있는 문서 추출
 description: 근거가 붙는 문서 추출 오픈소스. 추출한 모든 값이 원문의 인용과 페이지와 함께 돌아옵니다. 라이브러리로 시작해 앱을 다시 짜지 않고 Kafka 스택까지 키울 수 있습니다.
 hide: [navigation, toc]
 ---

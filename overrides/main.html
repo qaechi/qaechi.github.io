@@ -1,5 +1,16 @@
 {% extends "base.html" %}
 
+{#- Browser tab / search result title. A page may set og_title in its front matter (the home
+    pages do: "qaechi - <catchphrase>"); it is then used as the whole title, instead of
+    Material's "<title> - <site_name>", which gave "qaechi Foundation - qaechi Foundation". -#}
+{% block htmltitle %}
+  {%- if page.meta and page.meta.og_title %}
+    <title>{{ page.meta.og_title }}</title>
+  {%- else %}
+    {{ super() }}
+  {%- endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {#- Search Console HTML-tag verification for https://qaechi.github.io/
@@ -7,4 +18,37 @@
   {%- if config.extra.google_site_verification %}
   <meta name="google-site-verification" content="{{ config.extra.google_site_verification | e }}">
   {%- endif %}
+
+  {#- Link previews (KakaoTalk, Slack, LinkedIn, X, ...) read Open Graph tags, not <title>.
+      Title: front matter og_title, else "<page title> · qaechi".
+      Description: front matter description, else site_description.
+      Image: per-language catchphrase card, docs/assets/brand/og/qaechi-og-<code>.png
+      (made by tools/make_og_images.py). -#}
+  {%- set codes = config.extra.languages | map(attribute="code") | list -%}
+  {%- set head = (page.url if page and page.url else "").split("/")[0] -%}
+  {%- set lang = head if head in codes else "en" -%}
+  {%- set locales = {"en": "en_US", "ko": "ko_KR", "ja": "ja_JP", "zh": "zh_CN"} -%}
+  {%- if page.meta and page.meta.og_title -%}
+    {%- set og_title = page.meta.og_title -%}
+  {%- elif page.meta and page.meta.title -%}
+    {%- set og_title = page.meta.title ~ " · " ~ config.extra.header_name -%}
+  {%- else -%}
+    {%- set og_title = config.site_name -%}
+  {%- endif -%}
+  {%- set og_desc = page.meta.description if page.meta and page.meta.description else config.site_description -%}
+  {%- set og_image = config.site_url ~ "assets/brand/og/qaechi-og-" ~ lang ~ ".png" %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ og_title | e }}">
+  <meta property="og:description" content="{{ og_desc | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  <meta property="og:locale" content="{{ locales[lang] }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="{{ og_title | e }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ og_title | e }}">
+  <meta name="twitter:description" content="{{ og_desc | e }}">
+  <meta name="twitter:image" content="{{ og_image }}">
 {% endblock %}

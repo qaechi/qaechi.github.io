@@ -1,5 +1,6 @@
 ---
 title: qaechi Foundation
+og_title: qaechi — 可验证的文档抽取
 description: 带依据的文档抽取开源工具。抽取的每个值都附带原文引用和页码。从一个库开始，无需重写应用即可扩展到 Kafka 技术栈。
 hide: [navigation, toc]
 ---

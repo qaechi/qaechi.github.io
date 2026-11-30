@@ -1,5 +1,6 @@
 ---
 title: qaechi Foundation
+og_title: qaechi — 確認できるドキュメント抽出
 description: 根拠つきのドキュメント抽出オープンソース。抽出したすべての値が、原文の引用とページとともに返ります。ライブラリから始めて、アプリを書き直さずに Kafka スタックまで拡張できます。
 hide: [navigation, toc]
 ---

@@ -1,5 +1,6 @@
 ---
 title: qaechi Foundation
+og_title: qaechi — Document extraction you can check
 description: Open-source, evidence-first document tools. Every extracted value comes back with the exact quote and page it was read from. Start with a library, grow to a Kafka stack, without rewriting your app.
 hide: [navigation, toc]
 ---
