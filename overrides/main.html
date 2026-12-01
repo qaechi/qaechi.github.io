@@ -13,6 +13,13 @@
 
 {% block extrahead %}
   {{ super() }}
+  {#- Favicons. Google Search reads them from the home page (48 px multiples, crawlable);
+      /favicon.ico is the fallback some crawlers ask for directly. -#}
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/brand/qaechi-avatar.svg' | url }}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ 'assets/brand/qaechi-avatar-48.png' | url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ 'assets/brand/qaechi-avatar-192.png' | url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/brand/apple-touch-icon-180.png' | url }}">
+  <link rel="shortcut icon" href="{{ 'favicon.ico' | url }}">
   {#- Search Console HTML-tag verification for https://qaechi.github.io/
       (URL-prefix property; Google checks this home page only). -#}
   {%- if config.extra.google_site_verification %}
@@ -41,7 +48,7 @@
   {%- set og_desc = page.meta.description if page.meta and page.meta.description else config.site_description -%}
   {%- set og_image = config.site_url ~ "assets/brand/og/qaechi-og-" ~ lang ~ ".png" %}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:site_name" content="{{ config.extra.header_name | e }}">
   <meta property="og:title" content="{{ og_title | e }}">
   <meta property="og:description" content="{{ og_desc | e }}">
   <meta property="og:url" content="{{ page.canonical_url | e }}">
@@ -54,4 +61,48 @@
   <meta name="twitter:title" content="{{ og_title | e }}">
   <meta name="twitter:description" content="{{ og_desc | e }}">
   <meta name="twitter:image" content="{{ og_image }}">
+
+  {#- Structured data on the home page only. WebSite.name is the site name Google shows above
+      search results (without it, it may fall back to "GitHub"); the Organization ties the
+      projects (GitHub, PyPI) to one entity. Keep the name the same as og:site_name. -#}
+  {%- if page and page.file.src_uri == "index.md" %}
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": config.site_url ~ "#website",
+        "name": config.extra.header_name,
+        "alternateName": [config.site_name, "qaechi.github.io"],
+        "url": config.site_url,
+        "inLanguage": ["en", "ko", "ja", "zh-Hans"],
+        "publisher": {"@id": config.site_url ~ "#organization"}
+      },
+      {
+        "@type": "Organization",
+        "@id": config.site_url ~ "#organization",
+        "name": config.site_name,
+        "alternateName": config.extra.header_name,
+        "url": config.site_url,
+        "logo": config.site_url ~ "assets/brand/qaechi-avatar-256.png",
+        "description": config.site_description,
+        "sameAs": config.extra.same_as
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "qaechi-parser",
+        "alternateName": ["qaechi parser", "qaechi.parser"],
+        "description": "Open-source Python library and service that extracts structured data from PDF, PPTX, XLSX, CSV and text, returning every value with the exact quote and page it came from.",
+        "url": config.site_url ~ "qaechi-parser/latest/",
+        "codeRepository": "https://github.com/qaechi/qaechi-parser",
+        "programmingLanguage": "Python",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "sameAs": ["https://pypi.org/project/qaechi-parser/", "https://github.com/qaechi/qaechi-parser"],
+        "author": {"@id": config.site_url ~ "#organization"}
+      }
+    ]
+  } | tojson }}
+  </script>
+  {%- endif %}
 {% endblock %}
