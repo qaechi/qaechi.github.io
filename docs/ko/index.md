@@ -7,7 +7,7 @@ hide: [navigation, toc]
 
 <div class="qaechi-hero" markdown>
 
-<img class="qaechi-mark" src="../assets/brand/qaechi-avatar.svg" alt="">
+<img class="qaechi-mark" src="../assets/brand/qaechi-avatar.svg" alt="qaechi 로고">
 
 # qaechi
 
