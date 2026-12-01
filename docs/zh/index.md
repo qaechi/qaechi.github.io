@@ -79,7 +79,7 @@ flowchart LR
 | 仓库 | 作用 |
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、PostgreSQL、Grafana、安全扫描、压测 |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、PostgreSQL、Redis、Grafana、安全扫描、压测 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB 或 webhook |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用 |
@@ -90,7 +90,7 @@ flowchart LR
 |---|---|---|
 | 0. 正式发布 | qaechi-parser 发布到 PyPI，附带签名的来源证明 | 完成 (2.0) |
 | A. 可观测性 | OpenTelemetry 指标和链路追踪，带 Grafana 的 Lite 技术栈 | 完成 (2.1) |
-| B. 扩展 | Kafka 队列模式和 worker (2.2)，PostgreSQL、MySQL、MongoDB 存储，contracts、sink、压测，之后是结果缓存和 LLM 调用限额 | **进行中** |
+| B. 扩展 | Kafka 队列模式和 worker，PostgreSQL、MySQL、MongoDB 存储，contracts、sink、压测，基于 Redis 的结果缓存和共享 LLM 调用限额 | 完成 (2.4) |
 | C. 批处理 | 批处理协调器、进度和报告、Parquet 和 pgvector 输出 | 下一阶段 |
 | D. 企业版 | 面向 Spring Boot 和 Python 的 transactional outbox、CDC、Kibana、Helm、Maven Central | 下一阶段 |
 

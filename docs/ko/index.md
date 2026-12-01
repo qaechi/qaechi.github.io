@@ -79,7 +79,7 @@ flowchart LR
 | 저장소 | 역할 |
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, PostgreSQL, Grafana, 보안 스캔, 부하 테스트 |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, PostgreSQL, Redis, Grafana, 보안 스캔, 부하 테스트 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink/blob/main/README.ko.md) | 끝난 작업의 값과 근거를 PostgreSQL, Supabase, MySQL, MongoDB, webhook으로 적재 |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts/blob/main/README.ko.md) | 모든 모듈이 쓰는 메시지와 API 스키마(Python 모델, JSON Schema) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 앱 |
@@ -90,7 +90,7 @@ flowchart LR
 |---|---|---|
 | 0. 정식 배포 | qaechi-parser PyPI 배포와 서명된 출처 증명 | 완료 (2.0) |
 | A. 관측성 | OpenTelemetry 지표와 trace, Grafana가 포함된 Lite 스택 | 완료 (2.1) |
-| B. 확장 | Kafka 큐 모드와 worker(2.2), PostgreSQL, MySQL, MongoDB 저장소, contracts, sink, 부하 테스트, 이어서 결과 캐시와 LLM 호출 한도 | **진행 중** |
+| B. 확장 | Kafka 큐 모드와 worker, PostgreSQL, MySQL, MongoDB 저장소, contracts, sink, 부하 테스트, Redis 기반 결과 캐시와 공유 LLM 호출 한도 | 완료 (2.4) |
 | C. 배치 | 배치 coordinator, 진행률과 리포트, Parquet와 pgvector 출력 | 다음 단계 |
 | D. 엔터프라이즈 | Spring Boot, Python용 transactional outbox, CDC, Kibana, Helm, Maven Central | 다음 단계 |
 

@@ -80,7 +80,7 @@ flowchart LR
 | リポジトリ | 役割 |
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、PostgreSQL、Grafana、セキュリティスキャン、負荷テスト |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、PostgreSQL、Redis、Grafana、セキュリティスキャン、負荷テスト |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook に書き込み |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリ |
@@ -91,7 +91,7 @@ flowchart LR
 |---|---|---|
 | 0. 正式リリース | qaechi-parser を PyPI で公開、署名つきの来歴証明 | 完了 (2.0) |
 | A. 可観測性 | OpenTelemetry のメトリクスとトレース、Grafana つき Lite スタック | 完了 (2.1) |
-| B. スケール | Kafka キューモードとワーカー (2.2)、PostgreSQL、MySQL、MongoDB ストア、contracts、sink、負荷テスト、続いて結果キャッシュと LLM 呼び出し制限 | **進行中** |
+| B. スケール | Kafka キューモードとワーカー、PostgreSQL、MySQL、MongoDB ストア、contracts、sink、負荷テスト、Redis による結果キャッシュと共有 LLM 呼び出し制限 | 完了 (2.4) |
 | C. バッチ | バッチコーディネーター、進捗とレポート、Parquet と pgvector 出力 | 次の段階 |
 | D. エンタープライズ | Spring Boot と Python 向け transactional outbox、CDC、Kibana、Helm、Maven Central | 次の段階 |
 

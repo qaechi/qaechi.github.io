@@ -24,6 +24,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | 3000 | Grafana | 운영자 |
 | 9092 | Kafka | 내부만 |
 | 5432, 3306, 27017 | PostgreSQL, MySQL, MongoDB | 내부만 |
+| 6379 | Redis | 내부만 |
 | 4318, 8428, 3200 | OTLP, VictoriaMetrics, Tempo | 내부만 |
 
 ## 모듈별 실행 위치
@@ -36,6 +37,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | qaechi-sink | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-sink[kafka,...]"` | 운영 DB 근처 |
 | Kafka | 인프라 | Apache Kafka 4.4(KRaft) 또는 Amazon MSK 같은 관리형 서비스 | 사설 서브넷 |
 | 작업 저장소 | 인프라 | PostgreSQL, MySQL, MongoDB. 직접 운영 또는 관리형 | 사설 서브넷 |
+| 결과 캐시와 호출 한도 | 인프라 | Redis 7+ 또는 호환 서버(Valkey, Amazon ElastiCache). API와 모든 worker가 공유 | 사설 서브넷 |
 | 관측성 | 인프라 | VictoriaMetrics, Tempo, Grafana(qaechi-stack 포함) 또는 기존 OTLP 백엔드 | 운영 네트워크 |
 
 ## 서버 사양
@@ -61,6 +63,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | qaechi-sink | 0.5 vCPU, 512 MB | 1에서 2 |
 | Kafka 브로커 | 2 vCPU, 8 GB, SSD 100 GB | 3(또는 관리형 서비스) |
 | 데이터베이스 | 2 vCPU, 8 GB, SSD 50 GB | 주 1개와 대기 1개(또는 관리형 서비스) |
+| Redis | 1 vCPU, 2 GB | 1(또는 관리형 서비스) |
 | 관측성 | 2 vCPU, 4 GB, SSD 50 GB | 1 |
 
 ## 데이터베이스

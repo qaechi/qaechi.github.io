@@ -19,7 +19,7 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 <tr class="qaechi-matrix__group"><th colspan="6">개요</th></tr>
 <tr><th>적용 대상</th><td>단일 Python<br>애플리케이션</td><td>팀 단위 업무,<br>PoC, 사내 도구</td><td>다수 시스템 연계,<br>상시 대용량 처리</td><td>대량 일괄 처리,<br>야간 적재</td><td>핵심 업무 프로세스</td></tr>
 <tr><th>처리 규모</th><td>건별 처리</td><td>일 수천 건</td><td>일 수만 건 이상</td><td>실행당 수십만 건</td><td>제한 없음</td></tr>
-<tr><th>구성 요소</th><td>없음 (라이브러리)</td><td>파서 서비스 1개,<br>모니터링 대시보드</td><td>API, worker, Kafka,<br>DB, sink</td><td>coordinator, worker,<br>Kafka, 저장소</td><td>Scale 구성 + outbox,<br>CDC, Kubernetes</td></tr>
+<tr><th>구성 요소</th><td>없음 (라이브러리)</td><td>파서 서비스 1개,<br>모니터링 대시보드</td><td>API, worker, Kafka,<br>DB, Redis, sink</td><td>coordinator, worker,<br>Kafka, 저장소</td><td>Scale 구성 + outbox,<br>CDC, Kubernetes</td></tr>
 <tr><th>서버 구성</th><td>기존 애플리케이션<br>서버</td><td>소형 서버 1대</td><td>대형 서버 1대 또는<br>역할별 다중 서버</td><td>다중 서버<br>(실행 시간 동안만)</td><td>고객사 플랫폼</td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">최소 사양 <span class="qaechi-matrix__note">(괄호는 권장)</span></th></tr>
 <tr><th>OS</th><td>Linux, macOS, Windows</td><td>64비트 Linux<br>(x86_64, arm64)<br>Ubuntu 22.04+,<br>Debian 12+, Rocky 9+</td><td>Lite와 동일</td><td>Scale과 동일</td><td>Scale과 동일</td></tr>
@@ -54,6 +54,7 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 <tr><th>qaechi-contracts<span class="qaechi-matrix__kind">라이브러리</span></th><td>-</td><td>선택<br>(호출 애플리케이션)</td><td>작업 발행 서비스</td><td>작업 발행 서비스</td><td>업무 서비스</td></tr>
 <tr><th>Kafka<span class="qaechi-matrix__kind">인프라</span></th><td>-</td><td>-</td><td>메시징 서버 3대<br>또는 관리형(MSK)</td><td>Scale과 공유</td><td>관리형 Kafka</td></tr>
 <tr><th>작업 저장소 DB<span class="qaechi-matrix__kind">인프라</span></th><td>-</td><td>선택: 파서 서버<br>또는 관리형 DB</td><td>DB 서버<br>(주 1대 + 대기 1대)</td><td>Scale과 공유</td><td>관리형 DB</td></tr>
+<tr><th>Redis<span class="qaechi-matrix__kind">인프라: 결과 캐시,<br>공유 호출 한도</span></th><td>-</td><td>-</td><td>Redis 서버 1대<br>또는 관리형(ElastiCache)</td><td>Scale과 공유</td><td>관리형 Redis</td></tr>
 <tr><th>관측성 스택<span class="qaechi-matrix__kind">인프라: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>파서 서버</td><td>운영 모니터링 서버</td><td>운영 모니터링 서버</td><td>ELK 또는<br>고객사 관측성 플랫폼</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>-</td><td>-</td><td>실행 시 컨테이너 1개</td><td>-</td></tr>
 <tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">라이브러리·서버</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>업무 서비스 서버,<br>CDC 서버</td></tr>
@@ -168,13 +169,14 @@ dead-letter 토픽으로 보냅니다. 상세 내용: [아키텍처](how-it-work
 | worker 노드 | parser worker (`qaechi-parser worker`) | 프로세스당 1 vCPU, 1~2 GB | 필요한 만큼 (작업 토픽 파티션 수 이내) |
 | 메시징 서버 | Kafka 4.4 (KRaft) | 2 vCPU, 8 GB, SSD 100 GB | 3대 또는 관리형(Amazon MSK) |
 | DB 서버 | PostgreSQL, MySQL, MongoDB (작업 저장소 + 적재 대상) | 2 vCPU, 8 GB, SSD 50 GB | 주 1대 + 대기 1대 또는 관리형 |
+| 캐시 서버 | Redis 7+ 또는 호환 서버 (결과 캐시 + 공유 LLM 호출 한도) | 1 vCPU, 2 GB | 1대 또는 관리형(Amazon ElastiCache) |
 | 적재 서버 | qaechi-sink (DB와 같은 네트워크) | 0.5 vCPU, 512 MB | 1~2대 |
 | 모니터링 서버 | VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, SSD 50 GB | 1대 |
 
 PoC나 중간 규모에서는 위 구성 전체를 서버 1대(4 vCPU, 8 GB, SSD 50 GB 이상)의 Compose 하나로 운영할 수 있습니다.
 
 **구성 방법:** [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `stacks/scale`.
-운영 환경에서는 관리형 Kafka(예: Amazon MSK)와 관리형 DB 사용을 권장합니다.
+운영 환경에서는 관리형 Kafka(예: Amazon MSK), 관리형 DB, 관리형 Redis(예: Amazon ElastiCache) 사용을 권장합니다.
 
 ## Batch { #batch }
 
