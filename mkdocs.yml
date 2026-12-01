@@ -17,7 +17,8 @@ theme:
     - sitemap-pages.xml
   language: en
   logo: assets/logo.svg
-  favicon: assets/brand/qaechi-avatar-64.png
+  # 96 px: Google Search shows favicons at 48 px multiples. More sizes: overrides/main.html.
+  favicon: assets/brand/qaechi-avatar-96.png
   # System fonts (see stylesheets/extra.css): nothing is downloaded from a font CDN.
   font: false
   # Light by default: the first entry is used until a visitor picks another with the
@@ -126,6 +127,11 @@ extra:
     - { code: ko, lang: ko, name: 한국어 }
     - { code: ja, lang: ja, name: 日本語 }
     - { code: zh, lang: zh-Hans, name: 中文 (简体) }
+  # Profiles of the same organization, for the home page's structured data (overrides/main.html).
+  same_as:
+    - https://github.com/qaechi
+    - https://github.com/qaechi/qaechi-parser
+    - https://pypi.org/project/qaechi-parser/
   generator: false        # footer: drop the "Made with Material for MkDocs" credit
   social:
     - icon: fontawesome/brands/github
