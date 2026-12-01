@@ -1,0 +1,92 @@
+{#- Material's footer (9.8) with one change: the previous / next links stay inside the page's
+    language. The nav lists English, 한국어, 日本語 and 中文 one after another, so without this the
+    last English page offered "Next: 홈" and the Korean home "Previous: Enterprise". The language
+    is the first URL segment when it is a code in extra.languages, English otherwise. -#}
+{%- set codes = config.extra.languages | map(attribute="code") | list -%}
+{%- macro lang_of(p) -%}
+  {%- set head = (p.url or "").split("/")[0] -%}
+  {{- head if head in codes else "en" -}}
+{%- endmacro -%}
+{%- set here = lang_of(page) -%}
+{%- set prev_page = page.previous_page if page.previous_page and lang_of(page.previous_page) == here else none -%}
+{%- set next_page = page.next_page if page.next_page and lang_of(page.next_page) == here else none -%}
+<footer class="md-footer">
+  {% if "navigation.footer" in features %}
+    {% if prev_page or next_page %}
+      {% if page.meta and page.meta.hide %}
+        {% set hidden = "hidden" if "footer" in page.meta.hide %}
+      {% endif %}
+      <nav class="md-footer__inner md-grid" aria-label="{{ lang.t('footer') }}" {{ hidden }}>
+        {% if prev_page %}
+          {% set direction = lang.t("footer.previous") %}
+          <a href="{{ prev_page.url | url }}" class="md-footer__link md-footer__link--prev" aria-label="{{ direction }}: {{ prev_page.title | e }}">
+            <div class="md-footer__button md-icon">
+              {% set icon = config.theme.icon.previous or "material/arrow-left" %}
+              {% include ".icons/" ~ icon ~ ".svg" %}
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                {{ direction }}
+              </span>
+              <div class="md-ellipsis">
+                {{ prev_page.title }}
+              </div>
+            </div>
+          </a>
+        {% endif %}
+        {% if next_page %}
+          {% set direction = lang.t("footer.next") %}
+          <a href="{{ next_page.url | url }}" class="md-footer__link md-footer__link--next" aria-label="{{ direction }}: {{ next_page.title | e }}">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                {{ direction }}
+              </span>
+              <div class="md-ellipsis">
+                {{ next_page.title }}
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              {% set icon = config.theme.icon.next or "material/arrow-right" %}
+              {% include ".icons/" ~ icon ~ ".svg" %}
+            </div>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+  {#- Link columns (extra.footer in mkdocs.yml), in the page's language. -#}
+  {%- if config.extra.footer %}
+  {%- set prefix = "" if here == "en" else here ~ "/" -%}
+  {%- macro say(text) -%}
+    {%- if text is mapping -%}{{ text[here] | d(text.en) }}{%- else -%}{{ text }}{%- endif -%}
+  {%- endmacro %}
+  <div class="qaechi-footer">
+    <nav class="qaechi-footer__inner md-grid" aria-label="{{ lang.t('footer') }}">
+      {%- for column in config.extra.footer %}
+      <div class="qaechi-footer__col">
+        <p class="qaechi-footer__title">{{ say(column.title) }}</p>
+        <ul>
+          {%- for item in column.links %}
+            {%- if item.page %}
+              {%- for p in nav.pages if p.file.src_uri == prefix ~ item.page %}
+          <li><a href="{{ p.url | url }}">{{ p.title }}</a></li>
+              {%- endfor %}
+            {%- else %}
+          <li><a href="{{ item.link }}"{% if item.link.startswith("http") %} rel="noopener"{% endif %}>{{ say(item.name) }}</a></li>
+            {%- endif %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </nav>
+  </div>
+  {%- endif %}
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      {% include "partials/copyright.html" %}
+      {% if config.extra.social %}
+        {% include "partials/social.html" %}
+      {% endif %}
+    </div>
+  </div>
+</footer>

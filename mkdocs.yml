@@ -136,6 +136,63 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/qaechi
+      name: qaechi on GitHub
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/qaechi-parser/
+      name: qaechi-parser on PyPI
+    - icon: material/book-open-variant
+      link: https://qaechi.github.io/qaechi-parser/latest/
+      name: qaechi-parser docs
+    - icon: material/forum
+      link: https://github.com/qaechi/qaechi-parser/discussions
+      name: Discussions
+    - icon: material/email
+      link: mailto:ceo.cntsoft@gmail.com
+      name: Contact
+  # Footer link columns (overrides/partials/footer.html). A title or name is a plain string or one
+  # string per language code; `page:` is a page of this site, shown with that language's nav title.
+  footer:
+    - title: { en: Projects, ko: 프로젝트, ja: プロジェクト, zh: 项目 }
+      links:
+        - { name: qaechi-parser, link: "https://github.com/qaechi/qaechi-parser" }
+        - { name: qaechi-stack, link: "https://github.com/qaechi/qaechi-stack" }
+        - { name: qaechi-sink, link: "https://github.com/qaechi/qaechi-sink" }
+        - { name: qaechi-contracts, link: "https://github.com/qaechi/qaechi-contracts" }
+        - { name: qaechi-examples, link: "https://github.com/qaechi/qaechi-examples" }
+    - title: { en: Packages (PyPI), ko: 패키지 (PyPI), ja: パッケージ (PyPI), zh: 软件包 (PyPI) }
+      links:
+        - { name: qaechi-parser, link: "https://pypi.org/project/qaechi-parser/" }
+        - { name: qaechi-contracts, link: "https://pypi.org/project/qaechi-contracts/" }
+        - { name: qaechi-sink, link: "https://pypi.org/project/qaechi-sink/" }
+    - title: { en: Docs, ko: 문서, ja: ドキュメント, zh: 文档 }
+      links:
+        - name: { en: qaechi-parser docs, ko: qaechi-parser 문서, ja: qaechi-parser ドキュメント, zh: qaechi-parser 文档 }
+          link: "https://qaechi.github.io/qaechi-parser/latest/"
+        - { page: stacks.md }
+        - { page: deploy.md }
+        - { page: how-it-works.md }
+        - { page: modules.md }
+        - name: { en: Changelog, ko: 변경 이력, ja: 変更履歴, zh: 更新日志 }
+          link: "https://qaechi.github.io/qaechi-parser/latest/versions/changelog/"
+    - title: { en: Community, ko: 커뮤니티, ja: コミュニティ, zh: 社区 }
+      links:
+        - name: { en: Discussions, ko: 토론, ja: ディスカッション, zh: 讨论 }
+          link: "https://github.com/qaechi/qaechi-parser/discussions"
+        - name: { en: Report an issue, ko: 이슈 등록, ja: Issue を報告, zh: 问题反馈 }
+          link: "https://github.com/qaechi/qaechi-parser/issues"
+        - name: { en: Contributing, ko: 기여 안내, ja: コントリビュート, zh: 贡献指南 }
+          link: "https://github.com/qaechi/qaechi-parser/blob/main/CONTRIBUTING.md"
+        - name: { en: Code of conduct, ko: 행동 강령, ja: 行動規範, zh: 行为准则 }
+          link: "https://github.com/qaechi/qaechi-parser/blob/main/CODE_OF_CONDUCT.md"
+        - name: { en: Security, ko: 보안 신고, ja: セキュリティ, zh: 安全报告 }
+          link: "https://github.com/qaechi/qaechi-parser/blob/main/SECURITY.md"
+    - title: { en: About, ko: 소개, ja: 概要, zh: 关于 }
+      links:
+        - { page: index.md }
+        - { page: why.md }
+        - { page: enterprise.md }
+        - name: { en: Contact, ko: 문의 메일, ja: お問い合わせ, zh: 联系我们 }
+          link: "mailto:ceo.cntsoft@gmail.com"
 
 extra_css:
   - stylesheets/extra.css
