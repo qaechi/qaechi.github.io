@@ -199,6 +199,9 @@ body, input { -webkit-font-smoothing: antialiased; }
   background: linear-gradient(var(--qaechi-highlight), var(--qaechi-highlight)) left center / 100% 80% no-repeat;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .qaechi-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
+/* Markdown wraps the links in a <p>; without this the gap and the phone layout below act on the
+   <p>, not on the buttons. */
+.md-typeset .qaechi-actions > p { display: contents; }
 .md-typeset .qaechi-hero .qaechi-actions .md-button { margin: 0; padding: .6em 1.5em; border-radius: 2rem; font-size: .74rem;
   color: #e8ebef; border: 1px solid rgba(255, 255, 255, .26); background: rgba(255, 255, 255, .04);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: all .2s; }
@@ -375,8 +378,15 @@ body, input { -webkit-font-smoothing: antialiased; }
   .md-typeset h2 { font-size: 1.3em; }
   .qaechi-hero { padding: 2.2rem .9rem 2.6rem; }
   /* Buttons stack, full width, with space between them. */
-  .qaechi-actions { flex-direction: column; align-items: stretch; gap: .6rem; padding: 0 .2rem; }
-  .md-typeset .qaechi-actions .md-button { display: block; width: 100%; text-align: center; }
+  .qaechi-actions { flex-direction: column; align-items: stretch; gap: .6rem; width: 100%; padding: 0 .2rem;
+    box-sizing: border-box; }
+  .md-typeset .qaechi-actions .md-button { display: block; width: 100%; margin: 0; text-align: center;
+    box-sizing: border-box; }
+  /* Home hero: the two main links full width, the two small ones (PyPI, GitHub) side by side. */
+  .md-typeset .qaechi-hero .qaechi-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 21rem; margin-left: auto; margin-right: auto; margin-top: 1.6rem; }
+  .md-typeset .qaechi-hero .qaechi-actions .md-button { padding: .75em 1em; }
+  .md-typeset .qaechi-hero .qaechi-actions .md-button:nth-child(-n+2) { grid-column: 1 / -1; }
   .qaechi-facts { grid-template-columns: minmax(0, 1fr); }
   .md-header__button.qaechi-lang__button { margin: 0 .1rem; }
   .md-typeset .qaechi-diagram { padding: .6rem; }
@@ -385,6 +395,20 @@ body, input { -webkit-font-smoothing: antialiased; }
     display: block; text-align: center; font-size: .65rem; color: var(--md-default-fg-color--light); }
   .md-typeset .grid.cards > ul > li { padding: .6rem .8rem; }
   .md-typeset .grid.cards a { display: inline-block; margin: .15rem .4rem .15rem 0; }
+  /* A card's closing row of links (Docs, PyPI, GitHub): chips big enough to tap, evenly spaced. */
+  .md-typeset .grid.cards > ul > li > p:last-child:has(> a) { display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-top: .8rem; }
+  .md-typeset .grid.cards > ul > li > p:last-child:has(> a) > a { display: inline-flex; align-items: center;
+    min-height: 2rem; margin: 0; padding: 0 .8rem; border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 2rem; font-size: .72rem; font-weight: 600; text-decoration: none; }
+  .md-typeset .grid.cards > ul > li > p:last-child:has(> a) > a:hover,
+  .md-typeset .grid.cards > ul > li > p:last-child:has(> a) > a:focus { border-color: var(--md-accent-fg-color); }
+  /* Inquiry form: the send button spans the form; the status line goes under it. */
+  .md-typeset .qaechi-form__actions .md-button { width: 100%; padding: .75em 1em; text-align: center; }
+  .qaechi-form__status { flex-basis: 100%; }
+  /* Footer icons: a full-size tap area. */
+  .md-social__link { display: inline-flex; align-items: center; justify-content: center;
+    width: 2.2rem; height: 2.2rem; }
 }
 
 /* ---- Home overview diagram (.qaechi-overview) ----
@@ -453,4 +477,27 @@ body, input { -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .qaechi-overview::before, .qaechi-overview::after, .qaechi-overview *, .qaechi-overview > svg { animation: none !important; }
   .qaechi-overview.is-live .ov-n, .qaechi-overview.is-live .ov-fill, .qaechi-overview.is-live .ov-f { opacity: 1; stroke-dashoffset: 0; }
+}
+
+/* ---- Footer link columns (overrides/partials/footer.html, extra.footer in mkdocs.yml) ---- */
+.qaechi-footer { background-color: var(--md-footer-bg-color--dark); border-top: 1px solid rgba(255, 255, 255, .06); }
+.qaechi-footer__inner { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem 1.2rem;
+  padding: 2rem .8rem 1.4rem; }
+.qaechi-footer__title { margin: 0 0 .6rem; font-size: .66rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--qaechi-highlight); }
+.qaechi-footer ul { margin: 0; padding: 0; list-style: none; }
+.qaechi-footer li { margin: 0; }
+.qaechi-footer a { display: inline-block; padding: .22rem 0; font-size: .68rem; line-height: 1.4;
+  color: var(--md-footer-fg-color--light); transition: color .15s; }
+.qaechi-footer a:hover, .qaechi-footer a:focus { color: var(--md-footer-fg-color); }
+/* Footer icons sit a little apart. */
+.md-social { gap: .2rem; }
+@media screen and (max-width: 60em) {
+  .qaechi-footer__inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 37.5em) {
+  /* Phones: two columns, and each link is a full-height tap target. */
+  .qaechi-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; padding: 1.6rem 1rem 1rem; }
+  .qaechi-footer a { display: flex; align-items: center; min-height: 1.8rem; padding: 0; font-size: .72rem; }
+  .md-social { display: flex; flex-wrap: wrap; }
 }
