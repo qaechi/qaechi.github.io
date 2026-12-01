@@ -24,6 +24,7 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | 3000 | Grafana | 運用担当者 |
 | 9092 | Kafka | 内部のみ |
 | 5432、3306、27017 | PostgreSQL、MySQL、MongoDB | 内部のみ |
+| 6379 | Redis | 内部のみ |
 | 4318、8428、3200 | OTLP、VictoriaMetrics、Tempo | 内部のみ |
 
 ## モジュールごとの実行場所
@@ -36,6 +37,7 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | qaechi-sink | サーバー | qaechi-stack のイメージ、または `pip install "qaechi-sink[kafka,...]"` | 自社 DB の近く |
 | Kafka | インフラ | Apache Kafka 4.4(KRaft)または Amazon MSK などのマネージドサービス | プライベートサブネット |
 | ジョブストア | インフラ | PostgreSQL、MySQL、MongoDB。セルフホストまたはマネージド | プライベートサブネット |
+| 結果キャッシュと呼び出し制限 | インフラ | Redis 7+ または互換サーバー (Valkey、Amazon ElastiCache)。API とすべてのワーカーで共有 | プライベートサブネット |
 | 可観測性 | インフラ | VictoriaMetrics、Tempo、Grafana(qaechi-stack に同梱)または自社の OTLP バックエンド | 運用ネットワーク |
 
 ## サーバー構成
@@ -61,6 +63,7 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | qaechi-sink | 0.5 vCPU、512 MB | 1 から 2 |
 | Kafka ブローカー | 2 vCPU、8 GB、SSD 100 GB | 3(またはマネージドサービス) |
 | データベース | 2 vCPU、8 GB、SSD 50 GB | プライマリ 1 とスタンバイ 1(またはマネージドサービス) |
+| Redis | 1 vCPU、2 GB | 1(またはマネージドサービス) |
 | 可観測性 | 2 vCPU、4 GB、SSD 50 GB | 1 |
 
 ## データベース

@@ -24,6 +24,7 @@ Ports, all on the internal network unless you publish them:
 | 3000 | Grafana | Operators |
 | 9092 | Kafka | Internal only |
 | 5432, 3306, 27017 | PostgreSQL, MySQL, MongoDB | Internal only |
+| 6379 | Redis | Internal only |
 | 4318, 8428, 3200 | OTLP, VictoriaMetrics, Tempo | Internal only |
 
 ## Where each module runs
@@ -36,6 +37,7 @@ Ports, all on the internal network unless you publish them:
 | qaechi-sink | Server | Image from qaechi-stack, or `pip install "qaechi-sink[kafka,...]"` | Near your database |
 | Kafka | Infrastructure | Apache Kafka 4.4 (KRaft) or a managed service such as Amazon MSK | Private subnet |
 | Job store | Infrastructure | PostgreSQL, MySQL or MongoDB, self-hosted or managed | Private subnet |
+| Result cache and rate limit | Infrastructure | Redis 7+ or compatible (Valkey, Amazon ElastiCache), shared by the API and every worker | Private subnet |
 | Observability | Infrastructure | VictoriaMetrics, Tempo, Grafana (in qaechi-stack) or your own OTLP backend | Ops network |
 
 ## Server sizes
@@ -61,6 +63,7 @@ Measure your own documents with `scripts/loadtest.py` in qaechi-stack.
 | qaechi-sink | 0.5 vCPU, 512 MB | 1 or 2 |
 | Kafka broker | 2 vCPU, 8 GB, 100 GB SSD | 3 (or a managed service) |
 | Database | 2 vCPU, 8 GB, 50 GB SSD | 1 primary plus a standby (or a managed service) |
+| Redis | 1 vCPU, 2 GB | 1 (or a managed service) |
 | Observability | 2 vCPU, 4 GB, 50 GB SSD | 1 |
 
 ## Databases

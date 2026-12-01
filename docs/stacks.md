@@ -19,7 +19,7 @@ Start with the smallest stack that meets today's needs. Every stack uses the sam
 <tr class="qaechi-matrix__group"><th colspan="6">Overview</th></tr>
 <tr><th>Best for</th><td>One Python<br>application</td><td>A team, a PoC,<br>internal tools</td><td>Many systems,<br>steady high volume</td><td>Bulk or<br>nightly loads</td><td>Core business<br>processes</td></tr>
 <tr><th>Volume</th><td>Per request</td><td>Up to thousands a day</td><td>Tens of thousands<br>a day and more</td><td>Hundreds of thousands<br>per run</td><td>Unlimited</td></tr>
-<tr><th>Components</th><td>None (a library)</td><td>1 parser service,<br>dashboards</td><td>API, workers, Kafka,<br>database, sink</td><td>Coordinator, workers,<br>Kafka, storage</td><td>Scale + outbox,<br>CDC, Kubernetes</td></tr>
+<tr><th>Components</th><td>None (a library)</td><td>1 parser service,<br>dashboards</td><td>API, workers, Kafka,<br>database, Redis, sink</td><td>Coordinator, workers,<br>Kafka, storage</td><td>Scale + outbox,<br>CDC, Kubernetes</td></tr>
 <tr><th>Servers</th><td>Your existing<br>app server</td><td>1 small server</td><td>1 large server, or<br>several by role</td><td>Several,<br>for the run only</td><td>Your platform</td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">Minimum requirements <span class="qaechi-matrix__note">(recommended in brackets)</span></th></tr>
 <tr><th>OS</th><td>Linux, macOS, Windows</td><td>64-bit Linux<br>(x86_64, arm64)<br>Ubuntu 22.04+,<br>Debian 12+, Rocky 9+</td><td>Same as Lite</td><td>Same as Scale</td><td>Same as Scale</td></tr>
@@ -54,6 +54,7 @@ Each cell names **the server the module is installed on**. A dash means the stac
 <tr><th>qaechi-contracts<span class="qaechi-matrix__kind">Library</span></th><td>-</td><td>Optional<br>(calling apps)</td><td>Services that<br>publish jobs</td><td>Services that<br>publish jobs</td><td>Business services</td></tr>
 <tr><th>Kafka<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>-</td><td>3 messaging servers<br>or managed (MSK)</td><td>Shared with Scale</td><td>Managed Kafka</td></tr>
 <tr><th>Job store database<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>Optional: parser server<br>or a managed DB</td><td>Database server<br>(primary + standby)</td><td>Shared with Scale</td><td>Managed database</td></tr>
+<tr><th>Redis<span class="qaechi-matrix__kind">Infrastructure: result cache,<br>shared rate limit</span></th><td>-</td><td>-</td><td>1 Redis server<br>or managed (ElastiCache)</td><td>Shared with Scale</td><td>Managed Redis</td></tr>
 <tr><th>Observability<span class="qaechi-matrix__kind">Infrastructure: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>Parser server</td><td>Monitoring server</td><td>Monitoring server</td><td>ELK or your<br>observability platform</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>-</td><td>1 container per run</td><td>-</td></tr>
 <tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">Library and server</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>Business service servers,<br>CDC server</td></tr>
@@ -168,13 +169,14 @@ messages go to a dead-letter topic. Details: [Architecture](how-it-works.md#scal
 | Worker nodes | parser worker (`qaechi-parser worker`) | 1 vCPU, 1 to 2 GB per process | As needed, up to the jobs topic's partitions |
 | Messaging servers | Kafka 4.4 (KRaft) | 2 vCPU, 8 GB, 100 GB SSD | 3, or managed (Amazon MSK) |
 | Database servers | PostgreSQL, MySQL or MongoDB (job store and sink target) | 2 vCPU, 8 GB, 50 GB SSD | Primary + standby, or managed |
+| Cache server | Redis 7+ or compatible (result cache and shared LLM rate limit) | 1 vCPU, 2 GB | 1, or managed (Amazon ElastiCache) |
 | Sink server | qaechi-sink (same network as the database) | 0.5 vCPU, 512 MB | 1 to 2 |
 | Monitoring server | VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, 50 GB SSD | 1 |
 
 For a PoC or medium volume, all of the above runs from one Compose file on a single server (4 vCPU, 8 GB, 50 GB SSD or more).
 
 **Set up:** `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack). In production, use a
-managed Kafka (for example Amazon MSK) and a managed database.
+managed Kafka (for example Amazon MSK), a managed database and a managed Redis (for example Amazon ElastiCache).
 
 ## Batch { #batch }
 

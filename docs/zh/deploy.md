@@ -24,6 +24,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | 3000 | Grafana | 运维人员 |
 | 9092 | Kafka | 仅内部 |
 | 5432、3306、27017 | PostgreSQL、MySQL、MongoDB | 仅内部 |
+| 6379 | Redis | 仅内部 |
 | 4318、8428、3200 | OTLP、VictoriaMetrics、Tempo | 仅内部 |
 
 ## 各模块的运行位置
@@ -36,6 +37,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | qaechi-sink | 服务器 | qaechi-stack 的镜像，或 `pip install "qaechi-sink[kafka,...]"` | 靠近你的数据库 |
 | Kafka | 基础设施 | Apache Kafka 4.4（KRaft）或 Amazon MSK 等托管服务 | 私有子网 |
 | 作业存储 | 基础设施 | PostgreSQL、MySQL、MongoDB，自建或托管 | 私有子网 |
+| 结果缓存与调用限额 | 基础设施 | Redis 7+ 或兼容服务（Valkey、Amazon ElastiCache），由 API 和所有 worker 共享 | 私有子网 |
 | 可观测性 | 基础设施 | VictoriaMetrics、Tempo、Grafana（qaechi-stack 自带）或你自己的 OTLP 后端 | 运维网络 |
 
 ## 服务器规格
@@ -60,6 +62,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | qaechi-sink | 0.5 vCPU，512 MB | 1 至 2 |
 | Kafka broker | 2 vCPU，8 GB，SSD 100 GB | 3（或托管服务） |
 | 数据库 | 2 vCPU，8 GB，SSD 50 GB | 1 个主库加 1 个备库（或托管服务） |
+| Redis | 1 vCPU，2 GB | 1（或托管服务） |
 | 可观测性 | 2 vCPU，4 GB，SSD 50 GB | 1 |
 
 ## 数据库
