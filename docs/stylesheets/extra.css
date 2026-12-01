@@ -407,6 +407,14 @@ body, input { -webkit-font-smoothing: antialiased; }
   radial-gradient(28% 36% at 40% 12%, rgba(74, 85, 98, .22), transparent 70%);
   animation-duration: 22s; animation-direction: alternate-reverse; }
 .qaechi-overview.is-live > svg { animation: qov-float 7s ease-in-out infinite; }
+/* Phones and small tablets: fit-to-width makes the labels too small to read, so the diagram keeps a
+   readable width, runs edge to edge, and scrolls sideways. */
+@media screen and (max-width: 60em) {
+  .md-typeset .qaechi-overview { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    margin-left: -.8rem; margin-right: -.8rem; padding: 1rem .8rem; scrollbar-width: thin; }
+  .md-typeset .qaechi-overview > img,
+  .md-typeset .qaechi-overview > svg { min-width: 680px; }
+}
 
 /* reveal in flow order */
 .qaechi-overview svg.qov .ov-n,
