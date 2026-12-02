@@ -366,7 +366,7 @@ body, input { -webkit-font-smoothing: antialiased; }
 
 /* Why page: a row of facts. */
 .qaechi-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
-.qaechi-facts > div { border-top: 2px solid var(--qaechi-highlight); padding: .5rem .2rem 0; }
+.qaechi-facts > div { padding: .7rem .9rem .6rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; }
 .md-typeset .qaechi-facts strong { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
 .md-typeset .qaechi-facts p { margin: .2rem 0 0; color: var(--md-default-fg-color--light); font-size: .72rem; }
 
