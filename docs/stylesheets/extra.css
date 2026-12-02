@@ -545,7 +545,9 @@ body, input { -webkit-font-smoothing: antialiased; }
 .qaechi-menu__item--active .qaechi-menu__plain:hover { color: var(--qaechi-highlight); }
 
 /* List (overrides/blog.html): intro, category chips, one card per post (partials/post.html). */
-.qaechi-blog .md-content__inner { max-width: 46rem; margin-left: auto; margin-right: auto; }
+/* Centered at 46rem, but never closer to the screen edge than Material's own .8rem side margin. */
+.qaechi-blog .md-content__inner { max-width: 46rem; margin-left: max(.8rem, calc((100% - 46rem) / 2));
+  margin-right: max(.8rem, calc((100% - 46rem) / 2)); }
 .md-typeset.qaechi-blog__header h1 { margin-bottom: .4em; }
 .md-typeset.qaechi-blog__header > p { color: var(--md-default-fg-color--light); }
 .qaechi-blog__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.6rem; }
