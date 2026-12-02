@@ -1,13 +1,22 @@
 {#- Site menu in the header row, current language only. The nav has one top-level section per
     language; inside it each sub-section (Overview, Get started, Technical docs) becomes a
     dropdown whose panel lists its pages by title, and a top-level page (Enterprise) becomes the call-to-action button.
+    Two items are plain links instead: the blog section (its first child is blog/index.md; the blog
+    plugin hangs Archive and Categories under it, which stay in the drawer) and a nav link such as
+    `ブログ: /blog/` in a language without its own blog.
     Opens on hover and on keyboard focus; hidden below 76.25em, where the drawer has the nav. -#}
 {%- set section = nav.items | selectattr("active") | first -%}
 {%- if not section -%}{%- set section = nav.items | first -%}{%- endif -%}
 <nav class="qaechi-menu" aria-label="{{ lang.t('tabs') }}">
   <ul class="qaechi-menu__list">
     {%- for item in section.children %}
-      {%- if item.children %}
+      {%- set first = item.children | first if item.children else none %}
+      {%- if first and first.is_page and first.file.src_uri.endswith("blog/index.md") or item.is_link %}
+        {%- set href = first.url if first else item.url %}
+        <li class="qaechi-menu__item{% if item.active %} qaechi-menu__item--active{% endif %}">
+          <a href="{{ href | url }}" class="qaechi-menu__trigger qaechi-menu__plain"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        </li>
+      {%- elif item.children %}
         <li class="qaechi-menu__item{% if item.active %} qaechi-menu__item--active{% endif %}">
           <button class="qaechi-menu__trigger" type="button" aria-haspopup="true">
             {{ item.title }}

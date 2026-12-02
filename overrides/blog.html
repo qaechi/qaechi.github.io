@@ -1,0 +1,44 @@
+{#- Blog list (/blog/, its pages, archive and category views): the intro from the view's own
+    Markdown, category chips, then one card per post (partials/post.html). -#}
+{% extends "main.html" %}
+{% block container %}
+  {#- The blog section is the ancestor whose children include the Categories section. -#}
+  {%- set categories_title = lang.t("blog.categories") -%}
+  {%- set ns = namespace(categories=none, blog=none) -%}
+  {%- for ancestor in [page.parent] + (page.ancestors | list) if ancestor and ancestor.children %}
+    {%- for child in ancestor.children %}
+      {%- if not ns.categories and child.is_section and child.title == categories_title %}
+        {%- set ns.categories = child %}
+        {%- set ns.blog = (ancestor.children | selectattr("is_page") | first) %}
+      {%- endif %}
+    {%- endfor %}
+  {%- endfor %}
+  <div class="md-content qaechi-blog" data-md-component="content">
+    <div class="md-content__inner">
+      <header class="md-typeset qaechi-blog__header">
+        {{ page.content }}
+        {%- if ns.categories %}
+          <nav class="qaechi-blog__chips" aria-label="{{ categories_title }}">
+            {%- if ns.blog %}
+              <a href="{{ ns.blog.url | url }}" class="qaechi-blog__chip{% if page.url == ns.blog.url %} qaechi-blog__chip--active{% endif %}">All</a>
+            {%- endif %}
+            {%- for category in ns.categories.children %}
+              <a href="{{ category.url | url }}" class="qaechi-blog__chip{% if category.active or page.url.startswith(category.url) %} qaechi-blog__chip--active{% endif %}">{{ category.title }}</a>
+            {%- endfor %}
+          </nav>
+        {%- endif %}
+      </header>
+      <div class="qaechi-blog__posts">
+        {%- for post in posts %}
+          {% include "partials/post.html" %}
+        {%- endfor %}
+      </div>
+      {%- if pagination %}
+        {% block pagination %}
+          {% include "partials/pagination.html" %}
+        {% endblock %}
+      {%- endif %}
+      {% include "partials/qaechi-post-cta.html" %}
+    </div>
+  </div>
+{% endblock %}

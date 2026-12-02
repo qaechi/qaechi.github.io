@@ -1,0 +1,82 @@
+{#- One blog post. Laid out like the other pages (content and the table of contents on the right),
+    plus: category above the title, a meta line under it (author, date, reading time), tags, the
+    "Try it" box and up to three related posts (same category first, then shared tags). The
+    previous and next posts are in the footer (navigation.footer). -#}
+{% extends "main.html" %}
+{% block content %}
+  {%- set time = page.config.readtime %}
+  {%- set meta %}
+    <div class="qaechi-post-meta">
+      {%- for author in page.authors %}
+        <span class="qaechi-post-meta__author">
+          <img src="{{ author.avatar | url }}" alt="" width="24" height="24">
+          {%- if author.url %}<a href="{{ author.url | url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}
+        </span>
+      {%- endfor %}
+      <time datetime="{{ page.config.date.created }}">{{ page.config.date.created | date }}</time>
+      {%- if page.config.date.updated %}
+        <span>Updated <time datetime="{{ page.config.date.updated }}">{{ page.config.date.updated | date }}</time></span>
+      {%- endif %}
+      {%- if time %}
+        <span>{{ lang.t("readtime.one") if time == 1 else lang.t("readtime.other") | replace("#", time) }}</span>
+      {%- endif %}
+      {%- if page.config.draft %}
+        <span class="md-draft">{{ lang.t("blog.draft") }}</span>
+      {%- endif %}
+    </div>
+  {%- endset %}
+
+  <a href="{{ page.parent.url | url }}" class="qaechi-post-back">&larr; All posts</a>
+  {%- if page.categories %}
+    <div class="qaechi-post-categories">
+      {%- for category in page.categories %}
+        <a href="{{ category.url | url }}">{{ category.title }}</a>
+      {%- endfor %}
+    </div>
+  {%- endif %}
+
+  {#- The meta line goes right under the post's H1. -#}
+  {%- set parts = page.content.split("</h1>", 1) %}
+  {%- if parts | length == 2 %}
+    {{ parts[0] }}</h1>
+    {{ meta }}
+    {% include "partials/tags.html" %}
+    {{ parts[1] }}
+  {%- else %}
+    <h1>{{ page.title }}</h1>
+    {{ meta }}
+    {% include "partials/tags.html" %}
+    {{ page.content }}
+  {%- endif %}
+
+  {% include "partials/qaechi-post-cta.html" %}
+
+  {#- Related posts: same category first, then a shared tag; newest first. -#}
+  {%- set mine = page.categories | map(attribute="title") | list %}
+  {%- set my_tags = page.meta.tags or [] %}
+  {%- set ns = namespace(related=[]) %}
+  {%- for pass in ["category", "tag"] %}
+    {%- for post in page.parent.posts if post.url != page.url and post not in ns.related %}
+      {%- set theirs = post.categories | map(attribute="title") | list %}
+      {%- set hit = (mine | select("in", theirs) | list) if pass == "category" else (my_tags | select("in", post.meta.tags or []) | list) %}
+      {%- if hit and ns.related | length < 3 %}
+        {%- set ns.related = ns.related + [post] %}
+      {%- endif %}
+    {%- endfor %}
+  {%- endfor %}
+  {%- if ns.related %}
+    <section class="qaechi-related">
+      <h2 id="related-posts">Related posts</h2>
+      <ul>
+        {%- for post in ns.related %}
+          <li>
+            <a href="{{ post.url | url }}">{{ post.title }}</a>
+            <span><time datetime="{{ post.config.date.created }}">{{ post.config.date.created | date }}</time></span>
+          </li>
+        {%- endfor %}
+      </ul>
+    </section>
+  {%- endif %}
+
+  {% include "partials/comments.html" %}
+{% endblock %}
