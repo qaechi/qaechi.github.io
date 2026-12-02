@@ -1,0 +1,23 @@
+{#- One post on the blog list (blog plugin): a card with category, date and reading time, the
+    title, the excerpt (the text above <!-- more -->) and a "Read more" link. A pinned post
+    (front matter pin: true) is the featured card at the top. -#}
+{%- set categories_title = lang.t("blog.categories") -%}
+<article class="qaechi-post{% if post.config.pin %} qaechi-post--featured{% endif %}">
+  <div class="qaechi-post__meta">
+    {%- for category in post.categories %}
+      <a href="{{ category.url | url }}" class="qaechi-post__category">{{ category.title }}</a>
+    {%- endfor %}
+    <time datetime="{{ post.config.date.created }}">{{ post.config.date.created | date }}</time>
+    {%- if post.config.readtime %}
+      <span>{{ lang.t("readtime.one") if post.config.readtime == 1 else lang.t("readtime.other") | replace("#", post.config.readtime) }}</span>
+    {%- endif %}
+    {%- if post.config.draft %}
+      <span class="md-draft">{{ lang.t("blog.draft") }}</span>
+    {%- endif %}
+  </div>
+  <div class="qaechi-post__body md-typeset">
+    {{ post.content }}
+  </div>
+  <a href="{{ post.url | url }}" class="qaechi-post__more" aria-label="{{ lang.t('blog.continue') }}: {{ post.title | e }}">
+    {{- lang.t("blog.continue") }} &rarr;</a>
+</article>

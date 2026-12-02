@@ -48,3 +48,19 @@ one section per language; `overrides/partials/qaechi-language.html` draws the pi
 theme toggle and `overrides/partials/tabs.html` shows the current language's pages as tabs. Add a page
 in every language and to every nav section. Project documentation lives in
 each project's repository.
+
+### Blog
+
+English blog at `/blog/` (Material's blog plugin), posts in `docs/blog/posts/`, authors in
+`docs/blog/.authors.yml`. It is the one exception to "same page list in every language": the
+Korean, Japanese and Chinese nav link to the English blog for now.
+
+```bash
+python tools/new_post.py "Extract tables from PDF in Python" --category Parsing --tags pdf,python
+```
+
+- URL: `/blog/<slug>/` (no date in the address). The slug is English, lowercase, hyphenated.
+- Categories (fixed): LLM, Parsing, Engineering, Benchmarks, Releases. Tags are free (`/blog/tags/`).
+- The text above `<!-- more -->` is the excerpt on the list; every post needs it.
+- `pin: true` makes a post the featured card at the top of the list.
+- A post dated in the future is left out of the build until that date (UTC); `mkdocs serve` shows it.

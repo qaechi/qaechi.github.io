@@ -1,6 +1,7 @@
 {#- Language picker in the header: shows the current language code (EN, KO, JA, ZH) and links to
     the same page in each language. Every page exists in every language under /<code>/,
-    English at the root. Languages are listed in mkdocs.yml under extra.languages. -#}
+    English at the root, except the blog (English only for now). Languages are listed in mkdocs.yml
+    under extra.languages. -#}
 {%- set codes = config.extra.languages | map(attribute="code") | list -%}
 {%- set url = page.url if page and page.url else "" -%}
 {%- set head = url.split("/")[0] -%}
@@ -21,8 +22,10 @@
       <ul class="md-select__list">
         {%- for l in config.extra.languages %}
           {%- set prefix = "" if l.code == "en" else l.code ~ "/" %}
+          {#- The blog is English only for now: other languages go to their home page. -#}
+          {%- set target = "" if rest.startswith("blog/") and l.code != "en" else rest %}
           <li class="md-select__item">
-            <a href="{{ base_url }}/{{ prefix }}{{ rest }}" hreflang="{{ l.lang }}" lang="{{ l.lang }}"
+            <a href="{{ base_url }}/{{ prefix }}{{ target }}" hreflang="{{ l.lang }}" lang="{{ l.lang }}"
                class="md-select__link{% if l.code == current %} qaechi-lang__current{% endif %}">
               <span class="qaechi-lang__code">{{ l.code | upper }}</span> {{ l.name }}
             </a>

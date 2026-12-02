@@ -1,0 +1,7 @@
+# Post authors (front matter `authors: [<id>]`). avatar: a site path or an https URL.
+authors:
+  taeyong:
+    name: Taeyong Kang
+    description: Founder, qaechi
+    avatar: assets/brand/qaechi-avatar-96.png
+    url: https://github.com/qaechi
