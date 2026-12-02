@@ -3,24 +3,31 @@ name: Pages
 on:
   push:
     branches: [main]
+  # Pull requests: check the posts and build, without deploying.
+  pull_request:
+    branches: [main]
   # Every day at 00:05 KST (15:05 UTC): publishes blog posts whose date has come
-  # (draft_if_future_date; post dates are midnight KST, see tools/new_post.py).
+  # (draft_if_future_date; post dates are midnight KST, see tools/new_post.py) and refreshes the
+  # blog numbers (views, reactions, comments).
   schedule:
     - cron: "5 15 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      discussions: read   # giscus reactions and comments, for tools/blog_stats.py
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.urls }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,17 +36,56 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Check blog posts
+        run: python tools/check_posts.py
+      - name: Collect blog numbers
+        run: python tools/blog_stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: mkdocs build --strict
+      - name: List new and changed URLs for IndexNow
+        id: indexnow
+        if: github.event_name != 'pull_request'
+        run: |
+          python tools/indexnow.py diff --out indexnow.txt
+          {
+            echo "urls<<EOF"
+            cat indexnow.txt
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: site
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # After the new site is live: tell Bing, Naver and other IndexNow engines what changed.
+  indexnow:
+    needs: [build, deploy]
+    if: github.event_name != 'pull_request' && needs.build.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Send to IndexNow
+        env:
+          URLS: ${{ needs.build.outputs.indexnow }}
+        run: |
+          printf '%s\n' "$URLS" > indexnow.txt
+          python tools/indexnow.py submit --urls indexnow.txt

@@ -608,3 +608,6 @@ body, input { -webkit-font-smoothing: antialiased; }
 /* Text for screen readers only (e.g. "views" after the eye icon). */
 .qaechi-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Numbers on the /blog/ cards (overrides/partials/post.html). */
+.qaechi-post__stat { display: inline-flex; align-items: center; gap: .2rem; }
+.qaechi-post__stat svg { width: .8rem; height: .8rem; fill: currentColor; }
