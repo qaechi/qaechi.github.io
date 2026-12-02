@@ -64,3 +64,7 @@ python tools/new_post.py "Extract tables from PDF in Python" --category Parsing 
 - The text above `<!-- more -->` is the excerpt on the list; every post needs it.
 - `pin: true` makes a post the featured card at the top of the list.
 - A post dated in the future is left out of the build until that date (UTC); `mkdocs serve` shows it.
+- Reactions (likes) and comments: giscus, stored in this repo's Discussions (category "Blog comments").
+  Views: GoatCounter, no cookies. Both are set under `extra.giscus` / `extra.goatcounter` in
+  `mkdocs.yml` and stay off while empty. The meta line under a post's title shows the counts
+  (`docs/javascripts/qaechi-post-stats.js`).

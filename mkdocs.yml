@@ -146,6 +146,19 @@ extra:
   # Form service the inquiry form POSTs to (JSON). Formspree: https://formspree.io/f/<form-id>;
   # FormSubmit: https://formsubmit.co/ajax/<address or alias>. Empty = open the visitor's mail app.
   inquiry_endpoint: "https://formspree.io/f/xaeogydo"
+  # Blog comments and reactions (likes) with giscus, on blog posts only
+  # (overrides/partials/comments.html). Stored in this repo's Discussions, category "Blog comments"
+  # (Announcement type). Empty category_id = comments off. Get the ids from https://giscus.app or:
+  #   gh api graphql -f query='{repository(owner:"qaechi",name:"qaechi.github.io"){id discussionCategories(first:20){nodes{name id}}}}'
+  giscus:
+    repo: qaechi/qaechi.github.io
+    repo_id: R_kgDOWAUGQQ
+    category: Blog comments
+    category_id: "DIC_kwDOWAUGQc4DMfeO"
+  # GoatCounter (https://qaechi.goatcounter.com): cookie-free page views on every page, and the
+  # view count on blog posts (needs "Allow adding visitor counts on your website" in its settings).
+  # Empty = off. Visits from localhost are not counted.
+  goatcounter: ""
   # Header language picker (overrides/partials/qaechi-language.html). English lives at the root.
   languages:
     - { code: en, lang: en, name: English }
@@ -226,3 +239,5 @@ extra_css:
 extra_javascript:
   - javascripts/qaechi-hero.js
   - javascripts/qaechi-overview.js
+  # Blog post meta line: views (GoatCounter), reactions and comments (giscus); giscus theme sync.
+  - javascripts/qaechi-post-stats.js

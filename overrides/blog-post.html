@@ -1,12 +1,14 @@
 {#- One blog post. Laid out like the other pages (content and the table of contents on the right),
-    plus: category above the title, a meta line under it (author, date, reading time), tags, the
+    plus: category above the title, a meta line under it (author, date, reading time, and views,
+    reactions and comments once known), tags, the
     "Try it" box and up to three related posts (same category first, then shared tags). The
     previous and next posts are in the footer (navigation.footer). -#}
 {% extends "main.html" %}
 {% block content %}
   {%- set time = page.config.readtime %}
+  {%- set gc = config.extra.goatcounter %}
   {%- set meta %}
-    <div class="qaechi-post-meta">
+    <div class="qaechi-post-meta"{% if gc %} data-goatcounter="https://{{ gc }}.goatcounter.com"{% endif %}>
       {%- for author in page.authors %}
         <span class="qaechi-post-meta__author">
           <img src="{{ author.avatar | url }}" alt="" width="24" height="24">
@@ -20,6 +22,16 @@
       {%- if time %}
         <span>{{ lang.t("readtime.one") if time == 1 else lang.t("readtime.other") | replace("#", time) }}</span>
       {%- endif %}
+      {#- Filled in by javascripts/qaechi-post-stats.js; each stays hidden until it has a number. -#}
+      <span class="qaechi-post-meta__stat" data-qaechi-stat="views" title="Views" hidden>
+        {% include ".icons/material/eye-outline.svg" %}<span></span><span class="md-visually-hidden"> views</span>
+      </span>
+      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="reactions" title="Reactions" hidden>
+        {% include ".icons/material/thumb-up-outline.svg" %}<span></span><span class="md-visually-hidden"> reactions</span>
+      </a>
+      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="comments" title="Comments" hidden>
+        {% include ".icons/material/comment-outline.svg" %}<span></span><span class="md-visually-hidden"> comments</span>
+      </a>
       {%- if page.config.draft %}
         <span class="md-draft">{{ lang.t("blog.draft") }}</span>
       {%- endif %}
