@@ -51,12 +51,14 @@ each project's repository.
 
 ### Blog
 
-English blog at `/blog/` (Material's blog plugin), posts in `docs/blog/posts/`, authors in
-`docs/blog/.authors.yml`. It is the one exception to "same page list in every language": the
-Korean, Japanese and Chinese nav link to the English blog for now.
+Blog in English at `/blog/` (posts in `docs/blog/posts/`) and Korean at `/ko/blog/` (posts in
+`docs/ko/blog/posts/`), two instances of Material's blog plugin sharing `docs/blog/.authors.yml`. It is
+the one exception to "same page list in every language": the Japanese and Chinese nav link to the
+English blog.
 
 ```bash
 python tools/new_post.py "Extract tables from PDF in Python" --category Parsing --tags pdf,python
+python tools/new_post.py "파이썬으로 PDF 표 추출하기" --ko --slug extract-tables-from-pdf-in-python --category Parsing
 ```
 
 - URL: `/blog/<slug>/` (no date in the address). The slug is English, lowercase, hyphenated.
@@ -66,7 +68,7 @@ python tools/new_post.py "Extract tables from PDF in Python" --category Parsing 
 - A post dated in the future is left out of the build until then; `mkdocs serve` shows it. Dates are
   midnight Korean time (`2026-12-17T00:00:00+09:00`; a bare date means midnight UTC), and
   `pages.yml` rebuilds daily at 00:05 KST, so a scheduled post goes live just after midnight in Korea.
-- The section is titled Insights in the menu; the URL stays `/blog/`.
+- The section is titled Insights (인사이트) in the menu; the URLs stay `/blog/` and `/ko/blog/`.
 - Writing style: the first sentence defines the term; H2s go meaning, the claim (H3s are claim
   sentences), how it differs, how to check, what to do; comparison and situation/action tables; end with "In short".
 - Link-preview card per post: `python tools/make_og_images.py --posts` (Windows fonts) writes
@@ -74,7 +76,12 @@ python tools/new_post.py "Extract tables from PDF in Python" --category Parsing 
 - SEO: posts carry `BlogPosting` JSON-LD and article Open Graph tags; `/blog/` carries `Blog`. Page 2+,
   archive, category and tag pages are `noindex, follow` and not in the sitemap. Sitemap `lastmod` is the
   post date or the page's last commit (CI checks out full history for this).
-- RSS: `/feed_rss_created.xml` (submit to Naver Search Advisor) and `/feed_rss_updated.xml`.
+- Korean posts: `--ko` with the English post's slug makes its translation, with the same file name,
+  which is what pairs them (`hooks/blog_i18n.py`): the pair gets `hreflang` links both ways and the
+  language picker switches between them. A Korean post without an English one is fine (no pair;
+  `check_posts.py` warns). Korean cards are `og.ko.png`. Write Korean in 합니다체 (BLOG-STYLE.md).
+- RSS: `/feed_rss_created.xml` and `/feed_rss_updated.xml` (English), `/ko/feed_rss_created.xml` and
+  `/ko/feed_rss_updated.xml` (Korean). Submit both `*_created.xml` feeds to Naver Search Advisor.
 - CI (`.github/workflows/pages.yml`, on push, pull request and daily at 00:05 KST):
   `tools/check_posts.py` checks every post (front matter, slug, description length, category, excerpt
   marker, image alt text, card); `tools/blog_stats.py` collects views (GoatCounter public counter) and

@@ -1,0 +1,37 @@
+{#- Blog interface text in the page's language (English, or Korean under /ko/). The theme's own
+    strings (lang.t) are English for the whole site, so the blog templates use these instead:
+        {% import "partials/qaechi-blog-t.html" as bt with context %}
+        {{ bt.t("continue") }}  {{ bt.date(post.config.date.created) }}  {{ bt.readtime(n) }} -#}
+{%- set strings = {
+  "all":          {"en": "All", "ko": "전체"},
+  "all_posts":    {"en": "All posts", "ko": "전체 글"},
+  "continue":     {"en": "Continue reading", "ko": "계속 읽기"},
+  "related":      {"en": "Related posts", "ko": "관련 글"},
+  "updated":      {"en": "Updated", "ko": "업데이트"},
+  "categories":   {"en": "Categories", "ko": "카테고리"},
+  "views":        {"en": "views", "ko": "조회"},
+  "reactions":    {"en": "reactions", "ko": "반응"},
+  "comments":     {"en": "comments", "ko": "댓글"},
+  "Views":        {"en": "Views", "ko": "조회수"},
+  "Reactions":    {"en": "Reactions", "ko": "반응"},
+  "Comments":     {"en": "Comments", "ko": "댓글"},
+  "comments_title": {"en": "Reactions and comments", "ko": "반응과 댓글"},
+  "comments_hint":  {"en": "React with an emoji or leave a comment. Sign in with GitHub to take part.",
+                     "ko": "이모지로 반응하거나 댓글을 남겨 주세요. GitHub 로그인이 필요합니다."},
+  "cta_title":    {"en": "Try qaechi-parser", "ko": "qaechi-parser 써 보기"},
+  "cta_body":     {"en": "Open source (Apache-2.0). Every value comes back with its quote and page.",
+                   "ko": "오픈소스(Apache-2.0)입니다. 모든 값이 원문 인용과 페이지와 함께 돌아옵니다."},
+  "cta_button":   {"en": "Getting started", "ko": "시작하기"},
+  "cta_link":     {"en": "https://qaechi.github.io/qaechi-parser/latest/getting-started/",
+                   "ko": "https://qaechi.github.io/qaechi-parser/latest/ko/"},
+  "blog_name":    {"en": "Insights", "ko": "인사이트"},
+} -%}
+{%- set code = "ko" if (page.url or "").startswith("ko/") else "en" -%}
+{%- macro t(key) -%}{{ strings[key][code] }}{%- endmacro -%}
+{%- macro lang_code() -%}{{ code }}{%- endmacro -%}
+{%- macro date(d) -%}
+  {%- if code == "ko" -%}{{ d.year }}년 {{ d.month }}월 {{ d.day }}일{%- else -%}{{ d | date }}{%- endif -%}
+{%- endmacro -%}
+{%- macro readtime(n) -%}
+  {%- if code == "ko" -%}{{ n }}분{%- else -%}{{ lang.t("readtime.one") if n == 1 else lang.t("readtime.other") | replace("#", n) }}{%- endif -%}
+{%- endmacro -%}

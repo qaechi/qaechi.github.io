@@ -52,10 +52,27 @@ plugins:
       archive_url_format: "archive/{date}"
       categories_allowed: [LLM, Parsing, Engineering, Benchmarks, Releases]
       pagination_per_page: 10
-  # Tags: free-form per post; docs/blog/tags.md is the index the tag links point to.
+  # Korean blog at /ko/blog/ (docs/ko/blog/posts/). A Korean post with the same file name as an
+  # English one is its translation: the two link to each other (hreflang, language picker; see
+  # hooks/blog_i18n.py). Same settings as above; authors are shared with the English blog.
+  - blog:
+      blog_dir: ko/blog
+      authors_file: blog/.authors.yml
+      post_url_format: "{slug}"
+      post_slugify_separator: "-"
+      post_excerpt: required
+      post_readtime_words_per_minute: 500   # Korean: characters read faster than words are counted
+      draft_if_future_date: true
+      archive_name: 아카이브
+      archive_date_format: yyyy
+      archive_url_format: "archive/{date}"
+      categories_name: 카테고리
+      categories_allowed: [LLM, Parsing, Engineering, Benchmarks, Releases]
+      pagination_per_page: 10
+  # Tags: free-form per post. docs/blog/tags.md and docs/ko/blog/tags.md each list their own
+  # language's posts (scope); a tag links to the closest listing.
   - tags
-  # RSS feed of blog posts: /feed_rss_created.xml (new posts; submit it to Naver Search Advisor)
-  # and /feed_rss_updated.xml. Dates come from each post's front matter, not git.
+  # RSS feed of English blog posts: /feed_rss_created.xml (new posts) and /feed_rss_updated.xml. Dates come from each post's front matter, not git.
   - rss:
       match_path: "blog/posts/.*"
       use_git: false
@@ -69,6 +86,23 @@ plugins:
       image: https://qaechi.github.io/assets/brand/qaechi-avatar-256.png
       json_feed_enabled: false
       length: 30
+  # Korean feed: /ko/feed_rss_created.xml (submit this one to Naver Search Advisor) and /ko/feed_rss_updated.xml.
+  - rss:
+      match_path: "ko/blog/posts/.*"
+      use_git: false
+      date_from_meta:
+        as_creation: date.created
+        as_update: date.updated
+        default_timezone: Asia/Seoul
+      categories: [categories, tags]
+      feed_title: qaechi 인사이트
+      feed_description: LLM 문서 추출, PDF·PPTX·엑셀 파싱, 근거 검증, 대량 처리에 대해 qaechi-parser 팀이 쓰는 글.
+      image: https://qaechi.github.io/assets/brand/qaechi-avatar-256.png
+      json_feed_enabled: false
+      length: 30
+      feeds_filenames:
+        rss_created: ko/feed_rss_created.xml
+        rss_updated: ko/feed_rss_updated.xml
   # Last commit date of each page, for <lastmod> in the sitemap (overrides/sitemap-pages.xml).
   # Needs the full history in CI (fetch-depth: 0). Pages the blog generates (archive, category)
   # have no git history and fall back to the build date.
@@ -83,8 +117,8 @@ plugins:
 # (overview, getting started, technical docs) and a top-level page (Enterprise) is the
 # call-to-action on the right. Keep the page list identical in every language.
 # Exception: the blog, titled Insights (URL /blog/). Its section (holding docs/blog/index.md; the
-# plugin adds Archive and Categories under it) is a plain link in the header menu. Other languages
-# link to the English blog (absolute /blog/) until they get their own.
+# plugin adds Archive and Categories under it) is a plain link in the header menu. English and Korean
+# have a blog each (docs/blog/, docs/ko/blog/); Japanese and Chinese link to the English one (/blog/).
 nav:
   - English:
       - Overview:
@@ -109,7 +143,8 @@ nav:
       - 기술 문서:
           - 아키텍처: ko/how-it-works.md
           - 모듈 구성: ko/modules.md
-      - 인사이트: /blog/
+      - 인사이트:
+          - ko/blog/index.md
       - 엔터프라이즈: ko/enterprise.md
   - 日本語:
       - 概要:
@@ -261,6 +296,7 @@ extra:
 # Blog numbers (views, reactions, comments) from tools/blog_stats.py, for the templates.
 hooks:
   - hooks/blog_stats.py
+  - hooks/blog_i18n.py
 
 extra_css:
   - stylesheets/extra.css

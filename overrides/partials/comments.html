@@ -5,10 +5,11 @@
     (lazily, in the current light/dark theme), keeps its theme in step with the palette toggle and
     copies the reaction and comment counts into the meta line under the title. -#}
 {%- set g = config.extra.giscus -%}
-{%- if g and g.category_id and page.file.src_uri.startswith("blog/posts/") %}
+{% import "partials/qaechi-blog-t.html" as bt with context %}
+{%- if g and g.category_id and (page.file.src_uri.startswith("blog/posts/") or page.file.src_uri.startswith("ko/blog/posts/")) %}
   <section class="qaechi-comments">
-    <h2 id="comments">Reactions and comments</h2>
-    <p class="qaechi-comments__hint">React with an emoji or leave a comment. Sign in with GitHub to take part.</p>
+    <h2 id="comments">{{ bt.t("comments_title") }}</h2>
+    <p class="qaechi-comments__hint">{{ bt.t("comments_hint") }}</p>
     <div class="giscus" id="qaechi-giscus"
       data-repo="{{ g.repo }}"
       data-repo-id="{{ g.repo_id }}"
@@ -19,7 +20,7 @@
       data-reactions-enabled="1"
       data-emit-metadata="1"
       data-input-position="top"
-      data-lang="en"
+      data-lang="{{ bt.lang_code() }}"
       data-loading="lazy"
       data-theme-base="{{ config.site_url }}assets/giscus/"></div>
   </section>

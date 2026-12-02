@@ -1,9 +1,10 @@
 {#- "Try it" box at the end of every blog post and the blog list: install line and quickstart. -#}
+{% import "partials/qaechi-blog-t.html" as bt with context %}
 <aside class="qaechi-post-cta md-typeset">
   <div>
-    <strong>Try qaechi-parser</strong>
-    <p>Open source (Apache-2.0). Every value comes back with its quote and page.</p>
+    <strong>{{ bt.t("cta_title") }}</strong>
+    <p>{{ bt.t("cta_body") }}</p>
     <code>pip install "qaechi-parser[all]"</code>
   </div>
-  <a class="md-button md-button--primary" href="https://qaechi.github.io/qaechi-parser/latest/getting-started/">Getting started &rarr;</a>
+  <a class="md-button md-button--primary" href="{{ bt.t('cta_link') }}">{{ bt.t("cta_button") }} &rarr;</a>
 </aside>

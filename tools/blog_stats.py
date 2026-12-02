@@ -11,7 +11,7 @@ committed: the file is rebuilt every time (daily by the cron build).
   number the post page shows (cached by GoatCounter for up to 4 hours). <code> is extra.goatcounter.
 - Reactions and comments: the giscus discussion of each post in the Discussions category
   extra.giscus.category_id, read with the GitHub GraphQL API. giscus titles a discussion with the
-  page path ("blog/<slug>/"). Needs GITHUB_TOKEN (in Actions: permissions: discussions: read).
+  page path ("blog/<slug>/", "ko/blog/<slug>/"). Needs GITHUB_TOKEN (in Actions: permissions: discussions: read).
 
 A source that fails is skipped with a warning; the build goes on with what was collected.
 """
@@ -31,7 +31,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-POSTS = ROOT / "docs/blog/posts"
+POSTS = {"blog/": ROOT / "docs/blog/posts", "ko/blog/": ROOT / "docs/ko/blog/posts"}
 OUT = ROOT / ".cache/blog-stats.json"
 FRONT = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n", re.S)
 UA = {"User-Agent": "qaechi-site-blog-stats"}
@@ -49,20 +49,21 @@ def extra() -> dict:
 
 
 def published_posts() -> list[str]:
-    """URLs ("blog/<slug>/") of posts whose date has come."""
+    """URLs ("blog/<slug>/", "ko/blog/<slug>/") of posts whose date has come."""
     now = dt.datetime.now(dt.timezone.utc)
     urls = []
-    for path in sorted(POSTS.glob("*.md")):
-        m = FRONT.match(path.read_text(encoding="utf-8"))
-        meta = yaml.safe_load(m.group(1)) if m else {}
-        created = (meta.get("date") or {}).get("created")
-        if isinstance(created, dt.date) and not isinstance(created, dt.datetime):
-            created = dt.datetime.combine(created, dt.time(), dt.timezone.utc)
-        if isinstance(created, dt.datetime) and created.tzinfo is None:
-            created = created.replace(tzinfo=dt.timezone.utc)
-        if meta.get("draft") or not meta.get("slug") or (created and created > now):
-            continue
-        urls.append(f"blog/{meta['slug']}/")
+    for prefix, folder in POSTS.items():
+        for path in sorted(folder.glob("*.md")):
+            m = FRONT.match(path.read_text(encoding="utf-8"))
+            meta = yaml.safe_load(m.group(1)) if m else {}
+            created = (meta.get("date") or {}).get("created")
+            if isinstance(created, dt.date) and not isinstance(created, dt.datetime):
+                created = dt.datetime.combine(created, dt.time(), dt.timezone.utc)
+            if isinstance(created, dt.datetime) and created.tzinfo is None:
+                created = created.replace(tzinfo=dt.timezone.utc)
+            if meta.get("draft") or not meta.get("slug") or (created and created > now):
+                continue
+            urls.append(f"{prefix}{meta['slug']}/")
     return urls
 
 

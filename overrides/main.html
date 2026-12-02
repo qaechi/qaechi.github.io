@@ -49,7 +49,7 @@
   {#- Blog: a post (docs/blog/posts/) gets og:type article and its own card (front matter image:,
       made by tools/make_og_images.py); other pages use the language card. -#}
   {%- set src = page.file.src_uri if page and page.file else "" -%}
-  {%- set is_post = src.startswith("blog/posts/") and page.config is defined and page.config.date is defined -%}
+  {%- set is_post = (src.startswith("blog/posts/") or src.startswith("ko/blog/posts/")) and page.config is defined and page.config.date is defined -%}
   {%- if page.meta and page.meta.image -%}
     {%- set og_image = config.site_url ~ page.meta.image -%}
   {%- else -%}
@@ -58,8 +58,29 @@
   {#- Thin blog pages (page 2+, archive, category, tag index) stay out of the index; links are still
       followed. Only /blog/ and the posts are meant to rank. They are left out of the sitemap too. -#}
   {%- set url = page.url if page and page.url else "" -%}
-  {%- if url.startswith("blog/page/") or url.startswith("blog/archive/") or url.startswith("blog/category/") or url == "blog/tags/" %}
+  {%- set bpath = url[3:] if url.startswith("ko/blog/") else url -%}   {#- the same rules for /ko/blog/ -#}
+  {%- if bpath.startswith("blog/page/") or bpath.startswith("blog/archive/") or bpath.startswith("blog/category/") or bpath == "blog/tags/" %}
   <meta name="robots" content="noindex, follow">
+  {%- endif %}
+
+  {#- hreflang. Site pages exist in every language (/, /ko/, /ja/, /zh/), so each lists all four.
+      Blog pages list only a translation that exists (extra.blog_pairs from hooks/blog_i18n.py);
+      an untranslated post lists none. x-default is English. -#}
+  {%- set pairs = config.extra.blog_pairs or {} -%}
+  {%- if url in pairs %}
+    {%- for code, href in pairs[url].items() %}
+  <link rel="alternate" hreflang="{{ code }}" href="{{ config.site_url ~ href }}">
+    {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ config.site_url ~ pairs[url].en }}">
+  {%- elif page and page.file and not bpath.startswith("blog/") and not page.file.src_uri.startswith("blog/") and url != "404.html" %}
+    {%- set rest = url[lang | length + 1:] if lang != "en" else url -%}
+    {%- for l in config.extra.languages %}
+  <link rel="alternate" hreflang="{{ l.lang }}" href="{{ config.site_url ~ ('' if l.code == 'en' else l.code ~ '/') ~ rest }}">
+    {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ config.site_url ~ rest }}">
+  {%- endif %}
+  {%- if lang == "ko" %}
+  <link rel="alternate" type="application/rss+xml" title="qaechi 인사이트" href="{{ 'ko/feed_rss_created.xml' | url }}">
   {%- endif %}
   {%- if is_post %}
   <meta property="og:type" content="article">
@@ -135,7 +156,7 @@
   {%- endif %}
 
   {#- Blog structured data. A post: BlogPosting (Google's Article rich result) plus a breadcrumb
-      Home > Insights > post. /blog/: Blog with its posts. The publisher is the same Organization
+      Home > Insights > post. /blog/ and /ko/blog/: Blog with its posts. The publisher is the same Organization
       (same @id) as on the home page. -#}
   {%- set organization = {
     "@type": "Organization",
@@ -144,7 +165,10 @@
     "url": config.site_url,
     "logo": {"@type": "ImageObject", "url": config.site_url ~ "assets/brand/qaechi-avatar-256.png"}
   } -%}
-  {%- set blog_url = config.site_url ~ "blog/" -%}
+  {%- set ko_blog = url.startswith("ko/") -%}
+  {%- set blog_url = config.site_url ~ ("ko/blog/" if ko_blog else "blog/") -%}
+  {%- set blog_name = "qaechi 인사이트" if ko_blog else "qaechi Insights" -%}
+  {%- set in_lang = "ko" if ko_blog else "en" -%}
   {%- if is_post %}
     {%- set dates = page.config.date -%}
     {%- set authors = [] -%}
@@ -167,23 +191,23 @@
         "dateModified": (dates.updated or dates.created).isoformat(),
         "author": authors,
         "publisher": organization,
-        "inLanguage": "en",
+        "inLanguage": in_lang,
         "articleSection": page.categories | map(attribute="title") | list,
         "keywords": page.meta.tags or [],
-        "isPartOf": {"@type": "Blog", "@id": blog_url ~ "#blog", "name": "qaechi Insights", "url": blog_url}
+        "isPartOf": {"@type": "Blog", "@id": blog_url ~ "#blog", "name": blog_name, "url": blog_url}
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": config.extra.header_name, "item": config.site_url},
-          {"@type": "ListItem", "position": 2, "name": "Insights", "item": blog_url},
+          {"@type": "ListItem", "position": 1, "name": config.extra.header_name, "item": config.site_url ~ ("ko/" if ko_blog else "")},
+          {"@type": "ListItem", "position": 2, "name": "인사이트" if ko_blog else "Insights", "item": blog_url},
           {"@type": "ListItem", "position": 3, "name": page.meta.title or page.title, "item": page.canonical_url}
         ]
       }
     ]
   } | tojson }}
   </script>
-  {%- elif url == "blog/" and page.posts is defined %}
+  {%- elif url in ["blog/", "ko/blog/"] and page.posts is defined %}
     {%- set items = [] -%}
     {%- for post in page.posts[:10] -%}
       {%- set _ = items.append({
@@ -198,10 +222,10 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": blog_url ~ "#blog",
-    "name": "qaechi Insights",
+    "name": blog_name,
     "url": blog_url,
     "description": og_desc,
-    "inLanguage": "en",
+    "inLanguage": in_lang,
     "publisher": organization,
     "blogPost": items
   } | tojson }}

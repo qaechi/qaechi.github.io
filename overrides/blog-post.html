@@ -5,6 +5,7 @@
     previous and next posts are in the footer (navigation.footer). -#}
 {% extends "main.html" %}
 {% block content %}
+  {% import "partials/qaechi-blog-t.html" as bt with context %}
   {%- set time = page.config.readtime %}
   {%- set gc = config.extra.goatcounter %}
   {%- set meta %}
@@ -15,25 +16,25 @@
           {%- if author.url %}<a href="{{ author.url | url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}
         </span>
       {%- endfor %}
-      <time datetime="{{ page.config.date.created }}">{{ page.config.date.created | date }}</time>
+      <time datetime="{{ page.config.date.created }}">{{ bt.date(page.config.date.created) }}</time>
       {%- if page.config.date.updated %}
-        <span>Updated <time datetime="{{ page.config.date.updated }}">{{ page.config.date.updated | date }}</time></span>
+        <span>{{ bt.t("updated") }} <time datetime="{{ page.config.date.updated }}">{{ bt.date(page.config.date.updated) }}</time></span>
       {%- endif %}
       {%- if time %}
-        <span>{{ lang.t("readtime.one") if time == 1 else lang.t("readtime.other") | replace("#", time) }}</span>
+        <span>{{ bt.readtime(time) }}</span>
       {%- endif %}
       {#- First the numbers collected at build time (.cache/blog-stats.json, daily); then
           javascripts/qaechi-post-stats.js replaces them with live ones. An item without a number
           stays hidden; reactions and comments also while they are 0. -#}
       {%- set s = (config.extra.blog_stats or {}).get(page.url) or {} %}
-      <span class="qaechi-post-meta__stat" data-qaechi-stat="views" title="Views"{% if s.views is not defined %} hidden{% endif %}>
-        {% include ".icons/material/eye-outline.svg" %}<span>{{ "{:,}".format(s.views) if s.views is defined }}</span><span class="qaechi-sr"> views</span>
+      <span class="qaechi-post-meta__stat" data-qaechi-stat="views" title="{{ bt.t('Views') }}"{% if s.views is not defined %} hidden{% endif %}>
+        {% include ".icons/material/eye-outline.svg" %}<span>{{ "{:,}".format(s.views) if s.views is defined }}</span><span class="qaechi-sr"> {{ bt.t('views') }}</span>
       </span>
-      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="reactions" title="Reactions"{% if not s.reactions %} hidden{% endif %}>
-        {% include ".icons/material/thumb-up-outline.svg" %}<span>{{ "{:,}".format(s.reactions) if s.reactions }}</span><span class="qaechi-sr"> reactions</span>
+      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="reactions" title="{{ bt.t('Reactions') }}"{% if not s.reactions %} hidden{% endif %}>
+        {% include ".icons/material/thumb-up-outline.svg" %}<span>{{ "{:,}".format(s.reactions) if s.reactions }}</span><span class="qaechi-sr"> {{ bt.t('reactions') }}</span>
       </a>
-      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="comments" title="Comments"{% if not s.comments %} hidden{% endif %}>
-        {% include ".icons/material/comment-outline.svg" %}<span>{{ "{:,}".format(s.comments) if s.comments }}</span><span class="qaechi-sr"> comments</span>
+      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="comments" title="{{ bt.t('Comments') }}"{% if not s.comments %} hidden{% endif %}>
+        {% include ".icons/material/comment-outline.svg" %}<span>{{ "{:,}".format(s.comments) if s.comments }}</span><span class="qaechi-sr"> {{ bt.t('comments') }}</span>
       </a>
       {%- if page.config.draft %}
         <span class="md-draft">{{ lang.t("blog.draft") }}</span>
@@ -41,7 +42,7 @@
     </div>
   {%- endset %}
 
-  <a href="{{ page.parent.url | url }}" class="qaechi-post-back">&larr; All posts</a>
+  <a href="{{ page.parent.url | url }}" class="qaechi-post-back">&larr; {{ bt.t("all_posts") }}</a>
   {%- if page.categories %}
     <div class="qaechi-post-categories">
       {%- for category in page.categories %}
@@ -81,12 +82,12 @@
   {%- endfor %}
   {%- if ns.related %}
     <section class="qaechi-related">
-      <h2 id="related-posts">Related posts</h2>
+      <h2 id="related-posts">{{ bt.t("related") }}</h2>
       <ul>
         {%- for post in ns.related %}
           <li>
             <a href="{{ post.url | url }}">{{ post.title }}</a>
-            <span><time datetime="{{ post.config.date.created }}">{{ post.config.date.created | date }}</time></span>
+            <span><time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time></span>
           </li>
         {%- endfor %}
       </ul>

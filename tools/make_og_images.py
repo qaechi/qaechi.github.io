@@ -3,7 +3,7 @@
 1. Language cards: takes docs/assets/brand/qaechi-social-preview-1280x640.png, replaces its
    tagline with each language's catchphrase (the highlighted part in brand yellow, like the
    ==mark== on the home page) and writes docs/assets/brand/og/qaechi-og-<code>.png.
-2. Blog post cards: for each docs/blog/posts/*.md, the brand mark, the category, the post title
+2. Blog post cards: for each docs/blog/posts/*.md (and docs/ko/blog/posts/*.md, as og.ko.png), the brand mark, the category, the post title
    and the blog address on the brand background, written to docs/assets/blog/<slug>/og.png. A post
    without `image:` in its front matter gets that line added.
 
@@ -60,7 +60,11 @@ def make_language_cards() -> None:
 
 
 # ---------------------------------------------------------------------------- blog post cards
-POSTS = ROOT / "docs/blog/posts"
+# (posts folder, card file name, label, address) per blog: English and Korean.
+BLOGS = [
+    (ROOT / "docs/blog/posts", "og.png", "qaechi Insights", "qaechi.github.io/blog"),
+    (ROOT / "docs/ko/blog/posts", "og.ko.png", "qaechi 인사이트", "qaechi.github.io/ko/blog"),
+]
 POST_OUT = ROOT / "docs/assets/blog"
 W, H = 1280, 640
 MARK_BOX = (140, 250, 350, 392)          # the mark on the social preview image
@@ -93,7 +97,7 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
     return lines + [line] if line else lines
 
 
-def make_post_card(title: str, category: str, out: Path) -> None:
+def make_post_card(title: str, category: str, out: Path, label_text: str, address: str) -> None:
     base = Image.open(SRC).convert("RGB")
     im = Image.new("RGB", (W, H), BG)
     mark = base.crop(MARK_BOX)
@@ -101,8 +105,8 @@ def make_post_card(title: str, category: str, out: Path) -> None:
     im.paste(mark, (96, 84))
     draw = ImageDraw.Draw(im)
 
-    label = ImageFont.truetype(str(FONTS / "seguisb.ttf"), 30)
-    draw.text((96 + mark.width + 28, 84 + mark.height // 2), "qaechi Insights", font=label, fill=TEXT, anchor="lm")
+    label = ImageFont.truetype(str(FONTS / ("malgunbd.ttf" if HANGUL.search(label_text) else "seguisb.ttf")), 30)
+    draw.text((96 + mark.width + 28, 84 + mark.height // 2), label_text, font=label, fill=TEXT, anchor="lm")
 
     # Title: the largest size (64 down to 40) at which it fits in three lines.
     box_w, top = W - 2 * 96, 250
@@ -121,25 +125,26 @@ def make_post_card(title: str, category: str, out: Path) -> None:
     for line in lines:
         draw.text((96, y), line, font=font, fill=TEXT, anchor="la")
         y += int(size * 1.22)
-    draw.text((96, H - 72), "qaechi.github.io/blog", font=small, fill=GREY, anchor="ls")
+    draw.text((96, H - 72), address, font=small, fill=GREY, anchor="ls")
 
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, optimize=True)
 
 
 def make_post_cards() -> None:
-    for path in sorted(POSTS.glob("*.md")):
-        meta, text = _front_matter(path)
-        slug = meta.get("slug") or path.stem.split("-", 3)[-1]
-        title = str(meta.get("title") or slug)
-        categories = meta.get("categories") or []
-        image = f"assets/blog/{slug}/og.png"
-        make_post_card(title, categories[0] if categories else "", ROOT / "docs" / image)
-        if "image" not in meta:
-            text = re.sub(r"^(slug: .*\r?\n)", rf"\g<1>image: {image}\n", text, count=1, flags=re.M)
-            path.write_text(text, encoding="utf-8", newline="")
-            print(path.relative_to(ROOT), "front matter: added image:")
-        print(f"docs/{image}")
+    for posts, card, label_text, address in BLOGS:
+        for path in sorted(posts.glob("*.md")):
+            meta, text = _front_matter(path)
+            slug = meta.get("slug") or path.stem.split("-", 3)[-1]
+            title = str(meta.get("title") or slug)
+            categories = meta.get("categories") or []
+            image = f"assets/blog/{slug}/{card}"
+            make_post_card(title, categories[0] if categories else "", ROOT / "docs" / image, label_text, address)
+            if "image" not in meta:
+                text = re.sub(r"^(slug: .*\r?\n)", rf"\g<1>image: {image}\n", text, count=1, flags=re.M)
+                path.write_text(text, encoding="utf-8", newline="")
+                print(path.relative_to(ROOT), "front matter: added image:")
+            print(f"docs/{image}")
 
 
 def main() -> None:
