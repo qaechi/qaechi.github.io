@@ -3,8 +3,8 @@
     dropdown whose panel lists its pages by title, and a top-level page (Enterprise) becomes the call-to-action button.
     Two items are plain links instead: the blog section (its first child is blog/index.md; the blog
     plugin hangs Archive and Categories under it, which stay in the drawer) and a nav link such as
-    `ブログ: /blog/` in a language without its own blog.
-    Opens on hover and on keyboard focus; hidden below 76.25em, where the drawer has the nav. -#}
+    `インサイト: /blog/` in a language without its own blog.
+    Opens on hover and on keyboard focus; hidden below 60em, where the drawer has the nav. -#}
 {%- set section = nav.items | selectattr("active") | first -%}
 {%- if not section -%}{%- set section = nav.items | first -%}{%- endif -%}
 <nav class="qaechi-menu" aria-label="{{ lang.t('tabs') }}">

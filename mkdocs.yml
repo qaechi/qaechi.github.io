@@ -59,9 +59,9 @@ plugins:
 # show only the current language. Inside each language, sub-sections are the tab groups
 # (overview, getting started, technical docs) and a top-level page (Enterprise) is the
 # call-to-action on the right. Keep the page list identical in every language.
-# Exception: the blog. Its section (Blog, holding docs/blog/index.md; the plugin adds Archive and
-# Categories under it) is a plain link in the header menu. Other languages link to the English
-# blog (absolute /blog/) until they get their own.
+# Exception: the blog, titled Insights (URL /blog/). Its section (holding docs/blog/index.md; the
+# plugin adds Archive and Categories under it) is a plain link in the header menu. Other languages
+# link to the English blog (absolute /blog/) until they get their own.
 nav:
   - English:
       - Overview:
@@ -73,7 +73,7 @@ nav:
       - Technical docs:
           - Architecture: how-it-works.md
           - Modules: modules.md
-      - Blog:
+      - Insights:
           - blog/index.md
       - Enterprise: enterprise.md
   - 한국어:
@@ -86,7 +86,7 @@ nav:
       - 기술 문서:
           - 아키텍처: ko/how-it-works.md
           - 모듈 구성: ko/modules.md
-      - 블로그: /blog/
+      - 인사이트: /blog/
       - 엔터프라이즈: ko/enterprise.md
   - 日本語:
       - 概要:
@@ -98,7 +98,7 @@ nav:
       - 技術資料:
           - アーキテクチャ: ja/how-it-works.md
           - モジュール構成: ja/modules.md
-      - ブログ: /blog/
+      - インサイト: /blog/
       - エンタープライズ: ja/enterprise.md
   - 中文:
       - 概览:
@@ -110,7 +110,7 @@ nav:
       - 技术文档:
           - 系统架构: zh/how-it-works.md
           - 模块组成: zh/modules.md
-      - 博客: /blog/
+      - 技术洞察: /blog/
       - 企业版: zh/enterprise.md
 
 markdown_extensions:

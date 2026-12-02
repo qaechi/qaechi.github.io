@@ -7,9 +7,10 @@ Writes docs/blog/posts/<date>-<slug>.md with the front matter the blog expects (
 title, description, author, category, tags) and the <!-- more --> excerpt marker. The slug is
 the URL (/blog/<slug>/): English, lowercase, words joined by hyphens, ideally the search phrase.
 
-A future date schedules the post: the build leaves it out until that day (draft_if_future_date
-in mkdocs.yml). The date is compared in UTC, so a post dated D goes live with the first build
-on or after D 00:00 UTC (09:00 in Korea). `mkdocs serve` shows scheduled posts and drafts.
+A future date schedules the post: the build leaves it out until then (draft_if_future_date in
+mkdocs.yml). The date is written as midnight Korean time (2026-12-17T00:00:00+09:00; a bare date
+would mean midnight UTC, 09:00 in Korea), and the Pages workflow rebuilds every day at 00:05 KST,
+so a post dated D is live a few minutes into D in Korea. `mkdocs serve` shows scheduled posts.
 """
 from __future__ import annotations
 
@@ -42,7 +43,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--author", default=DEFAULT_AUTHOR, help="id from docs/blog/.authors.yml")
     args = ap.parse_args(argv)
 
-    date = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
+    kst = dt.timezone(dt.timedelta(hours=9))
+    date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(kst).date()
     slug = args.slug or slugify(args.title)
     if not SLUG.match(slug):
         ap.error(f"slug {slug!r}: use lowercase English words joined by hyphens (pass --slug)")
@@ -57,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     path.write_text(
         f"""---
 date:
-  created: {date.isoformat()}
+  created: {date.isoformat()}T00:00:00+09:00
 slug: {slug}
 title: "{title}"
 description: "TODO: 120-155 characters for the search result. Lead with the search phrase."
@@ -78,7 +80,7 @@ TODO: two or three sentences: the problem and what the reader gets. This is the 
         newline="\n",
     )
     print(path.relative_to(ROOT))
-    print(f"URL: /blog/{slug}/ (live on {date.isoformat()} UTC; preview with `mkdocs serve`)")
+    print(f"URL: /blog/{slug}/ (live on {date.isoformat()} 00:05 KST; preview with `mkdocs serve`)")
     return 0
 
 
