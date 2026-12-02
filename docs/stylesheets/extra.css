@@ -116,9 +116,16 @@ body, input { -webkit-font-smoothing: antialiased; }
   .md-header__button.md-logo { display: inline-block; }
 }
 @media screen and (min-width: 60em) {
-  .qaechi-menu { display: flex; align-self: stretch; flex-shrink: 0; margin: 0 .6rem 0 .4rem; }
-  /* The title's text is absolutely placed, so without a minimum the menu squeezes it to nothing. */
-  .md-header__title { flex-grow: 1; flex-shrink: 0; min-width: 3.4rem; margin-right: .4rem; }
+  /* Menu right after the brand, the free space after it: logo, qaechi, menu ... language, theme,
+     search, GitHub. margin-right: auto pushes the icons to the right edge. */
+  .qaechi-menu { display: flex; align-self: stretch; flex-shrink: 0; margin: 0 auto 0 1rem; }
+  /* The title's text is absolutely placed, so it needs a width of its own: the brand's. */
+  .md-header__title { flex: 0 0 auto; width: 3.6rem; margin-right: 0; }
+  /* With the menu in the bar the title stays "qaechi"; Material would swap it for the page title
+     on scroll, which does not fit the brand's width. */
+  .md-header__title--active .md-header__topic:first-child { opacity: 1; transform: none; z-index: 0;
+    pointer-events: auto; transition: none; }
+  .md-header__title--active .md-header__topic + .md-header__topic { opacity: 0; z-index: -1; pointer-events: none; }
 }
 .qaechi-menu__list { display: flex; align-items: stretch; gap: .1rem; margin: 0; padding: 0; list-style: none; }
 .qaechi-menu__item { position: relative; display: flex; align-items: center; }
