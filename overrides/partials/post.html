@@ -14,6 +14,18 @@
     {%- if post.config.draft %}
       <span class="md-draft">{{ lang.t("blog.draft") }}</span>
     {%- endif %}
+    {#- Views always (once known); reactions and comments when there are any. From .cache/blog-stats.json. -#}
+    {%- set s = (config.extra.blog_stats or {}).get(post.url) or {} %}
+    {%- macro short(n) -%}{{ "%.1fk" | format(n / 1000) if n >= 1000 else n }}{%- endmacro %}
+    {%- if s.views is defined %}
+      <span class="qaechi-post__stat" title="Views">{% include ".icons/material/eye-outline.svg" %}{{ short(s.views) }}<span class="qaechi-sr"> views</span></span>
+    {%- endif %}
+    {%- if s.reactions %}
+      <span class="qaechi-post__stat" title="Reactions">{% include ".icons/material/thumb-up-outline.svg" %}{{ short(s.reactions) }}<span class="qaechi-sr"> reactions</span></span>
+    {%- endif %}
+    {%- if s.comments %}
+      <span class="qaechi-post__stat" title="Comments">{% include ".icons/material/comment-outline.svg" %}{{ short(s.comments) }}<span class="qaechi-sr"> comments</span></span>
+    {%- endif %}
   </div>
   <div class="qaechi-post__body md-typeset">
     {{ post.content }}

@@ -11,11 +11,13 @@
   var GISCUS = "https://giscus.app";
   var number = new Intl.NumberFormat("en");
 
-  function show(name, text) {
+  // The build already put the daily numbers in (hooks/blog_stats.py); these calls replace them
+  // with live ones. hide: keep the item hidden (reactions and comments while they are 0).
+  function show(name, text, hide) {
     var item = document.querySelector('[data-qaechi-stat="' + name + '"]');
     if (!item) return;
     item.querySelector("span").textContent = text;
-    item.hidden = false;
+    item.hidden = !!hide;
   }
 
   // Views
@@ -57,7 +59,7 @@
     if (event.origin !== GISCUS || !event.data || typeof event.data !== "object" || !event.data.giscus) return;
     var d = event.data.giscus.discussion;
     if (!d) return;
-    show("reactions", number.format(d.reactionCount || 0));
-    show("comments", number.format(d.totalCommentCount || 0));
+    show("reactions", number.format(d.reactionCount || 0), !d.reactionCount);
+    show("comments", number.format(d.totalCommentCount || 0), !d.totalCommentCount);
   });
 })();

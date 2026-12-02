@@ -75,6 +75,13 @@ python tools/new_post.py "Extract tables from PDF in Python" --category Parsing 
   archive, category and tag pages are `noindex, follow` and not in the sitemap. Sitemap `lastmod` is the
   post date or the page's last commit (CI checks out full history for this).
 - RSS: `/feed_rss_created.xml` (submit to Naver Search Advisor) and `/feed_rss_updated.xml`.
+- CI (`.github/workflows/pages.yml`, on push, pull request and daily at 00:05 KST):
+  `tools/check_posts.py` checks every post (front matter, slug, description length, category, excerpt
+  marker, image alt text, card); `tools/blog_stats.py` collects views (GoatCounter public counter) and
+  reactions and comments (giscus discussions) into `.cache/blog-stats.json`, which `hooks/blog_stats.py`
+  puts on the cards and post meta lines; after the deploy, `tools/indexnow.py` sends the new and
+  changed URLs (sitemap diff) to IndexNow (key file `docs/<key>.txt`, key in `extra.indexnow_key`).
+  Locally: `GITHUB_TOKEN=$(gh auth token) python tools/blog_stats.py` before `mkdocs serve` shows the numbers.
 - Reactions (likes) and comments: giscus, stored in this repo's Discussions (category "Blog comments").
   Views: GoatCounter, no cookies. Both are set under `extra.giscus` / `extra.goatcounter` in
   `mkdocs.yml` and stay off while empty. The meta line under a post's title shows the counts

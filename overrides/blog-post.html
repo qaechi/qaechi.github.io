@@ -22,15 +22,18 @@
       {%- if time %}
         <span>{{ lang.t("readtime.one") if time == 1 else lang.t("readtime.other") | replace("#", time) }}</span>
       {%- endif %}
-      {#- Filled in by javascripts/qaechi-post-stats.js; each stays hidden until it has a number. -#}
-      <span class="qaechi-post-meta__stat" data-qaechi-stat="views" title="Views" hidden>
-        {% include ".icons/material/eye-outline.svg" %}<span></span><span class="qaechi-sr"> views</span>
+      {#- First the numbers collected at build time (.cache/blog-stats.json, daily); then
+          javascripts/qaechi-post-stats.js replaces them with live ones. An item without a number
+          stays hidden; reactions and comments also while they are 0. -#}
+      {%- set s = (config.extra.blog_stats or {}).get(page.url) or {} %}
+      <span class="qaechi-post-meta__stat" data-qaechi-stat="views" title="Views"{% if s.views is not defined %} hidden{% endif %}>
+        {% include ".icons/material/eye-outline.svg" %}<span>{{ "{:,}".format(s.views) if s.views is defined }}</span><span class="qaechi-sr"> views</span>
       </span>
-      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="reactions" title="Reactions" hidden>
-        {% include ".icons/material/thumb-up-outline.svg" %}<span></span><span class="qaechi-sr"> reactions</span>
+      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="reactions" title="Reactions"{% if not s.reactions %} hidden{% endif %}>
+        {% include ".icons/material/thumb-up-outline.svg" %}<span>{{ "{:,}".format(s.reactions) if s.reactions }}</span><span class="qaechi-sr"> reactions</span>
       </a>
-      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="comments" title="Comments" hidden>
-        {% include ".icons/material/comment-outline.svg" %}<span></span><span class="qaechi-sr"> comments</span>
+      <a href="#comments" class="qaechi-post-meta__stat" data-qaechi-stat="comments" title="Comments"{% if not s.comments %} hidden{% endif %}>
+        {% include ".icons/material/comment-outline.svg" %}<span>{{ "{:,}".format(s.comments) if s.comments }}</span><span class="qaechi-sr"> comments</span>
       </a>
       {%- if page.config.draft %}
         <span class="md-draft">{{ lang.t("blog.draft") }}</span>

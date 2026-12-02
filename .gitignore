@@ -1,3 +1,5 @@
 site/
 .venv/
 .idea/
+.cache/
+site-indexnow.txt
