@@ -1,6 +1,6 @@
 ---
 date:
-  created: 2026-12-03
+  created: 2026-12-03T00:00:00+09:00
 slug: llm-extraction-with-citations
 title: "LLM extraction with citations: every value with its quote and page"
 description: "How to make LLM document extraction checkable: return each value with the exact quote and page it came from, verify the quote, and leave unsupported values empty."

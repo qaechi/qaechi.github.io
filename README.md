@@ -63,7 +63,10 @@ python tools/new_post.py "Extract tables from PDF in Python" --category Parsing 
 - Categories (fixed): LLM, Parsing, Engineering, Benchmarks, Releases. Tags are free (`/blog/tags/`).
 - The text above `<!-- more -->` is the excerpt on the list; every post needs it.
 - `pin: true` makes a post the featured card at the top of the list.
-- A post dated in the future is left out of the build until that date (UTC); `mkdocs serve` shows it.
+- A post dated in the future is left out of the build until then; `mkdocs serve` shows it. Dates are
+  midnight Korean time (`2026-12-17T00:00:00+09:00`; a bare date means midnight UTC), and
+  `pages.yml` rebuilds daily at 00:05 KST, so a scheduled post goes live just after midnight in Korea.
+- The section is titled Insights in the menu; the URL stays `/blog/`.
 - Reactions (likes) and comments: giscus, stored in this repo's Discussions (category "Blog comments").
   Views: GoatCounter, no cookies. Both are set under `extra.giscus` / `extra.goatcounter` in
   `mkdocs.yml` and stay off while empty. The meta line under a post's title shows the counts

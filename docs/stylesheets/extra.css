@@ -80,20 +80,45 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-header__option { display: flex; align-items: center; align-self: center; }
 .md-header__button.md-icon:hover { color: var(--qaechi-highlight); opacity: 1; }
 
-/* Search: a quiet rounded field that lights up on focus. */
+/* The site name next to the logo is a home link too; it keeps its width when the header is full. */
+.md-header__topic:first-child .qaechi-home-link { color: inherit; }
+.md-header__topic:first-child .qaechi-home-link:hover { color: var(--qaechi-highlight); }
+
+/* Search (from 60em; below it Material's icon opens a full-screen search): a magnifier icon in the
+   header. Clicking it (or pressing / or s) focuses the field, which grows to the left over the menu;
+   clicking outside or Escape folds it back. The field is absolutely placed, so the header does not
+   reflow while it opens. */
 @media screen and (min-width: 60em) {
-  .md-search__form { border-radius: .6rem; background-color: rgba(255, 255, 255, .07);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background-color .2s, box-shadow .2s; }
-  .md-search__form:hover { background-color: rgba(255, 255, 255, .11); }
-  [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: .6rem .6rem 0 0; }
+  .md-search { position: relative; width: 2rem; height: 2.4rem; padding: 0; margin: 0 .2rem; }
+  .md-search__inner { position: absolute; top: .3rem; right: 0; z-index: 6; float: none; width: 1.8rem;
+    transition: width .25s cubic-bezier(.1, .7, .1, 1); }
+  .md-search__form { height: 1.8rem; border-radius: .6rem; background-color: transparent; box-shadow: none;
+    transition: background-color .2s, box-shadow .2s; }
+  .md-search__icon[for="__search"] { top: .3rem; left: .3rem; cursor: pointer; }
+  .md-search__inner:hover .md-search__icon[for="__search"] { color: var(--qaechi-highlight); }
+  .md-search__input { height: 1.8rem; padding-left: 2rem; cursor: pointer; }
+  .md-search__input::placeholder { color: transparent; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: min(20rem, calc(100vw - 16rem)); }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: .6rem .6rem 0 0;
+    background-color: #1c232b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input { cursor: text; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input::placeholder { color: rgba(255, 255, 255, .55); }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__icon[for="__search"] { color: var(--qaechi-highlight); }
 }
 
 /* Site menu in the header row (overrides/partials/qaechi-menu.html): group triggers that open
    a dropdown panel listing each page with a one-line summary, and an Enterprise pill. */
 .qaechi-menu { display: none; }
-@media screen and (min-width: 76.25em) {
+/* The menu shows from 60em (960 px). Up to 76.25em the GitHub repo badge is hidden to make room
+   and the drawer button too (the menu has the same pages); below 60em the drawer is the nav. */
+@media screen and (min-width: 60em) and (max-width: 76.2344em) {
+  .md-header__source, .md-header__button[for="__drawer"] { display: none; }
+  .md-header__button.md-logo { display: inline-block; }
+}
+@media screen and (min-width: 60em) {
   .qaechi-menu { display: flex; align-self: stretch; flex-shrink: 0; margin: 0 .6rem 0 .4rem; }
-  .md-header__title { flex-grow: 1; margin-right: .4rem; }
+  /* The title's text is absolutely placed, so without a minimum the menu squeezes it to nothing. */
+  .md-header__title { flex-grow: 1; flex-shrink: 0; min-width: 3.4rem; margin-right: .4rem; }
 }
 .qaechi-menu__list { display: flex; align-items: stretch; gap: .1rem; margin: 0; padding: 0; list-style: none; }
 .qaechi-menu__item { position: relative; display: flex; align-items: center; }
@@ -341,7 +366,7 @@ body, input { -webkit-font-smoothing: antialiased; }
 
 /* Why page: a row of facts. */
 .qaechi-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
-.qaechi-facts > div { border-top: 2px solid var(--qaechi-highlight); padding: .5rem .2rem 0; }
+.qaechi-facts > div { padding: .7rem .9rem .6rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; }
 .md-typeset .qaechi-facts strong { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
 .md-typeset .qaechi-facts p { margin: .2rem 0 0; color: var(--md-default-fg-color--light); font-size: .72rem; }
 
@@ -517,14 +542,14 @@ body, input { -webkit-font-smoothing: antialiased; }
   border: 1px solid var(--md-default-fg-color--lighter); font-size: .66rem; font-weight: 600;
   color: var(--md-default-fg-color); transition: border-color .15s, background-color .15s; }
 .qaechi-blog__chip:hover, .qaechi-blog__chip:focus { border-color: var(--md-accent-fg-color); color: var(--md-default-fg-color); }
-.qaechi-blog__chip--active, .qaechi-blog__chip--active:hover { background: var(--qaechi-highlight); border-color: var(--qaechi-highlight);
+.md-typeset .qaechi-blog__chip--active, .md-typeset .qaechi-blog__chip--active:hover { background: var(--qaechi-highlight); border-color: var(--qaechi-highlight);
   color: var(--qaechi-ink); }
 .qaechi-blog__posts { display: grid; gap: 1rem; }
 
 .qaechi-post { position: relative; padding: 1.1rem 1.3rem 1rem; border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: .8rem; background: var(--md-default-bg-color); transition: border-color .15s, box-shadow .15s; }
 .qaechi-post:hover { border-color: var(--md-accent-fg-color); box-shadow: 0 6px 20px rgba(0, 0, 0, .06); }
-.qaechi-post--featured { padding: 1.5rem 1.6rem 1.3rem; border-top: 3px solid var(--qaechi-highlight); background: var(--qaechi-panel); }
+.qaechi-post--featured { padding: 1.5rem 1.6rem 1.3rem; background: var(--qaechi-panel); }
 .qaechi-post__meta, .qaechi-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem;
   font-size: .64rem; color: var(--md-default-fg-color--light); }
 .qaechi-post__category, .qaechi-post-categories a { font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -541,7 +566,7 @@ body, input { -webkit-font-smoothing: antialiased; }
 
 /* "Try it" box (partials/qaechi-post-cta.html), after every post and under the list. */
 .qaechi-post-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 2.4rem 0 1.2rem;
-  padding: 1rem 1.2rem; border: 1px solid var(--md-default-fg-color--lightest); border-left: 3px solid var(--qaechi-highlight);
+  padding: 1rem 1.2rem; border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: .7rem; background: var(--qaechi-panel); }
 .md-typeset .qaechi-post-cta p { margin: .15rem 0 .45rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
 .md-typeset .qaechi-post-cta .md-button { flex-shrink: 0; margin: 0; white-space: nowrap; }
@@ -580,3 +605,6 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-comments h2 { margin-top: .8em; font-size: 1rem; }
 .md-typeset .qaechi-comments__hint { margin-top: 0; font-size: .7rem; color: var(--md-default-fg-color--light); }
 .qaechi-comments .giscus { min-height: 8rem; }
+/* Text for screen readers only (e.g. "views" after the eye icon). */
+.qaechi-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

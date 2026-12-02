@@ -21,9 +21,10 @@
         <div class="md-header__topic">
           {#- Short brand in the bar ("qaechi Foundation" was cut off next to the menu). -#}
           {%- set short_name = config.extra.header_name | d(config.site_name) %}
-          <span class="md-ellipsis">
-            {{ short_name }}
-          </span>
+          {#- The name links home, like the logo next to it. -#}
+          <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="md-ellipsis qaechi-home-link">
+            {{- short_name -}}
+          </a>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">

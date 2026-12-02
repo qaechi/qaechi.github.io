@@ -3,6 +3,10 @@ name: Pages
 on:
   push:
     branches: [main]
+  # Every day at 00:05 KST (15:05 UTC): publishes blog posts whose date has come
+  # (draft_if_future_date; post dates are midnight KST, see tools/new_post.py).
+  schedule:
+    - cron: "5 15 * * *"
   workflow_dispatch:
 
 permissions:
