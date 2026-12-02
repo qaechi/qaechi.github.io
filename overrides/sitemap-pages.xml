@@ -1,11 +1,30 @@
+{#- Sitemap of this site's pages (overrides/sitemap.xml is the index that also lists each project's
+    docs sitemap). lastmod has to be true or Google ignores it, so it is never the build date:
+    a blog post uses its date.updated (else date.created); /blog/ uses its newest post; any other
+    page uses its last git commit (git-revision-date-localized). Pages marked noindex in
+    overrides/main.html (blog page 2+, archive, category, tags) are left out. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for file in pages -%}
-    {% if not file.page.is_link and (file.page.abs_url or file.page.canonical_url) %}
+  {%- set p = file.page -%}
+  {%- set url = p.url or "" -%}
+  {%- set thin = url.startswith("blog/page/") or url.startswith("blog/archive/") or url.startswith("blog/category/") or url == "blog/tags/" -%}
+  {%- if not p.is_link and (p.abs_url or p.canonical_url) and not thin %}
+    {%- set lastmod = none -%}
+    {%- if url.startswith("blog/") and p.config is defined and p.config.date is defined -%}
+      {%- set lastmod = (p.config.date.updated or p.config.date.created).date().isoformat() -%}
+    {%- elif url == "blog/" and p.posts is defined and p.posts -%}
+      {%- set newest = p.posts[0].config.date -%}
+      {%- set lastmod = (newest.updated or newest.created).date().isoformat() -%}
+    {%- elif p.meta and p.meta.git_revision_date_localized_raw_iso_date -%}
+      {%- set lastmod = p.meta.git_revision_date_localized_raw_iso_date -%}
+    {%- endif %}
     <url>
-         <loc>{% if file.page.canonical_url %}{{ file.page.canonical_url|e }}{% else %}{{ file.page.abs_url|e }}{% endif %}</loc>
-         {% if file.page.update_date %}<lastmod>{{file.page.update_date}}</lastmod>{% endif %}
+         <loc>{% if p.canonical_url %}{{ p.canonical_url|e }}{% else %}{{ p.abs_url|e }}{% endif %}</loc>
+         {%- if lastmod %}
+         <lastmod>{{ lastmod }}</lastmod>
+         {%- endif %}
     </url>
-    {%- endif -%}
+  {%- endif -%}
 {% endfor %}
 </urlset>

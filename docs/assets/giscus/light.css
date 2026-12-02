@@ -1,0 +1,9 @@
+/* giscus theme for qaechi.github.io blog posts: giscus's own "light" colors, with the reactions
+   ("N reactions" and the emoji button) aligned left like the rest of the page instead of centered.
+   Loaded by the giscus iframe from https://qaechi.github.io/assets/giscus/light.css
+   (javascripts/qaechi-post-stats.js); GitHub Pages serves it with Access-Control-Allow-Origin: *. */
+@import url("https://giscus.app/themes/light.css");
+
+.gsc-main { gap: 1.5rem; }
+.gsc-reactions-count { text-align: left; }
+.gsc-reactions > div { justify-content: flex-start; }
