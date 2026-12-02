@@ -54,6 +54,29 @@ plugins:
       pagination_per_page: 10
   # Tags: free-form per post; docs/blog/tags.md is the index the tag links point to.
   - tags
+  # RSS feed of blog posts: /feed_rss_created.xml (new posts; submit it to Naver Search Advisor)
+  # and /feed_rss_updated.xml. Dates come from each post's front matter, not git.
+  - rss:
+      match_path: "blog/posts/.*"
+      use_git: false
+      date_from_meta:
+        as_creation: date.created
+        as_update: date.updated
+        default_timezone: Asia/Seoul
+      categories: [categories, tags]
+      feed_title: qaechi Insights
+      feed_description: Notes on LLM document extraction, parsing and running it at scale, from the team behind qaechi-parser.
+      image: https://qaechi.github.io/assets/brand/qaechi-avatar-256.png
+      json_feed_enabled: false
+      length: 30
+  # Last commit date of each page, for <lastmod> in the sitemap (overrides/sitemap-pages.xml).
+  # Needs the full history in CI (fetch-depth: 0). Pages the blog generates (archive, category)
+  # have no git history and fall back to the build date.
+  - git-revision-date-localized:
+      type: iso_date
+      fallback_to_build_date: true
+      strict: false
+      enable_parallel_processing: false
 
 # One section per language; the header's language picker and the tabs (overrides/partials)
 # show only the current language. Inside each language, sub-sections are the tab groups

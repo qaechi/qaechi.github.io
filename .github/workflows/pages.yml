@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history: last-commit dates for the sitemap (git-revision-date-localized)
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

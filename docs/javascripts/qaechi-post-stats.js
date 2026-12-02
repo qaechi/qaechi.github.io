@@ -4,7 +4,7 @@
      then the item stays hidden.
    - Reactions and comments: the giscus iframe sends them (data-emit-metadata) once it has loaded,
      which is when the reader scrolls near the comments. Until then the items stay hidden.
-   - giscus theme: light or dark with the site's palette, also after the toggle.
+   - giscus theme: ours (assets/giscus/light.css, dark.css), following the palette toggle.
    Does nothing on pages without .qaechi-post-meta / #qaechi-giscus. */
 (function () {
   "use strict";
@@ -28,14 +28,18 @@
   }
 
   // giscus
-  function theme() {
-    return document.body.getAttribute("data-md-color-scheme") === "slate" ? "transparent_dark" : "light";
-  }
+  // Our own giscus themes (docs/assets/giscus/): giscus colors, reactions aligned left. Always the
+  // published copy (data-theme-base = site_url), since the https iframe cannot load http://localhost.
   var box = document.getElementById("qaechi-giscus");
+  function theme() {
+    var base = box.getAttribute("data-theme-base");
+    var dark = document.body.getAttribute("data-md-color-scheme") === "slate";
+    return base + (dark ? "dark.css" : "light.css");
+  }
   if (box) {
     var script = document.createElement("script");
     Array.prototype.forEach.call(box.attributes, function (a) {
-      if (a.name.indexOf("data-") === 0) script.setAttribute(a.name, a.value);
+      if (a.name.indexOf("data-") === 0 && a.name !== "data-theme-base") script.setAttribute(a.name, a.value);
     });
     script.setAttribute("data-theme", theme());
     script.src = GISCUS + "/client.js";

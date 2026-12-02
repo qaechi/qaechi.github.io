@@ -46,8 +46,36 @@
     {%- set og_title = config.site_name -%}
   {%- endif -%}
   {%- set og_desc = page.meta.description if page.meta and page.meta.description else config.site_description -%}
-  {%- set og_image = config.site_url ~ "assets/brand/og/qaechi-og-" ~ lang ~ ".png" %}
+  {#- Blog: a post (docs/blog/posts/) gets og:type article and its own card (front matter image:,
+      made by tools/make_og_images.py); other pages use the language card. -#}
+  {%- set src = page.file.src_uri if page and page.file else "" -%}
+  {%- set is_post = src.startswith("blog/posts/") and page.config is defined and page.config.date is defined -%}
+  {%- if page.meta and page.meta.image -%}
+    {%- set og_image = config.site_url ~ page.meta.image -%}
+  {%- else -%}
+    {%- set og_image = config.site_url ~ "assets/brand/og/qaechi-og-" ~ lang ~ ".png" -%}
+  {%- endif %}
+  {#- Thin blog pages (page 2+, archive, category, tag index) stay out of the index; links are still
+      followed. Only /blog/ and the posts are meant to rank. They are left out of the sitemap too. -#}
+  {%- set url = page.url if page and page.url else "" -%}
+  {%- if url.startswith("blog/page/") or url.startswith("blog/archive/") or url.startswith("blog/category/") or url == "blog/tags/" %}
+  <meta name="robots" content="noindex, follow">
+  {%- endif %}
+  {%- if is_post %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.config.date.created.isoformat() }}">
+  {%- if page.config.date.updated %}
+  <meta property="article:modified_time" content="{{ page.config.date.updated.isoformat() }}">
+  {%- endif %}
+  {%- for category in page.categories %}
+  <meta property="article:section" content="{{ category.title | e }}">
+  {%- endfor %}
+  {%- for tag in page.meta.tags or [] %}
+  <meta property="article:tag" content="{{ tag | e }}">
+  {%- endfor %}
+  {%- else %}
   <meta property="og:type" content="website">
+  {%- endif %}
   <meta property="og:site_name" content="{{ config.extra.header_name | e }}">
   <meta property="og:title" content="{{ og_title | e }}">
   <meta property="og:description" content="{{ og_desc | e }}">
@@ -102,6 +130,80 @@
         "author": {"@id": config.site_url ~ "#organization"}
       }
     ]
+  } | tojson }}
+  </script>
+  {%- endif %}
+
+  {#- Blog structured data. A post: BlogPosting (Google's Article rich result) plus a breadcrumb
+      Home > Insights > post. /blog/: Blog with its posts. The publisher is the same Organization
+      (same @id) as on the home page. -#}
+  {%- set organization = {
+    "@type": "Organization",
+    "@id": config.site_url ~ "#organization",
+    "name": config.site_name,
+    "url": config.site_url,
+    "logo": {"@type": "ImageObject", "url": config.site_url ~ "assets/brand/qaechi-avatar-256.png"}
+  } -%}
+  {%- set blog_url = config.site_url ~ "blog/" -%}
+  {%- if is_post %}
+    {%- set dates = page.config.date -%}
+    {%- set authors = [] -%}
+    {%- for a in page.authors -%}
+      {%- set _ = authors.append({"@type": "Person", "name": a.name, "url": a.url, "image": a.avatar}) -%}
+    {%- endfor %}
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": page.canonical_url ~ "#article",
+        "mainEntityOfPage": page.canonical_url,
+        "url": page.canonical_url,
+        "headline": page.meta.title or page.title,
+        "description": og_desc,
+        "image": [og_image],
+        "datePublished": dates.created.isoformat(),
+        "dateModified": (dates.updated or dates.created).isoformat(),
+        "author": authors,
+        "publisher": organization,
+        "inLanguage": "en",
+        "articleSection": page.categories | map(attribute="title") | list,
+        "keywords": page.meta.tags or [],
+        "isPartOf": {"@type": "Blog", "@id": blog_url ~ "#blog", "name": "qaechi Insights", "url": blog_url}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": config.extra.header_name, "item": config.site_url},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": blog_url},
+          {"@type": "ListItem", "position": 3, "name": page.meta.title or page.title, "item": page.canonical_url}
+        ]
+      }
+    ]
+  } | tojson }}
+  </script>
+  {%- elif url == "blog/" and page.posts is defined %}
+    {%- set items = [] -%}
+    {%- for post in page.posts[:10] -%}
+      {%- set _ = items.append({
+        "@type": "BlogPosting",
+        "headline": post.meta.title or post.title,
+        "url": config.site_url ~ post.url,
+        "datePublished": post.config.date.created.isoformat()
+      }) -%}
+    {%- endfor %}
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": blog_url ~ "#blog",
+    "name": "qaechi Insights",
+    "url": blog_url,
+    "description": og_desc,
+    "inLanguage": "en",
+    "publisher": organization,
+    "blogPost": items
   } | tojson }}
   </script>
   {%- endif %}

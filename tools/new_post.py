@@ -4,7 +4,8 @@
     python tools/new_post.py "Title" --category LLM --date 2026-12-17 --slug pdf-tables-python --tags pdf,python
 
 Writes docs/blog/posts/<date>-<slug>.md with the front matter the blog expects (date, slug,
-title, description, author, category, tags) and the <!-- more --> excerpt marker. The slug is
+image, title, description, author, category, tags) and the <!-- more --> excerpt marker, then draws
+the post's link-preview card with tools/make_og_images.py --posts. The slug is
 the URL (/blog/<slug>/): English, lowercase, words joined by hyphens, ideally the search phrase.
 
 A future date schedules the post: the build leaves it out until then (draft_if_future_date in
@@ -17,6 +18,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -61,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
 date:
   created: {date.isoformat()}T00:00:00+09:00
 slug: {slug}
+image: assets/blog/{slug}/og.png
 title: "{title}"
 description: "TODO: 120-155 characters for the search result. Lead with the search phrase."
 authors: [{args.author}]
@@ -80,6 +83,11 @@ TODO: two or three sentences: the problem and what the reader gets. This is the 
         newline="\n",
     )
     print(path.relative_to(ROOT))
+    # Link-preview card (docs/assets/blog/<slug>/og.png). Rerun after changing the title.
+    cards = subprocess.run([sys.executable, str(ROOT / "tools/make_og_images.py"), "--posts"], check=False)
+    if cards.returncode:
+        print("Could not draw the og:image card (it needs Windows system fonts);"
+              " run `python tools/make_og_images.py --posts` on Windows before publishing.")
     print(f"URL: /blog/{slug}/ (live on {date.isoformat()} 00:05 KST; preview with `mkdocs serve`)")
     return 0
 

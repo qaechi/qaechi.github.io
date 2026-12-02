@@ -67,6 +67,14 @@ python tools/new_post.py "Extract tables from PDF in Python" --category Parsing 
   midnight Korean time (`2026-12-17T00:00:00+09:00`; a bare date means midnight UTC), and
   `pages.yml` rebuilds daily at 00:05 KST, so a scheduled post goes live just after midnight in Korea.
 - The section is titled Insights in the menu; the URL stays `/blog/`.
+- Writing style: the first sentence defines the term; H2s go meaning, the claim (H3s are claim
+  sentences), how it differs, how to check, what to do; comparison and situation/action tables; end with "In short".
+- Link-preview card per post: `python tools/make_og_images.py --posts` (Windows fonts) writes
+  `docs/assets/blog/<slug>/og.png`; run it again after changing a title. `new_post.py` runs it for you.
+- SEO: posts carry `BlogPosting` JSON-LD and article Open Graph tags; `/blog/` carries `Blog`. Page 2+,
+  archive, category and tag pages are `noindex, follow` and not in the sitemap. Sitemap `lastmod` is the
+  post date or the page's last commit (CI checks out full history for this).
+- RSS: `/feed_rss_created.xml` (submit to Naver Search Advisor) and `/feed_rss_updated.xml`.
 - Reactions (likes) and comments: giscus, stored in this repo's Discussions (category "Blog comments").
   Views: GoatCounter, no cookies. Both are set under `extra.giscus` / `extra.goatcounter` in
   `mkdocs.yml` and stay off while empty. The meta line under a post's title shows the counts
