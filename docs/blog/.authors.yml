@@ -3,5 +3,6 @@ authors:
   taeyong:
     name: Taeyong Kang
     description: Founder, qaechi
-    avatar: assets/brand/qaechi-avatar-96.png
-    url: https://github.com/qaechi
+    # GitHub account cntsoft-dx (the CEO account). Avatar size 96 px.
+    avatar: https://avatars.githubusercontent.com/u/307856633?v=4&s=96
+    url: https://github.com/cntsoft-dx

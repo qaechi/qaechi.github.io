@@ -1,0 +1,25 @@
+{#- Reactions (likes) and comments under blog posts, with giscus: stored in GitHub Discussions of
+    extra.giscus.repo, one discussion per post, created by giscus on the first comment or reaction.
+    Only signed-in GitHub users can react or comment; everyone can read. Off until
+    extra.giscus.category_id is set. javascripts/qaechi-post-stats.js loads the giscus client
+    (lazily, in the current light/dark theme), keeps its theme in step with the palette toggle and
+    copies the reaction and comment counts into the meta line under the title. -#}
+{%- set g = config.extra.giscus -%}
+{%- if g and g.category_id and page.file.src_uri.startswith("blog/posts/") %}
+  <section class="qaechi-comments">
+    <h2 id="comments">Reactions and comments</h2>
+    <p class="qaechi-comments__hint">React with an emoji or leave a comment. Sign in with GitHub to take part.</p>
+    <div class="giscus" id="qaechi-giscus"
+      data-repo="{{ g.repo }}"
+      data-repo-id="{{ g.repo_id }}"
+      data-category="{{ g.category }}"
+      data-category-id="{{ g.category_id }}"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="1"
+      data-input-position="top"
+      data-lang="en"
+      data-loading="lazy"></div>
+  </section>
+{%- endif %}
