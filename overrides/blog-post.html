@@ -46,7 +46,7 @@
   {%- if page.categories %}
     <div class="qaechi-post-categories">
       {%- for category in page.categories %}
-        <a href="{{ category.url | url }}">{{ category.title }}</a>
+        <a href="{{ category.url | url }}">#{{ category.title }}</a>
       {%- endfor %}
     </div>
   {%- endif %}

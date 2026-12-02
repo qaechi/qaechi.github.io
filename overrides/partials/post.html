@@ -1,12 +1,15 @@
-{#- One post on the blog list (blog plugin): a card with category, date and reading time, the
-    title, the excerpt (the text above <!-- more -->) and a "Read more" link. A pinned post
+{#- One post on the blog list (blog plugin): no box; a meta row with the category (#tag, left)
+    and date, reading time and stats (right), the title, the excerpt (the text above <!-- more -->) and a "Read more" link. A pinned post
     (front matter pin: true) is the featured card at the top. -#}
 {% import "partials/qaechi-blog-t.html" as bt with context %}
 <article class="qaechi-post{% if post.config.pin %} qaechi-post--featured{% endif %}">
   <div class="qaechi-post__meta">
+    <div class="qaechi-post__tags">
     {%- for category in post.categories %}
-      <a href="{{ category.url | url }}" class="qaechi-post__category">{{ category.title }}</a>
+      <a href="{{ category.url | url }}" class="qaechi-post__category">#{{ category.title }}</a>
     {%- endfor %}
+    </div>
+    <div class="qaechi-post__info">
     <time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time>
     {%- if post.config.readtime %}
       <span>{{ bt.readtime(post.config.readtime) }}</span>
@@ -26,6 +29,7 @@
     {%- if s.comments %}
       <span class="qaechi-post__stat" title="{{ bt.t('Comments') }}">{% include ".icons/material/comment-outline.svg" %}{{ short(s.comments) }}<span class="qaechi-sr"> {{ bt.t('comments') }}</span></span>
     {%- endif %}
+    </div>
   </div>
   <div class="qaechi-post__body md-typeset">
     {{ post.content }}
