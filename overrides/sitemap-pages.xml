@@ -2,18 +2,19 @@
     docs sitemap). lastmod has to be true or Google ignores it, so it is never the build date:
     a blog post uses its date.updated (else date.created); /blog/ uses its newest post; any other
     page uses its last git commit (git-revision-date-localized). Pages marked noindex in
-    overrides/main.html (blog page 2+, archive, category, tags) are left out. -#}
+    overrides/main.html (blog page 2+, archive, category, tags; /ko/blog/ alike) are left out. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for file in pages -%}
   {%- set p = file.page -%}
   {%- set url = p.url or "" -%}
-  {%- set thin = url.startswith("blog/page/") or url.startswith("blog/archive/") or url.startswith("blog/category/") or url == "blog/tags/" -%}
+  {%- set bpath = url[3:] if url.startswith("ko/blog/") else url -%}
+  {%- set thin = bpath.startswith("blog/page/") or bpath.startswith("blog/archive/") or bpath.startswith("blog/category/") or bpath == "blog/tags/" -%}
   {%- if not p.is_link and (p.abs_url or p.canonical_url) and not thin %}
     {%- set lastmod = none -%}
-    {%- if url.startswith("blog/") and p.config is defined and p.config.date is defined -%}
+    {%- if bpath.startswith("blog/") and p.config is defined and p.config.date is defined -%}
       {%- set lastmod = (p.config.date.updated or p.config.date.created).date().isoformat() -%}
-    {%- elif url == "blog/" and p.posts is defined and p.posts -%}
+    {%- elif bpath == "blog/" and p.posts is defined and p.posts -%}
       {%- set newest = p.posts[0].config.date -%}
       {%- set lastmod = (newest.updated or newest.created).date().isoformat() -%}
     {%- elif p.meta and p.meta.git_revision_date_localized_raw_iso_date -%}

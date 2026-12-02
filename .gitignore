@@ -3,3 +3,4 @@ site/
 .idea/
 .cache/
 site-indexnow.txt
+__pycache__/
