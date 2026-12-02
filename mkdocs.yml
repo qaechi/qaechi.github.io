@@ -158,7 +158,7 @@ extra:
   # GoatCounter (https://qaechi.goatcounter.com): cookie-free page views on every page, and the
   # view count on blog posts (needs "Allow adding visitor counts on your website" in its settings).
   # Empty = off. Visits from localhost are not counted.
-  goatcounter: ""
+  goatcounter: "qaechi"
   # Header language picker (overrides/partials/qaechi-language.html). English lives at the root.
   languages:
     - { code: en, lang: en, name: English }
