@@ -39,7 +39,7 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 [qaechi を選ぶ理由](why.md)
 
 <div class="qaechi-overview">
-<img src="../assets/concept/qaechi-overview-ja.svg" alt="qaechi の概要: 定型文書と非定型文書を qaechi-parser が抽出し、すべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります" width="1090" height="600" loading="lazy">
+<img src="../assets/concept/qaechi-overview-ja.svg" alt="qaechi の概要: 定型文書と非定型文書を qaechi-parser が抽出し、すべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります。評価モデル(LangChain)が根拠を採点し、qaechi-batch がアーカイブ全体を Kafka に流し、qaechi-sink は Parquet のデータレイクにも書き込みます" width="1090" height="680" loading="lazy">
 </div>
 
 ## 小さく始めて、書き直さずに拡張

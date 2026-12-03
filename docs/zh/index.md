@@ -39,7 +39,7 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 [为什么选择 qaechi](why.md)
 
 <div class="qaechi-overview">
-<img src="../assets/concept/qaechi-overview-zh.svg" alt="qaechi 概览：结构化与非结构化文档由 qaechi-parser 抽取，每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库" width="1090" height="600" loading="lazy">
+<img src="../assets/concept/qaechi-overview-zh.svg" alt="qaechi 概览：结构化与非结构化文档由 qaechi-parser 抽取，每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库。评估模型（LangChain）为依据打分，qaechi-batch 把整个文档归档送入 Kafka，qaechi-sink 也写入 Parquet 数据湖" width="1090" height="680" loading="lazy">
 </div>
 
 ## 从小处开始，无需重写即可扩展
