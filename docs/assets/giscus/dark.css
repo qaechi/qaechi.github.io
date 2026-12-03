@@ -22,3 +22,7 @@
 #__next .gsc-timeline { order: 4; margin-top: 1.5rem; }
 /* Narrow (phones): only the buttons, so several reactions still fit beside the sign-in button. */
 @media (max-width: 420px) { #__next .gsc-reactions-count { display: none; } }
+/* The emoji picker opens upward, over the text box: the reactions row is now the last thing in the
+   giscus page, and a picker opening downward fell outside the iframe and was cut off. */
+#__next .gsc-reactions-popover.bottom { top: auto; bottom: 2.25rem; }
+#__next .gsc-reactions-popover.open::before, #__next .gsc-reactions-popover.open::after { display: none; }
