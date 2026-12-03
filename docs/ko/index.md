@@ -39,7 +39,7 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 [도입 효과 자세히 보기](why.md)
 
 <div class="qaechi-overview">
-<img src="../assets/concept/qaechi-overview-ko.svg" alt="qaechi 개요: 정형 문서와 비정형 문서를 qaechi-parser가 추출하고, 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다. 평가 모델(LangChain)이 근거를 채점하고, qaechi-batch가 문서 보관소 전체를 Kafka로 흘려보내며, qaechi-sink는 Parquet 데이터 레이크에도 씁니다" width="1090" height="680" loading="lazy">
+<img src="../assets/concept/qaechi-overview-ko.svg" alt="qaechi 개요: 정형 문서와 비정형 문서를 qaechi-parser가 추출하고, 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다. 평가 모델(LangChain)이 근거를 채점하고, qaechi-batch가 문서 보관소 전체를 Kafka로 흘려보내고 실행마다 리포트(JSON, CSV, HTML)를 남기며, qaechi-sink는 Parquet 데이터 레이크에도 씁니다" width="1090" height="680" loading="lazy">
 </div>
 
 ## 단계적 확장, 재개발 없이

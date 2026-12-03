@@ -502,24 +502,22 @@ body, input { -webkit-font-smoothing: antialiased; }
 
 /* ---- Home overview diagram (.qaechi-overview) ----
    assets/concept/qaechi-overview-<lang>.svg, inlined by javascripts/qaechi-overview.js (classes from
-   tools/make_overview.py). Soft clouds drift behind a floating card; when it scrolls into view the
-   nodes rise in flow order, each line draws in and then keeps streaming in its direction, and the
-   evidence record fills in. Without JS it is the still <img>. */
+   tools/make_overview.py). The card stays still on a soft glow; when it scrolls into view the nodes
+   fade up in flow order and each line draws in. After that, short lights with a fading tail run
+   along the lines in flow order, and one circles the evidence check. Without JS it is the still <img>. */
 .md-typeset .qaechi-overview { position: relative; isolation: isolate; margin: 2.2em 0 2.6em; padding: 1rem 0; }
 .md-typeset .qaechi-overview > img,
 .md-typeset .qaechi-overview > svg { display: block; width: 100%; height: auto; border-radius: 18px;
   box-shadow: 0 22px 60px -24px rgba(16, 20, 24, .6), 0 0 0 1px rgba(255, 255, 255, .05); }
 .qaechi-overview::before,
 .qaechi-overview::after { content: ""; position: absolute; z-index: -1; inset: -8% -5%; pointer-events: none;
-  filter: blur(34px); animation: qov-cloud 16s ease-in-out infinite alternate; }
+  filter: blur(34px); }
 .qaechi-overview::before { background:
   radial-gradient(38% 46% at 18% 38%, rgba(255, 216, 77, .22), transparent 70%),
   radial-gradient(30% 40% at 62% 82%, rgba(255, 216, 77, .12), transparent 70%); }
 .qaechi-overview::after { background:
   radial-gradient(36% 48% at 84% 30%, rgba(74, 85, 98, .34), transparent 70%),
-  radial-gradient(28% 36% at 40% 12%, rgba(74, 85, 98, .22), transparent 70%);
-  animation-duration: 22s; animation-direction: alternate-reverse; }
-.qaechi-overview.is-live > svg { animation: qov-float 7s ease-in-out infinite; }
+  radial-gradient(28% 36% at 40% 12%, rgba(74, 85, 98, .22), transparent 70%); }
 /* Phones and small tablets: fit-to-width makes the labels too small to read, so the diagram keeps a
    readable width, runs edge to edge, and scrolls sideways. */
 @media screen and (max-width: 60em) {
@@ -529,43 +527,65 @@ body, input { -webkit-font-smoothing: antialiased; }
   .md-typeset .qaechi-overview > svg { min-width: 680px; }
 }
 
+/* Only opacity, transforms and stroke offsets move, never filters (a blur repaints the whole
+   SVG every frame and stutters). Nothing floats: the card and its nodes stay put once shown. */
+.qaechi-overview { --qov-step: .2s; --qov-ease: cubic-bezier(.16, 1, .3, 1); }
+
 /* reveal in flow order */
 .qaechi-overview svg.qov .ov-n,
-.qaechi-overview svg.qov .ov-b,
 .qaechi-overview svg.qov .ov-hl { transform-box: fill-box; transform-origin: 0 50%; }
 .qaechi-overview.is-live .ov-n,
 .qaechi-overview.is-live .ov-fill,
 .qaechi-overview.is-live .ov-f { opacity: 0; }
 .qaechi-overview.is-live .ov-f { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.qaechi-overview.is-in .ov-n { animation: qov-rise .7s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .26s) both; }
-.qaechi-overview.is-in .ov-b { animation: qov-bob 5.5s ease-in-out calc(var(--i) * -.7s) infinite; }
-.qaechi-overview.is-in .ov-f { animation: qov-draw .55s ease-out calc(var(--i) * .26s + .25s) forwards; }
+.qaechi-overview.is-in .ov-n { animation: qov-rise 1s var(--qov-ease) calc(var(--i) * var(--qov-step)) both; }
+.qaechi-overview.is-in .ov-f { animation: qov-draw .9s cubic-bezier(.65, 0, .35, 1)
+  calc(var(--i) * var(--qov-step) + .3s) forwards; }
 
-/* streams: a soft band moving along every line, in its direction */
-.qaechi-overview.is-in svg.qov .ov-s { stroke: rgba(174, 182, 192, .55); stroke-width: 9; stroke-linecap: round;
-  stroke-dasharray: .06 .19; filter: url(#qov-soft);
-  animation: qov-stream 1.5s linear infinite, qov-fade .8s ease calc(var(--i) * .26s + .8s) both; }
-.qaechi-overview.is-in svg.qov .ov-s--gold { stroke: rgba(255, 216, 77, .7); }
+/* signal: a short light with a soft tail flicks along each line in flow order, so a pulse seems
+   to hop from node to node through the pipeline, then rests. Lengths are px (--len per line); the
+   gap is longer than any line, so a line carries one light at a time. */
+.qaechi-overview { --qov-beat: 4.8s; }
+.qaechi-overview.is-in svg.qov .ov-beam { display: inline; stroke: #ffffff; stroke-width: 3; stroke-linecap: round;
+  --d: 10px; stroke-dasharray: var(--d) 2000px; stroke-dashoffset: var(--d); opacity: 0;
+  animation: qov-beam var(--qov-beat) linear calc(2.6s + var(--i) * .28s) infinite; }
+.qaechi-overview.is-in svg.qov .ov-beam-tail { stroke: #aeb6c0; stroke-width: 5; --d: 30px; --beam: .28; }
+.qaechi-overview.is-in svg.qov .ov-beam--gold { stroke: #fffbe8; }
+.qaechi-overview.is-in svg.qov .ov-beam-tail.ov-beam--gold { stroke: #ffd84d; --beam: .4; }
 
-/* the evidence record fills in, then the check keeps glowing */
-.qaechi-overview.is-in .ov-fill { animation: qov-type .45s ease-out calc(1.5s + var(--i) * .32s) both; }
-.qaechi-overview.is-in .ov-hl { animation: qov-hl .5s cubic-bezier(.3, .7, .2, 1) calc(1.5s + var(--i) * .32s) both; }
-.qaechi-overview.is-in .ov-pulse { animation: qov-pulse 2.8s ease-in-out 1.6s infinite; }
+/* the evidence check: a light circles its border */
+.qaechi-overview.is-in svg.qov .ov-ring { display: inline; stroke: #fffbe8; stroke-width: 3;
+  stroke-linecap: round; stroke-dasharray: .07 .93;
+  animation: qov-ring 3.2s linear infinite, qov-fade 1s ease 1.4s both; }
+.qaechi-overview.is-in svg.qov .ov-ring-tail { stroke: #ffd84d; stroke-width: 6; stroke-opacity: .35;
+  stroke-dasharray: .26 .74; animation: qov-ring-tail 3.2s linear infinite, qov-fade 1s ease 1.4s both; }
 
-@keyframes qov-cloud { to { transform: translate(3%, -5%) scale(1.08); } }
-@keyframes qov-float { 50% { transform: translateY(-8px); } }
-@keyframes qov-bob { 50% { transform: translateY(-3px); } }
-@keyframes qov-rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+/* the evidence record fills in */
+.qaechi-overview.is-in .ov-fill { animation: qov-type .7s var(--qov-ease) calc(1.6s + var(--i) * .28s) both; }
+.qaechi-overview.is-in .ov-hl { animation: qov-hl .8s var(--qov-ease) calc(1.6s + var(--i) * .28s) both; }
+
+/* a node answers the pointer */
+.qaechi-overview.is-in svg.qov .ov-b rect { transition: stroke .35s ease, fill .35s ease; }
+.qaechi-overview.is-in svg.qov .ov-n:hover .box { stroke: #4a5562; fill: #1b222a; }
+.qaechi-overview.is-in svg.qov .ov-n:hover .mod { fill: #1d1a0e; }
+
+@keyframes qov-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes qov-draw { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes qov-stream { to { stroke-dashoffset: -.25; } }
+@keyframes qov-beam {
+  0% { stroke-dashoffset: var(--d); opacity: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  2% { opacity: var(--beam, 1); }
+  13% { opacity: var(--beam, 1); }
+  15%, 100% { stroke-dashoffset: calc(var(--d) - var(--len) - 6px); opacity: 0; } }
+@keyframes qov-ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@keyframes qov-ring-tail { from { stroke-dashoffset: .19; } to { stroke-dashoffset: -.81; } }
 @keyframes qov-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes qov-type { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes qov-type { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
 @keyframes qov-hl { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-@keyframes qov-pulse { 50% { filter: drop-shadow(0 0 12px rgba(255, 216, 77, .6)); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .qaechi-overview::before, .qaechi-overview::after, .qaechi-overview *, .qaechi-overview > svg { animation: none !important; }
+  .qaechi-overview *, .qaechi-overview > svg { animation: none !important; }
   .qaechi-overview.is-live .ov-n, .qaechi-overview.is-live .ov-fill, .qaechi-overview.is-live .ov-f { opacity: 1; stroke-dashoffset: 0; }
+  .qaechi-overview svg.qov .ov-beam, .qaechi-overview svg.qov .ov-ring { display: none !important; }
 }
 
 /* ---- Footer link columns (overrides/partials/footer.html, extra.footer in mkdocs.yml) ---- */
