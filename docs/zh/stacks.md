@@ -196,7 +196,7 @@ flowchart LR
 
 </div>
 
-在 Scale 的 worker 和 sink 基础上，增加一个负责拆分清单、跟踪进度并生成报告的协调器。在路线图阶段 C 提供。
+在 Scale 的 worker 和 sink 基础上，增加一个负责拆分清单、跟踪进度并生成报告的协调器。Batch 栈正在开发中。
 
 ### 服务器部署 { #batch-placement }
 

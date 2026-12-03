@@ -84,16 +84,6 @@ flowchart LR
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用 |
 
-## 路线图
-
-| 阶段 | 内容 | 状态 |
-|---|---|---|
-| 0. 正式发布 | qaechi-parser 发布到 PyPI，附带签名的来源证明 | 完成 (2.0) |
-| A. 可观测性 | OpenTelemetry 指标和链路追踪，带 Grafana 的 Lite 技术栈 | 完成 (2.1) |
-| B. 扩展 | Kafka 队列模式和 worker，PostgreSQL、MySQL、MongoDB 存储，contracts、sink、压测，基于 Redis 的结果缓存和共享 LLM 调用限额 | 完成 (2.4) |
-| C. 批处理 | 批处理协调器、进度和报告、Parquet 和 pgvector 输出 | 下一阶段 |
-| D. 企业版 | 面向 Spring Boot 和 Python 的 transactional outbox、CDC、Kibana、Helm、Maven Central | 下一阶段 |
-
 ## 联系方式
 
 - 问题和想法：[GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)

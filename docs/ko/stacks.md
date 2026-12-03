@@ -198,7 +198,7 @@ flowchart LR
 </div>
 
 Scale의 worker와 sink에, 매니페스트를 분할하고 진행률을 추적하며 리포트를 작성하는 coordinator를
-추가합니다. 로드맵 C단계에서 제공합니다.
+추가합니다. Batch 스택은 개발 중입니다.
 
 ### 서버 배치 { #batch-placement }
 
