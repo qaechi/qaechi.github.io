@@ -1,7 +1,7 @@
 {#- Blog interface text in the page's language (English, or Korean under /ko/). The theme's own
     strings (lang.t) are English for the whole site, so the blog templates use these instead:
         {% import "partials/qaechi-blog-t.html" as bt with context %}
-        {{ bt.t("continue") }}  {{ bt.date(post.config.date.created) }}  {{ bt.readtime(n) }} -#}
+        {{ bt.t("continue") }}  {{ bt.date(post.config.date.created) }} -#}
 {%- set strings = {
   "all":          {"en": "All", "ko": "전체"},
   "all_posts":    {"en": "All posts", "ko": "전체 글"},
@@ -31,7 +31,4 @@
 {%- macro lang_code() -%}{{ code }}{%- endmacro -%}
 {%- macro date(d) -%}
   {%- if code == "ko" -%}{{ d.year }}년 {{ d.month }}월 {{ d.day }}일{%- else -%}{{ d | date }}{%- endif -%}
-{%- endmacro -%}
-{%- macro readtime(n) -%}
-  {%- if code == "ko" -%}{{ n }}분{%- else -%}{{ lang.t("readtime.one") if n == 1 else lang.t("readtime.other") | replace("#", n) }}{%- endif -%}
 {%- endmacro -%}
