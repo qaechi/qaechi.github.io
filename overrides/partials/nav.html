@@ -1,0 +1,84 @@
+{#- Mobile drawer (below 60em; wider screens use the header menu, partials/qaechi-menu.html).
+    Replaces Material's sliding nav, which here was four levels deep (language > group > page >
+    table of contents), opened at the deepest one and needed "back" arrows to get anywhere else.
+    This is one flat, scrollable list of the current language, the same items as the header menu:
+    each group (Overview, Get started, Technical docs) as a small heading over its pages, the blog as
+    a plain link, and Enterprise as a button. The current page is marked and shows its own sections
+    (h2) under it, so the table of contents is one tap away without a separate level.
+    Another language: the language picker in the header. -#}
+{%- set section = nav.items | selectattr("active") | first -%}
+{%- if not section -%}{%- set section = nav.items | first -%}{%- endif -%}
+{%- set home = config.extra.homepage | d(nav.homepage.url, true) -%}
+{#- The page's sections: the h2s under its single h1 (or the top level when there is no h1). -#}
+{%- set toc = page.toc | list if page and page.toc else [] -%}
+{%- if toc | length == 1 and toc[0].level == 1 -%}{%- set toc = toc[0].children -%}{%- endif -%}
+{%- macro page_link(p, cls, title=none, active=none) -%}
+  {%- set on = p.active if active is none else active -%}
+  <li class="qaechi-drawer__item">
+    <a href="{{ p.url | url }}" class="{{ cls }}{% if on %} qaechi-drawer__link--active{% endif %}"{% if p.active %} aria-current="page"{% endif %}>
+      {{- title or p.title -}}
+    </a>
+    {%- if p.active and toc %}
+      <ul class="qaechi-drawer__toc">
+        {%- for t in toc %}
+          <li><a href="{{ t.url }}" class="qaechi-drawer__toc-link">{{ t.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    {%- endif %}
+  </li>
+{%- endmacro -%}
+<nav class="qaechi-drawer" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <div class="qaechi-drawer__head">
+    <a href="{{ home | url }}" class="qaechi-drawer__brand" aria-label="{{ config.site_name }}">
+      {% include "partials/logo.html" %}
+      <span>{{ config.extra.header_name | d(config.site_name) }}</span>
+    </a>
+    <label class="qaechi-drawer__close" for="__drawer" aria-label="{{ lang.t('nav') }}: close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+  </div>
+  <div class="qaechi-drawer__body">
+    {%- set ns = namespace(cta=none) %}
+    <ul class="qaechi-drawer__list">
+      {%- for item in section.children %}
+        {%- set first = item.children | first if item.children else none %}
+        {%- if first and first.is_page and first.file.src_uri.endswith("blog/index.md") %}
+          {#- Blog: one link (the blog plugin's Archive and Categories pages are left out). -#}
+          <li class="qaechi-drawer__group">
+            <ul>{{ page_link(first, "qaechi-drawer__link qaechi-drawer__link--top", item.title, item.active) }}</ul>
+          </li>
+        {%- elif item.is_link %}
+          <li class="qaechi-drawer__group">
+            <ul><li class="qaechi-drawer__item"><a href="{{ item.url | url }}" class="qaechi-drawer__link qaechi-drawer__link--top">{{ item.title }}</a></li></ul>
+          </li>
+        {%- elif item.children %}
+          <li class="qaechi-drawer__group">
+            <p class="qaechi-drawer__heading">{{ item.title }}</p>
+            <ul>
+              {%- for child in item.children %}{{ page_link(child, "qaechi-drawer__link") }}{%- endfor %}
+            </ul>
+          </li>
+        {%- else %}
+          {%- set ns.cta = item %}
+        {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- if ns.cta %}
+      <a href="{{ ns.cta.url | url }}" class="qaechi-drawer__cta{% if ns.cta.active %} qaechi-drawer__cta--active{% endif %}"{% if ns.cta.active %} aria-current="page"{% endif %}>{{ ns.cta.title }}</a>
+    {%- endif %}
+    {%- if config.repo_url %}
+      <div class="qaechi-drawer__source">
+        {% include "partials/source.html" %}
+      </div>
+    {%- endif %}
+  </div>
+</nav>
+<script>
+  /* A section link only scrolls the page: close the drawer so the section is not hidden behind it. */
+  document.querySelectorAll(".qaechi-drawer__toc-link").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var drawer = document.getElementById("__drawer");
+      if (drawer) drawer.checked = false;
+    });
+  });
+</script>

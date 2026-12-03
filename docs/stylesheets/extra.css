@@ -65,6 +65,50 @@ body, input { -webkit-font-smoothing: antialiased; }
   .md-sidebar--primary { display: none; }
 }
 
+/* ---------- Mobile drawer (overrides/partials/nav.html) ----------
+   One flat list: brand and close button on top, then each group's heading and pages, the current
+   page's sections under it, Enterprise as a button and the GitHub link at the bottom. A little
+   wider than Material's 12.1rem so Korean titles fit on one line. */
+@media screen and (max-width: 76.2344em) {
+  .md-sidebar--primary { --qd-w: min(15rem, 85vw); width: var(--qd-w); }
+  [dir=ltr] .md-sidebar--primary { left: calc(-1 * var(--qd-w)); }
+  [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary { transform: translateX(var(--qd-w)); }
+}
+.qaechi-drawer { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: .75rem; }
+.qaechi-drawer__head { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; height: 2.4rem;
+  padding: 0 .4rem 0 .8rem; background: var(--qaechi-ink); color: #fff; }
+.qaechi-drawer__brand { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; color: inherit; }
+.qaechi-drawer__brand:hover, .qaechi-drawer__brand:focus { color: var(--qaechi-highlight); }
+.qaechi-drawer__brand img, .qaechi-drawer__brand svg { width: auto; height: 1.2rem; }
+.qaechi-drawer__close { display: inline-flex; padding: .4rem; border-radius: .4rem; cursor: pointer; }
+.qaechi-drawer__close svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.qaechi-drawer__close:hover { color: var(--qaechi-highlight); }
+.qaechi-drawer__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .5rem 0 1.2rem;
+  -webkit-overflow-scrolling: touch; }
+.qaechi-drawer ul { margin: 0; padding: 0; list-style: none; }
+.qaechi-drawer__group { padding: .5rem 0; }
+.qaechi-drawer__group + .qaechi-drawer__group { border-top: 1px solid var(--md-default-fg-color--lightest); }
+.qaechi-drawer__heading { margin: .2rem .8rem .25rem; font-size: .6rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--md-default-fg-color--light); }
+.qaechi-drawer__link { display: block; padding: .5rem .8rem; color: var(--md-default-fg-color); }
+.qaechi-drawer__link--top { font-weight: 700; }
+.qaechi-drawer__link:hover, .qaechi-drawer__link:focus { background: var(--md-accent-fg-color--transparent); color: var(--md-default-fg-color); }
+/* Current page: bold, with the highlighter stroke under its title. */
+.qaechi-drawer__link--active { font-weight: 700; }
+.qaechi-drawer__link--active::after { content: ""; display: block; width: 1.6rem; height: 3px; margin-top: .2rem;
+  border-radius: 2px; background: var(--qaechi-highlight); }
+.qaechi-drawer__toc { margin: 0 0 .3rem .8rem !important; padding-left: .6rem !important;
+  border-left: 1px solid var(--md-default-fg-color--lightest); }
+.qaechi-drawer__toc-link { display: block; padding: .35rem .8rem .35rem 0; font-size: .68rem; line-height: 1.4;
+  color: var(--md-default-fg-color--light); }
+.qaechi-drawer__toc-link:hover, .qaechi-drawer__toc-link:focus { color: var(--md-default-fg-color); }
+.qaechi-drawer__cta { display: block; margin: .8rem .8rem 0; padding: .55rem .8rem; border: 1px solid var(--md-default-fg-color);
+  border-radius: 1.2rem; text-align: center; font-weight: 700; color: var(--md-default-fg-color); }
+.qaechi-drawer__cta:hover, .qaechi-drawer__cta:focus, .qaechi-drawer__cta--active {
+  background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); color: var(--qaechi-ink); }
+.qaechi-drawer__source { margin: 1rem .8rem 0; padding-top: .8rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.qaechi-drawer__source .md-source { color: var(--md-default-fg-color--light); }
+
 /* ---------- Header ----------
    One dark band (header + tabs, sticky), slightly translucent with a blur, a hairline at the
    bottom and a single highlighter-yellow accent on the current tab. */

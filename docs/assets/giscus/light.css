@@ -1,9 +1,24 @@
-/* giscus theme for qaechi.github.io blog posts: giscus's own "light" colors, with the reactions
-   ("N reactions" and the emoji button) aligned left like the rest of the page instead of centered.
+/* giscus theme for qaechi.github.io blog posts: giscus's own "light" colors, with the
+   reactions moved into the comment box (below).
    Loaded by the giscus iframe from https://qaechi.github.io/assets/giscus/light.css
    (javascripts/qaechi-post-stats.js); GitHub Pages serves it with Access-Control-Allow-Origin: *. */
 @import url("https://giscus.app/themes/light.css");
 
-.gsc-main { gap: 1.5rem; }
-.gsc-reactions-count { text-align: left; }
-.gsc-reactions > div { justify-content: flex-start; }
+/* Reactions inside the comment box, GitHub style: the emoji button and "N reactions" sit at the
+   left of the box's bottom bar, across from the sign-in / comment button, instead of alone and
+   centered above it. .gsc-comments is flattened (display: contents) so its header, box and
+   timeline become siblings of .gsc-reactions in .gsc-main and can be ordered; the reactions row is
+   then pulled up over the bar (bar: 32 px tall, 8.8 px from the box's bottom and left edges).
+   giscus's utilities are scoped as `#__next .x`, so these rules need #__next too. */
+#__next .gsc-main { gap: 0; }
+#__next .gsc-comments { display: contents; }
+#__next .gsc-header { order: 1; margin-bottom: .75rem; }
+#__next .gsc-comment-box { order: 2; }
+#__next .gsc-reactions { order: 3; position: relative; z-index: 1; flex: none; flex-direction: row; align-items: center;
+  align-self: flex-start; gap: .5rem; height: 32px; max-width: calc(100% - 190px); margin: -41px 0 0 9px; }
+#__next .gsc-reactions > div { justify-content: flex-start; margin-top: 0; }
+#__next .gsc-reactions-count { order: 2; margin: 0; font-size: .8rem; font-weight: 400; white-space: nowrap;
+  color: var(--color-fg-muted, var(--color-text-secondary)); }
+#__next .gsc-timeline { order: 4; margin-top: 1.5rem; }
+/* Narrow (phones): only the buttons, so several reactions still fit beside the sign-in button. */
+@media (max-width: 420px) { #__next .gsc-reactions-count { display: none; } }
