@@ -84,16 +84,6 @@ flowchart LR
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts/blob/main/README.ko.md) | 모든 모듈이 쓰는 메시지와 API 스키마(Python 모델, JSON Schema) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 앱 |
 
-## 로드맵
-
-| 단계 | 내용 | 상태 |
-|---|---|---|
-| 0. 정식 배포 | qaechi-parser PyPI 배포와 서명된 출처 증명 | 완료 (2.0) |
-| A. 관측성 | OpenTelemetry 지표와 trace, Grafana가 포함된 Lite 스택 | 완료 (2.1) |
-| B. 확장 | Kafka 큐 모드와 worker, PostgreSQL, MySQL, MongoDB 저장소, contracts, sink, 부하 테스트, Redis 기반 결과 캐시와 공유 LLM 호출 한도 | 완료 (2.4) |
-| C. 배치 | 배치 coordinator, 진행률과 리포트, Parquet와 pgvector 출력 | 다음 단계 |
-| D. 엔터프라이즈 | Spring Boot, Python용 transactional outbox, CDC, Kibana, Helm, Maven Central | 다음 단계 |
-
 ## 문의처
 
 - 질문과 아이디어: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)

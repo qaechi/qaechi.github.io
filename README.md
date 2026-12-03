@@ -20,16 +20,6 @@ qaechi ([Why qaechi](https://qaechi.github.io/why/)) and which modules to run fo
 [Modules](https://qaechi.github.io/modules/), [Deploy](https://qaechi.github.io/deploy/) (server
 preparation, sizes, databases) and [Enterprise](https://qaechi.github.io/enterprise/).
 
-## Roadmap
-
-| Stage | What ships | Status |
-|---|---|---|
-| 0. Official release | qaechi-parser on PyPI with signed provenance | Done (2.0.0) |
-| A. Observability | OpenTelemetry metrics and traces, Lite stack with Grafana dashboards | Done (2.1.0) |
-| B. Scale | Kafka queue mode and worker pool (2.2.0); PostgreSQL, MySQL and MongoDB stores; contracts, sink and load test (B3); then result cache and LLM rate limits (B2) | In progress |
-| C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Planned |
-| D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Planned |
-
 Every stack pins exact, current releases of its open-source components and fails CI on fixable
 HIGH or CRITICAL vulnerabilities (Trivy), with a weekly rescan.
 

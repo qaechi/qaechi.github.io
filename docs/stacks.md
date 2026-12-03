@@ -198,7 +198,7 @@ flowchart LR
 </div>
 
 The same workers and sink as Scale, plus a coordinator that splits the manifest, tracks progress and writes
-a report. Part of roadmap stage C.
+a report. The Batch stack is in development.
 
 ### Server layout { #batch-placement }
 

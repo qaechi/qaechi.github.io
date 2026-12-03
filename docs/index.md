@@ -131,16 +131,6 @@ instead of guessed. [Architecture](how-it-works.md)
 
 </div>
 
-## Roadmap
-
-| Stage | What ships | Status |
-|---|---|---|
-| 0. Official release | qaechi-parser on PyPI with signed provenance | Done (2.0) |
-| A. Observability | OpenTelemetry metrics and traces, Lite stack with Grafana | Done (2.1) |
-| B. Scale | Kafka queue mode and workers; PostgreSQL, MySQL and MongoDB stores; contracts, sink and load test; result cache and shared LLM rate limits on Redis | Done (2.4) |
-| C. Batch | Batch coordinator, progress and reports, Parquet and pgvector output | Next |
-| D. Enterprise | Transactional outbox for Spring Boot and Python, CDC, Kibana, Helm, Maven Central | Next |
-
 ## Contact
 
 - Questions and ideas: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)

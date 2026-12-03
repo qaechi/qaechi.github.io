@@ -85,16 +85,6 @@ flowchart LR
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリ |
 
-## ロードマップ
-
-| 段階 | 内容 | 状態 |
-|---|---|---|
-| 0. 正式リリース | qaechi-parser を PyPI で公開、署名つきの来歴証明 | 完了 (2.0) |
-| A. 可観測性 | OpenTelemetry のメトリクスとトレース、Grafana つき Lite スタック | 完了 (2.1) |
-| B. スケール | Kafka キューモードとワーカー、PostgreSQL、MySQL、MongoDB ストア、contracts、sink、負荷テスト、Redis による結果キャッシュと共有 LLM 呼び出し制限 | 完了 (2.4) |
-| C. バッチ | バッチコーディネーター、進捗とレポート、Parquet と pgvector 出力 | 次の段階 |
-| D. エンタープライズ | Spring Boot と Python 向け transactional outbox、CDC、Kibana、Helm、Maven Central | 次の段階 |
-
 ## 連絡先
 
 - 質問とアイデア: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
