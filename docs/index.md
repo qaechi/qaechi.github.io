@@ -41,7 +41,7 @@ empty rather than guess it.
 [Why qaechi](why.md)
 
 <div class="qaechi-overview">
-<img src="assets/concept/qaechi-overview-en.svg" alt="qaechi overview: structured and unstructured documents are extracted by qaechi-parser, every value passes an evidence check, and only verified values reach the RAG index and your database. An evaluator model (LangChain) grades the evidence, qaechi-batch feeds whole archives through Kafka, and qaechi-sink also writes a Parquet data lake" width="1090" height="680" loading="lazy">
+<img src="assets/concept/qaechi-overview-en.svg" alt="qaechi overview: structured and unstructured documents are extracted by qaechi-parser, every value passes an evidence check, and only verified values reach the RAG index and your database. An evaluator model (LangChain) grades the evidence, qaechi-batch feeds whole archives through Kafka and writes a report per run (JSON, CSV, HTML), and qaechi-sink also writes a Parquet data lake" width="1090" height="680" loading="lazy">
 </div>
 
 ## Start small, grow without rewriting

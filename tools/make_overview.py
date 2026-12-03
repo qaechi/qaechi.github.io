@@ -4,18 +4,22 @@ Writes docs/assets/concept/qaechi-overview-<lang>.svg. Same layout for every lan
 the strings in TEXT differ. Keep it a flow: short labels, no sub-lines, and do not name how
 extraction works inside (no route names): it is "extract", then "evidence check".
 The evaluator model (LangChain) is outside qaechi and grades the evidence; qaechi-batch feeds
-whole archives into the same Kafka topic. qaechi modules have a brand-yellow border; everything else (documents, apps, Kafka, RAG,
-databases) is grey with a common symbol.
+whole archives into the same Kafka topic and writes a report per run. qaechi modules have a
+brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
+common symbol.
 
 The file is a still picture on its own. On the home page, javascripts/qaechi-overview.js
 inlines it and stylesheets/extra.css animates it through these hooks, so keep them:
-  .ov-n  a node, --i = its step in the flow (reveal order); its inner .ov-b floats
-  .ov-f  a flow line (pathLength 1, drawn in at step --i); .ov-s is its moving stream band
+  .ov-n  a node, --i = its step in the flow (reveal order); its inner .ov-b takes hover
+  .ov-f  a flow line (pathLength 1, drawn in at step --i); .ov-beam (+ .ov-beam-tail) a light
+         running along it now and then
+  .ov-ring  a light running around the evidence check's border
   .ov-fill  parts of the JSON card that fill in one by one (--i); .ov-hl the highlighted row
-  .ov-pulse  the evidence check glow
 All selectors are scoped to svg.qov, so inlining does not restyle the rest of the page.
 Run: python tools/make_overview.py
 """
+import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,25 +30,25 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", lake="Data lake",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", lake="Data lake", report="Report",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", lake="데이터 레이크",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", lake="데이터 레이크", report="리포트",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", lake="データレイク",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", lake="データレイク", report="レポート",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", lake="数据湖",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", lake="数据湖", report="报告",
     ),
 }
 
@@ -95,11 +99,43 @@ def node(i, x, y, w, h, label, kind="ext", icon=None, tcls="h", mono=False, extr
     return f'<g class="ov-n" style="--i:{i}"><g class="ov-b">{"".join(parts)}</g></g>'
 
 
+def path_length(d):
+    """Length in px of a path made of absolute M, L and C commands (the beams need it)."""
+    nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", d)]
+    cmds = re.findall(r"[MLC]", d)
+    x = y = 0.0
+    total, k = 0.0, 0
+    for c in cmds:
+        if c == "M":
+            x, y = nums[k:k + 2]
+            k += 2
+        elif c == "L":
+            nx, ny = nums[k:k + 2]
+            total += math.hypot(nx - x, ny - y)
+            x, y, k = nx, ny, k + 2
+        else:
+            x1, y1, x2, y2, x3, y3 = nums[k:k + 6]
+            px, py = x, y
+            for n in range(1, 65):
+                t = n / 64
+                u = 1 - t
+                qx = u**3 * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3 * x3
+                qy = u**3 * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3 * y3
+                total += math.hypot(qx - px, qy - py)
+                px, py = qx, qy
+            x, y, k = x3, y3, k + 6
+    return round(total, 1)
+
+
 def flow(i, d, gold=False):
     c = "gl" if gold else "ln"
     m = "qov-ay" if gold else "qov-ah"
-    return (f'<path class="ov-s{" ov-s--gold" if gold else ""}" style="--i:{i}" d="{d}" pathLength="1"/>'
-            f'<path class="{c} ov-f" style="--i:{i}" d="{d}" pathLength="1" marker-end="url(#{m})"/>')
+    # ov-beam: a short light with a fading tail that runs along the line now and then (page CSS).
+    # No pathLength: the light is a fixed number of px, and --len is the line's length in px.
+    g = " ov-beam--gold" if gold else ""
+    beam = f'style="--i:{i};--len:{path_length(d)}px" d="{d}"'
+    return (f'<path class="{c} ov-f" style="--i:{i}" d="{d}" pathLength="1" marker-end="url(#{m})"/>'
+            f'<path class="ov-beam ov-beam-tail{g}" {beam}/><path class="ov-beam{g}" {beam}/>')
 
 
 def svg(lang: str, t: dict) -> str:
@@ -110,7 +146,6 @@ def svg(lang: str, t: dict) -> str:
   <defs>
     <marker id="qov-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{GREY}"/></marker>
     <marker id="qov-ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd84d"/></marker>
-    <filter id="qov-soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
     <style>
       svg.qov text {{ font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
         "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #e8ebef; }}
@@ -125,10 +160,14 @@ def svg(lang: str, t: dict) -> str:
       svg.qov .dash {{ fill: none; stroke: #4a5562; stroke-width: 1.5; stroke-dasharray: 6 6; }}
       svg.qov .ln {{ stroke: {GREY}; stroke-width: 2; fill: none; }}
       svg.qov .gl {{ stroke: #ffd84d; stroke-width: 2.5; fill: none; }}
-      svg.qov .ov-s {{ fill: none; stroke: none; }}
+      svg.qov .ov-beam, svg.qov .ov-ring {{ display: none; fill: none; }}
     </style>
+    <pattern id="qov-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#2a323c"/></pattern>
+    <radialGradient id="qov-fade" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="qov-vignette"><rect width="{W}" height="{H}" fill="url(#qov-fade)"/></mask>
   </defs>
   <rect width="{W}" height="{H}" fill="#101418"/>
+  <rect width="{W}" height="{H}" fill="url(#qov-grid)" mask="url(#qov-vignette)"/>
 
   <!-- Title -->
   <g transform="translate(40,44)">
@@ -158,7 +197,8 @@ def svg(lang: str, t: dict) -> str:
   {flow(11, "M954,472 C1000,472 1004,440 1004,316")}
   {flow(3, "M646,384 C618,384 604,330 604,274")}
   {flow(9, "M210,562 L236,562")}
-  {flow(10, "M396,562 C452,562 494,546 494,508")}
+  {flow(10, "M396,548 C452,548 494,540 494,508")}
+  {flow(10, "M396,576 L512,576")}
   {flow(12, "M876,504 L876,526")}
 
   <text class="lb ov-n" x="533" y="343" style="--i:4">{t['no']}</text>
@@ -170,7 +210,9 @@ def svg(lang: str, t: dict) -> str:
 
   <!-- inside qaechi-parser -->
   {node(2, 274, 198, 130, 72, t['extract'])}
-  {node(3, 436, 198, 176, 72, t['check'], kind="ext", tcls="hy", extra=" gold ov-pulse")}
+  {node(3, 436, 198, 176, 72, t['check'], kind="ext", tcls="hy", extra=" gold")}
+  <rect class="ov-ring ov-ring-tail" x="436" y="198" width="176" height="72" rx="12" pathLength="1"/>
+  <rect class="ov-ring" x="436" y="198" width="176" height="72" rx="12" pathLength="1"/>
   {node(4, 433, 356, 180, 56, t['review'], kind="dash", icon="admin", tcls="hm")}
   {node(3, 646, 356, 212, 56, t['evaluator'], icon="model")}
   <text class="lb mono ov-n" x="752" y="430" text-anchor="middle" style="--i:3;font-size:13px">LangChain</text>
@@ -205,6 +247,8 @@ def svg(lang: str, t: dict) -> str:
   {node(8, 40, 530, 170, 64, t['archive'], icon="doc")}
   {node(9, 240, 530, 156, 64, "qaechi-batch", kind="mod", mono=True)}
   {node(12, 798, 530, 196, 64, t['lake'], icon="lake")}
+  {node(11, 516, 552, 260, 48, t['report'], icon="doc")}
+  <text class="lb mono ov-n" x="762" y="576" text-anchor="end" dominant-baseline="central" style="--i:11;font-size:12px">JSON<tspan dx="10">CSV</tspan><tspan dx="10">HTML</tspan></text>
 
   <!-- footer: the other modules -->
   <line x1="40" y1="614" x2="1050" y2="614" stroke="#2a323c"/>

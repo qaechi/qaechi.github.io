@@ -4,7 +4,6 @@
   <defs>
     <marker id="qov-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b96a3"/></marker>
     <marker id="qov-ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd84d"/></marker>
-    <filter id="qov-soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
     <style>
       svg.qov text { font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
         "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #e8ebef; }
@@ -19,10 +18,14 @@
       svg.qov .dash { fill: none; stroke: #4a5562; stroke-width: 1.5; stroke-dasharray: 6 6; }
       svg.qov .ln { stroke: #8b96a3; stroke-width: 2; fill: none; }
       svg.qov .gl { stroke: #ffd84d; stroke-width: 2.5; fill: none; }
-      svg.qov .ov-s { fill: none; stroke: none; }
+      svg.qov .ov-beam, svg.qov .ov-ring { display: none; fill: none; }
     </style>
+    <pattern id="qov-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#2a323c"/></pattern>
+    <radialGradient id="qov-fade" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="qov-vignette"><rect width="1090" height="680" fill="url(#qov-fade)"/></mask>
   </defs>
   <rect width="1090" height="680" fill="#101418"/>
+  <rect width="1090" height="680" fill="url(#qov-grid)" mask="url(#qov-vignette)"/>
 
   <!-- Title -->
   <g transform="translate(40,44)">
@@ -38,22 +41,23 @@
   <text x="272" y="160" class="mono" style="font-size:17px;font-weight:700;fill:#ffd84d">qaechi-parser</text></g>
 
   <!-- flows (under the nodes) -->
-  <path class="ov-s" style="--i:1" d="M218,186 C240,186 246,214 270,214" pathLength="1"/><path class="ln ov-f" style="--i:1" d="M218,186 C240,186 246,214 270,214" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:1" d="M218,286 C240,286 246,254 270,254" pathLength="1"/><path class="ln ov-f" style="--i:1" d="M218,286 C240,286 246,254 270,254" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:2" d="M404,234 L432,234" pathLength="1"/><path class="ln ov-f" style="--i:2" d="M404,234 L432,234" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:3" d="M523,270 L523,352" pathLength="1"/><path class="ln ov-f" style="--i:3" d="M523,270 L523,352" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s ov-s--gold" style="--i:3" d="M612,234 L666,234" pathLength="1"/><path class="gl ov-f" style="--i:3" d="M612,234 L666,234" pathLength="1" marker-end="url(#qov-ay)"/>
-  <path class="ov-s ov-s--gold" style="--i:5" d="M830,206 C850,206 848,180 866,180" pathLength="1"/><path class="gl ov-f" style="--i:5" d="M830,206 C850,206 848,180 866,180" pathLength="1" marker-end="url(#qov-ay)"/>
-  <path class="ov-s ov-s--gold" style="--i:5" d="M830,262 C850,262 848,280 866,280" pathLength="1"/><path class="gl ov-f" style="--i:5" d="M830,262 C850,262 848,280 866,280" pathLength="1" marker-end="url(#qov-ay)"/>
-  <path class="ov-s" style="--i:7" d="M210,472 L236,472" pathLength="1"/><path class="ln ov-f" style="--i:7" d="M210,472 L236,472" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:8" d="M396,472 L422,472" pathLength="1"/><path class="ln ov-f" style="--i:8" d="M396,472 L422,472" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:9" d="M562,472 L588,472" pathLength="1"/><path class="ln ov-f" style="--i:9" d="M562,472 L588,472" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:10" d="M768,472 L794,472" pathLength="1"/><path class="ln ov-f" style="--i:10" d="M768,472 L794,472" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:11" d="M954,472 C1000,472 1004,440 1004,316" pathLength="1"/><path class="ln ov-f" style="--i:11" d="M954,472 C1000,472 1004,440 1004,316" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:3" d="M646,384 C618,384 604,330 604,274" pathLength="1"/><path class="ln ov-f" style="--i:3" d="M646,384 C618,384 604,330 604,274" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:9" d="M210,562 L236,562" pathLength="1"/><path class="ln ov-f" style="--i:9" d="M210,562 L236,562" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:10" d="M396,562 C452,562 494,546 494,508" pathLength="1"/><path class="ln ov-f" style="--i:10" d="M396,562 C452,562 494,546 494,508" pathLength="1" marker-end="url(#qov-ah)"/>
-  <path class="ov-s" style="--i:12" d="M876,504 L876,526" pathLength="1"/><path class="ln ov-f" style="--i:12" d="M876,504 L876,526" pathLength="1" marker-end="url(#qov-ah)"/>
+  <path class="ln ov-f" style="--i:1" d="M218,186 C240,186 246,214 270,214" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:1;--len:60.8px" d="M218,186 C240,186 246,214 270,214"/><path class="ov-beam" style="--i:1;--len:60.8px" d="M218,186 C240,186 246,214 270,214"/>
+  <path class="ln ov-f" style="--i:1" d="M218,286 C240,286 246,254 270,254" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:1;--len:63.1px" d="M218,286 C240,286 246,254 270,254"/><path class="ov-beam" style="--i:1;--len:63.1px" d="M218,286 C240,286 246,254 270,254"/>
+  <path class="ln ov-f" style="--i:2" d="M404,234 L432,234" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:2;--len:28.0px" d="M404,234 L432,234"/><path class="ov-beam" style="--i:2;--len:28.0px" d="M404,234 L432,234"/>
+  <path class="ln ov-f" style="--i:3" d="M523,270 L523,352" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:3;--len:82.0px" d="M523,270 L523,352"/><path class="ov-beam" style="--i:3;--len:82.0px" d="M523,270 L523,352"/>
+  <path class="gl ov-f" style="--i:3" d="M612,234 L666,234" pathLength="1" marker-end="url(#qov-ay)"/><path class="ov-beam ov-beam-tail ov-beam--gold" style="--i:3;--len:54.0px" d="M612,234 L666,234"/><path class="ov-beam ov-beam--gold" style="--i:3;--len:54.0px" d="M612,234 L666,234"/>
+  <path class="gl ov-f" style="--i:5" d="M830,206 C850,206 848,180 866,180" pathLength="1" marker-end="url(#qov-ay)"/><path class="ov-beam ov-beam-tail ov-beam--gold" style="--i:5;--len:46.8px" d="M830,206 C850,206 848,180 866,180"/><path class="ov-beam ov-beam--gold" style="--i:5;--len:46.8px" d="M830,206 C850,206 848,180 866,180"/>
+  <path class="gl ov-f" style="--i:5" d="M830,262 C850,262 848,280 866,280" pathLength="1" marker-end="url(#qov-ay)"/><path class="ov-beam ov-beam-tail ov-beam--gold" style="--i:5;--len:41.7px" d="M830,262 C850,262 848,280 866,280"/><path class="ov-beam ov-beam--gold" style="--i:5;--len:41.7px" d="M830,262 C850,262 848,280 866,280"/>
+  <path class="ln ov-f" style="--i:7" d="M210,472 L236,472" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:7;--len:26.0px" d="M210,472 L236,472"/><path class="ov-beam" style="--i:7;--len:26.0px" d="M210,472 L236,472"/>
+  <path class="ln ov-f" style="--i:8" d="M396,472 L422,472" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:8;--len:26.0px" d="M396,472 L422,472"/><path class="ov-beam" style="--i:8;--len:26.0px" d="M396,472 L422,472"/>
+  <path class="ln ov-f" style="--i:9" d="M562,472 L588,472" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:9;--len:26.0px" d="M562,472 L588,472"/><path class="ov-beam" style="--i:9;--len:26.0px" d="M562,472 L588,472"/>
+  <path class="ln ov-f" style="--i:10" d="M768,472 L794,472" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:10;--len:26.0px" d="M768,472 L794,472"/><path class="ov-beam" style="--i:10;--len:26.0px" d="M768,472 L794,472"/>
+  <path class="ln ov-f" style="--i:11" d="M954,472 C1000,472 1004,440 1004,316" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:11;--len:182.9px" d="M954,472 C1000,472 1004,440 1004,316"/><path class="ov-beam" style="--i:11;--len:182.9px" d="M954,472 C1000,472 1004,440 1004,316"/>
+  <path class="ln ov-f" style="--i:3" d="M646,384 C618,384 604,330 604,274" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:3;--len:126.4px" d="M646,384 C618,384 604,330 604,274"/><path class="ov-beam" style="--i:3;--len:126.4px" d="M646,384 C618,384 604,330 604,274"/>
+  <path class="ln ov-f" style="--i:9" d="M210,562 L236,562" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:9;--len:26.0px" d="M210,562 L236,562"/><path class="ov-beam" style="--i:9;--len:26.0px" d="M210,562 L236,562"/>
+  <path class="ln ov-f" style="--i:10" d="M396,548 C452,548 494,540 494,508" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:10;--len:116.5px" d="M396,548 C452,548 494,540 494,508"/><path class="ov-beam" style="--i:10;--len:116.5px" d="M396,548 C452,548 494,540 494,508"/>
+  <path class="ln ov-f" style="--i:10" d="M396,576 L512,576" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:10;--len:116.0px" d="M396,576 L512,576"/><path class="ov-beam" style="--i:10;--len:116.0px" d="M396,576 L512,576"/>
+  <path class="ln ov-f" style="--i:12" d="M876,504 L876,526" pathLength="1" marker-end="url(#qov-ah)"/><path class="ov-beam ov-beam-tail" style="--i:12;--len:22.0px" d="M876,504 L876,526"/><path class="ov-beam" style="--i:12;--len:22.0px" d="M876,504 L876,526"/>
 
   <text class="lb ov-n" x="533" y="343" style="--i:4">いいえ</text>
   <text class="lb ov-n" x="636" y="222" style="--i:4;fill:#ffd84d">はい</text>
@@ -64,7 +68,9 @@
 
   <!-- inside qaechi-parser -->
   <g class="ov-n" style="--i:2"><g class="ov-b"><rect class="box" x="274" y="198" width="130" height="72" rx="12"/><text class="h" x="339" y="234" text-anchor="middle" dominant-baseline="central">抽出</text></g></g>
-  <g class="ov-n" style="--i:3"><g class="ov-b"><rect class="box gold ov-pulse" x="436" y="198" width="176" height="72" rx="12"/><text class="hy" x="524" y="234" text-anchor="middle" dominant-baseline="central">根拠チェック</text></g></g>
+  <g class="ov-n" style="--i:3"><g class="ov-b"><rect class="box gold" x="436" y="198" width="176" height="72" rx="12"/><text class="hy" x="524" y="234" text-anchor="middle" dominant-baseline="central">根拠チェック</text></g></g>
+  <rect class="ov-ring ov-ring-tail" x="436" y="198" width="176" height="72" rx="12" pathLength="1"/>
+  <rect class="ov-ring" x="436" y="198" width="176" height="72" rx="12" pathLength="1"/>
   <g class="ov-n" style="--i:4"><g class="ov-b"><rect class="dash" x="433" y="356" width="180" height="56" rx="12"/><g transform="translate(449,370)"><g fill="none" stroke="#8b96a3" stroke-width="2"><circle cx="14" cy="8" r="5"/><path d="M4,26 C4,19 9,16 14,16 C19,16 24,19 24,26"/></g></g><text class="hm" x="489" y="384" dominant-baseline="central">管理者確認</text></g></g>
   <g class="ov-n" style="--i:3"><g class="ov-b"><rect class="box" x="646" y="356" width="212" height="56" rx="12"/><g transform="translate(662,370)"><g fill="none" stroke="#8b96a3" stroke-width="2"><rect x="6" y="6" width="16" height="16" rx="3"/><path d="M10,2 V6 M18,2 V6 M10,22 V26 M18,22 V26 M2,10 H6 M2,18 H6 M22,10 H26 M22,18 H26"/></g><path d="M14,9 L15.6,12.4 L19,14 L15.6,15.6 L14,19 L12.4,15.6 L9,14 L12.4,12.4 Z" fill="#8b96a3"/></g><text class="h" x="702" y="384" dominant-baseline="central">評価モデル</text></g></g>
   <text class="lb mono ov-n" x="752" y="430" text-anchor="middle" style="--i:3;font-size:13px">LangChain</text>
@@ -99,6 +105,8 @@
   <g class="ov-n" style="--i:8"><g class="ov-b"><rect class="box" x="40" y="530" width="170" height="64" rx="12"/><g transform="translate(56,548)"><rect x="4" y="1" width="20" height="26" rx="3" fill="none" stroke="#8b96a3" stroke-width="2"/><path d="M8,8 h12 M8,13 h12 M8,18 h8" stroke="#8b96a3" stroke-width="2" stroke-linecap="round"/></g><text class="h" x="96" y="562" dominant-baseline="central">アーカイブ</text></g></g>
   <g class="ov-n" style="--i:9"><g class="ov-b"><rect class="mod" x="240" y="530" width="156" height="64" rx="12"/><text class="h mono" x="318" y="562" text-anchor="middle" dominant-baseline="central">qaechi-batch</text></g></g>
   <g class="ov-n" style="--i:12"><g class="ov-b"><rect class="box" x="798" y="530" width="196" height="64" rx="12"/><g transform="translate(814,548)"><g fill="none" stroke="#8b96a3" stroke-width="2"><rect x="2" y="3" width="24" height="22" rx="3"/><path d="M10,3 V25 M18,3 V25"/></g><g fill="#8b96a3"><rect x="4.5" y="7" width="3" height="3"/><rect x="12.5" y="12" width="3" height="3"/><rect x="20.5" y="17" width="3" height="3"/></g></g><text class="h" x="854" y="562" dominant-baseline="central">データレイク</text></g></g>
+  <g class="ov-n" style="--i:11"><g class="ov-b"><rect class="box" x="516" y="552" width="260" height="48" rx="12"/><g transform="translate(532,562)"><rect x="4" y="1" width="20" height="26" rx="3" fill="none" stroke="#8b96a3" stroke-width="2"/><path d="M8,8 h12 M8,13 h12 M8,18 h8" stroke="#8b96a3" stroke-width="2" stroke-linecap="round"/></g><text class="h" x="572" y="576" dominant-baseline="central">レポート</text></g></g>
+  <text class="lb mono ov-n" x="762" y="576" text-anchor="end" dominant-baseline="central" style="--i:11;font-size:12px">JSON<tspan dx="10">CSV</tspan><tspan dx="10">HTML</tspan></text>
 
   <!-- footer: the other modules -->
   <line x1="40" y1="614" x2="1050" y2="614" stroke="#2a323c"/>
