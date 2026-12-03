@@ -20,6 +20,7 @@ from pathlib import Path
 import yaml
 
 from PIL import Image, ImageDraw, ImageFont
+from PIL.PngImagePlugin import PngInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "docs/assets/brand/qaechi-social-preview-1280x640.png"
@@ -29,6 +30,18 @@ FONTS = Path("C:/Windows/Fonts")
 BG = (16, 20, 24)
 TEXT = (214, 219, 224)
 MARK = (255, 216, 77)
+
+# Rights notice written into every PNG (same text as the brand SVGs; see docs/brand.md).
+RIGHTS = ("Copyright 2026 qaechi Foundation. All rights reserved. qaechi, the qaechi mark and the Kkachi "
+          "character are trademarks of qaechi Foundation and are not covered by the Apache-2.0 code license. "
+          "Usage rules: https://qaechi.github.io/brand/")
+
+
+def _rights() -> PngInfo:
+    info = PngInfo()
+    info.add_text("Copyright", RIGHTS)
+    info.add_text("Author", "qaechi Foundation")
+    return info
 
 # (code, font file, font index, [(text, highlighted), ...]) - keep in sync with og_title in
 # the front matter of docs/<code>/index.md.
@@ -55,7 +68,7 @@ def make_language_cards() -> None:
             draw.text((x, Y_CENTER), text, font=font, fill=MARK if marked else TEXT, anchor="lm")
             x += draw.textlength(text, font=font)
         path = OUT / f"qaechi-og-{code}.png"
-        im.save(path, optimize=True)
+        im.save(path, optimize=True, pnginfo=_rights())
         print(path.relative_to(ROOT), f"tagline ends at x={x:.0f}")
 
 
@@ -128,7 +141,7 @@ def make_post_card(title: str, category: str, out: Path, label_text: str, addres
     draw.text((96, H - 72), address, font=small, fill=GREY, anchor="ls")
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, optimize=True)
+    im.save(out, optimize=True, pnginfo=_rights())
 
 
 def make_post_cards() -> None:

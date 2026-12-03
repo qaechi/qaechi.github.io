@@ -124,6 +124,7 @@ nav:
       - Overview:
           - Home: index.md
           - Why qaechi: why.md
+          - From the team: team.md
           - Brand: brand.md
       - Get started:
           - Choosing a stack: stacks.md
@@ -138,6 +139,7 @@ nav:
       - 개요:
           - 홈: ko/index.md
           - 도입 효과: ko/why.md
+          - 팀 인사말: ko/team.md
           - 브랜드: ko/brand.md
       - 도입 가이드:
           - 스택 선정: ko/stacks.md
@@ -152,6 +154,7 @@ nav:
       - 概要:
           - ホーム: ja/index.md
           - 導入効果: ja/why.md
+          - チームより: ja/team.md
           - ブランド: ja/brand.md
       - 導入ガイド:
           - スタック選定: ja/stacks.md
@@ -165,6 +168,7 @@ nav:
       - 概览:
           - 首页: zh/index.md
           - 产品优势: zh/why.md
+          - 团队寄语: zh/team.md
           - 品牌: zh/brand.md
       - 部署指南:
           - 技术栈选型: zh/stacks.md
@@ -293,6 +297,7 @@ extra:
       links:
         - { page: index.md }
         - { page: why.md }
+        - { page: team.md }
         - { page: brand.md }
         - { page: enterprise.md }
         - name: { en: Contact, ko: 문의 메일, ja: お問い合わせ, zh: 联系我们 }

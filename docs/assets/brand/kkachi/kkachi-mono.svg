@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 40 380 280" role="img" aria-label="Kkachi">
+  <!-- Copyright 2026 qaechi Foundation. All rights reserved. qaechi, the qaechi mark and the Kkachi character are trademarks of qaechi Foundation and are not covered by the Apache-2.0 code license. Usage rules: https://qaechi.github.io/brand/ -->
+  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>qaechi Foundation</dc:creator><dc:rights>Copyright 2026 qaechi Foundation. All rights reserved. qaechi, the qaechi mark and the Kkachi character are trademarks of qaechi Foundation and are not covered by the Apache-2.0 code license. Usage rules: https://qaechi.github.io/brand/</dc:rights></rdf:Description></rdf:RDF></metadata>
   <title>Kkachi</title>
   <defs><linearGradient id="kkTail" x1="1" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#2B4C7E"/><stop offset="1" stop-color="#2F8A86"/></linearGradient></defs>
