@@ -36,6 +36,7 @@ description: Qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | parser worker | 서버 | 같은 이미지, 명령 `qaechi-parser worker` | CPU 노드. 복제본으로 확장 |
 | qaechi-sink | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-sink[kafka,...]"` | 운영 DB 근처 |
 | Kafka | 인프라 | Apache Kafka 4.4(KRaft) 또는 Amazon MSK 같은 관리형 서비스 | 사설 서브넷 |
+| 원본 문서 | 인프라 | 폴더, HTTP 객체 저장소, 또는 `qaechi-parser[s3]`로 AWS S3와 S3 호환 저장소(MinIO, Cloudflare R2) | API와 모든 worker가 읽을 수 있는 곳 |
 | 작업 저장소 | 인프라 | PostgreSQL, MySQL, MongoDB. 직접 운영 또는 관리형 | 사설 서브넷 |
 | 결과 캐시와 호출 한도 | 인프라 | Redis 7+ 또는 호환 서버(Valkey, Amazon ElastiCache). API와 모든 worker가 공유 | 사설 서브넷 |
 | 관측성 | 인프라 | VictoriaMetrics, Tempo, Grafana(qaechi-stack 포함) 또는 기존 OTLP 백엔드 | 운영 네트워크 |

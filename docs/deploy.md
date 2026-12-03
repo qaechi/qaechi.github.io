@@ -36,6 +36,7 @@ Ports, all on the internal network unless you publish them:
 | parser worker | Server | Same image, command `qaechi-parser worker` | CPU nodes; scale with replicas |
 | qaechi-sink | Server | Image from qaechi-stack, or `pip install "qaechi-sink[kafka,...]"` | Near your database |
 | Kafka | Infrastructure | Apache Kafka 4.4 (KRaft) or a managed service such as Amazon MSK | Private subnet |
+| Source documents | Infrastructure | A folder, an HTTP object store, or AWS S3 and S3-compatible storage (MinIO, Cloudflare R2) with `qaechi-parser[s3]` | Readable by the API and every worker |
 | Job store | Infrastructure | PostgreSQL, MySQL or MongoDB, self-hosted or managed | Private subnet |
 | Result cache and rate limit | Infrastructure | Redis 7+ or compatible (Valkey, Amazon ElastiCache), shared by the API and every worker | Private subnet |
 | Observability | Infrastructure | VictoriaMetrics, Tempo, Grafana (in qaechi-stack) or your own OTLP backend | Ops network |

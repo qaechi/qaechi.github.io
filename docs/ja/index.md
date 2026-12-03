@@ -13,7 +13,9 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">読み方は「キャッチー」</p>
 
-==根拠検証型==のドキュメント抽出エンジン、オープンソース。すべての値が、原文の引用とページとともに返ります。
+<p class="qaechi-tagline" lang="ja">値をキャッチして、<mark>領収書（根拠）</mark>まで残す。</p>
+
+<p lang="ja">AI が取り出した値には、どれも領収書が付きます。エンジンが原文と照合し、評価モデルが根拠をもう一度採点するので、気になるときは書かれたページを開くだけです。</p>
 
 <div class="qaechi-actions" markdown>
 [スタック選定](stacks.md){ .md-button .md-button--primary }

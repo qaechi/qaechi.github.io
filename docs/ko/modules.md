@@ -66,6 +66,8 @@ flowchart TB
 | `otel` | OpenTelemetry 지표와 trace |
 | `kafka` | 큐 모드: worker와 API의 발행 |
 | `postgres`, `mysql`, `mongodb` | 공유 작업, 결과 저장소. 운영 중인 것 하나만 설치 |
+| `redis` | 모든 프로세스가 공유하는 결과 캐시와 LLM 호출 한도 |
+| `s3` | AWS S3나 S3 호환 저장소(MinIO, Cloudflare R2)의 소스 |
 
 ## 기능별 필요한 모듈
 

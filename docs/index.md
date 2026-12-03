@@ -13,8 +13,10 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">pronounced <em>"catchy"</em></p>
 
-An open-source, ==evidence-verified== document extraction engine.
-Every value comes back with the exact quote and page it was read from.
+<p class="qaechi-tagline">Catch the value. Keep the <mark>receipts (evidence)</mark>.</p>
+
+Every AI-extracted value comes with a receipt. The engine checks it against the source, an evaluator
+model scores how well it holds up, and when you want to be sure, just turn to the page.
 
 <div class="qaechi-actions" markdown>
 [Choose a stack](stacks.md){ .md-button .md-button--primary }

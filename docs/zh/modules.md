@@ -66,6 +66,8 @@ flowchart TB
 | `otel` | OpenTelemetry 指标和链路追踪 |
 | `kafka` | 队列模式：worker 和 API 的发布 |
 | `postgres`、`mysql`、`mongodb` | 共享的作业和结果存储；只安装你在用的那一个 |
+| `redis` | 所有进程共享的结果缓存与 LLM 调用限额 |
+| `s3` | AWS S3 或 S3 兼容存储（MinIO、Cloudflare R2）中的来源 |
 
 ## 每项功能需要哪些模块
 
