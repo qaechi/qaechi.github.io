@@ -85,7 +85,8 @@ sequenceDiagram
 ## 让结果进入你的系统
 
 轮询结果同样无法扩展。每个完成的作业都会发布为一个**结果事件**，**qaechi-sink** 把事件变成你正在使用的
-数据库中的行：PostgreSQL（包括 Supabase）、MySQL 或 MongoDB，或者调用你的 webhook。
+数据库中的行：PostgreSQL（包括 Supabase）、MySQL 或 MongoDB，或者调用你的 webhook。面向数据湖时，
+它也可以把 Parquet 文件写入 S3 或文件夹，供 DuckDB、Athena、Spark 直接读取。
 
 <div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
@@ -100,6 +101,9 @@ flowchart LR
 </div>
 
 写入采用 upsert，所以重复投递的事件不会改变任何内容。写入失败会重试，仍然失败则进入死信主题。
+
+失败作业的事件还带有 `errorCode`（`source_not_found`、`timeout`、`rate_limited` 等），
+程序可以据此区分重试也无用的文档和值得重试的文档。
 
 ## 问题：双写
 

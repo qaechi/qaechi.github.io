@@ -94,7 +94,8 @@ sequenceDiagram
 
 結果のポーリングもスケールしません。完了したジョブごとに**結果イベント**が発行され、**qaechi-sink** が
 それを運用中の DB の行に変えます。PostgreSQL(Supabase を含む)、MySQL、MongoDB、または自社の webhook
-です。
+です。データレイクなら S3 やフォルダに Parquet ファイルとして書き出し、DuckDB、Athena、Spark から
+そのまま読めるようにもできます。
 
 <div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
@@ -110,6 +111,9 @@ flowchart LR
 
 書き込みは upsert なので、再配信されたイベントは何も変えません。書き込みに失敗すれば再試行し、それでも
 だめなら dead-letter トピックに送ります。
+
+失敗したジョブのイベントには `errorCode`(`source_not_found`、`timeout`、`rate_limited` など)も入るので、
+プログラムは再試行しても無駄な文書と、再試行する価値のある文書を見分けられます。
 
 ## 問題: 二重書き込み
 

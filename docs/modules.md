@@ -79,7 +79,7 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 | See throughput, latency and evidence quality | `[otel]` + dashboards | VictoriaMetrics, Tempo, Grafana | Lite and up |
 | Keep jobs and results across restarts | `[postgres]`, `[mysql]` or `[mongodb]` | Your database | Lite and up |
 | Handle high volume with many workers | `[kafka]` + a database extra | Kafka, database | Scale |
-| Get results into my database or app automatically | qaechi-sink | Kafka, your database or webhook | Scale |
+| Get results into my database or app automatically | qaechi-sink | Kafka, your database, webhook or object storage (Parquet) | Scale, Batch |
 | Publish jobs from other services or languages | qaechi-contracts (schemas) | Kafka | Scale |
 | Never lose a request that belongs to a business transaction | outbox + CDC relay | Kafka, CDC | Enterprise |
 | Load a large archive once or nightly | batch coordinator | Kafka, object storage | Batch |

@@ -79,7 +79,7 @@ flowchart TB
 | 查看处理量、延迟和依据质量 | `[otel]` 和仪表盘 | VictoriaMetrics、Tempo、Grafana | Lite 及以上 |
 | 重启后保留作业和结果 | `[postgres]`、`[mysql]` 或 `[mongodb]` | 你的数据库 | Lite 及以上 |
 | 用大量 worker 处理大批量 | `[kafka]` 加一个数据库 extra | Kafka、数据库 | Scale |
-| 自动把结果送入我的数据库或应用 | qaechi-sink | Kafka、你的数据库或 webhook | Scale |
+| 自动把结果送入我的数据库或应用 | qaechi-sink | Kafka、你的数据库、webhook 或对象存储（Parquet） | Scale、Batch |
 | 从其他服务或语言发布作业 | qaechi-contracts（模式） | Kafka | Scale |
 | 绝不丢失属于业务事务的请求 | outbox 和 CDC relay | Kafka、CDC | Enterprise |
 | 一次性或每晚导入大量文档 | 批处理协调器 | Kafka、对象存储 | Batch |

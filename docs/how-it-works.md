@@ -95,7 +95,8 @@ What makes it safe:
 
 Polling for results does not scale either. Every finished job is published as a **result event**,
 and **qaechi-sink** turns events into rows in the database you already run: PostgreSQL (Supabase
-too), MySQL or MongoDB, or calls your webhook.
+too), MySQL or MongoDB, or calls your webhook. For a data lake it writes Parquet files to S3 or
+a folder instead, ready for DuckDB, Athena or Spark.
 
 <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
@@ -111,6 +112,9 @@ flowchart LR
 
 Writes are upserts, so a redelivered event changes nothing. Failed writes are retried and then set
 aside in a dead-letter topic.
+
+A failed job's event also carries an `errorCode` (`source_not_found`, `timeout`, `rate_limited`,
+...), so a program can tell a document that will never parse from one worth retrying.
 
 ## The problem of the dual write
 

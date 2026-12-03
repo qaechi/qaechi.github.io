@@ -155,7 +155,8 @@ flowchart TB
 1. Your application submits jobs exactly as with Lite. The API stores each job and publishes it to Kafka.
 2. Worker processes parse in parallel; throughput scales with the number of replicas.
 3. Each finished job produces a result event that any service can subscribe to.
-4. **qaechi-sink** writes values, pages and quotes into your database, or calls your webhook.
+4. **qaechi-sink** writes values, pages and quotes into your database, calls your webhook, or writes
+   Parquet files to S3.
 5. Your application reads the results where it already reads its data.
 
 Redelivered messages are skipped, interrupted jobs are retried a bounded number of times, and unreadable

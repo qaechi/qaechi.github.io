@@ -79,7 +79,7 @@ flowchart TB
 | 処理量、遅延、根拠の品質を見る | `[otel]` とダッシュボード | VictoriaMetrics、Tempo、Grafana | Lite 以上 |
 | 再起動してもジョブと結果を保持 | `[postgres]`、`[mysql]`、`[mongodb]` のいずれか | 自社 DB | Lite 以上 |
 | 多数のワーカーで大量処理 | `[kafka]` と DB の extra | Kafka、DB | Scale |
-| 結果を自社 DB やアプリへ自動で届ける | qaechi-sink | Kafka、自社 DB または webhook | Scale |
+| 結果を自社 DB やアプリへ自動で届ける | qaechi-sink | Kafka、自社 DB、webhook またはオブジェクトストレージ(Parquet) | Scale、Batch |
 | ほかのサービスや言語からジョブを発行 | qaechi-contracts(スキーマ) | Kafka | Scale |
 | 業務トランザクションに属するリクエストを絶対に失わない | outbox と CDC relay | Kafka、CDC | Enterprise |
 | 大量の文書を一度に、または毎晩取り込む | バッチコーディネーター | Kafka、オブジェクトストレージ | Batch |
