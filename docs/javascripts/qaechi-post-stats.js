@@ -33,6 +33,7 @@
   // Our own giscus themes (docs/assets/giscus/): giscus colors, reactions inside the comment box. Always the
   // published copy (data-theme-base = site_url), since the https iframe cannot load http://localhost.
   var box = document.getElementById("qaechi-giscus");
+  var created = null; // the theme giscus was started with
   function theme() {
     var base = box.getAttribute("data-theme-base");
     var dark = document.body.getAttribute("data-md-color-scheme") === "slate";
@@ -43,20 +44,26 @@
     Array.prototype.forEach.call(box.attributes, function (a) {
       if (a.name.indexOf("data-") === 0 && a.name !== "data-theme-base") script.setAttribute(a.name, a.value);
     });
-    script.setAttribute("data-theme", theme());
+    created = theme();
+    script.setAttribute("data-theme", created);
     script.src = GISCUS + "/client.js";
     script.crossOrigin = "anonymous";
     script.async = true;
     box.appendChild(script);
 
-    new MutationObserver(function () {
-      var frame = document.querySelector("iframe.giscus-frame");
-      if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, GISCUS);
-    }).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+    new MutationObserver(sendTheme).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
   }
+  function sendTheme() {
+    var frame = document.querySelector("iframe.giscus-frame");
+    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, GISCUS);
+  }
+  // A toggle while giscus is still loading posts to a frame that is not listening yet and is lost;
+  // so once giscus speaks for the first time (it is ready), send the theme again if it has changed.
+  var ready = false;
 
   window.addEventListener("message", function (event) {
     if (event.origin !== GISCUS || !event.data || typeof event.data !== "object" || !event.data.giscus) return;
+    if (!ready) { ready = true; if (theme() !== created) sendTheme(); }
     var d = event.data.giscus.discussion;
     if (!d) return;
     show("reactions", number.format(d.reactionCount || 0), !d.reactionCount);
