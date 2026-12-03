@@ -66,6 +66,8 @@ flowchart TB
 | `otel` | OpenTelemetry のメトリクスとトレース |
 | `kafka` | キューモード: ワーカーと API からの発行 |
 | `postgres`、`mysql`、`mongodb` | 共有のジョブ、結果ストア。運用中のものを 1 つだけインストール |
+| `redis` | すべてのプロセスで共有する結果キャッシュと LLM 呼び出し制限 |
+| `s3` | AWS S3 または S3 互換ストレージ (MinIO、Cloudflare R2) のソース |
 
 ## 機能ごとに必要なモジュール
 

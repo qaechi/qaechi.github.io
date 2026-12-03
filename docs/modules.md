@@ -66,6 +66,8 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 | `otel` | OpenTelemetry metrics and traces |
 | `kafka` | Queue mode: the worker and publishing from the API |
 | `postgres`, `mysql`, `mongodb` | Shared job and result store; install the one you run |
+| `redis` | Result cache and LLM rate limit shared by every process |
+| `s3` | Sources in AWS S3 or an S3-compatible store (MinIO, Cloudflare R2) |
 
 ## Which modules for which feature
 

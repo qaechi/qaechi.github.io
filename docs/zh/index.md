@@ -13,7 +13,9 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">读作 "catchy"</p>
 
-==依据校验型==文档抽取引擎，开源。每个值都附带它所出自的原文引用和页码。
+<p class="qaechi-tagline" lang="zh">抓住每个值，<mark>收据（依据）</mark>一并留好。</p>
+
+<p lang="zh">AI 抽取的每个值都附带一张收据。引擎会与原文核对，评估模型再为依据打一次分；想确认时，翻到标注的那一页即可。</p>
 
 <div class="qaechi-actions" markdown>
 [技术栈选型](stacks.md){ .md-button .md-button--primary }

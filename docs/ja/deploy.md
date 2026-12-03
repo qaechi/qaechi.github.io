@@ -36,6 +36,7 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | parser ワーカー | サーバー | 同じイメージ、コマンド `qaechi-parser worker` | CPU ノード。レプリカで拡張 |
 | qaechi-sink | サーバー | qaechi-stack のイメージ、または `pip install "qaechi-sink[kafka,...]"` | 自社 DB の近く |
 | Kafka | インフラ | Apache Kafka 4.4(KRaft)または Amazon MSK などのマネージドサービス | プライベートサブネット |
+| 元の文書 | インフラ | フォルダ、HTTP オブジェクトストア、または `qaechi-parser[s3]` で AWS S3 と S3 互換ストレージ (MinIO、Cloudflare R2) | API とすべてのワーカーから読める場所 |
 | ジョブストア | インフラ | PostgreSQL、MySQL、MongoDB。セルフホストまたはマネージド | プライベートサブネット |
 | 結果キャッシュと呼び出し制限 | インフラ | Redis 7+ または互換サーバー (Valkey、Amazon ElastiCache)。API とすべてのワーカーで共有 | プライベートサブネット |
 | 可観測性 | インフラ | VictoriaMetrics、Tempo、Grafana(qaechi-stack に同梱)または自社の OTLP バックエンド | 運用ネットワーク |

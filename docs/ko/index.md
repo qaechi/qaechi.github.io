@@ -13,7 +13,9 @@ hide: [navigation, toc]
 
 <p class="qaechi-say">"캐치"라고 읽습니다</p>
 
-==근거 검증형== 문서 추출 엔진, 오픈소스. 모든 값이 원문의 인용과 페이지와 함께 돌아옵니다.
+<p class="qaechi-tagline" lang="ko">값을 캐치하고, <mark>영수증(근거)</mark>까지 챙깁니다.</p>
+
+<p lang="ko">AI가 뽑은 값마다 영수증이 붙습니다. 엔진이 원문과 맞춰 보고 평가 모델이 근거를 한 번 더 채점하니, 궁금할 땐 적힌 쪽을 펼쳐 보면 됩니다.</p>
 
 <div class="qaechi-actions" markdown>
 [스택 선정](stacks.md){ .md-button .md-button--primary }

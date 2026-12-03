@@ -36,6 +36,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | parser worker | 服务器 | 同一镜像，命令 `qaechi-parser worker` | CPU 节点；用副本扩展 |
 | qaechi-sink | 服务器 | qaechi-stack 的镜像，或 `pip install "qaechi-sink[kafka,...]"` | 靠近你的数据库 |
 | Kafka | 基础设施 | Apache Kafka 4.4（KRaft）或 Amazon MSK 等托管服务 | 私有子网 |
+| 源文档 | 基础设施 | 文件夹、HTTP 对象存储，或通过 `qaechi-parser[s3]` 使用 AWS S3 及 S3 兼容存储（MinIO、Cloudflare R2） | API 和所有 worker 都能读取的位置 |
 | 作业存储 | 基础设施 | PostgreSQL、MySQL、MongoDB，自建或托管 | 私有子网 |
 | 结果缓存与调用限额 | 基础设施 | Redis 7+ 或兼容服务（Valkey、Amazon ElastiCache），由 API 和所有 worker 共享 | 私有子网 |
 | 可观测性 | 基础设施 | VictoriaMetrics、Tempo、Grafana（qaechi-stack 自带）或你自己的 OTLP 后端 | 运维网络 |
