@@ -3,7 +3,8 @@
 Writes docs/assets/concept/qaechi-overview-<lang>.svg. Same layout for every language; only
 the strings in TEXT differ. Keep it a flow: short labels, no sub-lines, and do not name how
 extraction works inside (no route names): it is "extract", then "evidence check".
-qaechi modules have a brand-yellow border; everything else (documents, apps, Kafka, RAG,
+The evaluator model (LangChain) is outside qaechi and grades the evidence; qaechi-batch feeds
+whole archives into the same Kafka topic. qaechi modules have a brand-yellow border; everything else (documents, apps, Kafka, RAG,
 databases) is grey with a common symbol.
 
 The file is a still picture on its own. On the home page, javascripts/qaechi-overview.js
@@ -25,29 +26,29 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", lake="Data lake",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", lake="데이터 레이크",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", lake="データレイク",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", lake="数据湖",
     ),
 }
 
-W, H = 1090, 600
+W, H = 1090, 680
 GREY = "#8b96a3"
 
 # 28x28 symbols, drawn at the origin.
@@ -68,6 +69,14 @@ ICONS = {
     "rag": f'<g fill="{GREY}"><circle cx="5" cy="6" r="2.2"/><circle cx="13" cy="3" r="2.2"/><circle cx="4" cy="15" r="2.2"/>'
            f'<circle cx="21" cy="5" r="2.2"/></g><g fill="none" stroke="{GREY}" stroke-width="2.2">'
            f'<circle cx="15" cy="15" r="6.5"/><path d="M20,20 L26,26" stroke-linecap="round"/></g>',
+    # a model chip
+    "model": f'<g fill="none" stroke="{GREY}" stroke-width="2"><rect x="6" y="6" width="16" height="16" rx="3"/>'
+             f'<path d="M10,2 V6 M18,2 V6 M10,22 V26 M18,22 V26 M2,10 H6 M2,18 H6 M22,10 H26 M22,18 H26"/></g>'
+             f'<path d="M14,9 L15.6,12.4 L19,14 L15.6,15.6 L14,19 L12.4,15.6 L9,14 L12.4,12.4 Z" fill="{GREY}"/>',
+    # columnar files
+    "lake": f'<g fill="none" stroke="{GREY}" stroke-width="2"><rect x="2" y="3" width="24" height="22" rx="3"/>'
+            f'<path d="M10,3 V25 M18,3 V25"/></g><g fill="{GREY}"><rect x="4.5" y="7" width="3" height="3"/>'
+            f'<rect x="12.5" y="12" width="3" height="3"/><rect x="20.5" y="17" width="3" height="3"/></g>',
     "admin": f'<g fill="none" stroke="{GREY}" stroke-width="2"><circle cx="14" cy="8" r="5"/>'
              f'<path d="M4,26 C4,19 9,16 14,16 C19,16 24,19 24,26"/></g>',
 }
@@ -147,6 +156,10 @@ def svg(lang: str, t: dict) -> str:
   {flow(9, "M562,472 L588,472")}
   {flow(10, "M768,472 L794,472")}
   {flow(11, "M954,472 C1000,472 1004,440 1004,316")}
+  {flow(3, "M646,384 C618,384 604,330 604,274")}
+  {flow(9, "M210,562 L236,562")}
+  {flow(10, "M396,562 C452,562 494,546 494,508")}
+  {flow(12, "M876,504 L876,526")}
 
   <text class="lb ov-n" x="533" y="343" style="--i:4">{t['no']}</text>
   <text class="lb ov-n" x="636" y="222" style="--i:4;fill:#ffd84d">{t['yes']}</text>
@@ -159,6 +172,8 @@ def svg(lang: str, t: dict) -> str:
   {node(2, 274, 198, 130, 72, t['extract'])}
   {node(3, 436, 198, 176, 72, t['check'], kind="ext", tcls="hy", extra=" gold ov-pulse")}
   {node(4, 433, 356, 180, 56, t['review'], kind="dash", icon="admin", tcls="hm")}
+  {node(3, 646, 356, 212, 56, t['evaluator'], icon="model")}
+  <text class="lb mono ov-n" x="752" y="430" text-anchor="middle" style="--i:3;font-size:13px">LangChain</text>
 
   <!-- example JSON -->
   <g class="ov-n" style="--i:4"><g class="ov-b">
@@ -186,15 +201,20 @@ def svg(lang: str, t: dict) -> str:
   {node(10, 592, 440, 176, 64, "parser workers", kind="mod")}
   {node(11, 798, 440, 156, 64, "qaechi-sink", kind="mod", mono=True)}
 
+  <!-- whole archives -->
+  {node(8, 40, 530, 170, 64, t['archive'], icon="doc")}
+  {node(9, 240, 530, 156, 64, "qaechi-batch", kind="mod", mono=True)}
+  {node(12, 798, 530, 196, 64, t['lake'], icon="lake")}
+
   <!-- footer: the other modules -->
-  <line x1="40" y1="534" x2="1050" y2="534" stroke="#2a323c"/>
-  <g class="ov-n" style="--i:12">
-    <rect class="mod" x="40" y="550" width="150" height="30" rx="8" style="stroke-width:1.5"/>
-    <text class="mono" x="115" y="565" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
-    <rect class="mod" x="200" y="550" width="122" height="30" rx="8" style="stroke-width:1.5"/>
-    <text class="mono" x="261" y="565" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+  <line x1="40" y1="614" x2="1050" y2="614" stroke="#2a323c"/>
+  <g class="ov-n" style="--i:13">
+    <rect class="mod" x="40" y="630" width="150" height="30" rx="8" style="stroke-width:1.5"/>
+    <text class="mono" x="115" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
+    <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
+    <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
   </g>
-  <text x="1050" y="570" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
+  <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>
 """
 
