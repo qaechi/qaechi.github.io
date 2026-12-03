@@ -56,7 +56,7 @@ Each cell names **the server the module is installed on**. A dash means the stac
 <tr><th>Job store database<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>Optional: parser server<br>or a managed DB</td><td>Database server<br>(primary + standby)</td><td>Shared with Scale</td><td>Managed database</td></tr>
 <tr><th>Redis<span class="qaechi-matrix__kind">Infrastructure: result cache,<br>shared rate limit</span></th><td>-</td><td>-</td><td>1 Redis server<br>or managed (ElastiCache)</td><td>Shared with Scale</td><td>Managed Redis</td></tr>
 <tr><th>Observability<span class="qaechi-matrix__kind">Infrastructure: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>Parser server</td><td>Monitoring server</td><td>Monitoring server</td><td>ELK or your<br>observability platform</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>-</td><td>1 container per run</td><td>-</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>Next to the API<br>(optional)</td><td>1 long-running<br>service</td><td>-</td></tr>
 <tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">Library and server</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>Business service servers,<br>CDC server</td></tr>
 </tbody>
 </table>
@@ -199,13 +199,15 @@ flowchart LR
 </div>
 
 The same workers and sink as Scale, plus a coordinator that splits the manifest, tracks progress and writes
-a report. The Batch stack is in development.
+a report (JSON, CSV, HTML). The coordinator is one long-running service (`qaechi-batch serve`, on PyPI
+from 0.2.0) that takes runs over an HTTP API. `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack) includes it, so a Batch
+deployment is a Scale deployment plus the coordinator, with more workers while a run is going.
 
 ### Server layout { #batch-placement }
 
 | Server role | Installed | Notes |
 |---|---|---|
-| Coordinator | batch coordinator (`qaechi-batch serve`) | 1 container per run |
+| Coordinator | batch coordinator (`qaechi-batch serve`) | One long-running service; its state is in the database, so a restart picks up where a run left off |
 | Worker nodes | parser worker | Scaled out for the run, then back down |
 | Messaging, database, sink | Kafka, database, qaechi-sink | Can be shared with a Scale deployment |
 | Storage | Object storage, Parquet, pgvector | Source documents and loaded results |

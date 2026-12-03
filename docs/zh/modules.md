@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | 靠近你的应用、位于网关之后的容器或服务 | 负载均衡器后的副本（使用数据库时无状态） |
 | **parser worker** | `qaechi-parser worker --processes N` | CPU 节点上的容器 | 每副本进程数 x 副本数，最多为主题分区数 |
 | **qaechi-sink** | `qaechi-sink run` | 靠近你的数据库的容器 | 副本（同一消费者组） |
-| 批处理协调器 | `qaechi-batch serve` | 运行期间的容器 | 每次运行一个 |
+| **批处理协调器** | `qaechi-batch serve` | 靠近数据库和 Kafka 的容器 | 每个部署一个，多次运行共享 |
 
 预先连接好全部组件的技术栈：[qaechi-stack](https://github.com/qaechi/qaechi-stack)
 

@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | 업무 애플리케이션 근처, 게이트웨이 뒤의 컨테이너나 서비스 | 로드밸런서 뒤 복제본(DB를 쓰면 상태 없음) |
 | **parser worker** | `qaechi-parser worker --processes N` | CPU 노드의 컨테이너 | 복제본당 프로세스 수 x 복제본 수, 최대 토픽 파티션 수 |
 | **qaechi-sink** | `qaechi-sink run` | 운영 DB 근처의 컨테이너 | 복제본(같은 consumer group) |
-| batch coordinator | `qaechi-batch serve` | 실행 동안의 컨테이너 | 실행당 하나 |
+| **batch coordinator** | `qaechi-batch serve` | DB와 Kafka 근처의 컨테이너 | 배포당 하나, 여러 실행이 공유 |
 
 모두 연결해 둔 스택: [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md).
 
