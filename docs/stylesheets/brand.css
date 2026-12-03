@@ -1,0 +1,38 @@
+/* Brand page (docs/brand.md and translations): marks, Kkachi and color swatches.
+   Header logo: the mark with Kkachi is wider than the old three bars, so give it a bit more height. */
+.md-header__button.md-logo img { height: 1.9rem; width: auto; }
+
+.qb-marks, .qb-kkachi { display: grid; gap: .8rem; margin: 1rem 0 1.4rem; }
+.qb-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qb-kkachi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.qb-marks p, .qb-kkachi p { display: contents; }
+.qb-marks img, .qb-kkachi img { width: 100%; height: auto; display: block; border-radius: .6rem;
+  padding: 1.2rem; background: #F3F0EA; box-sizing: border-box; }
+.qb-marks img.qb-dark, .qb-kkachi img.qb-on-ink { background: #101418; }
+.qb-kkachi img { padding: .6rem; }
+
+.qb-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .8rem; margin: 1rem 0 1.2rem; }
+.qb-swatches p { display: contents; }
+.qb-sw { display: flex; flex-direction: column; gap: .1rem; font-size: .72rem; line-height: 1.4;
+  color: var(--md-default-fg-color--light); }
+.qb-sw::before { content: ""; display: block; height: 4rem; border-radius: .5rem; margin-bottom: .35rem;
+  background: var(--c); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25); }
+.qb-sw b { color: var(--md-default-fg-color); font-size: .8rem; }
+.qb-sw code { width: fit-content; }
+
+@media (max-width: 44.9375em) {
+  .qb-marks { grid-template-columns: 1fr; }
+  .qb-kkachi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Home hero: Kkachi lands on the highlighter after it is drawn (qaechi-hero.js adds .qm-bird).
+   Tail and body are two groups (the tail goes behind the bar), so they move by translate only. */
+@media (prefers-reduced-motion: no-preference) {
+  .qaechi-hero.is-live .qm-bird { animation: qh-land .75s cubic-bezier(.2, .9, .3, 1.15) 1.05s both; }
+}
+@keyframes qh-land {
+  0% { transform: translate(70px, -90px); opacity: 0; }
+  55% { opacity: 1; }
+  80% { transform: translate(0, 5px); }
+  100% { transform: none; opacity: 1; }
+}

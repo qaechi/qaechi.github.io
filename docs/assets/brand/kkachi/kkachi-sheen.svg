@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 40 380 280" role="img" aria-label="Kkachi">
+  <title>Kkachi</title>
+  <defs><linearGradient id="kkTail" x1="1" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2B4C7E"/><stop offset="1" stop-color="#2F8A86"/></linearGradient></defs>
+<path d="M176,182 L52,268 C38,278 48,298 64,290 L192,222 Z" fill="url(#kkTail)"/><g stroke="#101418" stroke-width="8" stroke-linecap="round"><path d="M226,232 L222,252"/><path d="M252,230 L250,252"/></g><path d="M262,80 C292,60 332,72 338,102 L378,117 L336,130 C338,192 300,234 236,238 C202,240 172,226 158,204 C148,186 160,166 182,148 C204,128 232,104 248,90 C252,86 256,83 262,80 Z" fill="#101418"/><path d="M337,138 C336,200 298,236 236,238 C206,238 184,230 170,218 C232,216 300,194 337,138 Z" fill="#F3F0EA"/><path d="M200,148 C222,126 252,116 272,122 C262,144 236,160 196,168 C192,160 194,154 200,148 Z" fill="#F3F0EA"/><circle cx="314" cy="102" r="7" fill="#F3F0EA"/>
+</svg>

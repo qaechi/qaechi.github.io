@@ -124,6 +124,7 @@ nav:
       - Overview:
           - Home: index.md
           - Why qaechi: why.md
+          - Brand: brand.md
       - Get started:
           - Choosing a stack: stacks.md
           - Deployment: deploy.md
@@ -137,6 +138,7 @@ nav:
       - 개요:
           - 홈: ko/index.md
           - 도입 효과: ko/why.md
+          - 브랜드: ko/brand.md
       - 도입 가이드:
           - 스택 선정: ko/stacks.md
           - 설치 및 서버 구성: ko/deploy.md
@@ -150,6 +152,7 @@ nav:
       - 概要:
           - ホーム: ja/index.md
           - 導入効果: ja/why.md
+          - ブランド: ja/brand.md
       - 導入ガイド:
           - スタック選定: ja/stacks.md
           - 導入・サーバー構成: ja/deploy.md
@@ -162,6 +165,7 @@ nav:
       - 概览:
           - 首页: zh/index.md
           - 产品优势: zh/why.md
+          - 品牌: zh/brand.md
       - 部署指南:
           - 技术栈选型: zh/stacks.md
           - 部署与服务器配置: zh/deploy.md
@@ -289,6 +293,7 @@ extra:
       links:
         - { page: index.md }
         - { page: why.md }
+        - { page: brand.md }
         - { page: enterprise.md }
         - name: { en: Contact, ko: 문의 메일, ja: お問い合わせ, zh: 联系我们 }
           link: "mailto:ceo.cntsoft@gmail.com"
@@ -300,6 +305,7 @@ hooks:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/brand.css
 
 # Home hero: animated background and logo intro (does nothing on pages without .qaechi-hero).
 extra_javascript:

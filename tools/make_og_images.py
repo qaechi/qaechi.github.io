@@ -67,7 +67,7 @@ BLOGS = [
 ]
 POST_OUT = ROOT / "docs/assets/blog"
 W, H = 1280, 640
-MARK_BOX = (140, 250, 350, 392)          # the mark on the social preview image
+MARK_BOX = (140, 214, 380, 390)          # the mark (with Kkachi) on the social preview image
 GREY = (139, 148, 158)
 HANGUL = re.compile(r"[ㄱ-ㆎ가-힣]")
 
@@ -102,11 +102,11 @@ def make_post_card(title: str, category: str, out: Path, label_text: str, addres
     im = Image.new("RGB", (W, H), BG)
     mark = base.crop(MARK_BOX)
     mark = mark.resize((mark.width * 2 // 3, mark.height * 2 // 3), Image.LANCZOS)
-    im.paste(mark, (96, 84))
+    im.paste(mark, (96, 56))
     draw = ImageDraw.Draw(im)
 
     label = ImageFont.truetype(str(FONTS / ("malgunbd.ttf" if HANGUL.search(label_text) else "seguisb.ttf")), 30)
-    draw.text((96 + mark.width + 28, 84 + mark.height // 2), label_text, font=label, fill=TEXT, anchor="lm")
+    draw.text((96 + mark.width + 28, 56 + mark.height // 2), label_text, font=label, fill=TEXT, anchor="lm")
 
     # Title: the largest size (64 down to 40) at which it fits in three lines.
     box_w, top = W - 2 * 96, 250
