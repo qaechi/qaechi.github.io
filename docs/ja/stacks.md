@@ -56,7 +56,7 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <tr><th>ジョブストア DB<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>任意: パーサーサーバー<br>またはマネージド DB</td><td>DB サーバー<br>(プライマリ + スタンバイ)</td><td>Scale と共用</td><td>マネージド DB</td></tr>
 <tr><th>Redis<span class="qaechi-matrix__kind">インフラ: 結果キャッシュ、<br>共有呼び出し制限</span></th><td>-</td><td>-</td><td>Redis サーバー 1 台<br>またはマネージド (ElastiCache)</td><td>Scale と共用</td><td>マネージド Redis</td></tr>
 <tr><th>オブザーバビリティ<span class="qaechi-matrix__kind">インフラ: VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>パーサーサーバー</td><td>監視サーバー</td><td>監視サーバー</td><td>ELK または<br>自社の監視基盤</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>-</td><td>実行ごとにコンテナ 1 つ</td><td>-</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>API の隣<br>(任意)</td><td>常駐サービス<br>1 つ</td><td>-</td></tr>
 <tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">ライブラリ・サーバー</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>業務サービスサーバー、<br>CDC サーバー</td></tr>
 </tbody>
 </table>
@@ -197,14 +197,16 @@ flowchart LR
 
 </div>
 
-Scale と同じワーカーと sink に、マニフェストを分割し、進捗を追跡し、レポートを作成するコーディネーターを
-加えます。Batch スタックは開発中です。
+Scale と同じワーカーと sink に、マニフェストを分割し、進捗を追跡し、レポート(JSON、CSV、HTML)を作成するコーディネーターを
+加えます。コーディネーターは HTTP API で実行を受け付ける常駐サービス 1 つ(`qaechi-batch serve`、PyPI 0.2.0 から)で、
+[qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/scale` に含まれています。Batch 構成は、Scale 構成にコーディネーターを加え、
+実行中だけワーカーを増やした形です。
 
 ### サーバー配置 { #batch-placement }
 
 | サーバーの役割 | 設置モジュール | 備考 |
 |---|---|---|
-| コーディネーター | batch coordinator (`qaechi-batch serve`) | 実行ごとにコンテナ 1 つ |
+| コーディネーター | batch coordinator (`qaechi-batch serve`) | 常駐サービス 1 つ。状態は DB にあるため、再起動しても実行を続きから再開 |
 | ワーカーノード | parser worker | 実行中のみ拡張し、終了後に縮小 |
 | メッセージング、DB、取り込み | Kafka、DB、qaechi-sink | Scale 構成と共用可能 |
 | ストレージ | オブジェクトストレージ、Parquet、pgvector | 元文書と取り込み結果を保管 |

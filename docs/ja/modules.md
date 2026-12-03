@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | アプリの近く、ゲートウェイの背後のコンテナやサービス | ロードバランサー背後のレプリカ(DB を使えばステートレス) |
 | **parser ワーカー** | `qaechi-parser worker --processes N` | CPU ノードのコンテナ | レプリカあたりのプロセス数 x レプリカ数、最大でトピックのパーティション数 |
 | **qaechi-sink** | `qaechi-sink run` | 自社 DB の近くのコンテナ | レプリカ(同じコンシューマーグループ) |
-| バッチコーディネーター | `qaechi-batch serve` | 実行中のコンテナ | 実行ごとに 1 つ |
+| **バッチコーディネーター** | `qaechi-batch serve` | DB と Kafka の近くのコンテナ | デプロイごとに 1 つ、複数の実行で共有 |
 
 すべてを接続済みのスタック: [qaechi-stack](https://github.com/qaechi/qaechi-stack)
 

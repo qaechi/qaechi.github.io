@@ -56,7 +56,7 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 <tr><th>작업 저장소 DB<span class="qaechi-matrix__kind">인프라</span></th><td>-</td><td>선택: 파서 서버<br>또는 관리형 DB</td><td>DB 서버<br>(주 1대 + 대기 1대)</td><td>Scale과 공유</td><td>관리형 DB</td></tr>
 <tr><th>Redis<span class="qaechi-matrix__kind">인프라: 결과 캐시,<br>공유 호출 한도</span></th><td>-</td><td>-</td><td>Redis 서버 1대<br>또는 관리형(ElastiCache)</td><td>Scale과 공유</td><td>관리형 Redis</td></tr>
 <tr><th>관측성 스택<span class="qaechi-matrix__kind">인프라: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>파서 서버</td><td>운영 모니터링 서버</td><td>운영 모니터링 서버</td><td>ELK 또는<br>고객사 관측성 플랫폼</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>-</td><td>-</td><td>실행 시 컨테이너 1개</td><td>-</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>-</td><td>API 옆<br>(선택)</td><td>상시 실행<br>서비스 1개</td><td>-</td></tr>
 <tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">라이브러리·서버</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>업무 서비스 서버,<br>CDC 서버</td></tr>
 </tbody>
 </table>
@@ -197,14 +197,16 @@ flowchart LR
 
 </div>
 
-Scale의 worker와 sink에, 매니페스트를 분할하고 진행률을 추적하며 리포트를 작성하는 coordinator를
-추가합니다. Batch 스택은 개발 중입니다.
+Scale의 worker와 sink에, 매니페스트를 분할하고 진행률을 추적하며 리포트(JSON, CSV, HTML)를 작성하는 coordinator를
+추가합니다. coordinator는 HTTP API로 실행을 받는 상시 실행 서비스 하나(`qaechi-batch serve`, PyPI 0.2.0부터)이며,
+[qaechi-stack](https://github.com/qaechi/qaechi-stack)의 `stacks/scale`에 포함되어 있습니다. Batch 구성은 Scale 구성에 coordinator를 더하고 실행 동안
+worker를 늘린 형태입니다.
 
 ### 서버 배치 { #batch-placement }
 
 | 서버 역할 | 설치 모듈 | 비고 |
 |---|---|---|
-| coordinator | batch coordinator (`qaechi-batch serve`) | 실행당 컨테이너 1개 |
+| coordinator | batch coordinator (`qaechi-batch serve`) | 상시 실행 서비스 1개. 상태가 DB에 있어 재시작해도 실행을 이어서 진행 |
 | worker 노드 | parser worker | 실행 시간 동안만 확장 후 축소 |
 | 메시징, DB, 적재 서버 | Kafka, DB, qaechi-sink | Scale 구성과 공유 가능 |
 | 저장소 | 객체 저장소, Parquet, pgvector | 원본 문서와 적재 결과 보관 |

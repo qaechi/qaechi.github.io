@@ -51,7 +51,7 @@ flowchart TB
 | **parser API** | `qaechi-parser serve` | Container or service next to your apps, behind your gateway | Replicas behind a load balancer (stateless with a database) |
 | **parser worker** | `qaechi-parser worker --processes N` | Container on CPU nodes | Processes per replica x replicas, up to the topic's partitions |
 | **qaechi-sink** | `qaechi-sink run` | Container near your database | Replicas (one consumer group) |
-| batch coordinator | `qaechi-batch serve` | Container, during a run | One per run |
+| **batch coordinator** | `qaechi-batch serve` | Container near the database and Kafka | One per deployment; runs share it |
 
 Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.com/qaechi/qaechi-stack).
 

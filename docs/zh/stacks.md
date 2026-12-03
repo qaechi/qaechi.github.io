@@ -56,7 +56,7 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <tr><th>作业存储数据库<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>可选：解析服务器<br>或托管数据库</td><td>数据库服务器<br>（主 1 台 + 备 1 台）</td><td>与 Scale 共用</td><td>托管数据库</td></tr>
 <tr><th>Redis<span class="qaechi-matrix__kind">基础设施：结果缓存、<br>共享调用限额</span></th><td>-</td><td>-</td><td>1 台 Redis 服务器<br>或托管服务（ElastiCache）</td><td>与 Scale 共用</td><td>托管 Redis</td></tr>
 <tr><th>可观测性<span class="qaechi-matrix__kind">基础设施：VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>解析服务器</td><td>监控服务器</td><td>监控服务器</td><td>ELK 或<br>客户自有监控平台</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>-</td><td>每次运行 1 个容器</td><td>-</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>API 旁<br>（可选）</td><td>1 个常驻服务</td><td>-</td></tr>
 <tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">库与服务</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>业务服务服务器、<br>CDC 服务器</td></tr>
 </tbody>
 </table>
@@ -196,13 +196,15 @@ flowchart LR
 
 </div>
 
-在 Scale 的 worker 和 sink 基础上，增加一个负责拆分清单、跟踪进度并生成报告的协调器。Batch 栈正在开发中。
+在 Scale 的 worker 和 sink 基础上，增加一个负责拆分清单、跟踪进度并生成报告（JSON、CSV、HTML）的协调器。协调器是一个通过 HTTP API 接收运行的常驻服务
+（`qaechi-batch serve`，PyPI 0.2.0 起提供），已包含在 [qaechi-stack](https://github.com/qaechi/qaechi-stack) 的 `stacks/scale` 中。Batch 部署即
+Scale 部署加上协调器，并在运行期间增加 worker。
 
 ### 服务器部署 { #batch-placement }
 
 | 服务器角色 | 部署模块 | 说明 |
 |---|---|---|
-| 协调器 | batch coordinator（`qaechi-batch serve`） | 每次运行 1 个容器 |
+| 协调器 | batch coordinator（`qaechi-batch serve`） | 1 个常驻服务。状态保存在数据库中，重启后可继续未完成的运行 |
 | worker 节点 | parser worker | 仅在运行期间扩容，结束后缩容 |
 | 消息、数据库、写入 | Kafka、数据库、qaechi-sink | 可与 Scale 部署共用 |
 | 存储 | 对象存储、Parquet、pgvector | 保存原始文档和导入结果 |
