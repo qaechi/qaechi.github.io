@@ -83,7 +83,7 @@ flowchart LR
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、PostgreSQL、Redis、Grafana、セキュリティスキャン、負荷テスト |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook に書き込み |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook、S3 の Parquet ファイルに書き込み |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリ |
 

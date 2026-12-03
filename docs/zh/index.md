@@ -82,7 +82,7 @@ flowchart LR
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、PostgreSQL、Redis、Grafana、安全扫描、压测 |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB 或 webhook |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB、webhook 或 S3 中的 Parquet 文件 |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用 |
 

@@ -108,8 +108,8 @@ instead of guessed. [Architecture](how-it-works.md)
 
     ---
 
-    Delivers finished jobs, values and evidence into PostgreSQL, Supabase, MySQL, MongoDB or a
-    signed webhook.
+    Delivers finished jobs, values and evidence into PostgreSQL, Supabase, MySQL, MongoDB, a
+    signed webhook, or Parquet files in S3 for a data lake.
 
     [GitHub](https://github.com/qaechi/qaechi-sink)
 

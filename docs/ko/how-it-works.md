@@ -94,7 +94,8 @@ sequenceDiagram
 
 결과를 polling하는 방식도 확장되지 않습니다. 끝난 작업마다 **결과 이벤트**가 발행되고,
 **qaechi-sink**가 이를 이미 운영 중인 DB의 행으로 바꿉니다. PostgreSQL(Supabase 포함), MySQL, MongoDB,
-또는 고객 webhook입니다.
+또는 고객 webhook입니다. 데이터 레이크라면 S3나 폴더에 Parquet 파일로 써서 DuckDB, Athena, Spark에서
+바로 읽게 할 수도 있습니다.
 
 <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
@@ -110,6 +111,9 @@ flowchart LR
 
 쓰기는 upsert라서 다시 전달된 이벤트는 아무것도 바꾸지 않습니다. 쓰기에 실패하면 재시도하고, 그래도
 안 되면 dead-letter 토픽으로 보냅니다.
+
+실패한 작업의 이벤트에는 `errorCode`(`source_not_found`, `timeout`, `rate_limited` 등)도 담기므로,
+프로그램이 다시 해도 안 될 문서와 재시도할 만한 문서를 구분할 수 있습니다.
 
 ## 문제: 이중 쓰기
 

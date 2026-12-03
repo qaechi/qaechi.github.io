@@ -79,7 +79,7 @@ flowchart TB
 | 처리량, 지연, 근거 품질 보기 | `[otel]`과 대시보드 | VictoriaMetrics, Tempo, Grafana | Lite 이상 |
 | 재시작해도 작업과 결과 유지 | `[postgres]`, `[mysql]`, `[mongodb]` 중 하나 | 운영 DB | Lite 이상 |
 | 여러 worker로 대용량 처리 | `[kafka]`와 DB extra | Kafka, DB | Scale |
-| 결과를 운영 DB나 앱으로 자동 전달 | qaechi-sink | Kafka, 운영 DB 또는 webhook | Scale |
+| 결과를 운영 DB나 앱으로 자동 전달 | qaechi-sink | Kafka, 운영 DB, webhook 또는 오브젝트 스토리지(Parquet) | Scale, Batch |
 | 다른 서비스나 언어에서 작업 발행 | qaechi-contracts(스키마) | Kafka | Scale |
 | 업무 트랜잭션에 속한 요청을 절대 잃지 않기 | outbox와 CDC relay | Kafka, CDC | Enterprise |
 | 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator | Kafka, 객체 저장소 | Batch |
