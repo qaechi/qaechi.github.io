@@ -30,7 +30,7 @@
   }
 
   // giscus
-  // Our own giscus themes (docs/assets/giscus/): giscus colors, reactions aligned left. Always the
+  // Our own giscus themes (docs/assets/giscus/): giscus colors, reactions inside the comment box. Always the
   // published copy (data-theme-base = site_url), since the https iframe cannot load http://localhost.
   var box = document.getElementById("qaechi-giscus");
   function theme() {
