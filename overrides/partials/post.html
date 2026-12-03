@@ -1,5 +1,5 @@
 {#- One post on the blog list (blog plugin): no box; a meta row with the category (#tag, left)
-    and date, reading time and stats (right), the title, the excerpt (the text above <!-- more -->) and a "Read more" link. A pinned post
+    and date and stats (right), the title, the excerpt (the text above <!-- more -->) and a "Read more" link. A pinned post
     (front matter pin: true) is the featured card at the top. -#}
 {% import "partials/qaechi-blog-t.html" as bt with context %}
 <article class="qaechi-post{% if post.config.pin %} qaechi-post--featured{% endif %}">
@@ -11,9 +11,6 @@
     </div>
     <div class="qaechi-post__info">
     <time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time>
-    {%- if post.config.readtime %}
-      <span>{{ bt.readtime(post.config.readtime) }}</span>
-    {%- endif %}
     {%- if post.config.draft %}
       <span class="md-draft">{{ lang.t("blog.draft") }}</span>
     {%- endif %}

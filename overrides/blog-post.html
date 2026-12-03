@@ -1,12 +1,11 @@
 {#- One blog post. Laid out like the other pages (content and the table of contents on the right),
-    plus: category above the title, a meta line under it (author, date, reading time, and views,
+    plus: category above the title, a meta line under it (author, date, and views,
     reactions and comments once known), tags, the
     "Try it" box and up to three related posts (same category first, then shared tags). The
     previous and next posts are in the footer (navigation.footer). -#}
 {% extends "main.html" %}
 {% block content %}
   {% import "partials/qaechi-blog-t.html" as bt with context %}
-  {%- set time = page.config.readtime %}
   {%- set gc = config.extra.goatcounter %}
   {%- set meta %}
     <div class="qaechi-post-meta"{% if gc %} data-goatcounter="https://{{ gc }}.goatcounter.com"{% endif %}>
@@ -19,9 +18,6 @@
       <time datetime="{{ page.config.date.created }}">{{ bt.date(page.config.date.created) }}</time>
       {%- if page.config.date.updated %}
         <span>{{ bt.t("updated") }} <time datetime="{{ page.config.date.updated }}">{{ bt.date(page.config.date.updated) }}</time></span>
-      {%- endif %}
-      {%- if time %}
-        <span>{{ bt.readtime(time) }}</span>
       {%- endif %}
       {#- First the numbers collected at build time (.cache/blog-stats.json, daily); then
           javascripts/qaechi-post-stats.js replaces them with live ones. An item without a number

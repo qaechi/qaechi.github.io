@@ -46,7 +46,7 @@ plugins:
       post_url_format: "{slug}"
       post_slugify_separator: "-"
       post_excerpt: required          # every post needs <!-- more --> (the excerpt on the list)
-      post_readtime_words_per_minute: 230
+      post_readtime: false            # no reading time on the list or the posts
       draft_if_future_date: true
       archive_date_format: yyyy
       archive_url_format: "archive/{date}"
@@ -61,7 +61,7 @@ plugins:
       post_url_format: "{slug}"
       post_slugify_separator: "-"
       post_excerpt: required
-      post_readtime_words_per_minute: 500   # Korean: characters read faster than words are counted
+      post_readtime: false
       draft_if_future_date: true
       archive_name: 아카이브
       archive_date_format: yyyy
