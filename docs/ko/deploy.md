@@ -27,6 +27,8 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | 5432, 3306, 27017 | PostgreSQL, MySQL, MongoDB | 내부만 |
 | 6379 | Redis | 내부만 |
 | 4318, 8428, 3200 | OTLP, VictoriaMetrics, Tempo | 내부만 |
+| 3200 (호스트) | batch coordinator API | 운영자와 Airflow 같은 스케줄러만(loopback 또는 사설망). qaechi-stack에서 Tempo의 3200은 스택 내부 네트워크에만 있음 |
+| 8333 | 객체 저장소의 S3 API(SeaweedFS, `lake` profile) | 내부만 |
 
 ## 모듈별 실행 위치
 
@@ -37,10 +39,12 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | parser worker | 서버 | 같은 이미지, 명령 `qaechi-parser worker` | CPU 노드. 복제본으로 확장 |
 | qaechi-sink | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-sink[kafka,...]"` | 운영 DB 근처 |
 | Kafka | 인프라 | Apache Kafka 4.4(KRaft) 또는 Amazon MSK 같은 관리형 서비스 | 사설 서브넷 |
-| 원본 문서 | 인프라 | 폴더, HTTP 객체 저장소, 또는 `qaechi-parser[s3]`로 AWS S3와 S3 호환 저장소(MinIO, Cloudflare R2) | API와 모든 worker가 읽을 수 있는 곳 |
+| 원본 문서 | 인프라 | 폴더, HTTP 객체 저장소, 또는 `qaechi-parser[s3]`로 AWS S3와 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2) | API와 모든 worker가 읽을 수 있는 곳 |
 | 작업 저장소 | 인프라 | PostgreSQL, MySQL, MongoDB. 직접 운영 또는 관리형 | 사설 서브넷 |
 | 결과 캐시와 호출 한도 | 인프라 | Redis 7+ 또는 호환 서버(Valkey, Amazon ElastiCache). API와 모든 worker가 공유 | 사설 서브넷 |
 | 관측성 | 인프라 | VictoriaMetrics, Tempo, Grafana(qaechi-stack 포함) 또는 기존 OTLP 백엔드 | 운영 네트워크 |
+| batch coordinator | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-batch[server,s3,otel]"` | Kafka와 DB 근처, 배포당 하나 |
+| 객체 저장소 | 인프라 | AWS S3 또는 S3 호환 저장소. qaechi-stack의 `lake` profile은 SeaweedFS 사용 | worker, coordinator, sink가 읽을 수 있는 곳 |
 
 ## 서버 사양
 
@@ -82,14 +86,41 @@ URL 스킴으로 고릅니다. 같은 DB를 parser의 작업 저장소(`QAECHI_D
 | HTTPS로 받는 업무 애플리케이션 | `https://my-app/hooks/qaechi`(HMAC 서명) | | 지원 |
 | 그 밖의 DB | 작은 `Store` 또는 `Target` 인터페이스 구현 | 플러그인 | 플러그인 |
 
+**근거 벡터**(qaechi-sink `vectors`)에는 pgvector 0.8 이상이 설치된 PostgreSQL과 OpenAI 호환
+임베딩 API가 필요합니다. sink는 검증된 값마다 인용문, 페이지와 함께 벡터 하나를 저장하므로 검색
+결과가 출처를 제시할 수 있습니다. qaechi-stack의 PostgreSQL 이미지에는 pgvector가 들어 있습니다.
+
 ## 스택 실행
 
 ```bash
-git clone https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env        # 비밀번호와 내부 토큰 설정
 docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
 scripts/smoke.sh scale
 ```
+
+추가 구성은 `.env`의 `COMPOSE_PROFILES`로 켭니다. `lake`는 SeaweedFS 객체 저장소를 추가하고 모든
+결과를 Parquet으로 저장하며, `vectors`는 pgvector에 근거 벡터를 저장합니다(임베딩 API를 먼저 설정).
+batch coordinator는 Scale 스택에 포함되어 있습니다. [Batch](stacks.md#batch)를 참고하세요.
+
+## 버전 { #versions }
+
+qaechi-stack 릴리스 하나는 함께 테스트한 정확한 버전 묶음입니다. 나중에 같은 구성을 다시 띄우려면
+해당 태그를 checkout하세요.
+
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 |
+|---|---|---|---|---|---|
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+
+모듈은 qaechi-contracts의 메시지로만 통신하므로, 같은 스키마 버전 안에서는 릴리스가 달라도 함께
+동작합니다. 새 qaechi-batch와 이전 parser를 섞어도 실행되며, 결과의 실행 ID와 오류 코드 필드만
+비어 있습니다. 패키지를 직접 설치할 때는 `qaechi-parser>=2.6,<3`처럼 범위로 고정하세요.
+
+어떤 언어에서든 작업을 발행하거나 결과를 읽을 때 쓰는 JSON Schema(v1):
+[작업 요청](../schemas/v1/job-request.schema.json),
+[작업 메시지](../schemas/v1/job-message.schema.json),
+[결과 이벤트](../schemas/v1/result-event.schema.json),
+[추출 결과](../schemas/v1/extraction.schema.json).
 
 ## 보안 점검
 

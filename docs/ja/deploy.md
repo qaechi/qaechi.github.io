@@ -26,6 +26,8 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | 5432、3306、27017 | PostgreSQL、MySQL、MongoDB | 内部のみ |
 | 6379 | Redis | 内部のみ |
 | 4318、8428、3200 | OTLP、VictoriaMetrics、Tempo | 内部のみ |
+| 3200 (ホスト) | batch coordinator API | 運用担当者と Airflow などのスケジューラーのみ(loopback またはプライベートネットワーク)。qaechi-stack では Tempo の 3200 はスタック内部のネットワークのみ |
+| 8333 | オブジェクトストレージの S3 API(SeaweedFS、`lake` プロファイル) | 内部のみ |
 
 ## モジュールごとの実行場所
 
@@ -36,10 +38,12 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 | parser ワーカー | サーバー | 同じイメージ、コマンド `qaechi-parser worker` | CPU ノード。レプリカで拡張 |
 | qaechi-sink | サーバー | qaechi-stack のイメージ、または `pip install "qaechi-sink[kafka,...]"` | 自社 DB の近く |
 | Kafka | インフラ | Apache Kafka 4.4(KRaft)または Amazon MSK などのマネージドサービス | プライベートサブネット |
-| 元の文書 | インフラ | フォルダ、HTTP オブジェクトストア、または `qaechi-parser[s3]` で AWS S3 と S3 互換ストレージ (MinIO、Cloudflare R2) | API とすべてのワーカーから読める場所 |
+| 元の文書 | インフラ | フォルダ、HTTP オブジェクトストア、または `qaechi-parser[s3]` で AWS S3 と S3 互換ストレージ (SeaweedFS、Ceph、Cloudflare R2) | API とすべてのワーカーから読める場所 |
 | ジョブストア | インフラ | PostgreSQL、MySQL、MongoDB。セルフホストまたはマネージド | プライベートサブネット |
 | 結果キャッシュと呼び出し制限 | インフラ | Redis 7+ または互換サーバー (Valkey、Amazon ElastiCache)。API とすべてのワーカーで共有 | プライベートサブネット |
 | 可観測性 | インフラ | VictoriaMetrics、Tempo、Grafana(qaechi-stack に同梱)または自社の OTLP バックエンド | 運用ネットワーク |
+| バッチコーディネーター | サーバー | qaechi-stack のイメージ、または `pip install "qaechi-batch[server,s3,otel]"` | Kafka と DB の近く、デプロイごとに 1 つ |
+| オブジェクトストレージ | インフラ | AWS S3 または S3 互換ストレージ。qaechi-stack の `lake` プロファイルは SeaweedFS を使用 | ワーカー、コーディネーター、sink から読める場所 |
 
 ## サーバー構成
 
@@ -81,14 +85,43 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 | HTTPS で受け取る自社アプリ | `https://your-app/hooks/qaechi`(HMAC 署名) | | 対応 |
 | その他の DB | 小さな `Store` または `Target` インターフェースを実装 | プラグイン | プラグイン |
 
+**根拠ベクトル**(qaechi-sink `vectors`)には、pgvector 0.8 以降を入れた PostgreSQL と OpenAI 互換の
+埋め込み API が必要です。sink は検証済みの値ごとに、引用とページとともにベクトルを 1 つ保存するため、
+検索結果で出典を示せます。qaechi-stack の PostgreSQL イメージには pgvector が含まれています。
+
 ## スタックの実行
 
 ```bash
-git clone https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env        # パスワードと内部トークンを設定
 docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
 scripts/smoke.sh scale
 ```
+
+追加の構成は `.env` の `COMPOSE_PROFILES` で有効にします。`lake` は SeaweedFS のオブジェクト
+ストレージを加えてすべての結果を Parquet で保存し、`vectors` は根拠ベクトルを pgvector に保存します
+(先に埋め込み API を設定)。バッチコーディネーターは Scale スタックに含まれています。
+[Batch](stacks.md#batch) を参照してください。
+
+## バージョン { #versions }
+
+qaechi-stack のリリース 1 つは、一緒にテストした正確なバージョンの組み合わせです。後で同じ構成を
+起動するには、そのタグを checkout してください。
+
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ |
+|---|---|---|---|---|---|
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+
+モジュールは qaechi-contracts のメッセージだけでやり取りするため、同じスキーマバージョンの中では
+リリースが異なっても連携します。新しい qaechi-batch と以前の parser を組み合わせても動作し、結果の
+実行 ID とエラーコードのフィールドだけが空になります。パッケージを直接インストールする場合は
+`qaechi-parser>=2.6,<3` のように範囲で固定してください。
+
+どの言語からでもジョブを発行し、結果を読むための JSON Schema(v1):
+[ジョブリクエスト](../schemas/v1/job-request.schema.json)、
+[ジョブメッセージ](../schemas/v1/job-message.schema.json)、
+[結果イベント](../schemas/v1/result-event.schema.json)、
+[抽出結果](../schemas/v1/extraction.schema.json)。
 
 ## セキュリティチェック
 

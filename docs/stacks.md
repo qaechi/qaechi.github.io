@@ -203,6 +203,28 @@ a report (JSON, CSV, HTML). The coordinator is one long-running service (`qaechi
 from 0.2.0) that takes runs over an HTTP API. `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack) includes it, so a Batch
 deployment is a Scale deployment plus the coordinator, with more workers while a run is going.
 
+How a run works:
+
+1. **Submit** a manifest: a JSONL or CSV list of documents, or a folder (`s3://bucket/prefix/` or
+   `dir:/path/`), with a run spec: default `docType` and fields, rules per file pattern, retries,
+   how many documents are in the queue at once, and a `failThreshold`. With `incremental`, files
+   already parsed in an earlier run are skipped.
+2. The coordinator **publishes** the documents to the jobs topic at the pace the workers keep up
+   with, and **retries** failures by error code (a timeout or a rate limit is retried, a missing or
+   unreadable file is not).
+3. Follow it with `qaechi-batch status <runId>` (progress, rate, time left), pause, resume or
+   cancel it, and send failed documents again with `retry-failed`. The **qaechi: batch runs**
+   dashboard in Grafana shows every run's flow, quality and loading.
+4. At the end the run is `succeeded`, or `completed_with_failures` when more than `failThreshold`
+   of the documents failed for good. Its **report** (JSON, CSV, HTML) lists every failure with its
+   error code.
+
+Start runs from the CLI, over HTTP (`POST /runs`), or from Python with `BatchClient`
+(`pip install qaechi-batch`, the client only). For schedules, the
+[Airflow sample](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow) has a deferrable operator and nightly and backfill DAGs.
+With the `lake` profile, qaechi-stack adds a SeaweedFS object store: sources, manifests and
+reports in `s3://`, and every result as Parquet.
+
 ### Server layout { #batch-placement }
 
 | Server role | Installed | Notes |
@@ -210,7 +232,7 @@ deployment is a Scale deployment plus the coordinator, with more workers while a
 | Coordinator | batch coordinator (`qaechi-batch serve`) | One long-running service; its state is in the database, so a restart picks up where a run left off |
 | Worker nodes | parser worker | Scaled out for the run, then back down |
 | Messaging, database, sink | Kafka, database, qaechi-sink | Can be shared with a Scale deployment |
-| Storage | Object storage, Parquet, pgvector | Source documents and loaded results |
+| Storage | S3 or S3-compatible object storage (SeaweedFS in qaechi-stack), Parquet, PostgreSQL with pgvector | Source documents, manifests, reports and loaded results |
 
 ## Enterprise { #enterprise }
 

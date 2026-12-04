@@ -43,6 +43,7 @@ flowchart TB
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | メッセージと API のモデル(Python)、どの言語でも使える [JSON Schema](../schemas/v1/job-message.schema.json)。モジュール間の互換性の基準 |
 | qaechi-client | PyPI、Maven、npm | HTTP と Kafka を同じクライアントで。設定 1 つで Lite から Scale へ |
 | qaechi-outbox | Spring Boot starter、PyPI | 業務の変更と解析リクエストを 1 つのトランザクションで |
+| qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI |
 
 ## サーバー
 
@@ -67,7 +68,17 @@ flowchart TB
 | `kafka` | キューモード: ワーカーと API からの発行 |
 | `postgres`、`mysql`、`mongodb` | 共有のジョブ、結果ストア。運用中のものを 1 つだけインストール |
 | `redis` | すべてのプロセスで共有する結果キャッシュと LLM 呼び出し制限 |
-| `s3` | AWS S3 または S3 互換ストレージ (MinIO、Cloudflare R2) のソース |
+| `s3` | AWS S3 または S3 互換ストレージ (SeaweedFS、Ceph、Cloudflare R2) のソース |
+
+## qaechi-sink の extras
+
+| Extra | 追加される機能 |
+|---|---|
+| `kafka` | Kafka から結果イベントを読む(sink の実行に必要) |
+| `postgres`、`mysql`、`mongodb` | その DB に値と根拠を保存 |
+| `parquet` | フォルダや S3 に Parquet ファイルを保存、日付と実行ごとにパーティション |
+| `vectors` | pgvector を使う PostgreSQL に根拠ベクトルを保存、OpenAI 互換の埋め込み API を使用 |
+| `otel` | メトリクス: 保存、スキップ、dead-letter トピックへの送信件数、再試行、flush 時間、ベクトル数 |
 
 ## 機能ごとに必要なモジュール
 
@@ -83,4 +94,6 @@ flowchart TB
 | ほかのサービスや言語からジョブを発行 | qaechi-contracts(スキーマ) | Kafka | Scale |
 | 業務トランザクションに属するリクエストを絶対に失わない | outbox と CDC relay | Kafka、CDC | Enterprise |
 | 大量の文書を一度に、または毎晩取り込む | バッチコーディネーター | Kafka、オブジェクトストレージ | Batch |
+| Airflow から定期的にアーカイブを処理する | qaechi-batch クライアント | Batch スタック | Batch |
+| 意味で値を検索し、引用とページを示す | qaechi-sink `[vectors]` | pgvector を使う PostgreSQL、埋め込み API | Scale、Batch |
 | 文書とモデルを社内ネットワークに置く | `[llm]` と社内モデル | GPU または CPU の推論サーバー | Enterprise |

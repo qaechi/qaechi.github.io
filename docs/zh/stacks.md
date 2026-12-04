@@ -200,6 +200,24 @@ flowchart LR
 （`qaechi-batch serve`，PyPI 0.2.0 起提供），已包含在 [qaechi-stack](https://github.com/qaechi/qaechi-stack) 的 `stacks/scale` 中。Batch 部署即
 Scale 部署加上协调器，并在运行期间增加 worker。
 
+一次运行的流程：
+
+1. **提交**清单：文档列表（JSONL、CSV）或文件夹（`s3://bucket/prefix/`、`dir:/path/`），并附上
+   run spec：默认 `docType` 和字段、按文件模式的规则、重试、同时进入队列的文档数，以及
+   `failThreshold`。开启 `incremental` 后，之前运行中已解析的文件会被跳过。
+2. 协调器按 worker 能跟上的速度把文档**发布**到 jobs 主题，并按错误码**重试**失败的文档（超时或
+   调用限流会重试，不存在或无法读取的文件不重试）。
+3. 用 `qaechi-batch status <runId>` 查看进度、速率和剩余时间，可以暂停、恢复或取消，并用
+   `retry-failed` 只重新发送失败的文档。Grafana 的 **qaechi: batch runs** 仪表盘展示每次运行的流量、
+   质量和导入情况。
+4. 运行以 `succeeded` 结束；若最终失败文档的比例超过 `failThreshold`，则以
+   `completed_with_failures` 结束。**报告**（JSON、CSV、HTML）列出每个失败及其错误码。
+
+可以通过 CLI、HTTP（`POST /runs`）或 Python 的 `BatchClient`（`pip install qaechi-batch`，仅客户端）
+启动运行。定时运行可参考 [Airflow 示例](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)，其中包含 deferrable operator 以及夜间和
+backfill DAG。开启 qaechi-stack 的 `lake` profile 后会增加 SeaweedFS 对象存储：源文档、清单和报告
+放在 `s3://`，所有结果以 Parquet 保存。
+
 ### 服务器部署 { #batch-placement }
 
 | 服务器角色 | 部署模块 | 说明 |
@@ -207,7 +225,7 @@ Scale 部署加上协调器，并在运行期间增加 worker。
 | 协调器 | batch coordinator（`qaechi-batch serve`） | 1 个常驻服务。状态保存在数据库中，重启后可继续未完成的运行 |
 | worker 节点 | parser worker | 仅在运行期间扩容，结束后缩容 |
 | 消息、数据库、写入 | Kafka、数据库、qaechi-sink | 可与 Scale 部署共用 |
-| 存储 | 对象存储、Parquet、pgvector | 保存原始文档和导入结果 |
+| 存储 | S3 或 S3 兼容对象存储（qaechi-stack 使用 SeaweedFS）、Parquet、带 pgvector 的 PostgreSQL | 保存源文档、清单、报告和导入结果 |
 
 ## Enterprise { #enterprise }
 

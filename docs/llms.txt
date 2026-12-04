@@ -14,7 +14,7 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 ## Get started
 
 - [Choosing a stack](https://qaechi.github.io/stacks/): Lite, Scale and Batch stacks by volume and environment
-- [Deployment](https://qaechi.github.io/deploy/): servers, minimum and recommended specs, supported databases
+- [Deployment](https://qaechi.github.io/deploy/): servers, minimum and recommended specs, supported databases, tested versions per qaechi-stack release
 - [qaechi-parser: Getting started](https://qaechi.github.io/qaechi-parser/latest/getting-started/): install and parse a first document from the CLI, Python or HTTP
 - [qaechi-parser: Models](https://qaechi.github.io/qaechi-parser/latest/models/): OpenAI, Gemini or a local model, and what each costs
 
@@ -36,6 +36,8 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [qaechi-contracts on PyPI](https://pypi.org/project/qaechi-contracts/): message formats as Python models and JSON Schema
 - [qaechi-sink on PyPI](https://pypi.org/project/qaechi-sink/): writes results to PostgreSQL, pgvector, MySQL, MongoDB or Parquet
 - [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files
+- [qaechi-stack](https://github.com/qaechi/qaechi-stack): Lite and Scale stacks with Docker Compose, one tested version set per release
+- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python, Node.js, TypeScript and Java, and an Airflow DAG for batch runs
 
 ## Optional
 

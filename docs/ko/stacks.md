@@ -203,6 +203,25 @@ Scale의 worker와 sink에, 매니페스트를 분할하고 진행률을 추적�
 [qaechi-stack](https://github.com/qaechi/qaechi-stack)의 `stacks/scale`에 포함되어 있습니다. Batch 구성은 Scale 구성에 coordinator를 더하고 실행 동안
 worker를 늘린 형태입니다.
 
+실행 흐름:
+
+1. 매니페스트를 **제출**합니다. 문서 목록(JSONL, CSV) 또는 폴더(`s3://bucket/prefix/`,
+   `dir:/path/`)와 run spec을 함께 줍니다. run spec에는 기본 `docType`과 필드, 파일 패턴별 규칙,
+   재시도, 동시에 큐에 넣을 문서 수, `failThreshold`가 들어갑니다. `incremental`을 켜면 이전
+   실행에서 처리한 파일은 건너뜁니다.
+2. coordinator가 worker가 따라올 수 있는 속도로 문서를 jobs 토픽에 **발행**하고, 실패는 오류
+   코드별로 **재시도**합니다(시간 초과나 호출 제한은 재시도, 없거나 읽을 수 없는 파일은 재시도하지 않음).
+3. `qaechi-batch status <runId>`로 진행률, 처리 속도, 남은 시간을 보고, 일시 중지, 재개, 취소할 수
+   있으며, 실패한 문서만 `retry-failed`로 다시 보냅니다. Grafana의 **qaechi: batch runs** 대시보드에서
+   모든 실행의 흐름, 품질, 적재 현황을 봅니다.
+4. 실행은 `succeeded`로 끝나거나, 최종 실패 문서 비율이 `failThreshold`를 넘으면
+   `completed_with_failures`로 끝납니다. **리포트**(JSON, CSV, HTML)에 모든 실패와 오류 코드가 남습니다.
+
+실행은 CLI, HTTP(`POST /runs`), Python의 `BatchClient`(`pip install qaechi-batch`, 클라이언트만
+설치)로 시작합니다. 일정 실행은 [Airflow 예제](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)에 deferrable operator와 야간·backfill
+DAG가 있습니다. qaechi-stack의 `lake` profile을 켜면 SeaweedFS 객체 저장소가 추가되어 원본,
+매니페스트, 리포트를 `s3://`에 두고 모든 결과를 Parquet으로 저장합니다.
+
 ### 서버 배치 { #batch-placement }
 
 | 서버 역할 | 설치 모듈 | 비고 |
@@ -210,7 +229,7 @@ worker를 늘린 형태입니다.
 | coordinator | batch coordinator (`qaechi-batch serve`) | 상시 실행 서비스 1개. 상태가 DB에 있어 재시작해도 실행을 이어서 진행 |
 | worker 노드 | parser worker | 실행 시간 동안만 확장 후 축소 |
 | 메시징, DB, 적재 서버 | Kafka, DB, qaechi-sink | Scale 구성과 공유 가능 |
-| 저장소 | 객체 저장소, Parquet, pgvector | 원본 문서와 적재 결과 보관 |
+| 저장소 | S3 또는 S3 호환 객체 저장소(qaechi-stack은 SeaweedFS), Parquet, pgvector를 쓰는 PostgreSQL | 원본 문서, 매니페스트, 리포트, 적재 결과 보관 |
 
 ## Enterprise { #enterprise }
 

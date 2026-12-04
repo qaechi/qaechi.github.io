@@ -26,6 +26,8 @@ Ports, all on the internal network unless you publish them:
 | 5432, 3306, 27017 | PostgreSQL, MySQL, MongoDB | Internal only |
 | 6379 | Redis | Internal only |
 | 4318, 8428, 3200 | OTLP, VictoriaMetrics, Tempo | Internal only |
+| 3200 (host) | batch coordinator API | Operators and schedulers such as Airflow; loopback or private network. In qaechi-stack, Tempo's 3200 stays inside the stack network |
+| 8333 | S3 API of the object store (SeaweedFS, `lake` profile) | Internal only |
 
 ## Where each module runs
 
@@ -36,10 +38,12 @@ Ports, all on the internal network unless you publish them:
 | parser worker | Server | Same image, command `qaechi-parser worker` | CPU nodes; scale with replicas |
 | qaechi-sink | Server | Image from qaechi-stack, or `pip install "qaechi-sink[kafka,...]"` | Near your database |
 | Kafka | Infrastructure | Apache Kafka 4.4 (KRaft) or a managed service such as Amazon MSK | Private subnet |
-| Source documents | Infrastructure | A folder, an HTTP object store, or AWS S3 and S3-compatible storage (MinIO, Cloudflare R2) with `qaechi-parser[s3]` | Readable by the API and every worker |
+| Source documents | Infrastructure | A folder, an HTTP object store, or AWS S3 and S3-compatible storage (SeaweedFS, Ceph, Cloudflare R2) with `qaechi-parser[s3]` | Readable by the API and every worker |
 | Job store | Infrastructure | PostgreSQL, MySQL or MongoDB, self-hosted or managed | Private subnet |
 | Result cache and rate limit | Infrastructure | Redis 7+ or compatible (Valkey, Amazon ElastiCache), shared by the API and every worker | Private subnet |
 | Observability | Infrastructure | VictoriaMetrics, Tempo, Grafana (in qaechi-stack) or your own OTLP backend | Ops network |
+| batch coordinator | Server | Image from qaechi-stack, or `pip install "qaechi-batch[server,s3,otel]"` | Next to Kafka and the database; one per deployment |
+| Object storage | Infrastructure | AWS S3 or S3-compatible storage; qaechi-stack's `lake` profile runs SeaweedFS | Readable by the workers, the coordinator and the sink |
 
 ## Server sizes
 
@@ -81,14 +85,43 @@ Choose with the URL scheme. The same databases work for the parser's job store
 | Your application over HTTPS | `https://your-app/hooks/qaechi` (HMAC-signed) | | Yes |
 | Anything else | Implement the small `Store` or `Target` interface | Plugin | Plugin |
 
+**Evidence vectors** (qaechi-sink `vectors`) need PostgreSQL with pgvector 0.8 or later and an
+OpenAI-compatible embeddings API. The sink stores one vector per verified value, with its quote
+and page, so search results can cite their source. qaechi-stack's PostgreSQL image includes
+pgvector.
+
 ## Run a stack
 
 ```bash
-git clone https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env        # set the passwords and the internal token
 docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
 scripts/smoke.sh scale
 ```
+
+Turn on extra parts with `COMPOSE_PROFILES` in `.env`: `lake` adds a SeaweedFS object store and
+writes every result as Parquet to it, `vectors` adds evidence vectors in pgvector (set the
+embeddings API first). The batch coordinator is part of the Scale stack; see [Batch](stacks.md#batch).
+
+## Versions { #versions }
+
+Each qaechi-stack release is one tested set of exact versions. Check out its tag to start the same
+set again later.
+
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas |
+|---|---|---|---|---|---|
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+
+Modules talk only through the messages in qaechi-contracts, so within one schema version they work
+together across releases. A newer qaechi-batch with an older parser still runs; only the run ID
+and error code fields of the results stay empty. When you install the packages yourself, pin a
+range such as `qaechi-parser>=2.6,<3`.
+
+JSON Schemas (v1), for publishing jobs or reading results in any language:
+[job request](schemas/v1/job-request.schema.json),
+[job message](schemas/v1/job-message.schema.json),
+[result event](schemas/v1/result-event.schema.json),
+[extraction](schemas/v1/extraction.schema.json).
 
 ## Security checklist
 
