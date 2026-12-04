@@ -3,7 +3,8 @@
 Writes docs/assets/concept/qaechi-overview-<lang>.svg. Same layout for every language; only
 the strings in TEXT differ. Keep it a flow: short labels, no sub-lines, and do not name how
 extraction works inside (no route names): it is "extract", then "evidence check".
-The evaluator model (LangChain) is outside qaechi and grades the evidence; qaechi-batch feeds
+The evaluator model (LangChain) is outside qaechi and grades the evidence; qaechi-sink writes to
+your DB and, with pgvector, to the RAG index (evidence vectors); qaechi-batch feeds
 whole archives into the same Kafka topic and writes a report per run. qaechi modules have a
 brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
 common symbol.
@@ -201,6 +202,7 @@ def svg(lang: str, t: dict) -> str:
   {flow(9, "M562,472 L588,472")}
   {flow(10, "M768,472 L794,472")}
   {flow(11, "M954,472 C1000,472 1004,440 1004,316")}
+  {flow(11, "M954,490 C1036,490 1068,476 1068,436 L1068,198 C1068,186 1064,180 1056,180")}
   {flow(3, "M646,384 C618,384 604,330 604,274")}
   {flow(9, "M210,562 L236,562")}
   {flow(10, "M396,548 C452,548 494,540 494,508")}
