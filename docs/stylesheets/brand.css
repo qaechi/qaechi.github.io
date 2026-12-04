@@ -3,12 +3,11 @@
 .md-header__button.md-logo img { height: 1.9rem; width: auto; }
 
 /* One font for these pages: the site's system stack (extra.css). Hairlines follow the color scheme. */
-:root { --qx-line: #e4e1da; --qx-soft: #f6f4ef; }
-[data-md-color-scheme="slate"] { --qx-line: #2b343e; --qx-soft: #1b232c; }
+:root { --qx-line: #e4e1da; }
+[data-md-color-scheme="slate"] { --qx-line: #2b343e; }
 
 /* ---- page head, shared by team and brand ---- */
 .md-typeset .qx-head { margin: 0 0 2rem; }
-.md-typeset .qx-kicker { margin: 0 0 .6rem; font-size: .7rem; font-weight: 600; color: var(--md-default-fg-color--light); }
 .md-typeset .qx-head h1 { margin: 0 0 .9rem; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 700; line-height: 1.22;
   letter-spacing: -.02em; color: var(--md-default-fg-color); text-wrap: balance; }
 .md-typeset .qx-head h1 .headerlink { display: none; }
@@ -19,33 +18,31 @@
 .md-typeset .qt-main { flex: 999 1 26rem; min-width: 0; }
 .md-typeset .qt-side { flex: 1 1 12rem; min-width: 11rem; display: flex; flex-direction: column; gap: 1.4rem; font-size: .7rem; }
 
-.md-typeset .qt-letter { position: relative; margin: 0; border: 1px solid var(--qx-line); border-radius: .6rem; overflow: hidden; }
+.md-typeset .qt-letter { position: relative; margin: 0; }
 .md-typeset .qt-letter > p { margin: 0; }
-.md-typeset .qt-letter__bar { display: flex; justify-content: space-between; gap: .6rem; padding: .55rem 1rem;
-  border-bottom: 1px solid var(--qx-line); background: var(--qx-soft); font-size: .62rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qt-letter__bar { display: flex; justify-content: space-between; gap: .6rem; margin-bottom: 1rem;
+  font-size: .62rem; color: var(--md-default-fg-color--light); }
 .md-typeset .qt-letter__bar b { color: var(--md-default-fg-color); }
-.md-typeset .qt-letter__body { padding: 1.6rem 1.8rem; font-size: .8rem; line-height: 1.85; }
+.md-typeset .qt-letter__body { font-size: .8rem; line-height: 1.85; }
 .md-typeset .qt-letter__body p { margin: 0 0 .9rem; }
 .md-typeset .qt-letter__body > p:nth-of-type(-n+2) { padding-right: 5rem; }
 .md-typeset .qt-letter__body > p:first-of-type { font-size: .9rem; font-weight: 600; }
 .md-typeset .qt-letter mark { padding: 0 .15em; background: #FFD84D; color: #101418; }
 .md-typeset .qt-letter .qt-sign { margin: 1.2rem 0 0; font-weight: 600; }
-.md-typeset .qt-bird { position: absolute; right: 1.2rem; top: 3rem; width: 4.4rem; }
+.md-typeset .qt-bird { position: absolute; right: 0; top: 1.8rem; width: 4.4rem; }
 .md-typeset .qt-bird--dark { display: none; }
 [data-md-color-scheme="slate"] .md-typeset .qt-bird--light { display: none; }
 [data-md-color-scheme="slate"] .md-typeset .qt-bird--dark { display: block; }
 
-.md-typeset .qt-main h2 { margin: 2.8rem 0 .2rem; font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; color: var(--md-default-fg-color); }
-.md-typeset .qt-sub { margin: 0 0 1.2rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qt-main h2 { margin: 2.8rem 0 1.2rem; font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; color: var(--md-default-fg-color); }
 .md-typeset ol.qt-timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--qx-line);
   display: flex; flex-direction: column; gap: 1.4rem; }
 .md-typeset ol.qt-timeline > li { position: relative; margin: 0; padding-left: 1.4rem; }
 .md-typeset ol.qt-timeline > li::before { content: ""; position: absolute; left: -.25rem; top: .4rem; width: .45rem; height: .45rem;
   border-radius: 50%; background: var(--qt-dot, #4A5562); }
 .md-typeset ol.qt-timeline > li.qt-next::before { left: -.3rem; width: .55rem; height: .55rem; background: #FFD84D; box-shadow: 0 0 0 1px #101418; }
-.md-typeset .qt-when { display: block; margin-bottom: .2rem; font-size: .65rem; font-weight: 600; color: #2B4C7E; font-variant-numeric: tabular-nums; }
-[data-md-color-scheme="slate"] .md-typeset .qt-when { color: #8fb3e8; }
-.md-typeset ol.qt-timeline strong { display: block; font-size: .8rem; }
+.md-typeset .qt-when { display: block; margin-bottom: .15rem; font-size: .8rem; font-weight: 700; color: var(--md-default-fg-color); font-variant-numeric: tabular-nums; }
+.md-typeset ol.qt-timeline strong { display: block; font-size: .8rem; font-weight: 700; }
 .md-typeset .qt-what { display: block; margin-top: .2rem; font-size: .75rem; line-height: 1.7; color: var(--md-default-fg-color--light); }
 
 .md-typeset .qt-side__title { margin: 0 0 .6rem; font-size: .75rem; font-weight: 700; color: var(--md-default-fg-color); }
@@ -134,9 +131,8 @@
 @media (max-width: 44.9375em) {
   .md-typeset .qb-bento { grid-template-columns: 1fr; }
   .md-typeset .qb-tile--wide { grid-column: auto; }
-  .md-typeset .qt-letter__body { padding: 1.2rem; }
   .md-typeset .qt-letter__body > p:nth-of-type(-n+2) { padding-right: 3.6rem; }
-  .md-typeset .qt-bird { width: 3.2rem; right: .8rem; }
+  .md-typeset .qt-bird { width: 3.2rem; }
 }
 
 /* Home hero: Kkachi lands on the highlighter after it is drawn (qaechi-hero.js adds .qm-bird).

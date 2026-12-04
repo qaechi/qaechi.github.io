@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">The team</p>
-
 # We build how people and AI work together, in the open.
 
 <p class="qx-lead">We're team qaechi, an AX team in Seoul. We build document AI that shows its evidence, as open source, and we design the last mile for each enterprise.</p>
@@ -44,8 +42,6 @@ age of AI: together, and glad to see it coming.
 </div>
 
 ## How we got here
-
-<p class="qt-sub">Not a number, but the road we took</p>
 
 <ol class="qt-timeline">
 <li><span class="qt-when">2015</span><strong>Starting out in enterprise architecture</strong><span class="qt-what">Public sector, finance, telecom, manufacturing, entertainment. We worked as full-stack architects on the legacy systems of five industries.</span></li>

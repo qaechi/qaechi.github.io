@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">브랜드</p>
-
 # 문서 속 한 줄을, 콕.
 
 <p class="qx-lead">qaechi는 캐치(catchy)로 읽습니다. 로고는 형광펜으로 콕 집은 문서 한 줄, 모든 값에 근거 원문을 붙이는 Evidence-first를 그린 것입니다. 이 페이지의 파일은 모두 바로 내려받아 쓸 수 있습니다.</p>

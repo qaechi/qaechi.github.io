@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">ブランド</p>
-
 # 文書の一行を、ピタリと。
 
 <p class="qx-lead">qaechi は英語の catchy（キャッチー）と同じ読み方です。ロゴは蛍光ペンで指し示した文書の一行、すべての値に根拠の原文を付ける Evidence-first を描いたものです。このページのファイルはすべて、そのままダウンロードして使えます。</p>
