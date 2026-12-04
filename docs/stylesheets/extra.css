@@ -332,6 +332,13 @@ body, input { -webkit-font-smoothing: antialiased; }
   .qaechi-hero::before, .qaechi-hero *, .qaechi-hero.is-live * { animation: none !important; }
 }
 
+/* Tables everywhere: Material sets them at .64rem (12.8px) with code at 85% of that, well
+   under the 16px body text. Bring them close to the body size in the same font, and keep code
+   only a step smaller, so tables read like the text around them. */
+.md-typeset table:not([class]) { font-size: .75rem; line-height: 1.6; }
+.md-typeset table:not([class]) th { font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset table:not([class]) code { font-size: .9em; }
+
 /* Home: the stack table, the first column a little bolder. */
 .md-typeset .qaechi-stack-table table td:first-child { font-weight: 600; white-space: nowrap; }
 /* Korean breaks between words, not syllables; long tokens may still wrap. */
@@ -343,10 +350,11 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-matrix { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1em 0 1.4em;
   border: 1px solid var(--md-default-fg-color--lightest); border-radius: .6rem; }
 .md-typeset .qaechi-matrix table { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse;
-  font-size: .72rem; line-height: 1.5; box-shadow: none; }
+  font-size: .75rem; line-height: 1.6; box-shadow: none; }
 .md-typeset .qaechi-matrix th, .md-typeset .qaechi-matrix td { padding: .55em .8em; vertical-align: top;
   text-align: left; border-top: 1px solid var(--md-default-fg-color--lightest); word-break: keep-all; }
 .md-typeset .qaechi-matrix td { white-space: nowrap; }
+.md-typeset .qaechi-matrix code { font-size: .9em; }
 .md-typeset .qaechi-matrix .md-typeset__scrollwrap { margin: 0; padding: 0; overflow: visible; }
 .md-typeset .qaechi-matrix .md-typeset__table { display: block; padding: 0; }
 .md-typeset .qaechi-matrix thead th { position: sticky; top: 0; border-top: 0; white-space: nowrap;
@@ -354,8 +362,8 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-matrix thead th a { color: var(--md-default-fg-color); border-bottom: 2px solid var(--qaechi-highlight); }
 .md-typeset .qaechi-matrix tbody th { font-weight: 600; white-space: nowrap; color: var(--md-default-fg-color--light); }
 .md-typeset .qaechi-matrix__group th { padding-top: .9em; background: var(--qaechi-panel); color: var(--md-default-fg-color) !important;
-  font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
-.md-typeset .qaechi-matrix__kind { display: block; font-size: .85em; font-weight: 400; opacity: .75; }
+  font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+.md-typeset .qaechi-matrix__kind { display: block; font-size: .9em; font-weight: 400; opacity: .75; }
 .md-typeset .qaechi-matrix__note { font-weight: 400; color: var(--md-default-fg-color--light); letter-spacing: 0; }
 .md-typeset .qaechi-matrix tbody tr:not(.qaechi-matrix__group):hover { background: var(--md-accent-fg-color--transparent); }
 /* The row labels stay in view while the table scrolls sideways on a phone. */
