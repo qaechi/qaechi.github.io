@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">팀 소개</p>
-
 # 사람과 AI가 같이 일하는 방식을, 공개된 곳에서 만듭니다.
 
 <p class="qx-lead">서울의 AX팀 team qaechi입니다. 근거가 붙는 문서 AI를 오픈소스로 만들고, 기업 환경에 맞춰 마지막 한 걸음을 설계합니다.</p>
@@ -42,8 +40,6 @@ hide:
 </div>
 
 ## 걸어온 길
-
-<p class="qt-sub">숫자 대신, 어떤 일을 거쳐 여기까지 왔는지</p>
 
 <ol class="qt-timeline">
 <li><span class="qt-when">2015</span><strong>엔터프라이즈 아키텍처에서 출발</strong><span class="qt-what">공공, 금융, 통신, 제조, 엔터테인먼트. 다섯 산업의 레거시 위에서 풀스택 아키텍트로 일했습니다.</span></li>

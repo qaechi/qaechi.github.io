@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">チーム紹介</p>
-
 # 人と AI が一緒に働く方法を、オープンな場所でつくります。
 
 <p class="qx-lead">ソウルの AX チーム、team qaechi です。根拠が付く文書 AI をオープンソースでつくり、企業ごとの環境に合わせて最後の一歩を設計します。</p>
@@ -45,8 +43,6 @@ hide:
 </div>
 
 ## これまでの道のり
-
-<p class="qt-sub">数字ではなく、どんな仕事を経てここまで来たか</p>
 
 <ol class="qt-timeline">
 <li><span class="qt-when">2015</span><strong>エンタープライズアーキテクチャから出発</strong><span class="qt-what">公共、金融、通信、製造、エンターテインメント。5 つの業界のレガシーの上で、フルスタックアーキテクトとして働きました。</span></li>

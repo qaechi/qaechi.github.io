@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">团队介绍</p>
-
 # 在公开的地方，打造人与 AI 协作的方式。
 
 <p class="qx-lead">我们是首尔的 AX 团队 team qaechi。我们以开源方式打造附带依据的文档 AI，并按每家企业的环境设计最后一步。</p>
@@ -41,8 +39,6 @@ hide:
 </div>
 
 ## 一路走来
-
-<p class="qt-sub">不讲数字，讲我们经历了什么才走到今天</p>
 
 <ol class="qt-timeline">
 <li><span class="qt-when">2015</span><strong>从企业架构起步</strong><span class="qt-what">公共、金融、通信、制造、娱乐。我们在五个行业的传统系统之上担任全栈架构师。</span></li>

@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">品牌</p>
-
 # 圈出文档中的那一行。
 
 <p class="qx-lead">qaechi 的读音和英文 catchy 一样。标志是用荧光笔圈出的一行文档，画的是 Evidence-first：每个值都附上依据原文。本页的文件都可以直接下载使用。</p>

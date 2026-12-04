@@ -6,8 +6,6 @@ hide:
 ---
 
 <div class="qx-head" markdown>
-<p class="qx-kicker">Brand</p>
-
 # One line, picked out.
 
 <p class="qx-lead">qaechi is pronounced like catchy. The mark is one line of a document picked out with a highlighter: evidence-first, every value backed by the quote it came from. Every file on this page is ready to download and use.</p>
