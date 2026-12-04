@@ -207,6 +207,9 @@ extra:
   # Naver Search Advisor (https://searchadvisor.naver.com), site https://qaechi.github.io.
   # Primary check is the file docs/naverf07cd2eb986594c69cb0526b7ba17188.html; this meta tag is the fallback.
   naver_site_verification: "79699b340cb1536483f27270798d53306ab67e27"
+  # Bing Webmaster Tools (https://www.bing.com/webmasters), only if the site is not imported from
+  # Google Search Console: Add site > HTML Meta Tag > the content="..." of <meta name="msvalidate.01">.
+  bing_site_verification: ""
   # IndexNow (Bing, Naver, Yandex, Seznam...): after each deploy, tools/indexnow.py sends the URLs that are
   # new or have a new <lastmod>. The key file docs/<key>.txt proves the site is ours; it is public by design.
   indexnow_key: "99d46821d11e631964e12828ae2ab158"
@@ -235,10 +238,20 @@ extra:
     - { code: ja, lang: ja, name: 日本語 }
     - { code: zh, lang: zh-Hans, name: 中文 (简体) }
   # Profiles of the same organization, for the home page's structured data (overrides/main.html).
+  # One per repository and PyPI package (they link back here as their homepage), so search engines
+  # tie them all to one entity. Add a line when a new module is published.
   same_as:
     - https://github.com/qaechi
     - https://github.com/qaechi/qaechi-parser
+    - https://github.com/qaechi/qaechi-contracts
+    - https://github.com/qaechi/qaechi-sink
+    - https://github.com/qaechi/qaechi-batch
+    - https://github.com/qaechi/qaechi-stack
+    - https://github.com/qaechi/qaechi-examples
     - https://pypi.org/project/qaechi-parser/
+    - https://pypi.org/project/qaechi-contracts/
+    - https://pypi.org/project/qaechi-sink/
+    - https://pypi.org/project/qaechi-batch/
   generator: false        # footer: drop the "Made with Material for MkDocs" credit
   social:
     - icon: fontawesome/brands/github
@@ -307,6 +320,8 @@ extra:
 hooks:
   - hooks/blog_stats.py
   - hooks/blog_i18n.py
+  # <html lang> per language section (/ko/ -> ko, ...); the theme alone writes en everywhere.
+  - hooks/html_lang.py
 
 extra_css:
   - stylesheets/extra.css

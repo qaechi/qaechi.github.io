@@ -28,6 +28,9 @@
   {%- if config.extra.naver_site_verification %}
   <meta name="naver-site-verification" content="{{ config.extra.naver_site_verification | e }}">
   {%- endif %}
+  {%- if config.extra.bing_site_verification %}
+  <meta name="msvalidate.01" content="{{ config.extra.bing_site_verification | e }}">
+  {%- endif %}
 
   {#- Link previews (KakaoTalk, Slack, LinkedIn, X, ...) read Open Graph tags, not <title>.
       Title: front matter og_title, else "<page title> · qaechi".
