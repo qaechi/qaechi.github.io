@@ -1,6 +1,7 @@
 ---
 title: 아키텍처
-description: Qaechi가 푸는 문제와 방법. 모든 값의 근거, 정형과 비정형 문서를 하나의 엔진으로, 대용량을 위한 큐와 worker 풀, 업무 트랜잭션을 위한 outbox.
+og_title: qaechi 아키텍처 — LLM 문서 추출, 인용 검증, Kafka 대용량 처리
+description: qaechi가 푸는 문제와 방법. 모든 값의 근거, 정형과 비정형 문서를 하나의 엔진으로, 대용량을 위한 큐와 worker 풀, 업무 트랜잭션을 위한 outbox.
 ---
 
 # 아키텍처

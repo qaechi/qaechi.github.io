@@ -1,0 +1,43 @@
+# qaechi
+
+> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, CSV and text and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
+
+The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chinese (/zh/) versions of every page. The qaechi-parser docs are in English and Korean.
+
+## Overview
+
+- [Home](https://qaechi.github.io/): what qaechi is and how to start
+- [Why qaechi](https://qaechi.github.io/why/): why extracted values need their quote and page, and what that changes
+- [Architecture](https://qaechi.github.io/how-it-works/): engine, quote check, queue and worker pool, outbox
+- [Modules](https://qaechi.github.io/modules/): every library and server, where each runs, and which ones each feature needs
+
+## Get started
+
+- [Choosing a stack](https://qaechi.github.io/stacks/): Lite, Scale and Batch stacks by volume and environment
+- [Deployment](https://qaechi.github.io/deploy/): servers, minimum and recommended specs, supported databases
+- [qaechi-parser: Getting started](https://qaechi.github.io/qaechi-parser/latest/getting-started/): install and parse a first document from the CLI, Python or HTTP
+- [qaechi-parser: Models](https://qaechi.github.io/qaechi-parser/latest/models/): OpenAI, Gemini or a local model, and what each costs
+
+## qaechi-parser docs
+
+- [Docs home](https://qaechi.github.io/qaechi-parser/latest/)
+- [HTTP API](https://qaechi.github.io/qaechi-parser/latest/api/)
+- [Parsing rules](https://qaechi.github.io/qaechi-parser/latest/parsing-rules/)
+- [Queue mode (Kafka)](https://qaechi.github.io/qaechi-parser/latest/queue-mode/)
+- [Use from your app](https://qaechi.github.io/qaechi-parser/latest/use-from-your-app/)
+- [Caching and rate limits](https://qaechi.github.io/qaechi-parser/latest/caching-and-rate-limits/)
+- [Observability](https://qaechi.github.io/qaechi-parser/latest/observability/)
+- [Changelog](https://qaechi.github.io/qaechi-parser/latest/versions/changelog/)
+
+## Source and packages
+
+- [GitHub organization](https://github.com/qaechi)
+- [qaechi-parser on PyPI](https://pypi.org/project/qaechi-parser/)
+- [qaechi-contracts on PyPI](https://pypi.org/project/qaechi-contracts/): message formats as Python models and JSON Schema
+- [qaechi-sink on PyPI](https://pypi.org/project/qaechi-sink/): writes results to PostgreSQL, pgvector, MySQL, MongoDB or Parquet
+- [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files
+
+## Optional
+
+- [Insights (blog)](https://qaechi.github.io/blog/): notes on LLM document extraction, parsing and running it at scale
+- [Enterprise](https://qaechi.github.io/enterprise/): on-premises adoption and support
