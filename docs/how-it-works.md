@@ -96,7 +96,9 @@ What makes it safe:
 Polling for results does not scale either. Every finished job is published as a **result event**,
 and **qaechi-sink** turns events into rows in the database you already run: PostgreSQL (Supabase
 too), MySQL or MongoDB, or calls your webhook. For a data lake it writes Parquet files to S3 or
-a folder instead, ready for DuckDB, Athena or Spark.
+a folder instead, ready for DuckDB, Athena or Spark. For RAG it stores an **evidence vector** for
+each verified value in PostgreSQL with pgvector, with the quote and page, so every search hit can
+cite its source.
 
 <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
@@ -105,6 +107,8 @@ flowchart LR
   r[("result events")] --> s["qaechi-sink"]
   s -- "GET /results/{id}" --> p["parser API"]
   s -- "upsert" --> db[("your tables:<br/>extractions,<br/>extraction_values")]
+  s -- "Parquet" --> lake[("data lake<br/>S3 or a folder")]
+  s -- "embed verified values" --> vec[("evidence vectors<br/>pgvector")]
   r --> other["any other subscriber:<br/>search index, notifications"]
 ```
 
@@ -155,4 +159,12 @@ cannot tell the difference.
 Every module exports OpenTelemetry metrics and traces. The bundled Grafana dashboard answers three
 questions: how much, how fast, and **how well**, meaning the share of values with verified evidence.
 A drop after a model or prompt change shows up at once.
+
+| Dashboard | Shows |
+|---|---|
+| **Qaechi: parser overview** | Throughput, latency, evidence quality, traces and, on Scale, the queue and batch runs at a glance |
+| **Qaechi: batch runs** | Each run's flow, quality (failed share, retries, timeouts), loading by the sink, coordinator health and per-run detail |
+
+qaechi-sink adds its own metrics: events written, skipped or sent to the dead-letter topic,
+retries, flush time and vectors written.
 

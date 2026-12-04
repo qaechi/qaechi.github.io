@@ -96,7 +96,8 @@ sequenceDiagram
 결과를 polling하는 방식도 확장되지 않습니다. 끝난 작업마다 **결과 이벤트**가 발행되고,
 **qaechi-sink**가 이를 이미 운영 중인 DB의 행으로 바꿉니다. PostgreSQL(Supabase 포함), MySQL, MongoDB,
 또는 고객 webhook입니다. 데이터 레이크라면 S3나 폴더에 Parquet 파일로 써서 DuckDB, Athena, Spark에서
-바로 읽게 할 수도 있습니다.
+바로 읽게 할 수도 있습니다. RAG용으로는 검증된 값마다 **근거 벡터**를 인용, 페이지와 함께 pgvector를
+쓰는 PostgreSQL에 저장하므로, 검색 결과마다 출처를 밝힐 수 있습니다.
 
 <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
@@ -105,6 +106,8 @@ flowchart LR
   r[("결과 이벤트")] --> s["qaechi-sink"]
   s -- "GET /results/{id}" --> p["parser API"]
   s -- "upsert" --> db[("업무 테이블:<br/>extractions,<br/>extraction_values")]
+  s -- "Parquet" --> lake[("데이터 레이크<br/>S3 또는 폴더")]
+  s -- "검증된 값 임베딩" --> vec[("근거 벡터<br/>pgvector")]
   r --> other["다른 구독자:<br/>검색 색인, 알림"]
 ```
 
@@ -153,4 +156,12 @@ Spring Boot와 Python용 outbox starter는 [엔터프라이즈](enterprise.md) �
 모든 모듈이 OpenTelemetry 지표와 trace를 내보냅니다. 함께 제공하는 Grafana 대시보드는 세 가지 질문에
 답합니다. 얼마나 많이, 얼마나 빨리, 그리고 **얼마나 정확하게**, 즉 근거가 확인된 값의 비율입니다. 모델이나
 프롬프트를 바꾼 뒤 비율이 떨어지면 바로 보입니다.
+
+| 대시보드 | 보여 주는 것 |
+|---|---|
+| **Qaechi: parser overview** | 처리량, 지연 시간, 근거 품질, trace, 그리고 Scale에서는 큐와 batch 실행 요약 |
+| **Qaechi: batch runs** | 실행별 흐름, 품질(실패 비율, 재시도, 타임아웃), sink 적재, coordinator 상태, 실행별 상세 |
+
+qaechi-sink도 자체 지표를 내보냅니다. 쓴 이벤트, 건너뛴 이벤트, dead-letter 토픽으로 보낸 이벤트, 재시도,
+flush 시간, 쓴 벡터 수입니다.
 

@@ -20,17 +20,22 @@ flowchart TB
     api["parser API"]
     w["parser ワーカー"]
     sink["qaechi-sink"]
+    bc["batch coordinator"]
   end
   subgraph infra["自社で運用または購入するインフラ"]
     k[("Kafka")]
-    db[("PostgreSQL, MySQL<br/>または MongoDB")]
+    db[("PostgreSQL (pgvector),<br/>MySQL または MongoDB")]
+    s3[("オブジェクトストレージ<br/>S3, SeaweedFS")]
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "同じメッセージ" .- api
   api --> k --> w
   w --> db
   k --> sink --> db
-  api & w & sink -. "メトリクス、トレース" .-> obs
+  bc -- "実行" --> k
+  s3 -. "元文書" .-> w
+  sink -- "Parquet" --> s3
+  api & w & sink & bc -. "メトリクス、トレース" .-> obs
 ```
 
 </div>

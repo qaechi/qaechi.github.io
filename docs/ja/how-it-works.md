@@ -95,7 +95,8 @@ sequenceDiagram
 結果のポーリングもスケールしません。完了したジョブごとに**結果イベント**が発行され、**qaechi-sink** が
 それを運用中の DB の行に変えます。PostgreSQL(Supabase を含む)、MySQL、MongoDB、または自社の webhook
 です。データレイクなら S3 やフォルダに Parquet ファイルとして書き出し、DuckDB、Athena、Spark から
-そのまま読めるようにもできます。
+そのまま読めるようにもできます。RAG 向けには、検証済みの値ごとに**根拠ベクトル**を引用とページと
+ともに pgvector 入りの PostgreSQL に保存するため、検索結果ごとに出典を示せます。
 
 <div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
@@ -104,6 +105,8 @@ flowchart LR
   r[("結果イベント")] --> s["qaechi-sink"]
   s -- "GET /results/{id}" --> p["parser API"]
   s -- "upsert" --> db[("自社テーブル:<br/>extractions,<br/>extraction_values")]
+  s -- "Parquet" --> lake[("データレイク<br/>S3 またはフォルダ")]
+  s -- "検証済みの値を埋め込み" --> vec[("根拠ベクトル<br/>pgvector")]
   r --> other["ほかの購読者:<br/>検索インデックス、通知"]
 ```
 
@@ -152,3 +155,11 @@ Spring Boot と Python 向けの outbox starter は [エンタープライズ](e
 すべてのモジュールが OpenTelemetry のメトリクスとトレースを出力します。付属の Grafana ダッシュボードは
 3 つの問いに答えます。どれだけ多く、どれだけ速く、そして**どれだけ正確に**、つまり根拠が確認された
 値の割合です。モデルやプロンプトを変えたあとに割合が下がれば、すぐにわかります。
+
+| ダッシュボード | 表示する内容 |
+|---|---|
+| **Qaechi: parser overview** | 処理量、レイテンシ、根拠の品質、トレース、Scale ではキューとバッチ実行の概要 |
+| **Qaechi: batch runs** | 実行ごとの流れ、品質(失敗率、再試行、タイムアウト)、sink の取り込み、coordinator の状態、実行ごとの詳細 |
+
+qaechi-sink も独自のメトリクスを出力します。書き込んだイベント、スキップしたイベント、dead-letter トピックに
+送ったイベント、再試行、flush 時間、書き込んだベクトル数です。

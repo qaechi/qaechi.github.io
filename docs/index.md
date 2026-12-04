@@ -56,6 +56,7 @@ not a rewrite.
 | [Library](stacks.md#library) | One Python app | Nothing: `pip install qaechi-parser` |
 | [Lite](stacks.md#lite) | A team, up to thousands of documents a day | One parser service and dashboards on one small server |
 | [Scale](stacks.md#scale) | Many systems, steady high volume | API, workers, Kafka, your database and the sink |
+| [Batch](stacks.md#batch) | Whole archives, once or nightly | Scale plus the batch coordinator and object storage |
 | [Enterprise](enterprise.md) | Core business flows, regulated data | Scale plus outbox, CDC, private LLM, Kubernetes |
 
 </div>
@@ -98,8 +99,9 @@ instead of guessed. [Architecture](how-it-works.md)
 
     ---
 
-    Ready-to-run Lite and Scale stacks with Kafka, PostgreSQL, Redis, Grafana dashboards,
-    security scanning and a load test.
+    Ready-to-run Lite and Scale stacks with Kafka, PostgreSQL with pgvector, Redis, Grafana
+    dashboards, an optional SeaweedFS data lake, security scanning and a load test. Each release
+    is one tested set of versions.
 
     [GitHub](https://github.com/qaechi/qaechi-stack)
     [Deployment guide](deploy.md)
@@ -109,9 +111,22 @@ instead of guessed. [Architecture](how-it-works.md)
     ---
 
     Delivers finished jobs, values and evidence into PostgreSQL, Supabase, MySQL, MongoDB, a
-    signed webhook, or Parquet files in S3 for a data lake.
+    signed webhook, or Parquet files in S3 for a data lake. Writes evidence vectors to pgvector
+    for RAG and exports OpenTelemetry metrics.
 
     [GitHub](https://github.com/qaechi/qaechi-sink)
+    [PyPI](https://pypi.org/project/qaechi-sink/)
+
+-   **qaechi-batch**
+
+    ---
+
+    Runs extraction over whole archives: a coordinator that paces, retries and reports each run,
+    and a client and CLI to start runs from scripts or Airflow.
+
+    [GitHub](https://github.com/qaechi/qaechi-batch)
+    [PyPI](https://pypi.org/project/qaechi-batch/)
+    [Batch stack](stacks.md#batch)
 
 -   **qaechi-contracts**
 
@@ -127,7 +142,8 @@ instead of guessed. [Architecture](how-it-works.md)
 
     ---
 
-    Runnable sample apps calling the parser from Python, Node.js, TypeScript and Java.
+    Runnable sample apps calling the parser from Python, Node.js, TypeScript and Java, and an
+    Airflow DAG that runs qaechi-batch on a schedule.
 
     [GitHub](https://github.com/qaechi/qaechi-examples)
 

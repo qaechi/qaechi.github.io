@@ -57,6 +57,7 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <tr><th>Redis<span class="qaechi-matrix__kind">基础设施：结果缓存、<br>共享调用限额</span></th><td>-</td><td>-</td><td>1 台 Redis 服务器<br>或托管服务（ElastiCache）</td><td>与 Scale 共用</td><td>托管 Redis</td></tr>
 <tr><th>可观测性<span class="qaechi-matrix__kind">基础设施：VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>解析服务器</td><td>监控服务器</td><td>监控服务器</td><td>ELK 或<br>客户自有监控平台</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>API 旁<br>（可选）</td><td>1 个常驻服务</td><td>-</td></tr>
+<tr><th>对象存储<span class="qaechi-matrix__kind">基础设施：S3、<br>SeaweedFS（<code>lake</code>）</span></th><td>-</td><td>可选<br>（源文档）</td><td>可选：源文档、<br>Parquet 结果</td><td>源文档、清单、<br>报告、Parquet</td><td>你的对象存储</td></tr>
 <tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">库与服务</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>业务服务服务器、<br>CDC 服务器</td></tr>
 </tbody>
 </table>
@@ -144,7 +145,7 @@ flowchart TB
   end
   subgraph proc["② 并行处理与结果写入"]
     direction LR
-    w["parser worker × N"] -- "结果事件" --> results[("Kafka<br/>结果主题")] --> sink["qaechi-sink"] -- "值与依据" --> db[("业务数据库<br/>PostgreSQL、Supabase、<br/>MySQL、MongoDB、webhook")]
+    w["parser worker × N"] -- "结果事件" --> results[("Kafka<br/>结果主题")] --> sink["qaechi-sink"] -- "值与依据" --> db[("业务数据库<br/>PostgreSQL (pgvector)、Supabase、<br/>MySQL、MongoDB、webhook、<br/>S3 中的 Parquet")]
   end
   intake --> proc
 ```
@@ -154,7 +155,8 @@ flowchart TB
 1. 应用以与 Lite 相同的方式提交作业。API 保存作业并发布到 Kafka。
 2. worker 进程并行解析，通过副本数调整处理能力。
 3. 每个作业完成后发布结果事件，其他服务也可以订阅。
-4. **qaechi-sink** 将值、页码和引用写入业务数据库、调用 webhook，或以 Parquet 文件写入 S3。
+4. **qaechi-sink** 将值、页码和引用写入业务数据库、调用 webhook，或以 Parquet 文件写入 S3。启用 `vectors` 后，
+   还会为每个已核实的值把依据向量存入 pgvector，让检索结果可以引用出处。
 5. 应用在原本读取数据的位置读取结果。
 
 重复投递的消息会被跳过，处理中断的作业按设定次数重试，无法处理的消息进入 dead-letter 主题。
@@ -185,13 +187,14 @@ Kafka（例如 Amazon MSK）、托管数据库和托管 Redis（例如 Amazon El
 
 ```mermaid
 flowchart LR
-  m["清单<br/>（10 万个文件）"] --> c["batch coordinator"]
-  c -- "拆分" --> jobs[("Kafka 作业")]
+  t["CLI、POST /runs<br/>或 Airflow"] --> c
+  m["清单或文件夹<br/>（10 万个文件，s3:// 或 dir:）"] --> c["batch coordinator"]
+  c -- "控制节奏、重试" --> jobs[("Kafka 作业")]
   jobs --> w["worker × N<br/>（运行期间扩容）"]
   w --> results[("结果")]
   results --> c
   results --> sink["sink"] --> out[("Parquet、pgvector、<br/>业务数据库")]
-  c --> rep["进度与<br/>最终报告"]
+  c --> rep["进度、Grafana<br/>与最终报告"]
 ```
 
 </div>
@@ -208,7 +211,7 @@ Scale 部署加上协调器，并在运行期间增加 worker。
 2. 协调器按 worker 能跟上的速度把文档**发布**到 jobs 主题，并按错误码**重试**失败的文档（超时或
    调用限流会重试，不存在或无法读取的文件不重试）。
 3. 用 `qaechi-batch status <runId>` 查看进度、速率和剩余时间，可以暂停、恢复或取消，并用
-   `retry-failed` 只重新发送失败的文档。Grafana 的 **qaechi: batch runs** 仪表盘展示每次运行的流量、
+   `retry-failed` 只重新发送失败的文档。Grafana 的 **Qaechi: batch runs** 仪表盘展示每次运行的流量、
    质量和导入情况。
 4. 运行以 `succeeded` 结束；若最终失败文档的比例超过 `failThreshold`，则以
    `completed_with_failures` 结束。**报告**（JSON、CSV、HTML）列出每个失败及其错误码。
