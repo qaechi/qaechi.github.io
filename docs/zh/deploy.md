@@ -26,6 +26,8 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | 5432、3306、27017 | PostgreSQL、MySQL、MongoDB | 仅内部 |
 | 6379 | Redis | 仅内部 |
 | 4318、8428、3200 | OTLP、VictoriaMetrics、Tempo | 仅内部 |
+| 3200（主机） | batch coordinator API | 仅运维人员和 Airflow 等调度器（loopback 或私有网络）。在 qaechi-stack 中，Tempo 的 3200 只在技术栈内部网络 |
+| 8333 | 对象存储的 S3 API（SeaweedFS，`lake` profile） | 仅内部 |
 
 ## 各模块的运行位置
 
@@ -36,10 +38,12 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | parser worker | 服务器 | 同一镜像，命令 `qaechi-parser worker` | CPU 节点；用副本扩展 |
 | qaechi-sink | 服务器 | qaechi-stack 的镜像，或 `pip install "qaechi-sink[kafka,...]"` | 靠近你的数据库 |
 | Kafka | 基础设施 | Apache Kafka 4.4（KRaft）或 Amazon MSK 等托管服务 | 私有子网 |
-| 源文档 | 基础设施 | 文件夹、HTTP 对象存储，或通过 `qaechi-parser[s3]` 使用 AWS S3 及 S3 兼容存储（MinIO、Cloudflare R2） | API 和所有 worker 都能读取的位置 |
+| 源文档 | 基础设施 | 文件夹、HTTP 对象存储，或通过 `qaechi-parser[s3]` 使用 AWS S3 及 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2） | API 和所有 worker 都能读取的位置 |
 | 作业存储 | 基础设施 | PostgreSQL、MySQL、MongoDB，自建或托管 | 私有子网 |
 | 结果缓存与调用限额 | 基础设施 | Redis 7+ 或兼容服务（Valkey、Amazon ElastiCache），由 API 和所有 worker 共享 | 私有子网 |
 | 可观测性 | 基础设施 | VictoriaMetrics、Tempo、Grafana（qaechi-stack 自带）或你自己的 OTLP 后端 | 运维网络 |
+| 批处理协调器 | 服务器 | qaechi-stack 的镜像，或 `pip install "qaechi-batch[server,s3,otel]"` | 靠近 Kafka 和数据库，每个部署一个 |
+| 对象存储 | 基础设施 | AWS S3 或 S3 兼容存储；qaechi-stack 的 `lake` profile 使用 SeaweedFS | worker、协调器和 sink 都能读取的位置 |
 
 ## 服务器规格
 
@@ -80,14 +84,40 @@ sink 的写入目标（`QAECHI_SINK_TARGET`）。
 | 通过 HTTPS 接收的你的应用 | `https://your-app/hooks/qaechi`（HMAC 签名） | | 支持 |
 | 其他数据库 | 实现小巧的 `Store` 或 `Target` 接口 | 插件 | 插件 |
 
+**证据向量**（qaechi-sink `vectors`）需要安装了 pgvector 0.8 及以上版本的 PostgreSQL，以及兼容
+OpenAI 的嵌入 API。sink 为每个已验证的值保存一个向量，并附带引文和页码，因此搜索结果可以标明出处。
+qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
+
 ## 运行一个技术栈
 
 ```bash
-git clone https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env        # 设置密码和内部令牌
 docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
 scripts/smoke.sh scale
 ```
+
+在 `.env` 中用 `COMPOSE_PROFILES` 开启额外组件：`lake` 增加 SeaweedFS 对象存储并把所有结果以 Parquet
+写入其中，`vectors` 把证据向量写入 pgvector（先设置嵌入 API）。批处理协调器已包含在 Scale 技术栈中，
+参见 [Batch](stacks.md#batch)。
+
+## 版本 { #versions }
+
+每个 qaechi-stack 版本都是一组一起测试过的确切版本。之后要启动相同的组合，checkout 对应的标签即可。
+
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema |
+|---|---|---|---|---|---|
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+
+模块之间只通过 qaechi-contracts 中的消息通信，因此在同一 schema 版本内，不同版本的模块可以协同工作。
+较新的 qaechi-batch 搭配较旧的 parser 也能运行，只是结果中的运行 ID 和错误码字段为空。自行安装包时，
+请用范围固定版本，例如 `qaechi-parser>=2.6,<3`。
+
+用任何语言发布作业或读取结果时使用的 JSON Schema（v1）：
+[作业请求](../schemas/v1/job-request.schema.json)、
+[作业消息](../schemas/v1/job-message.schema.json)、
+[结果事件](../schemas/v1/result-event.schema.json)、
+[提取结果](../schemas/v1/extraction.schema.json)。
 
 ## 安全检查清单
 

@@ -202,6 +202,28 @@ Scale と同じワーカーと sink に、マニフェストを分割し、進�
 [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/scale` に含まれています。Batch 構成は、Scale 構成にコーディネーターを加え、
 実行中だけワーカーを増やした形です。
 
+実行の流れ:
+
+1. マニフェストを**投入**します。文書の一覧(JSONL、CSV)またはフォルダ(`s3://bucket/prefix/`、
+   `dir:/path/`)に、run spec を添えます。run spec には既定の `docType` とフィールド、ファイル
+   パターンごとのルール、再試行、同時にキューに入れる文書数、`failThreshold` を指定します。
+   `incremental` を有効にすると、以前の実行で処理済みのファイルはスキップします。
+2. コーディネーターはワーカーが処理できるペースで文書を jobs トピックに**発行**し、失敗はエラー
+   コードごとに**再試行**します(タイムアウトや呼び出し制限は再試行し、存在しない・読めないファイルは
+   再試行しません)。
+3. `qaechi-batch status <runId>` で進捗、処理速度、残り時間を確認し、一時停止、再開、キャンセルが
+   でき、失敗した文書だけを `retry-failed` で再投入します。Grafana の **qaechi: batch runs**
+   ダッシュボードで、すべての実行のフロー、品質、取り込み状況を確認できます。
+4. 実行は `succeeded` で終わるか、最終的に失敗した文書の割合が `failThreshold` を超えると
+   `completed_with_failures` で終わります。**レポート**(JSON、CSV、HTML)にすべての失敗とエラー
+   コードが残ります。
+
+実行は CLI、HTTP(`POST /runs`)、Python の `BatchClient`(`pip install qaechi-batch`、クライアント
+のみ)から開始します。定期実行には、deferrable operator と夜間・backfill の DAG を含む
+[Airflow のサンプル](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)があります。qaechi-stack の `lake` プロファイルを有効にすると
+SeaweedFS のオブジェクトストレージが加わり、元文書、マニフェスト、レポートを `s3://` に置き、
+すべての結果を Parquet で保存します。
+
 ### サーバー配置 { #batch-placement }
 
 | サーバーの役割 | 設置モジュール | 備考 |
@@ -209,7 +231,7 @@ Scale と同じワーカーと sink に、マニフェストを分割し、進�
 | コーディネーター | batch coordinator (`qaechi-batch serve`) | 常駐サービス 1 つ。状態は DB にあるため、再起動しても実行を続きから再開 |
 | ワーカーノード | parser worker | 実行中のみ拡張し、終了後に縮小 |
 | メッセージング、DB、取り込み | Kafka、DB、qaechi-sink | Scale 構成と共用可能 |
-| ストレージ | オブジェクトストレージ、Parquet、pgvector | 元文書と取り込み結果を保管 |
+| ストレージ | S3 または S3 互換オブジェクトストレージ(qaechi-stack では SeaweedFS)、Parquet、pgvector を使う PostgreSQL | 元文書、マニフェスト、レポート、取り込み結果を保管 |
 
 ## Enterprise { #enterprise }
 

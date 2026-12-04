@@ -43,6 +43,7 @@ flowchart TB
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 消息和 API 模型（Python），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
 | qaechi-client | PyPI、Maven、npm | HTTP 和 Kafka 用同一个客户端；一项设置即可从 Lite 切换到 Scale |
 | qaechi-outbox | Spring Boot starter、PyPI | 在一个事务中保存业务变更和解析请求 |
+| qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI |
 
 ## 服务器
 
@@ -67,7 +68,17 @@ flowchart TB
 | `kafka` | 队列模式：worker 和 API 的发布 |
 | `postgres`、`mysql`、`mongodb` | 共享的作业和结果存储；只安装你在用的那一个 |
 | `redis` | 所有进程共享的结果缓存与 LLM 调用限额 |
-| `s3` | AWS S3 或 S3 兼容存储（MinIO、Cloudflare R2）中的来源 |
+| `s3` | AWS S3 或 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2）中的来源 |
+
+## qaechi-sink 的 extras
+
+| Extra | 增加的功能 |
+|---|---|
+| `kafka` | 从 Kafka 读取结果事件（运行 sink 所需） |
+| `postgres`、`mysql`、`mongodb` | 把值和证据写入对应数据库 |
+| `parquet` | 在文件夹或 S3 中写入 Parquet 文件，按日期和运行分区 |
+| `vectors` | 把证据向量写入带 pgvector 的 PostgreSQL，使用兼容 OpenAI 的嵌入 API |
+| `otel` | 指标：写入、跳过、发送到 dead-letter 主题的事件数，重试，flush 耗时，向量数 |
 
 ## 每项功能需要哪些模块
 
@@ -83,4 +94,6 @@ flowchart TB
 | 从其他服务或语言发布作业 | qaechi-contracts（模式） | Kafka | Scale |
 | 绝不丢失属于业务事务的请求 | outbox 和 CDC relay | Kafka、CDC | Enterprise |
 | 一次性或每晚导入大量文档 | 批处理协调器 | Kafka、对象存储 | Batch |
+| 从 Airflow 定时处理归档 | qaechi-batch 客户端 | Batch 技术栈 | Batch |
+| 按语义搜索值，并给出引文和页码 | qaechi-sink `[vectors]` | 带 pgvector 的 PostgreSQL、嵌入 API | Scale、Batch |
 | 让文档和模型留在我的网络内 | `[llm]` 加本地模型 | GPU 或 CPU 推理服务器 | Enterprise |

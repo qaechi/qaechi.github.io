@@ -44,6 +44,7 @@ flowchart TB
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 메시지와 API 모델(Python), 어떤 언어든 쓸 수 있는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
 | qaechi-client | PyPI, Maven, npm | HTTP와 Kafka를 같은 클라이언트로. 설정 하나로 Lite에서 Scale로 |
 | qaechi-outbox | Spring Boot starter, PyPI | 업무 변경과 파싱 요청을 하나의 트랜잭션으로 |
+| qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 추적: `BatchClient`와 `qaechi-batch` CLI |
 
 ## 서버
 
@@ -68,7 +69,17 @@ flowchart TB
 | `kafka` | 큐 모드: worker와 API의 발행 |
 | `postgres`, `mysql`, `mongodb` | 공유 작업, 결과 저장소. 운영 중인 것 하나만 설치 |
 | `redis` | 모든 프로세스가 공유하는 결과 캐시와 LLM 호출 한도 |
-| `s3` | AWS S3나 S3 호환 저장소(MinIO, Cloudflare R2)의 소스 |
+| `s3` | AWS S3나 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2)의 소스 |
+
+## qaechi-sink의 extras
+
+| Extra | 추가 기능 |
+|---|---|
+| `kafka` | Kafka에서 결과 이벤트 읽기(sink 실행에 필요) |
+| `postgres`, `mysql`, `mongodb` | 해당 DB에 값과 근거 저장 |
+| `parquet` | 폴더나 S3에 Parquet 파일 저장, 날짜와 실행별 파티션 |
+| `vectors` | pgvector를 쓰는 PostgreSQL에 근거 벡터 저장, OpenAI 호환 임베딩 API 사용 |
+| `otel` | 메트릭: 저장, 건너뜀, dead-letter 토픽 전송 건수, 재시도, flush 시간, 벡터 수 |
 
 ## 기능별 필요한 모듈
 
@@ -84,5 +95,7 @@ flowchart TB
 | 다른 서비스나 언어에서 작업 발행 | qaechi-contracts(스키마) | Kafka | Scale |
 | 업무 트랜잭션에 속한 요청을 절대 잃지 않기 | outbox와 CDC relay | Kafka, CDC | Enterprise |
 | 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator | Kafka, 객체 저장소 | Batch |
+| Airflow에서 일정에 맞춰 아카이브 처리 | qaechi-batch 클라이언트 | Batch 스택 | Batch |
+| 의미로 값을 검색하고 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
 | 문서와 모델을 사내 네트워크 안에 두기 | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
 

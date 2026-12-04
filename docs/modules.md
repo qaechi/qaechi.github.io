@@ -43,6 +43,7 @@ flowchart TB
 | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | Message and API models (Python) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
 | qaechi-client | PyPI, Maven, npm | One client for HTTP and Kafka; switch from Lite to Scale with one setting |
 | qaechi-outbox | Spring Boot starter, PyPI | Save a business change and its parse request in one transaction |
+| qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI |
 
 ## Servers
 
@@ -67,7 +68,17 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 | `kafka` | Queue mode: the worker and publishing from the API |
 | `postgres`, `mysql`, `mongodb` | Shared job and result store; install the one you run |
 | `redis` | Result cache and LLM rate limit shared by every process |
-| `s3` | Sources in AWS S3 or an S3-compatible store (MinIO, Cloudflare R2) |
+| `s3` | Sources in AWS S3 or an S3-compatible store (SeaweedFS, Ceph, Cloudflare R2) |
+
+## Extras of qaechi-sink
+
+| Extra | Adds |
+|---|---|
+| `kafka` | Reading result events from Kafka (needed to run the sink) |
+| `postgres`, `mysql`, `mongodb` | Writing values and evidence to that database |
+| `parquet` | Parquet files in a folder or in S3, partitioned by date and run |
+| `vectors` | Evidence vectors in PostgreSQL with pgvector, from any OpenAI-compatible embeddings API |
+| `otel` | Metrics: events written, skipped or sent to the dead-letter topic, retries, flush time, vectors |
 
 ## Which modules for which feature
 
@@ -83,5 +94,7 @@ Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.
 | Publish jobs from other services or languages | qaechi-contracts (schemas) | Kafka | Scale |
 | Never lose a request that belongs to a business transaction | outbox + CDC relay | Kafka, CDC | Enterprise |
 | Load a large archive once or nightly | batch coordinator | Kafka, object storage | Batch |
+| Run archives on a schedule from Airflow | qaechi-batch client | The Batch stack | Batch |
+| Search values by meaning, with quote and page | qaechi-sink `[vectors]` | PostgreSQL with pgvector, an embeddings API | Scale, Batch |
 | Keep documents and models inside my network | `[llm]` with a local model | GPU or CPU inference server | Enterprise |
 
