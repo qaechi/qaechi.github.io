@@ -316,5 +316,7 @@ extra_css:
 extra_javascript:
   - javascripts/qaechi-hero.js
   - javascripts/qaechi-overview.js
+  # Brand page: a click on a color chip copies its hex.
+  - javascripts/qaechi-brand.js
   # Blog post meta line: views (GoatCounter), reactions and comments (giscus); giscus theme sync.
   - javascripts/qaechi-post-stats.js
