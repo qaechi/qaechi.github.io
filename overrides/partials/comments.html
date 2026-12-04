@@ -3,7 +3,10 @@
     Only signed-in GitHub users can react or comment; everyone can read. Off until
     extra.giscus.category_id is set. javascripts/qaechi-post-stats.js loads the giscus client
     (lazily, in the current light/dark theme), keeps its theme in step with the palette toggle and
-    copies the reaction and comment counts into the meta line under the title. -#}
+    copies the reaction and comment counts into the meta line under the title.
+    One discussion per post, shared by its translations: the term is the English post's path
+    ("blog/<slug>/") when the post has an English version (extra.blog_pairs, hooks/blog_i18n.py),
+    else the page's own path, which is what giscus's pathname mapping used. -#}
 {%- set g = config.extra.giscus -%}
 {% import "partials/qaechi-blog-t.html" as bt with context %}
 {%- if g and g.category_id and (page.file.src_uri.startswith("blog/posts/") or page.file.src_uri.startswith("ko/blog/posts/")) %}
@@ -15,7 +18,8 @@
       data-repo-id="{{ g.repo_id }}"
       data-category="{{ g.category }}"
       data-category-id="{{ g.category_id }}"
-      data-mapping="pathname"
+      data-mapping="specific"
+      data-term="{{ ((config.extra.blog_pairs or {}).get(page.url) or {}).get('en') or page.url }}"
       data-strict="1"
       data-reactions-enabled="1"
       data-emit-metadata="1"

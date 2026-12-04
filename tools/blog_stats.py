@@ -11,7 +11,9 @@ committed: the file is rebuilt every time (daily by the cron build).
   number the post page shows (cached by GoatCounter for up to 4 hours). <code> is extra.goatcounter.
 - Reactions and comments: the giscus discussion of each post in the Discussions category
   extra.giscus.category_id, read with the GitHub GraphQL API. giscus titles a discussion with the
-  page path ("blog/<slug>/", "ko/blog/<slug>/"). Needs GITHUB_TOKEN (in Actions: permissions: discussions: read).
+  page path ("blog/<slug>/", "ko/blog/<slug>/"). A Korean post that is a translation of an English
+  one (same file name) shares the English post's discussion (overrides/partials/comments.html), so
+  both get its numbers. Needs GITHUB_TOKEN (in Actions: permissions: discussions: read).
 
 A source that fails is skipped with a warning; the build goes on with what was collected.
 """
@@ -48,10 +50,10 @@ def extra() -> dict:
     return yaml.load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"), Loader=_Loader).get("extra", {})
 
 
-def published_posts() -> list[str]:
-    """URLs ("blog/<slug>/", "ko/blog/<slug>/") of posts whose date has come."""
+def published_posts() -> dict[str, str]:
+    """URLs ("blog/<slug>/", "ko/blog/<slug>/") of posts whose date has come, with their file names."""
     now = dt.datetime.now(dt.timezone.utc)
-    urls = []
+    urls = {}
     for prefix, folder in POSTS.items():
         for path in sorted(folder.glob("*.md")):
             m = FRONT.match(path.read_text(encoding="utf-8"))
@@ -63,8 +65,15 @@ def published_posts() -> list[str]:
                 created = created.replace(tzinfo=dt.timezone.utc)
             if meta.get("draft") or not meta.get("slug") or (created and created > now):
                 continue
-            urls.append(f"{prefix}{meta['slug']}/")
+            urls[f"{prefix}{meta['slug']}/"] = path.name
     return urls
+
+
+def threads(posts: dict[str, str]) -> dict[str, str]:
+    """The giscus discussion title of each post: its own URL, or for a translated Korean post the
+    URL of the English post with the same file name (the same pairing as hooks/blog_i18n.py)."""
+    english = {name: url for url, name in posts.items() if url.startswith("blog/")}
+    return {url: english.get(name, url) if url.startswith("ko/") else url for url, name in posts.items()}
 
 
 def get_json(url: str, data: bytes | None = None, headers: dict | None = None):
@@ -124,7 +133,9 @@ def discussions(giscus: dict, token: str) -> dict[str, dict[str, int]]:
 
 def main() -> int:
     cfg = extra()
-    urls = published_posts()
+    posts = published_posts()
+    urls = list(posts)
+    thread = threads(posts)
     stats: dict[str, dict[str, int]] = {url: {} for url in urls}
 
     if cfg.get("goatcounter"):
@@ -137,7 +148,7 @@ def main() -> int:
         try:
             found = discussions(giscus, token)
             for url in urls:
-                d = found.get(url, {"reactions": 0, "comments": 0})
+                d = found.get(thread[url], {"reactions": 0, "comments": 0})
                 stats[url].update(d)
         except (urllib.error.URLError, RuntimeError, KeyError) as e:
             print(f"warning: reactions and comments: {e}")
