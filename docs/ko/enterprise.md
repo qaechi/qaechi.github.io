@@ -1,5 +1,6 @@
 ---
 title: 엔터프라이즈
+og_title: qaechi 엔터프라이즈 — 사내 구축형 AI 문서 추출 도입 문의
 description: 핵심 업무 프로세스에 qaechi 도입. 요청 무손실 처리, 데이터 내부 보관, 확장형 운영 인프라, 기간 시스템 연계, 기술 지원. 도입 문의를 남겨 주십시오.
 template: enterprise.html
 ---
