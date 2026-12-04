@@ -20,17 +20,22 @@ flowchart TB
     api["parser API"]
     w["parser worker"]
     sink["qaechi-sink"]
+    bc["batch coordinator"]
   end
   subgraph infra["你运维或采购的基础设施"]
     k[("Kafka")]
-    db[("PostgreSQL, MySQL<br/>或 MongoDB")]
+    db[("PostgreSQL (pgvector),<br/>MySQL 或 MongoDB")]
+    s3[("对象存储<br/>S3, SeaweedFS")]
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "相同的消息" .- api
   api --> k --> w
   w --> db
   k --> sink --> db
-  api & w & sink -. "指标、链路追踪" .-> obs
+  bc -- "运行" --> k
+  s3 -. "源文档" .-> w
+  sink -- "Parquet" --> s3
+  api & w & sink & bc -. "指标、链路追踪" .-> obs
 ```
 
 </div>

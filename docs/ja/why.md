@@ -139,6 +139,8 @@ PyPI Trusted Publishing と来歴証明
 | 言語 | Python ライブラリ、HTTP で Java、Node.js、TypeScript など、すべてのメッセージの JSON Schema |
 | メッセージング | Apache Kafka、Amazon MSK などの Kafka 互換サービス |
 | データベース | PostgreSQL、Supabase、Neon、Amazon RDS と Aurora、MySQL、MariaDB、MongoDB、Atlas、DocumentDB |
+| ストレージと検索 | AWS S3 と S3 互換ストレージ(SeaweedFS、Ceph、Cloudflare R2)、DuckDB、Athena、Spark 向けの Parquet、RAG 向けの pgvector |
+| スケジューリング | Apache Airflow(サンプル DAG)、cron などあらゆるスクリプトから batch CLI と HTTP API で |
 | モデル | OpenAI 互換のエンドポイントなら、クラウドでも社内でも |
 | 可観測性 | OpenTelemetry: Grafana、Prometheus、VictoriaMetrics、Tempo、Elastic、Datadog など |
 | デプロイ | 現在は Docker Compose、エンタープライズでは Helm と自動スケールつきの Kubernetes |

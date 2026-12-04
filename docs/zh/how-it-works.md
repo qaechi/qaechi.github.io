@@ -86,7 +86,8 @@ sequenceDiagram
 
 轮询结果同样无法扩展。每个完成的作业都会发布为一个**结果事件**，**qaechi-sink** 把事件变成你正在使用的
 数据库中的行：PostgreSQL（包括 Supabase）、MySQL 或 MongoDB，或者调用你的 webhook。面向数据湖时，
-它也可以把 Parquet 文件写入 S3 或文件夹，供 DuckDB、Athena、Spark 直接读取。
+它也可以把 Parquet 文件写入 S3 或文件夹，供 DuckDB、Athena、Spark 直接读取。面向 RAG，
+它为每个已核实的值把**依据向量**连同引用和页码存入带 pgvector 的 PostgreSQL，让每条检索结果都能注明出处。
 
 <div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
@@ -95,6 +96,8 @@ flowchart LR
   r[("结果事件")] --> s["qaechi-sink"]
   s -- "GET /results/{id}" --> p["parser API"]
   s -- "upsert" --> db[("你的表:<br/>extractions,<br/>extraction_values")]
+  s -- "Parquet" --> lake[("数据湖<br/>S3 或文件夹")]
+  s -- "嵌入已核实的值" --> vec[("依据向量<br/>pgvector")]
   r --> other["其他订阅者:<br/>搜索索引、通知"]
 ```
 
@@ -140,3 +143,10 @@ sequenceDiagram
 
 每个模块都输出 OpenTelemetry 指标和链路追踪。随附的 Grafana 仪表盘回答三个问题：处理了多少、有多快，
 以及**有多准**，即依据已核实的值所占比例。更换模型或提示词后比例一旦下降，立刻可见。
+
+| 仪表盘 | 展示内容 |
+|---|---|
+| **Qaechi: parser overview** | 吞吐量、延迟、依据质量、链路追踪，在 Scale 中还有队列和批量运行概览 |
+| **Qaechi: batch runs** | 每次运行的流量、质量（失败比例、重试、超时）、sink 写入、coordinator 健康状况和单次运行详情 |
+
+qaechi-sink 也输出自己的指标：已写入、已跳过或送入死信主题的事件数、重试、flush 时间和写入的向量数。

@@ -57,6 +57,7 @@ Each cell names **the server the module is installed on**. A dash means the stac
 <tr><th>Redis<span class="qaechi-matrix__kind">Infrastructure: result cache,<br>shared rate limit</span></th><td>-</td><td>-</td><td>1 Redis server<br>or managed (ElastiCache)</td><td>Shared with Scale</td><td>Managed Redis</td></tr>
 <tr><th>Observability<span class="qaechi-matrix__kind">Infrastructure: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>Parser server</td><td>Monitoring server</td><td>Monitoring server</td><td>ELK or your<br>observability platform</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>Next to the API<br>(optional)</td><td>1 long-running<br>service</td><td>-</td></tr>
+<tr><th>Object storage<span class="qaechi-matrix__kind">Infrastructure: S3,<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>Optional<br>(sources)</td><td>Optional: sources,<br>Parquet results</td><td>Sources, manifests,<br>reports, Parquet</td><td>Your object storage</td></tr>
 <tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">Library and server</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>Business service servers,<br>CDC server</td></tr>
 </tbody>
 </table>
@@ -145,7 +146,7 @@ flowchart TB
   end
   subgraph proc["② Parallel processing and delivery"]
     direction LR
-    w["parser workers × N"] -- "result event" --> results[("Kafka<br/>results topic")] --> sink["qaechi-sink"] -- "values and evidence" --> db[("Your database<br/>PostgreSQL, Supabase,<br/>MySQL, MongoDB, webhook")]
+    w["parser workers × N"] -- "result event" --> results[("Kafka<br/>results topic")] --> sink["qaechi-sink"] -- "values and evidence" --> db[("Your database<br/>PostgreSQL (pgvector), Supabase,<br/>MySQL, MongoDB, webhook,<br/>Parquet in S3")]
   end
   intake --> proc
 ```
@@ -156,7 +157,8 @@ flowchart TB
 2. Worker processes parse in parallel; throughput scales with the number of replicas.
 3. Each finished job produces a result event that any service can subscribe to.
 4. **qaechi-sink** writes values, pages and quotes into your database, calls your webhook, or writes
-   Parquet files to S3.
+   Parquet files to S3. With `vectors` it also stores one evidence vector per verified value in
+   pgvector, for search that cites its source.
 5. Your application reads the results where it already reads its data.
 
 Redelivered messages are skipped, interrupted jobs are retried a bounded number of times, and unreadable
@@ -187,13 +189,14 @@ managed Kafka (for example Amazon MSK), a managed database and a managed Redis (
 
 ```mermaid
 flowchart LR
-  m["Manifest<br/>(100k files)"] --> c["batch coordinator"]
-  c -- "split" --> jobs[("Kafka jobs")]
+  t["CLI, POST /runs<br/>or Airflow"] --> c
+  m["Manifest or folder<br/>(100k files, s3:// or dir:)"] --> c["batch coordinator"]
+  c -- "paced, retried" --> jobs[("Kafka jobs")]
   jobs --> w["workers × N<br/>(scaled for the run)"]
   w --> results[("results")]
   results --> c
   results --> sink["sink"] --> out[("Parquet, pgvector,<br/>your database")]
-  c --> rep["Progress and<br/>final report"]
+  c --> rep["Progress, Grafana<br/>and final report"]
 ```
 
 </div>
@@ -213,7 +216,7 @@ How a run works:
    with, and **retries** failures by error code (a timeout or a rate limit is retried, a missing or
    unreadable file is not).
 3. Follow it with `qaechi-batch status <runId>` (progress, rate, time left), pause, resume or
-   cancel it, and send failed documents again with `retry-failed`. The **qaechi: batch runs**
+   cancel it, and send failed documents again with `retry-failed`. The **Qaechi: batch runs**
    dashboard in Grafana shows every run's flow, quality and loading.
 4. At the end the run is `succeeded`, or `completed_with_failures` when more than `failThreshold`
    of the documents failed for good. Its **report** (JSON, CSV, HTML) lists every failure with its

@@ -21,17 +21,22 @@ flowchart TB
     api["parser API"]
     w["parser worker"]
     sink["qaechi-sink"]
+    bc["batch coordinator"]
   end
   subgraph infra["직접 운영하거나 구매하는 인프라"]
     k[("Kafka")]
-    db[("PostgreSQL, MySQL<br/>또는 MongoDB")]
+    db[("PostgreSQL (pgvector),<br/>MySQL 또는 MongoDB")]
+    s3[("객체 저장소<br/>S3, SeaweedFS")]
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "같은 메시지" .- api
   api --> k --> w
   w --> db
   k --> sink --> db
-  api & w & sink -. "지표, trace" .-> obs
+  bc -- "실행" --> k
+  s3 -. "원본" .-> w
+  sink -- "Parquet" --> s3
+  api & w & sink & bc -. "지표, trace" .-> obs
 ```
 
 </div>

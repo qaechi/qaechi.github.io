@@ -57,6 +57,7 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <tr><th>Redis<span class="qaechi-matrix__kind">インフラ: 結果キャッシュ、<br>共有呼び出し制限</span></th><td>-</td><td>-</td><td>Redis サーバー 1 台<br>またはマネージド (ElastiCache)</td><td>Scale と共用</td><td>マネージド Redis</td></tr>
 <tr><th>オブザーバビリティ<span class="qaechi-matrix__kind">インフラ: VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>パーサーサーバー</td><td>監視サーバー</td><td>監視サーバー</td><td>ELK または<br>自社の監視基盤</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>API の隣<br>(任意)</td><td>常駐サービス<br>1 つ</td><td>-</td></tr>
+<tr><th>オブジェクトストレージ<span class="qaechi-matrix__kind">インフラ: S3、<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>任意<br>(元文書)</td><td>任意: 元文書、<br>Parquet の結果</td><td>元文書、マニフェスト、<br>レポート、Parquet</td><td>自社のオブジェクトストレージ</td></tr>
 <tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">ライブラリ・サーバー</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>業務サービスサーバー、<br>CDC サーバー</td></tr>
 </tbody>
 </table>
@@ -145,7 +146,7 @@ flowchart TB
   end
   subgraph proc["② 並列処理と結果の取り込み"]
     direction LR
-    w["parser worker × N"] -- "結果イベント" --> results[("Kafka<br/>結果トピック")] --> sink["qaechi-sink"] -- "値と根拠" --> db[("業務 DB<br/>PostgreSQL、Supabase、<br/>MySQL、MongoDB、webhook")]
+    w["parser worker × N"] -- "結果イベント" --> results[("Kafka<br/>結果トピック")] --> sink["qaechi-sink"] -- "値と根拠" --> db[("業務 DB<br/>PostgreSQL (pgvector)、Supabase、<br/>MySQL、MongoDB、webhook、<br/>S3 の Parquet")]
   end
   intake --> proc
 ```
@@ -155,7 +156,8 @@ flowchart TB
 1. アプリケーションは Lite と同じ方法でジョブを登録します。API がジョブを保存し、Kafka に発行します。
 2. ワーカープロセスが並列で解析します。処理量はレプリカ数で調整します。
 3. ジョブが完了するたびに結果イベントが発行され、他のサービスも購読できます。
-4. **qaechi-sink** が値、ページ、引用を業務 DB に書き込むか、webhook を呼び出すか、S3 に Parquet ファイルとして書き出します。
+4. **qaechi-sink** が値、ページ、引用を業務 DB に書き込むか、webhook を呼び出すか、S3 に Parquet ファイルとして書き出します。`vectors` を有効にすると、
+   検証済みの値ごとに根拠ベクトルを pgvector に保存し、検索結果が出典を引用できます。
 5. アプリケーションは普段データを参照している場所から結果を参照します。
 
 再配信されたメッセージはスキップし、処理中に中断したジョブは決められた回数まで再試行し、処理できない
@@ -186,13 +188,14 @@ Kafka (例: Amazon MSK)、マネージド DB、マネージド Redis (例: Amazo
 
 ```mermaid
 flowchart LR
-  m["マニフェスト<br/>(10 万ファイル)"] --> c["batch coordinator"]
-  c -- "分割" --> jobs[("Kafka ジョブ")]
+  t["CLI、POST /runs<br/>または Airflow"] --> c
+  m["マニフェストまたはフォルダ<br/>(10 万ファイル、s3:// または dir:)"] --> c["batch coordinator"]
+  c -- "ペース調整、再試行" --> jobs[("Kafka ジョブ")]
   jobs --> w["ワーカー × N<br/>(実行中に拡張)"]
   w --> results[("結果")]
   results --> c
   results --> sink["sink"] --> out[("Parquet、pgvector、<br/>業務 DB")]
-  c --> rep["進捗と<br/>最終レポート"]
+  c --> rep["進捗、Grafana、<br/>最終レポート"]
 ```
 
 </div>
@@ -212,7 +215,7 @@ Scale と同じワーカーと sink に、マニフェストを分割し、進�
    コードごとに**再試行**します(タイムアウトや呼び出し制限は再試行し、存在しない・読めないファイルは
    再試行しません)。
 3. `qaechi-batch status <runId>` で進捗、処理速度、残り時間を確認し、一時停止、再開、キャンセルが
-   でき、失敗した文書だけを `retry-failed` で再投入します。Grafana の **qaechi: batch runs**
+   でき、失敗した文書だけを `retry-failed` で再投入します。Grafana の **Qaechi: batch runs**
    ダッシュボードで、すべての実行のフロー、品質、取り込み状況を確認できます。
 4. 実行は `succeeded` で終わるか、最終的に失敗した文書の割合が `failThreshold` を超えると
    `completed_with_failures` で終わります。**レポート**(JSON、CSV、HTML)にすべての失敗とエラー

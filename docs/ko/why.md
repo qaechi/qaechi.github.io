@@ -138,6 +138,8 @@ PyPI Trusted Publishing과 출처 증명
 | 언어 | Python 라이브러리, HTTP로 Java, Node.js, TypeScript 등, 모든 메시지의 JSON Schema |
 | 메시징 | Apache Kafka, Amazon MSK 등 Kafka 호환 서비스 |
 | 데이터베이스 | PostgreSQL, Supabase, Neon, Amazon RDS와 Aurora, MySQL, MariaDB, MongoDB, Atlas, DocumentDB |
+| 저장소와 검색 | AWS S3와 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2), DuckDB, Athena, Spark용 Parquet, RAG용 pgvector |
+| 스케줄링 | Apache Airflow(샘플 DAG), cron 등 어떤 스크립트든 batch CLI와 HTTP API로 |
 | 모델 | OpenAI 호환 엔드포인트라면 클라우드든 사내든 |
 | 관측성 | OpenTelemetry: Grafana, Prometheus, VictoriaMetrics, Tempo, Elastic, Datadog 등 |
 | 배포 | 지금은 Docker Compose, 엔터프라이즈는 Helm과 자동 확장을 갖춘 Kubernetes |

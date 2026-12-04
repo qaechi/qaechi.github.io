@@ -53,6 +53,7 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 | [Library](stacks.md#library) | Python 앱 하나 | 없음: `pip install qaechi-parser` |
 | [Lite](stacks.md#lite) | 팀 단위, 하루 수천 건까지 | 작은 서버 1대에 파서 서비스와 대시보드 |
 | [Scale](stacks.md#scale) | 여러 시스템, 상시 대용량 | API, worker, Kafka, 운영 DB, sink |
+| [Batch](stacks.md#batch) | 문서 보관소 전체를 한 번에, 또는 매일 밤 | Scale에 batch coordinator와 객체 저장소 |
 | [Enterprise](enterprise.md) | 핵심 업무 흐름, 규제 데이터 | Scale에 outbox, CDC, 사내 LLM, Kubernetes |
 
 </div>
@@ -81,10 +82,11 @@ flowchart LR
 | 저장소 | 역할 |
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, PostgreSQL, Redis, Grafana, 보안 스캔, 부하 테스트 |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink/blob/main/README.ko.md) | 끝난 작업의 값과 근거를 PostgreSQL, Supabase, MySQL, MongoDB, webhook, S3의 Parquet 파일로 적재 |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, pgvector를 넣은 PostgreSQL, Redis, Grafana, 선택형 SeaweedFS 데이터 레이크, 보안 스캔, 부하 테스트. 릴리스마다 검증된 버전 조합 하나 |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink/blob/main/README.ko.md) | 끝난 작업의 값과 근거를 PostgreSQL, Supabase, MySQL, MongoDB, webhook, S3의 Parquet 파일로 적재. RAG용 근거 벡터를 pgvector에 쓰고 OpenTelemetry 지표를 내보냄 · [PyPI](https://pypi.org/project/qaechi-sink/) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch/blob/main/README.ko.md) | 문서 보관소 전체 추출: 실행마다 속도 조절, 재시도, 리포트를 맡는 coordinator와, 스크립트나 Airflow에서 실행을 시작하는 클라이언트와 CLI · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch 스택](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts/blob/main/README.ko.md) | 모든 모듈이 쓰는 메시지와 API 스키마(Python 모델, JSON Schema) |
-| [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 앱 |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 앱과 qaechi-batch를 일정에 따라 돌리는 Airflow DAG |
 
 ## 문의처
 

@@ -58,6 +58,7 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 <tr><th>Redis<span class="qaechi-matrix__kind">인프라: 결과 캐시,<br>공유 호출 한도</span></th><td>-</td><td>-</td><td>Redis 서버 1대<br>또는 관리형(ElastiCache)</td><td>Scale과 공유</td><td>관리형 Redis</td></tr>
 <tr><th>관측성 스택<span class="qaechi-matrix__kind">인프라: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>파서 서버</td><td>운영 모니터링 서버</td><td>운영 모니터링 서버</td><td>ELK 또는<br>고객사 관측성 플랫폼</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>-</td><td>API 옆<br>(선택)</td><td>상시 실행<br>서비스 1개</td><td>-</td></tr>
+<tr><th>객체 저장소<span class="qaechi-matrix__kind">인프라: S3,<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>선택<br>(원본 문서)</td><td>선택: 원본 문서,<br>Parquet 결과</td><td>원본 문서, 매니페스트,<br>리포트, Parquet</td><td>고객 객체 저장소</td></tr>
 <tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">라이브러리·서버</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>업무 서비스 서버,<br>CDC 서버</td></tr>
 </tbody>
 </table>
@@ -146,7 +147,7 @@ flowchart TB
   end
   subgraph proc["② 병렬 처리와 결과 적재"]
     direction LR
-    w["parser worker × N"] -- "결과 이벤트" --> results[("Kafka<br/>결과 토픽")] --> sink["qaechi-sink"] -- "값과 근거" --> db[("운영 DB<br/>PostgreSQL, Supabase,<br/>MySQL, MongoDB, webhook")]
+    w["parser worker × N"] -- "결과 이벤트" --> results[("Kafka<br/>결과 토픽")] --> sink["qaechi-sink"] -- "값과 근거" --> db[("운영 DB<br/>PostgreSQL (pgvector), Supabase,<br/>MySQL, MongoDB, webhook,<br/>S3의 Parquet")]
   end
   intake --> proc
 ```
@@ -156,7 +157,8 @@ flowchart TB
 1. 애플리케이션은 Lite와 동일하게 작업을 등록합니다. API가 작업을 저장하고 Kafka에 발행합니다.
 2. worker 프로세스가 병렬로 파싱합니다. 처리량은 복제본 수로 조정합니다.
 3. 작업이 끝날 때마다 결과 이벤트가 발행되며, 다른 서비스도 구독할 수 있습니다.
-4. **qaechi-sink**가 값, 페이지, 인용을 운영 DB에 적재하거나, webhook을 호출하거나, S3에 Parquet 파일로 씁니다.
+4. **qaechi-sink**가 값, 페이지, 인용을 운영 DB에 적재하거나, webhook을 호출하거나, S3에 Parquet 파일로 씁니다. `vectors`를 켜면 검증된 값마다 근거 벡터를
+   pgvector에 저장해, 검색 결과가 출처를 인용할 수 있습니다.
 5. 애플리케이션은 기존에 데이터를 조회하던 위치에서 결과를 조회합니다.
 
 중복 전달된 메시지는 건너뛰고, 처리 중 중단된 작업은 정해진 횟수만큼 재시도하며, 처리할 수 없는 메시지는
@@ -187,13 +189,14 @@ PoC나 중간 규모에서는 위 구성 전체를 서버 1대(4 vCPU, 8 GB, SSD
 
 ```mermaid
 flowchart LR
-  m["매니페스트<br/>(파일 10만 개)"] --> c["batch coordinator"]
-  c -- "분할" --> jobs[("Kafka 작업")]
+  t["CLI, POST /runs<br/>또는 Airflow"] --> c
+  m["매니페스트 또는 폴더<br/>(파일 10만 개, s3:// 또는 dir:)"] --> c["batch coordinator"]
+  c -- "속도 조절, 재시도" --> jobs[("Kafka 작업")]
   jobs --> w["worker × N<br/>(실행 중 확장)"]
   w --> results[("결과")]
   results --> c
   results --> sink["sink"] --> out[("Parquet, pgvector,<br/>운영 DB")]
-  c --> rep["진행률과<br/>최종 리포트"]
+  c --> rep["진행률, Grafana,<br/>최종 리포트"]
 ```
 
 </div>
@@ -212,7 +215,7 @@ worker를 늘린 형태입니다.
 2. coordinator가 worker가 따라올 수 있는 속도로 문서를 jobs 토픽에 **발행**하고, 실패는 오류
    코드별로 **재시도**합니다(시간 초과나 호출 제한은 재시도, 없거나 읽을 수 없는 파일은 재시도하지 않음).
 3. `qaechi-batch status <runId>`로 진행률, 처리 속도, 남은 시간을 보고, 일시 중지, 재개, 취소할 수
-   있으며, 실패한 문서만 `retry-failed`로 다시 보냅니다. Grafana의 **qaechi: batch runs** 대시보드에서
+   있으며, 실패한 문서만 `retry-failed`로 다시 보냅니다. Grafana의 **Qaechi: batch runs** 대시보드에서
    모든 실행의 흐름, 품질, 적재 현황을 봅니다.
 4. 실행은 `succeeded`로 끝나거나, 최종 실패 문서 비율이 `failThreshold`를 넘으면
    `completed_with_failures`로 끝납니다. **리포트**(JSON, CSV, HTML)에 모든 실패와 오류 코드가 남습니다.

@@ -53,6 +53,7 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 | [Library](stacks.md#library) | 一个 Python 应用 | 无：`pip install qaechi-parser` |
 | [Lite](stacks.md#lite) | 团队，每天最多数千份 | 一台小服务器上的解析服务和仪表盘 |
 | [Scale](stacks.md#scale) | 多个系统，持续大量 | API、worker、Kafka、你的数据库、sink |
+| [Batch](stacks.md#batch) | 整个文档归档，一次性或每晚 | Scale 加上 batch coordinator 和对象存储 |
 | [Enterprise](enterprise.md) | 核心业务，受监管数据 | Scale 加上 outbox、CDC、私有 LLM、Kubernetes |
 
 </div>
@@ -81,10 +82,11 @@ flowchart LR
 | 仓库 | 作用 |
 |---|---|
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、PostgreSQL、Redis、Grafana、安全扫描、压测 |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB、webhook 或 S3 中的 Parquet 文件 |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、带 pgvector 的 PostgreSQL、Redis、Grafana、可选的 SeaweedFS 数据湖、安全扫描、压测。每个版本都是一组经过测试的版本组合 |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB、webhook 或 S3 中的 Parquet 文件；还把用于 RAG 的依据向量写入 pgvector，并输出 OpenTelemetry 指标 · [PyPI](https://pypi.org/project/qaechi-sink/) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | 对整个文档归档进行提取：负责每次运行的节奏控制、重试和报告的 coordinator，以及从脚本或 Airflow 启动运行的客户端和 CLI · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch 技术栈](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
-| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用 |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用，以及按计划运行 qaechi-batch 的 Airflow DAG |
 
 ## 联系方式
 
