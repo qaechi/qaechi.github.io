@@ -3,3 +3,5 @@ Allow: /
 
 # Sitemap index: covers this site and every project docs sitemap (e.g. /qaechi-parser/latest/sitemap.xml)
 Sitemap: https://qaechi.github.io/sitemap.xml
+
+#DaumWebMasterTool:170cf3f02625a92bd0d863440df0df3ab6b0b29d4bf9608dd268c78b52dd2621:SW9oqcv3g1LQIEecpRUWjQ==

@@ -17,11 +17,17 @@
 #__next .gsc-header { order: 1; margin-bottom: .75rem; }
 #__next .gsc-comment-box { order: 2; }
 #__next .gsc-reactions { order: 3; position: relative; z-index: 1; flex: none; flex-direction: row; align-items: center;
-  align-self: flex-start; gap: .5rem; height: 32px; max-width: calc(100% - 190px); margin: -41px 0 10px 9px; }
+  align-self: flex-start; gap: .5rem; height: 32px; max-width: calc(100% - 230px); margin: -41px 0 10px 9px; }
 #__next .gsc-reactions > div { justify-content: flex-start; margin-top: 0; }
 #__next .gsc-reactions-count { order: 2; margin: 0; font-size: .8rem; font-weight: 400; white-space: nowrap;
   color: var(--color-fg-muted, var(--color-text-secondary)); }
 #__next .gsc-timeline { order: 4; margin-top: 1.5rem; }
+/* Signed in, giscus puts "Sign out" at the left of that bar, right under the reactions. Move it to
+   the right, beside the Comment button, so the left stays free for the reactions. Reply boxes have
+   no "Sign out" and keep giscus's layout. The 230 px above leaves room for both on the right
+   ("Sign in with GitHub" alone when signed out). */
+#__next .gsc-comment-box-bottom > button.link-secondary { margin-left: auto; white-space: nowrap; }
+#__next .gsc-comment-box-bottom > button.link-secondary + .gsc-comment-box-buttons { margin-left: .75rem; }
 /* Narrow (phones): only the buttons, so several reactions still fit beside the sign-in button. */
 @media (max-width: 420px) { #__next .gsc-reactions-count { display: none; } }
 /* The emoji picker opens upward, over the text box: the reactions row is now the last thing in the
