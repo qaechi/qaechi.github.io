@@ -98,7 +98,7 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.1 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -109,7 +109,7 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.1 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # パスワードと内部トークンを設定
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -127,6 +127,7 @@ qaechi-stack のリリース 1 つは、一緒にテストした正確なバー�
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ |
 |---|---|---|---|---|---|
+| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
 
 モジュールは qaechi-contracts のメッセージだけでやり取りするため、同じスキーマバージョンの中では

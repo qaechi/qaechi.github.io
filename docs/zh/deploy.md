@@ -97,7 +97,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.1 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -108,7 +108,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.1 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 设置密码和内部令牌
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -124,6 +124,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema |
 |---|---|---|---|---|---|
+| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
 
 模块之间只通过 qaechi-contracts 中的消息通信，因此在同一 schema 版本内，不同版本的模块可以协同工作。
