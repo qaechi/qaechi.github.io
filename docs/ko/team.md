@@ -22,9 +22,9 @@ hide:
 
 안녕하세요, team qaechi입니다.
 
-저희는 서울의 AX팀입니다. 2026년 6월부터 엔터프라이즈 기업들과 함께 빠르게 성장하고 있습니다.
+저희는 서울의 AX팀, 풀스택 아키텍트들이 모인 집단입니다. 2026년 6월부터 엔터프라이즈 기업들과 함께 빠르게 성장하고 있습니다.
 
-10여 년 동안 공공, 금융, 통신, 제조, 엔터테인먼트 산업의 엔터프라이즈 아키텍처를 설계해 왔습니다.
+각자 10여 년 동안 공공, 금융, 통신, 제조, 엔터테인먼트 등 여러 산업군의 엔터프라이즈 아키텍처를 화면부터 데이터, 인프라까지 설계해 왔습니다.
 레거시 시스템 위에서 성장했고, AI의 태동을 함께했습니다.
 
 지금은 ==AI 평가 모델을 기반으로 Data RAG를 구성해== 오픈소스로 제공하고, 엔터프라이즈가 더 잘 쓸 수 있도록
@@ -42,10 +42,10 @@ hide:
 ## 걸어온 길
 
 <ol class="qt-timeline">
-<li><span class="qt-when">2015</span><strong>엔터프라이즈 아키텍처에서 출발</strong><span class="qt-what">공공, 금융, 통신, 제조, 엔터테인먼트. 다섯 산업의 레거시 위에서 풀스택 아키텍트로 일했습니다.</span></li>
-<li style="--qt-dot: #2B4C7E"><span class="qt-when">AI 태동기</span><strong>현장에서 AI를 처음 붙여 보다</strong><span class="qt-what">값은 나오는데 근거가 없다는 문제를 직접 겪었고, 그게 Evidence-first의 출발점이 됐습니다.</span></li>
-<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>team qaechi, 서울에서 시작</strong><span class="qt-what">AI 평가 모델 기반 Data RAG를 오픈소스로 공개하고 엔터프라이즈와 함께 확장 중입니다.</span></li>
-<li class="qt-next"><span class="qt-when">다음</span><strong>다음 장은 같이 씁니다</strong><span class="qt-what">로드맵과 고민을 Discussions에 먼저 올립니다. 의견이 버전이 됩니다.</span></li>
+<li><span class="qt-when">2015</span><strong>엔터프라이즈 아키텍처 설계/구축 수주</strong><span class="qt-what">공공, 금융, 통신, 제조, 엔터테인먼트 등 여러 산업군 레거시 시스템</span></li>
+<li style="--qt-dot: #2B4C7E"><span class="qt-when">AI 태동기 (2023~)</span><strong>AI 기반 시스템 설계/구축</strong><span class="qt-what">AI 답변의 근거를 찾는 활동과 연구 시작, Evidence-first 원칙 수립</span></li>
+<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>풀스택 아키텍트 집단 team qaechi 팀 빌딩</strong><span class="qt-what">AI 평가 모델 기반 Data RAG 오픈소스 공개, 엔터프라이즈 확장</span></li>
+<li class="qt-next"><span class="qt-when">다음</span><strong>로드맵 공개, 공동 설계</strong><span class="qt-what">GitHub Discussions 선공개, 의견 기반 버전 업데이트</span></li>
 </ol>
 
 </div>
