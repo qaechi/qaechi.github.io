@@ -118,26 +118,8 @@ flowchart LR
 服务在一个本地事务中同时写入业务记录和 **outbox** 记录。CDC relay 读取 outbox 并发布到 Kafka。
 要么都发生，要么都不发生。
 
-<div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
-
-```mermaid
-sequenceDiagram
-  participant S as 你的服务
-  participant DB as 你的数据库
-  participant R as CDC relay
-  participant K as Kafka
-  S->>DB: BEGIN
-  S->>DB: 保存合同
-  S->>DB: 保存 outbox（解析请求）
-  S->>DB: COMMIT
-  R->>DB: 读取新的 outbox 记录
-  R->>K: 发布作业消息
-```
-
-</div>
-
-面向 Spring Boot 和 Python 的 outbox starter 属于[企业版](enterprise.md)阶段。它发布的作业消息与 API
-使用的是同一份[契约](modules.md#contracts)，worker 无法区分两者。
+面向 Spring Boot 和 Python 的 outbox 库是开源的。按你的环境配置和运行 relay，属于[企业版](enterprise.md)建设内容。
+它写入的作业消息与 API 使用的是同一份[契约](modules.md#contracts)，worker 无法区分两者。
 
 ## 一切尽在眼前
 

@@ -21,7 +21,7 @@ Start with the smallest stack that meets today's needs. Every stack uses the sam
 <tr class="qaechi-matrix__group"><th colspan="6">Overview</th></tr>
 <tr><th>Best for</th><td>One Python<br>application</td><td>A team, a PoC,<br>internal tools</td><td>Many systems,<br>steady high volume</td><td>Bulk or<br>nightly loads</td><td>Core business<br>processes</td></tr>
 <tr><th>Volume</th><td>Per request</td><td>Up to thousands a day</td><td>Tens of thousands<br>a day and more</td><td>Hundreds of thousands<br>per run</td><td>Unlimited</td></tr>
-<tr><th>Components</th><td>None (a library)</td><td>1 parser service,<br>dashboards</td><td>API, workers, Kafka,<br>database, Redis, sink</td><td>Coordinator, workers,<br>Kafka, storage</td><td>Scale + outbox,<br>CDC, Kubernetes</td></tr>
+<tr><th>Components</th><td>None (a library)</td><td>1 parser service,<br>dashboards</td><td>API, workers, Kafka,<br>database, Redis, sink</td><td>Coordinator, workers,<br>Kafka, storage</td><td>Scale + enterprise<br>build (scoped with you)</td></tr>
 <tr><th>Servers</th><td>Your existing<br>app server</td><td>1 small server</td><td>1 large server, or<br>several by role</td><td>Several,<br>for the run only</td><td>Your platform</td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">Minimum requirements <span class="qaechi-matrix__note">(recommended in brackets)</span></th></tr>
 <tr><th>OS</th><td>Linux, macOS, Windows</td><td>64-bit Linux<br>(x86_64, arm64)<br>Ubuntu 22.04+,<br>Debian 12+, Rocky 9+</td><td>Same as Lite</td><td>Same as Scale</td><td>Same as Scale</td></tr>
@@ -46,24 +46,25 @@ Each cell names **the server the module is installed on**. A dash means the stac
 <div class="qaechi-matrix" markdown="0">
 <table>
 <thead>
-<tr><th>Module</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th><th>Enterprise</th></tr>
+<tr><th>Module</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th></tr>
 </thead>
 <tbody>
-<tr><th>qaechi-parser library<span class="qaechi-matrix__kind">Library</span></th><td>App server<br>(in process)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-<tr><th>parser API<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>Parser server</td><td>2+ API servers<br>(behind a load balancer)</td><td>API server</td><td>Kubernetes pods</td></tr>
-<tr><th>parser worker<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>Built into the API<br>(background)</td><td>N worker nodes</td><td>Worker nodes<br>(scaled for the run)</td><td>Kubernetes pods<br>(KEDA autoscaling)</td></tr>
-<tr><th>qaechi-sink<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>Next to your database</td><td>Next to your database</td><td>Kubernetes pods</td></tr>
-<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">Library</span></th><td>-</td><td>Optional<br>(calling apps)</td><td>Services that<br>publish jobs</td><td>Services that<br>publish jobs</td><td>Business services</td></tr>
-<tr><th>Kafka<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>-</td><td>3 messaging servers<br>or managed (MSK)</td><td>Shared with Scale</td><td>Managed Kafka</td></tr>
-<tr><th>Job store database<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>Optional: parser server<br>or a managed DB</td><td>Database server<br>(primary + standby)</td><td>Shared with Scale</td><td>Managed database</td></tr>
-<tr><th>Redis<span class="qaechi-matrix__kind">Infrastructure: result cache,<br>shared rate limit</span></th><td>-</td><td>-</td><td>1 Redis server<br>or managed (ElastiCache)</td><td>Shared with Scale</td><td>Managed Redis</td></tr>
-<tr><th>Observability<span class="qaechi-matrix__kind">Infrastructure: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>Parser server</td><td>Monitoring server</td><td>Monitoring server</td><td>ELK or your<br>observability platform</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>Next to the API<br>(optional)</td><td>1 long-running<br>service</td><td>-</td></tr>
-<tr><th>Object storage<span class="qaechi-matrix__kind">Infrastructure: S3,<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>Optional<br>(sources)</td><td>Optional: sources,<br>Parquet results</td><td>Sources, manifests,<br>reports, Parquet</td><td>Your object storage</td></tr>
-<tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">Library and server</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>Business service servers,<br>CDC server</td></tr>
+<tr><th>qaechi-parser library<span class="qaechi-matrix__kind">Library</span></th><td>App server<br>(in process)</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><th>parser API<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>Parser server</td><td>2+ API servers<br>(behind a load balancer)</td><td>API server</td></tr>
+<tr><th>parser worker<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>Built into the API<br>(background)</td><td>N worker nodes</td><td>Worker nodes<br>(scaled for the run)</td></tr>
+<tr><th>qaechi-sink<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>Next to your database</td><td>Next to your database</td></tr>
+<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">Library</span></th><td>-</td><td>Optional<br>(calling apps)</td><td>Services that<br>publish jobs</td><td>Services that<br>publish jobs</td></tr>
+<tr><th>Kafka<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>-</td><td>3 messaging servers<br>or managed (MSK)</td><td>Shared with Scale</td></tr>
+<tr><th>Job store database<span class="qaechi-matrix__kind">Infrastructure</span></th><td>-</td><td>Optional: parser server<br>or a managed DB</td><td>Database server<br>(primary + standby)</td><td>Shared with Scale</td></tr>
+<tr><th>Redis<span class="qaechi-matrix__kind">Infrastructure: result cache,<br>shared rate limit</span></th><td>-</td><td>-</td><td>1 Redis server<br>or managed (ElastiCache)</td><td>Shared with Scale</td></tr>
+<tr><th>Observability<span class="qaechi-matrix__kind">Infrastructure: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>Parser server</td><td>Monitoring server</td><td>Monitoring server</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">Server</span></th><td>-</td><td>-</td><td>Next to the API<br>(optional)</td><td>1 long-running<br>service</td></tr>
+<tr><th>Object storage<span class="qaechi-matrix__kind">Infrastructure: S3,<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>Optional<br>(sources)</td><td>Optional: sources,<br>Parquet results</td><td>Sources, manifests,<br>reports, Parquet</td></tr>
 </tbody>
 </table>
 </div>
+
+Enterprise module layout and placement are designed with you during [adoption consulting](enterprise.md).
 
 Install commands and how each module scales: [Modules](modules.md).
 
@@ -263,37 +264,12 @@ Install commands and how each module scales: [Modules](modules.md).
     <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
     ```mermaid
-    flowchart TB
-      subgraph svc["① Business transaction (one commit)"]
-        direction LR
-        biz["Business data<br/>(order, claim)"] ~~~ out["Outbox record<br/>(parse request)"]
-      end
-      subgraph relay["② Request relay"]
-        direction LR
-        cdc["CDC relay<br/>(Eventuate, Debezium)"] --> jobs[("Kafka<br/>jobs topic")]
-      end
-      subgraph proc["③ Processing and delivery"]
-        direction LR
-        w["parser workers × N"] --> results[("results topic")] --> sink["qaechi-sink"] --> back[("Your database")]
-      end
-      svc --> relay --> proc
+    flowchart LR
+      biz["Your business systems<br/>(orders, claims, contracts)"] --> ent["qaechi Enterprise<br/>(built for your environment)"] --> back[("Your databases and<br/>core systems")]
     ```
 
     </div>
 
-    The business change and the parse request commit in one transaction, and change data capture publishes the
-    request. No dual write, so no lost request. Add an in-house LLM, Kubernetes that scales on queue lag, and ELK.
-    [Contact us](enterprise.md)
-
-    ??? info "Server layout"
-
-        <span id="enterprise-placement"></span>
-
-        | Server role | Installed | Notes |
-        |---|---|---|
-        | Business service servers | Your application + qaechi-outbox | The outbox table shares the business database transaction |
-        | CDC server | Eventuate or Debezium | Relays the outbox to Kafka |
-        | Kubernetes cluster | parser API, parser workers (KEDA), qaechi-sink | Helm chart |
-        | Messaging, database | Managed Kafka, managed database | In your cloud or data center |
-        | Inference servers | In-house LLM (GPU or CPU) | No external calls |
-        | Monitoring | ELK or your observability platform | Connected over OpenTelemetry |
+    Built on the Scale stack, we add lossless business integration, private LLMs, Kubernetes autoscaling and
+    your observability platform, fitted to your environment. Architecture and server placement are designed
+    with you during adoption consulting. [Contact us](enterprise.md)

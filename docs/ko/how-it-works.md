@@ -130,26 +130,9 @@ DB와 Kafka를 아우르는 분산 트랜잭션(2PC)은 현실적인 선택지�
 서비스는 업무 데이터와 **outbox** 레코드를 하나의 로컬 트랜잭션으로 저장합니다. CDC relay가 outbox를
 읽어 Kafka에 발행하므로, 두 작업은 함께 성공하거나 함께 실패합니다(원자성 보장).
 
-<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
-
-```mermaid
-sequenceDiagram
-  participant S as 업무 서비스
-  participant DB as 운영 DB
-  participant R as CDC relay
-  participant K as Kafka
-  S->>DB: BEGIN
-  S->>DB: 계약 저장
-  S->>DB: outbox 저장(파싱 요청)
-  S->>DB: COMMIT
-  R->>DB: 새 outbox 행 읽기
-  R->>K: 작업 메시지 발행
-```
-
-</div>
-
-Spring Boot와 Python용 outbox starter는 [엔터프라이즈](enterprise.md) 단계에 포함됩니다. 발행하는 작업
-메시지는 API와 같은 [메시지 규격](modules.md#contracts)을 따르므로 worker 쪽 변경은 필요 없습니다.
+Spring Boot와 Python용 outbox 라이브러리는 오픈소스입니다. 고객사 환경에 맞춘 relay 구성과 운영은
+[엔터프라이즈](enterprise.md) 구축에서 함께 진행합니다. 기록하는 작업 메시지는 API와 같은
+[메시지 규격](modules.md#contracts)을 따르므로 worker 쪽 변경은 필요 없습니다.
 
 ## 모니터링
 

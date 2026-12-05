@@ -132,27 +132,9 @@ option.
 The service writes the business row and an **outbox** row in one local transaction. A change data
 capture relay reads the outbox and publishes it to Kafka. Either both happen or neither does.
 
-<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
-
-```mermaid
-sequenceDiagram
-  participant S as Your service
-  participant DB as Your database
-  participant R as CDC relay
-  participant K as Kafka
-  S->>DB: BEGIN
-  S->>DB: insert contract
-  S->>DB: insert outbox (parse request)
-  S->>DB: COMMIT
-  R->>DB: read new outbox rows
-  R->>K: publish job message
-```
-
-</div>
-
-The outbox starter for Spring Boot and Python is part of the [enterprise](enterprise.md) stage.
-The job message it publishes is the same [contract](modules.md#contracts) the API uses, so workers
-cannot tell the difference.
+The outbox libraries for Spring Boot and Python are open source. Setting up and running the relay in
+your environment is part of an [enterprise](enterprise.md) build. The job message they write is the same
+[contract](modules.md#contracts) the API uses, so workers cannot tell the difference.
 
 ## Seeing it all
 

@@ -21,7 +21,7 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <tr class="qaechi-matrix__group"><th colspan="6">概要</th></tr>
 <tr><th>適用対象</th><td>単一の Python<br>アプリケーション</td><td>チーム業務、PoC、<br>社内ツール</td><td>複数システム連携、<br>常時大量処理</td><td>大量一括処理、<br>夜間取り込み</td><td>基幹業務プロセス</td></tr>
 <tr><th>処理規模</th><td>都度処理</td><td>1 日数千件</td><td>1 日数万件以上</td><td>1 回数十万件</td><td>制限なし</td></tr>
-<tr><th>構成要素</th><td>なし (ライブラリ)</td><td>パーサーサービス 1 つ、<br>ダッシュボード</td><td>API、ワーカー、Kafka、<br>DB、Redis、sink</td><td>コーディネーター、ワーカー、<br>Kafka、ストレージ</td><td>Scale 構成 + outbox、<br>CDC、Kubernetes</td></tr>
+<tr><th>構成要素</th><td>なし (ライブラリ)</td><td>パーサーサービス 1 つ、<br>ダッシュボード</td><td>API、ワーカー、Kafka、<br>DB、Redis、sink</td><td>コーディネーター、ワーカー、<br>Kafka、ストレージ</td><td>Scale 構成 +<br>エンタープライズ構築 (個別協議)</td></tr>
 <tr><th>サーバー構成</th><td>既存のアプリケーション<br>サーバー</td><td>小型サーバー 1 台</td><td>大型サーバー 1 台、<br>または役割別の複数台</td><td>複数台<br>(実行中のみ)</td><td>自社基盤</td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">最小要件 <span class="qaechi-matrix__note">(括弧内は推奨)</span></th></tr>
 <tr><th>OS</th><td>Linux、macOS、Windows</td><td>64 ビット Linux<br>(x86_64、arm64)<br>Ubuntu 22.04+、<br>Debian 12+、Rocky 9+</td><td>Lite と同じ</td><td>Scale と同じ</td><td>Scale と同じ</td></tr>
@@ -46,24 +46,25 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
 <div class="qaechi-matrix" markdown="0">
 <table>
 <thead>
-<tr><th>モジュール</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th><th>Enterprise</th></tr>
+<tr><th>モジュール</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th></tr>
 </thead>
 <tbody>
-<tr><th>qaechi-parser ライブラリ<span class="qaechi-matrix__kind">ライブラリ</span></th><td>アプリケーションサーバー<br>(プロセス内)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-<tr><th>parser API<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>パーサーサーバー</td><td>API サーバー 2 台以上<br>(ロードバランサー配下)</td><td>API サーバー</td><td>Kubernetes Pod</td></tr>
-<tr><th>parser worker<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>API に内蔵<br>(バックグラウンド処理)</td><td>ワーカーノード N 台</td><td>ワーカーノード<br>(実行中に拡張)</td><td>Kubernetes Pod<br>(KEDA で自動拡張)</td></tr>
-<tr><th>qaechi-sink<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>DB に近いサーバー</td><td>DB に近いサーバー</td><td>Kubernetes Pod</td></tr>
-<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">ライブラリ</span></th><td>-</td><td>任意<br>(呼び出し側アプリ)</td><td>ジョブを発行する<br>サービス</td><td>ジョブを発行する<br>サービス</td><td>業務サービス</td></tr>
-<tr><th>Kafka<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>-</td><td>メッセージングサーバー 3 台<br>またはマネージド (MSK)</td><td>Scale と共用</td><td>マネージド Kafka</td></tr>
-<tr><th>ジョブストア DB<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>任意: パーサーサーバー<br>またはマネージド DB</td><td>DB サーバー<br>(プライマリ + スタンバイ)</td><td>Scale と共用</td><td>マネージド DB</td></tr>
-<tr><th>Redis<span class="qaechi-matrix__kind">インフラ: 結果キャッシュ、<br>共有呼び出し制限</span></th><td>-</td><td>-</td><td>Redis サーバー 1 台<br>またはマネージド (ElastiCache)</td><td>Scale と共用</td><td>マネージド Redis</td></tr>
-<tr><th>オブザーバビリティ<span class="qaechi-matrix__kind">インフラ: VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>パーサーサーバー</td><td>監視サーバー</td><td>監視サーバー</td><td>ELK または<br>自社の監視基盤</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>API の隣<br>(任意)</td><td>常駐サービス<br>1 つ</td><td>-</td></tr>
-<tr><th>オブジェクトストレージ<span class="qaechi-matrix__kind">インフラ: S3、<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>任意<br>(元文書)</td><td>任意: 元文書、<br>Parquet の結果</td><td>元文書、マニフェスト、<br>レポート、Parquet</td><td>自社のオブジェクトストレージ</td></tr>
-<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">ライブラリ・サーバー</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>業務サービスサーバー、<br>CDC サーバー</td></tr>
+<tr><th>qaechi-parser ライブラリ<span class="qaechi-matrix__kind">ライブラリ</span></th><td>アプリケーションサーバー<br>(プロセス内)</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><th>parser API<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>パーサーサーバー</td><td>API サーバー 2 台以上<br>(ロードバランサー配下)</td><td>API サーバー</td></tr>
+<tr><th>parser worker<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>API に内蔵<br>(バックグラウンド処理)</td><td>ワーカーノード N 台</td><td>ワーカーノード<br>(実行中に拡張)</td></tr>
+<tr><th>qaechi-sink<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>DB に近いサーバー</td><td>DB に近いサーバー</td></tr>
+<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">ライブラリ</span></th><td>-</td><td>任意<br>(呼び出し側アプリ)</td><td>ジョブを発行する<br>サービス</td><td>ジョブを発行する<br>サービス</td></tr>
+<tr><th>Kafka<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>-</td><td>メッセージングサーバー 3 台<br>またはマネージド (MSK)</td><td>Scale と共用</td></tr>
+<tr><th>ジョブストア DB<span class="qaechi-matrix__kind">インフラ</span></th><td>-</td><td>任意: パーサーサーバー<br>またはマネージド DB</td><td>DB サーバー<br>(プライマリ + スタンバイ)</td><td>Scale と共用</td></tr>
+<tr><th>Redis<span class="qaechi-matrix__kind">インフラ: 結果キャッシュ、<br>共有呼び出し制限</span></th><td>-</td><td>-</td><td>Redis サーバー 1 台<br>またはマネージド (ElastiCache)</td><td>Scale と共用</td></tr>
+<tr><th>オブザーバビリティ<span class="qaechi-matrix__kind">インフラ: VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>パーサーサーバー</td><td>監視サーバー</td><td>監視サーバー</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">サーバー</span></th><td>-</td><td>-</td><td>API の隣<br>(任意)</td><td>常駐サービス<br>1 つ</td></tr>
+<tr><th>オブジェクトストレージ<span class="qaechi-matrix__kind">インフラ: S3、<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>任意<br>(元文書)</td><td>任意: 元文書、<br>Parquet の結果</td><td>元文書、マニフェスト、<br>レポート、Parquet</td></tr>
 </tbody>
 </table>
 </div>
+
+Enterprise のモジュール構成と配置は、[導入相談](enterprise.md)で一緒に設計します。
 
 モジュールごとのインストール方法と拡張方法: [モジュール構成](modules.md)。
 
@@ -262,37 +263,11 @@ description: 処理量と運用環境に合わせた qaechi スタックの選�
     <div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
 
     ```mermaid
-    flowchart TB
-      subgraph svc["① 業務トランザクション (単一コミット)"]
-        direction LR
-        biz["業務データ<br/>(注文、請求)"] ~~~ out["outbox レコード<br/>(解析リクエスト)"]
-      end
-      subgraph relay["② リクエストの中継"]
-        direction LR
-        cdc["CDC relay<br/>(Eventuate、Debezium)"] --> jobs[("Kafka<br/>ジョブトピック")]
-      end
-      subgraph proc["③ 処理と取り込み"]
-        direction LR
-        w["parser worker × N"] --> results[("結果トピック")] --> sink["qaechi-sink"] --> back[("業務 DB")]
-      end
-      svc --> relay --> proc
+    flowchart LR
+      biz["業務システム<br/>(注文、請求、契約)"] --> ent["qaechi Enterprise<br/>(お客様の環境に合わせて構築)"] --> back[("業務 DB と<br/>基幹システム")]
     ```
 
     </div>
 
-    業務データの変更と解析リクエストが 1 つのトランザクションでコミットされ、CDC がリクエストを発行します。
-    二重書き込みがないため、リクエストが失われません。さらに社内 LLM、キューの滞留に応じて自動拡張する
-    Kubernetes、ELK を加えます。[お問い合わせ](enterprise.md)
-
-    ??? info "サーバー配置"
-
-        <span id="enterprise-placement"></span>
-
-        | サーバーの役割 | 設置モジュール | 備考 |
-        |---|---|---|
-        | 業務サービスサーバー | 業務アプリケーション + qaechi-outbox | outbox テーブルは業務 DB と同じトランザクション |
-        | CDC サーバー | Eventuate または Debezium | 業務 DB の outbox を Kafka へ中継 |
-        | Kubernetes クラスター | parser API、parser worker (KEDA)、qaechi-sink | Helm チャート |
-        | メッセージング、DB | マネージド Kafka、マネージド DB | 自社クラウドまたはデータセンター |
-        | 推論サーバー | 社内 LLM (GPU または CPU) | 外部への通信なし |
-        | 監視 | ELK または自社の監視基盤 | OpenTelemetry で連携 |
+    Scale 構成をもとに、欠損のない業務連携、社内 LLM、Kubernetes の自動拡張、既存の監視基盤との連携を
+    お客様の環境に合わせて構築します。アーキテクチャとサーバー配置は導入相談で一緒に設計します。[お問い合わせ](enterprise.md)
