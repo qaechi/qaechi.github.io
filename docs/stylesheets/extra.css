@@ -479,11 +479,13 @@ body, input { -webkit-font-smoothing: antialiased; }
     box-sizing: border-box; }
   .md-typeset .qaechi-actions .md-button { display: block; width: 100%; margin: 0; text-align: center;
     box-sizing: border-box; }
-  /* Home hero: the two main links full width, the two small ones (PyPI, GitHub) side by side. */
+  /* Home hero: every link full width except the last two (PyPI, GitHub), which sit side by side.
+     Flex centring keeps each label in the middle of its button. */
   .md-typeset .qaechi-hero .qaechi-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 21rem; margin-left: auto; margin-right: auto; margin-top: 1.6rem; }
-  .md-typeset .qaechi-hero .qaechi-actions .md-button { padding: .75em 1em; }
-  .md-typeset .qaechi-hero .qaechi-actions .md-button:nth-child(-n+2) { grid-column: 1 / -1; }
+  .md-typeset .qaechi-hero .qaechi-actions .md-button { display: flex; align-items: center;
+    justify-content: center; gap: .35em; padding: .75em 1em; }
+  .md-typeset .qaechi-hero .qaechi-actions .md-button:nth-last-child(n+3) { grid-column: 1 / -1; }
   .qaechi-facts { grid-template-columns: minmax(0, 1fr); }
   .md-header__button.qaechi-lang__button { margin: 0 .1rem; }
   .md-typeset .qaechi-diagram { padding: .6rem; }
