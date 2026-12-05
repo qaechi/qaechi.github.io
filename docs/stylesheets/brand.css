@@ -35,12 +35,25 @@
 [data-md-color-scheme="slate"] .md-typeset .qt-bird--dark { display: block; }
 
 .md-typeset .qt-main h2 { margin: 2.8rem 0 1.2rem; font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; color: var(--md-default-fg-color); }
-.md-typeset ol.qt-timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--qx-line);
-  display: flex; flex-direction: column; gap: 1.4rem; }
-.md-typeset ol.qt-timeline > li { position: relative; margin: 0; padding-left: 1.4rem; }
-.md-typeset ol.qt-timeline > li::before { content: ""; position: absolute; left: -.25rem; top: .4rem; width: .45rem; height: .45rem;
-  border-radius: 50%; background: var(--qt-dot, #4A5562); }
-.md-typeset ol.qt-timeline > li.qt-next::before { left: -.3rem; width: .55rem; height: .55rem; background: #FFD84D; box-shadow: 0 0 0 1px #101418; }
+/* The journey bends in a gentle arc: each step sits at its own --x, and an S-curve
+   (an SVG mask stretched over the gap) links one dot to the next. */
+.md-typeset ol.qt-timeline { --qt-gap: 1.4rem; list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: var(--qt-gap); }
+.md-typeset ol.qt-timeline > li { --x: 0rem; --nx: 0rem; position: relative; margin: 0; padding-left: calc(var(--x) + 1.4rem); }
+.md-typeset ol.qt-timeline > li:nth-child(1) { --x: 0rem;   --nx: 1.1rem; }
+.md-typeset ol.qt-timeline > li:nth-child(2) { --x: 1.1rem; --nx: 1.7rem; }
+.md-typeset ol.qt-timeline > li:nth-child(3) { --x: 1.7rem; --nx: 1.1rem; --qt-curve: var(--qt-curve-back); }
+.md-typeset ol.qt-timeline > li:nth-child(4) { --x: 1.1rem; }
+.md-typeset ol.qt-timeline > li::before { content: ""; position: absolute; z-index: 1; left: calc(var(--x) - .225rem); top: .4rem;
+  width: .45rem; height: .45rem; border-radius: 50%; background: var(--qt-dot, #4A5562); }
+.md-typeset ol.qt-timeline > li.qt-next::before { left: calc(var(--x) - .275rem); width: .55rem; height: .55rem; background: #FFD84D; box-shadow: 0 0 0 1px #101418; }
+.md-typeset ol.qt-timeline > li:not(:last-child)::after { content: ""; position: absolute; top: .625rem;
+  left: min(var(--x), var(--nx)); width: max(var(--x) - var(--nx), var(--nx) - var(--x), 1px);
+  height: calc(100% + var(--qt-gap)); background: var(--qx-line);
+  -webkit-mask: var(--qt-curve) center / 100% 100% no-repeat; mask: var(--qt-curve) center / 100% 100% no-repeat; }
+.md-typeset ol.qt-timeline {
+  --qt-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 0C1 50 99 50 99 100' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --qt-curve-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M99 0C99 50 1 50 1 100' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
 .md-typeset .qt-when { display: block; margin-bottom: .15rem; font-size: .8rem; font-weight: 700; color: var(--md-default-fg-color); font-variant-numeric: tabular-nums; }
 .md-typeset ol.qt-timeline strong { display: block; font-size: .8rem; font-weight: 700; }
 .md-typeset .qt-what { display: block; margin-top: .2rem; font-size: .75rem; line-height: 1.7; color: var(--md-default-fg-color--light); }

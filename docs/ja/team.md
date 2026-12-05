@@ -22,10 +22,10 @@ hide:
 
 こんにちは、team qaechi です。
 
-私たちはソウルの AX チームです。2026 年 6 月から、エンタープライズ企業とともに急速に成長しています。
+私たちはソウルの AX チーム、フルスタックアーキテクトが集まった集団です。2026 年 6 月から、エンタープライズ企業とともに急速に成長しています。
 
-10 年以上にわたり、公共、金融、通信、製造、エンターテインメント業界のエンタープライズアーキテクチャを
-設計してきました。レガシーシステムの上で育ち、AI の誕生にも立ち会ってきました。
+それぞれが 10 年以上にわたり、公共、金融、通信、製造、エンターテインメントなど多様な業界のエンタープライズアーキテクチャを
+画面からデータ、インフラまで設計してきました。レガシーシステムの上で育ち、AI の誕生にも立ち会ってきました。
 
 いまは ==AI 評価モデルを土台に Data RAG を構成し==、オープンソースとして公開しています。企業がもっと
 活用できるよう、フレームワークの拡張も進めています。最も得意とするのは最後の一歩、汎用的な技術を
@@ -45,10 +45,10 @@ hide:
 ## これまでの道のり
 
 <ol class="qt-timeline">
-<li><span class="qt-when">2015</span><strong>エンタープライズアーキテクチャから出発</strong><span class="qt-what">公共、金融、通信、製造、エンターテインメント。5 つの業界のレガシーの上で、フルスタックアーキテクトとして働きました。</span></li>
-<li style="--qt-dot: #2B4C7E"><span class="qt-when">AI の黎明期</span><strong>現場で初めて AI を使ってみる</strong><span class="qt-what">値は出てくるのに根拠がない。その問題を自分たちで経験したことが、Evidence-first の出発点になりました。</span></li>
-<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>team qaechi、ソウルで始動</strong><span class="qt-what">AI 評価モデルを土台にした Data RAG をオープンソースで公開し、企業とともに拡張しています。</span></li>
-<li class="qt-next"><span class="qt-when">次へ</span><strong>次の章は一緒に書きます</strong><span class="qt-what">ロードマップや悩みは、まず Discussions に載せます。皆さんの意見が次のバージョンになります。</span></li>
+<li><span class="qt-when">2015</span><strong>エンタープライズアーキテクチャ設計/構築 受注</strong><span class="qt-what">公共、金融、通信、製造、エンターテインメントなど多様な業界のレガシーシステム</span></li>
+<li style="--qt-dot: #2B4C7E"><span class="qt-when">AI の黎明期 (2023~)</span><strong>AI ベースのシステム設計/構築</strong><span class="qt-what">AI の回答の根拠を探る活動と研究を開始、Evidence-first 原則の確立</span></li>
+<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>フルスタックアーキテクト集団 team qaechi チームビルディング</strong><span class="qt-what">AI 評価モデル基盤の Data RAG オープンソース公開、エンタープライズ拡張</span></li>
+<li class="qt-next"><span class="qt-when">次へ</span><strong>ロードマップ公開、共同設計</strong><span class="qt-what">GitHub Discussions で先行公開、意見ベースのアップデート</span></li>
 </ol>
 
 </div>

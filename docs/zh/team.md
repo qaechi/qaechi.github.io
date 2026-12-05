@@ -22,9 +22,9 @@ hide:
 
 你好，我们是 team qaechi。
 
-我们是一支位于首尔的 AX 团队。自 2026 年 6 月起，我们与企业客户一起快速成长。
+我们是一支位于首尔的 AX 团队，一个由全栈架构师组成的集体。自 2026 年 6 月起，我们与企业客户一起快速成长。
 
-十多年来，我们为公共、金融、通信、制造和娱乐行业设计企业架构。我们在传统系统中成长，也见证了 AI 的诞生。
+我们每个人都有十多年经验，为公共、金融、通信、制造、娱乐等多个行业设计企业架构，从界面到数据和基础设施。我们在传统系统中成长，也见证了 AI 的诞生。
 
 如今我们 ==以 AI 评估模型为基础构建 Data RAG== 并将其开源，同时扩展框架，让企业用得更好。
 我们最擅长、也最有信心的是最后一步：把通用技术 ==按照客户的环境落地==。
@@ -41,10 +41,10 @@ hide:
 ## 一路走来
 
 <ol class="qt-timeline">
-<li><span class="qt-when">2015</span><strong>从企业架构起步</strong><span class="qt-what">公共、金融、通信、制造、娱乐。我们在五个行业的传统系统之上担任全栈架构师。</span></li>
-<li style="--qt-dot: #2B4C7E"><span class="qt-when">AI 萌芽期</span><strong>第一次在现场用上 AI</strong><span class="qt-what">值有了，依据却没有。亲身遇到这个问题，成为了 Evidence-first 的起点。</span></li>
-<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>team qaechi 在首尔成立</strong><span class="qt-what">开源了基于 AI 评估模型的 Data RAG，正与企业一起扩展。</span></li>
-<li class="qt-next"><span class="qt-when">下一步</span><strong>下一章，我们一起写</strong><span class="qt-what">路线图和思考会先发到 Discussions。你的意见会变成下一个版本。</span></li>
+<li><span class="qt-when">2015</span><strong>企业架构设计/建设 项目承接</strong><span class="qt-what">公共、金融、通信、制造、娱乐等多个行业的传统系统</span></li>
+<li style="--qt-dot: #2B4C7E"><span class="qt-when">AI 萌芽期（2023~）</span><strong>基于 AI 的系统设计/建设</strong><span class="qt-what">开始寻找 AI 回答依据的实践与研究，确立 Evidence-first 原则</span></li>
+<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>全栈架构师集体 team qaechi 团队组建</strong><span class="qt-what">基于 AI 评估模型的 Data RAG 开源，企业级扩展</span></li>
+<li class="qt-next"><span class="qt-when">下一步</span><strong>路线图公开，共同设计</strong><span class="qt-what">GitHub Discussions 优先公开，基于反馈的版本更新</span></li>
 </ol>
 
 </div>

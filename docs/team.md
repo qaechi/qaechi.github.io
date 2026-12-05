@@ -22,10 +22,10 @@ hide:
 
 Hello, we're team qaechi.
 
-We're an AX team in Seoul. Since June 2026 we've been growing fast alongside enterprise teams.
+We're an AX team in Seoul: not one person, but a collective of full-stack architects. Since June 2026 we've been growing fast alongside enterprise teams.
 
-For more than ten years we designed enterprise architecture for the public sector, finance, telecom,
-manufacturing and entertainment. We grew up on legacy systems, and we were there when AI was born.
+Each of us spent more than ten years designing enterprise architecture, from UI to data and infrastructure, across industries
+such as the public sector, finance, telecom, manufacturing and entertainment. We grew up on legacy systems, and we were there when AI was born.
 
 Today we build ==an AI evaluation model with Data RAG on top== and give it away as open source, and we
 extend the framework so enterprises can get more out of it. What we do best is the last mile: taking
@@ -44,10 +44,10 @@ age of AI: together, and glad to see it coming.
 ## How we got here
 
 <ol class="qt-timeline">
-<li><span class="qt-when">2015</span><strong>Starting out in enterprise architecture</strong><span class="qt-what">Public sector, finance, telecom, manufacturing, entertainment. We worked as full-stack architects on the legacy systems of five industries.</span></li>
-<li style="--qt-dot: #2B4C7E"><span class="qt-when">The early days of AI</span><strong>Putting AI to work for the first time</strong><span class="qt-what">We got values back with no evidence behind them, and saw the problem first hand. That's where evidence-first began.</span></li>
-<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>team qaechi starts in Seoul</strong><span class="qt-what">We open-sourced Data RAG built on an AI evaluation model, and we're extending it with enterprise teams.</span></li>
-<li class="qt-next"><span class="qt-when">Next</span><strong>We write the next chapter together</strong><span class="qt-what">Our roadmap and open questions go to Discussions first. Your feedback becomes the next version.</span></li>
+<li><span class="qt-when">2015</span><strong>Enterprise architecture design/build contracts</strong><span class="qt-what">Legacy systems across industries such as public sector, finance, telecom, manufacturing and entertainment</span></li>
+<li style="--qt-dot: #2B4C7E"><span class="qt-when">The early days of AI (2023~)</span><strong>AI-based system design/build</strong><span class="qt-what">Work and research on finding the evidence behind AI answers, evidence-first principle established</span></li>
+<li style="--qt-dot: #2F8A86"><span class="qt-when">2026.06</span><strong>Team building: team qaechi, a collective of full-stack architects</strong><span class="qt-what">Open-source Data RAG on an AI evaluation model, enterprise extensions</span></li>
+<li class="qt-next"><span class="qt-when">Next</span><strong>Open roadmap, co-design</strong><span class="qt-what">GitHub Discussions first, feedback-driven releases</span></li>
 </ol>
 
 </div>
