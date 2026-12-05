@@ -474,6 +474,8 @@ body, input { -webkit-font-smoothing: antialiased; }
   .md-typeset h1 { font-size: 1.6em; }
   .md-typeset h2 { font-size: 1.3em; }
   .qaechi-hero { padding: 2.2rem .9rem 2.6rem; }
+  /* Content tabs: five labels (Library ... Enterprise) fit on a phone without sideways scrolling. */
+  .md-typeset .tabbed-labels > label > a { padding-left: .75em; padding-right: .75em; }
   /* Buttons stack, full width, with space between them. */
   .qaechi-actions { flex-direction: column; align-items: stretch; gap: .6rem; width: 100%; padding: 0 .2rem;
     box-sizing: border-box; }

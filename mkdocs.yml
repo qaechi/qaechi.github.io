@@ -258,6 +258,8 @@ extra:
     - https://pypi.org/project/qaechi-contracts/
     - https://pypi.org/project/qaechi-sink/
     - https://pypi.org/project/qaechi-batch/
+    - https://www.instagram.com/legacyadaptor/
+    - https://www.threads.com/@legacyadaptor
   generator: false        # footer: drop the "Made with Material for MkDocs" credit
   social:
     - icon: fontawesome/brands/github
@@ -272,6 +274,12 @@ extra:
     - icon: material/forum
       link: https://github.com/qaechi/qaechi-parser/discussions
       name: Discussions
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/legacyadaptor/
+      name: qaechi on Instagram (@legacyadaptor)
+    - icon: fontawesome/brands/threads
+      link: https://www.threads.com/@legacyadaptor
+      name: qaechi on Threads (@legacyadaptor)
     - icon: material/email
       link: mailto:ceo.cntsoft@gmail.com
       name: Contact
@@ -283,6 +291,7 @@ extra:
         - { name: qaechi-parser, link: "https://github.com/qaechi/qaechi-parser" }
         - { name: qaechi-stack, link: "https://github.com/qaechi/qaechi-stack" }
         - { name: qaechi-sink, link: "https://github.com/qaechi/qaechi-sink" }
+        - { name: qaechi-batch, link: "https://github.com/qaechi/qaechi-batch" }
         - { name: qaechi-contracts, link: "https://github.com/qaechi/qaechi-contracts" }
         - { name: qaechi-examples, link: "https://github.com/qaechi/qaechi-examples" }
     - title: { en: Packages (PyPI), ko: 패키지 (PyPI), ja: パッケージ (PyPI), zh: 软件包 (PyPI) }
@@ -290,10 +299,12 @@ extra:
         - { name: qaechi-parser, link: "https://pypi.org/project/qaechi-parser/" }
         - { name: qaechi-contracts, link: "https://pypi.org/project/qaechi-contracts/" }
         - { name: qaechi-sink, link: "https://pypi.org/project/qaechi-sink/" }
+        - { name: qaechi-batch, link: "https://pypi.org/project/qaechi-batch/" }
     - title: { en: Docs, ko: 문서, ja: ドキュメント, zh: 文档 }
       links:
         - name: { en: qaechi-parser docs, ko: qaechi-parser 문서, ja: qaechi-parser ドキュメント, zh: qaechi-parser 文档 }
           link: "https://qaechi.github.io/qaechi-parser/latest/"
+        - { page: start.md }
         - { page: stacks.md }
         - { page: deploy.md }
         - { page: how-it-works.md }
@@ -312,12 +323,15 @@ extra:
           link: "https://github.com/qaechi/qaechi-parser/blob/main/CODE_OF_CONDUCT.md"
         - name: { en: Security, ko: 보안 신고, ja: セキュリティ, zh: 安全报告 }
           link: "https://github.com/qaechi/qaechi-parser/blob/main/SECURITY.md"
+        - { name: Instagram, link: "https://www.instagram.com/legacyadaptor/" }
+        - { name: Threads, link: "https://www.threads.com/@legacyadaptor" }
     - title: { en: About, ko: 소개, ja: 概要, zh: 关于 }
       links:
         - { page: index.md }
         - { page: why.md }
         - { page: team.md }
         - { page: brand.md }
+        - { page: blog/index.md }
         - { page: enterprise.md }
         - name: { en: Contact, ko: 문의 메일, ja: お問い合わせ, zh: 联系我们 }
           link: "mailto:ceo.cntsoft@gmail.com"
