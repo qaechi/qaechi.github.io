@@ -40,50 +40,54 @@ flowchart TB
 
 </div>
 
-## ライブラリ
+## ライブラリとサーバー { #libraries-and-servers }
 
-| モジュール | インストール | 提供するもの |
-|---|---|---|
-| **qaechi-parser** | `pip install "qaechi-parser[parse]"` | プロセス内で解析: `parse_file(path, doc_type)` が引用とページつきの値を返す |
-| <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | メッセージと API のモデル(Python)、どの言語でも使える [JSON Schema](../schemas/v1/job-message.schema.json)。モジュール間の互換性の基準 |
-| qaechi-client | PyPI、Maven、npm | HTTP と Kafka を同じクライアントで。設定 1 つで Lite から Scale へ |
-| qaechi-outbox | Spring Boot starter、PyPI | 業務の変更と解析リクエストを 1 つのトランザクションで |
-| qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI |
+=== "ライブラリ"
 
-## サーバー
+    | モジュール | インストール | 提供するもの |
+    |---|---|---|
+    | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | プロセス内で解析: `parse_file(path, doc_type)` が引用とページつきの値を返す |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | メッセージと API のモデル(Python)、どの言語でも使える [JSON Schema](../schemas/v1/job-message.schema.json)。モジュール間の互換性の基準 |
+    | qaechi-client | PyPI、Maven、npm | HTTP と Kafka を同じクライアントで。設定 1 つで Lite から Scale へ |
+    | qaechi-outbox | Spring Boot starter、PyPI | 業務の変更と解析リクエストを 1 つのトランザクションで |
+    | qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI |
 
-| モジュール | コマンド | 実行場所 | 拡張方法 |
-|---|---|---|---|
-| **parser API** | `qaechi-parser serve` | アプリの近く、ゲートウェイの背後のコンテナやサービス | ロードバランサー背後のレプリカ(DB を使えばステートレス) |
-| **parser ワーカー** | `qaechi-parser worker --processes N` | CPU ノードのコンテナ | レプリカあたりのプロセス数 x レプリカ数、最大でトピックのパーティション数 |
-| **qaechi-sink** | `qaechi-sink run` | 自社 DB の近くのコンテナ | レプリカ(同じコンシューマーグループ) |
-| **バッチコーディネーター** | `qaechi-batch serve` | DB と Kafka の近くのコンテナ | デプロイごとに 1 つ、複数の実行で共有 |
+=== "サーバー"
 
-すべてを接続済みのスタック: [qaechi-stack](https://github.com/qaechi/qaechi-stack)
+    | モジュール | コマンド | 実行場所 | 拡張方法 |
+    |---|---|---|---|
+    | **parser API** | `qaechi-parser serve` | アプリの近く、ゲートウェイの背後のコンテナやサービス | ロードバランサー背後のレプリカ(DB を使えばステートレス) |
+    | **parser ワーカー** | `qaechi-parser worker --processes N` | CPU ノードのコンテナ | レプリカあたりのプロセス数 x レプリカ数、最大でトピックのパーティション数 |
+    | **qaechi-sink** | `qaechi-sink run` | 自社 DB の近くのコンテナ | レプリカ(同じコンシューマーグループ) |
+    | **バッチコーディネーター** | `qaechi-batch serve` | DB と Kafka の近くのコンテナ | デプロイごとに 1 つ、複数の実行で共有 |
 
-## qaechi-parser の extras
+    すべてを接続済みのスタック: [qaechi-stack](https://github.com/qaechi/qaechi-stack)
 
-| Extra | 追加されるもの |
-|---|---|
-| *(なし)* | エンジン: CSV とテキスト、プラグイン |
-| `parse` | PDF、PPTX、XLSX、HTTP ソース |
-| `llm` | LLM 抽出と判定(社内モデルを含む OpenAI 互換エンドポイント) |
-| `server` | HTTP API |
-| `otel` | OpenTelemetry のメトリクスとトレース |
-| `kafka` | キューモード: ワーカーと API からの発行 |
-| `postgres`、`mysql`、`mongodb` | 共有のジョブ、結果ストア。運用中のものを 1 つだけインストール |
-| `redis` | すべてのプロセスで共有する結果キャッシュと LLM 呼び出し制限 |
-| `s3` | AWS S3 または S3 互換ストレージ (SeaweedFS、Ceph、Cloudflare R2) のソース |
+## インストールオプション (extras) { #extras }
 
-## qaechi-sink の extras
+=== "qaechi-parser"
 
-| Extra | 追加される機能 |
-|---|---|
-| `kafka` | Kafka から結果イベントを読む(sink の実行に必要) |
-| `postgres`、`mysql`、`mongodb` | その DB に値と根拠を保存 |
-| `parquet` | フォルダや S3 に Parquet ファイルを保存、日付と実行ごとにパーティション |
-| `vectors` | pgvector を使う PostgreSQL に根拠ベクトルを保存、OpenAI 互換の埋め込み API を使用 |
-| `otel` | メトリクス: 保存、スキップ、dead-letter トピックへの送信件数、再試行、flush 時間、ベクトル数 |
+    | Extra | 追加されるもの |
+    |---|---|
+    | *(なし)* | エンジン: CSV とテキスト、プラグイン |
+    | `parse` | PDF、PPTX、XLSX、HTTP ソース |
+    | `llm` | LLM 抽出と判定(社内モデルを含む OpenAI 互換エンドポイント) |
+    | `server` | HTTP API |
+    | `otel` | OpenTelemetry のメトリクスとトレース |
+    | `kafka` | キューモード: ワーカーと API からの発行 |
+    | `postgres`、`mysql`、`mongodb` | 共有のジョブ、結果ストア。運用中のものを 1 つだけインストール |
+    | `redis` | すべてのプロセスで共有する結果キャッシュと LLM 呼び出し制限 |
+    | `s3` | AWS S3 または S3 互換ストレージ (SeaweedFS、Ceph、Cloudflare R2) のソース |
+
+=== "qaechi-sink"
+
+    | Extra | 追加される機能 |
+    |---|---|
+    | `kafka` | Kafka から結果イベントを読む(sink の実行に必要) |
+    | `postgres`、`mysql`、`mongodb` | その DB に値と根拠を保存 |
+    | `parquet` | フォルダや S3 に Parquet ファイルを保存、日付と実行ごとにパーティション |
+    | `vectors` | pgvector を使う PostgreSQL に根拠ベクトルを保存、OpenAI 互換の埋め込み API を使用 |
+    | `otel` | メトリクス: 保存、スキップ、dead-letter トピックへの送信件数、再試行、flush 時間、ベクトル数 |
 
 ## 機能ごとに必要なモジュール
 

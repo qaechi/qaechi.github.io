@@ -6,6 +6,8 @@ template: enterprise.html
 
 # Enterprise
 
+<p class="qaechi-motto">Open source you run yourself, and <mark>we stand behind it</mark> when it runs your core business.</p>
+
 Every qaechi component is open source and free to run yourself. When qaechi becomes part of a core
 business process, we support you from planning through build and operation.
 

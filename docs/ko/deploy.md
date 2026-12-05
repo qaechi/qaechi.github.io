@@ -6,6 +6,8 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
 # 설치 및 서버 구성
 
+<p class="qaechi-motto">릴리스 태그로 버전을 고정하고, 비밀값은 Git 밖에, <mark>API는 내부망에만</mark> 둡니다.</p>
+
 ## 서버 준비
 
 | | 요구 사항 |
@@ -17,11 +19,11 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | **저장 장치** | SSD. Kafka와 DB는 영구 볼륨 필요 |
 | **시간** | 모든 서버에 NTP(trace와 Kafka 타임스탬프) |
 
-포트는 따로 열지 않는 한 모두 내부망에만 둡니다.
+별도로 개방하지 않는 한 모든 포트는 내부망에만 바인딩합니다.
 
-| 포트 | 서비스 | 열어 줄 대상 |
+| 포트 | 서비스 | 접근 허용 대상 |
 |---|---|---|
-| 3100 | parser API | 업무 애플리케이션만(loopback 또는 사설망). 인터넷에는 절대 열지 않음 |
+| 3100 | parser API | 업무 애플리케이션만(loopback 또는 사설망). 인터넷 노출 금지 |
 | 3000 | Grafana | 운영자 |
 | 9092 | Kafka | 내부만 |
 | 5432, 3306, 27017 | PostgreSQL, MySQL, MongoDB | 내부만 |
@@ -35,8 +37,8 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | 모듈 | 종류 | 설치 | 일반적인 위치 |
 |---|---|---|---|
 | qaechi-parser(라이브러리) | 라이브러리 | `pip install qaechi-parser` | Python 애플리케이션 안 |
-| parser API | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-parser[server,...]"` | 앱 네트워크, 게이트웨이 뒤 |
-| parser worker | 서버 | 같은 이미지, 명령 `qaechi-parser worker` | CPU 노드. 복제본으로 확장 |
+| parser API | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-parser[server,...]"` | 애플리케이션 네트워크, API 게이트웨이 뒤 |
+| parser worker | 서버 | 같은 이미지, 명령 `qaechi-parser worker` | CPU 노드. 레플리카로 수평 확장 |
 | qaechi-sink | 서버 | qaechi-stack 이미지, 또는 `pip install "qaechi-sink[kafka,...]"` | 운영 DB 근처 |
 | Kafka | 인프라 | Apache Kafka 4.4(KRaft) 또는 Amazon MSK 같은 관리형 서비스 | 사설 서브넷 |
 | 원본 문서 | 인프라 | 폴더, HTTP 객체 저장소, 또는 `qaechi-parser[s3]`로 AWS S3와 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2) | API와 모든 worker가 읽을 수 있는 곳 |
@@ -48,33 +50,35 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
 ## 서버 사양
 
-출발점입니다. 아주 큰 PDF는 worker당 메모리가 더 필요합니다. 실제 문서로 qaechi-stack의
-`scripts/loadtest.py`를 돌려 확인하세요.
+산정 기준값입니다. 대용량 PDF는 worker당 메모리가 더 필요합니다. 실제 문서로 qaechi-stack의
+`scripts/loadtest.py` 부하 테스트를 수행해 사이징하시기 바랍니다.
 
-### 스택별
+=== "스택별"
 
-| 스택 | 최소 | 권장 | 비고 |
-|---|---|---|---|
-| Library | 1 vCPU, 1 GB RAM | 2 vCPU, 2 GB | 업무 애플리케이션의 자원 안에서 |
-| Lite(서버 1대) | 2 vCPU, 4 GB RAM, SSD 20 GB | 4 vCPU, 8 GB, 50 GB | 파서, VictoriaMetrics, Tempo, Grafana |
-| Scale(서버 1대) | 4 vCPU, 8 GB RAM, SSD 50 GB | 8 vCPU, 16 GB, 100 GB | Compose 하나로 전부. PoC와 중간 규모 |
-| Scale(운영) | 아래 표 | | 여러 서버나 클러스터로 분리 |
+    | 스택 | 최소 | 권장 | 비고 |
+    |---|---|---|---|
+    | Library | 1 vCPU, 1 GB RAM | 2 vCPU, 2 GB | 업무 애플리케이션의 자원 안에서 |
+    | Lite(서버 1대) | 2 vCPU, 4 GB RAM, SSD 20 GB | 4 vCPU, 8 GB, 50 GB | 파서, VictoriaMetrics, Tempo, Grafana |
+    | Scale(서버 1대) | 4 vCPU, 8 GB RAM, SSD 50 GB | 8 vCPU, 16 GB, 100 GB | Compose 하나로 전체 구성. PoC와 중간 규모 |
+    | Scale(운영) | 아래 표 | | 여러 서버나 클러스터로 분리 |
 
-### 구성 요소별, 운영 환경 { #by-component-production }
+=== "구성 요소별, 운영 환경"
 
-| 구성 요소 | 인스턴스당 | 개수 |
-|---|---|---|
-| parser API | 1 vCPU, 1 GB | 2개 이상, 로드밸런서 뒤 |
-| worker 프로세스 | 1 vCPU, 1에서 2 GB | 필요한 만큼, 작업 토픽 파티션 수까지 |
-| qaechi-sink | 0.5 vCPU, 512 MB | 1에서 2 |
-| Kafka 브로커 | 2 vCPU, 8 GB, SSD 100 GB | 3(또는 관리형 서비스) |
-| 데이터베이스 | 2 vCPU, 8 GB, SSD 50 GB | 주 1개와 대기 1개(또는 관리형 서비스) |
-| Redis | 1 vCPU, 2 GB | 1(또는 관리형 서비스) |
-| 관측성 | 2 vCPU, 4 GB, SSD 50 GB | 1 |
+    <span id="by-component-production"></span>
+
+    | 구성 요소 | 인스턴스당 | 개수 |
+    |---|---|---|
+    | parser API | 1 vCPU, 1 GB | 2개 이상(로드밸런서 연동) |
+    | worker 프로세스 | 1 vCPU, 1에서 2 GB | 필요한 만큼(최대 작업 토픽 파티션 수) |
+    | qaechi-sink | 0.5 vCPU, 512 MB | 1에서 2 |
+    | Kafka 브로커 | 2 vCPU, 8 GB, SSD 100 GB | 3(또는 관리형 서비스) |
+    | 데이터베이스 | 2 vCPU, 8 GB, SSD 50 GB | Primary 1개 + Standby 1개(또는 관리형 서비스) |
+    | Redis | 1 vCPU, 2 GB | 1(또는 관리형 서비스) |
+    | 관측성 | 2 vCPU, 4 GB, SSD 50 GB | 1 |
 
 ## 데이터베이스
 
-URL 스킴으로 고릅니다. 같은 DB를 parser의 작업 저장소(`QAECHI_DATABASE_URL`)와 sink의 적재
+접속 URL의 스킴으로 DB 종류를 지정합니다. 같은 DB를 parser의 작업 저장소(`QAECHI_DATABASE_URL`)와 sink의 적재
 대상(`QAECHI_SINK_TARGET`)에 모두 쓸 수 있습니다.
 
 | 데이터베이스 | URL | 작업 저장소 | sink 대상 |
@@ -83,8 +87,8 @@ URL 스킴으로 고릅니다. 같은 DB를 parser의 작업 저장소(`QAECHI_D
 | Supabase | 대시보드의 연결 문자열에 `?sslmode=require`(직접 연결, pooler 모두) | 지원 | 지원 |
 | MySQL 8.4+, MariaDB 11+, Aurora MySQL | `mysql://user:pass@host:3306/db`(관리형은 `?ssl=true`) | 지원 | 지원 |
 | MongoDB 7+, MongoDB Atlas, Amazon DocumentDB | `mongodb://...` 또는 `mongodb+srv://...` | 지원 | 지원 |
-| HTTPS로 받는 업무 애플리케이션 | `https://my-app/hooks/qaechi`(HMAC 서명) | | 지원 |
-| 그 밖의 DB | 작은 `Store` 또는 `Target` 인터페이스 구현 | 플러그인 | 플러그인 |
+| 업무 애플리케이션 webhook(HTTPS) | `https://my-app/hooks/qaechi`(HMAC 서명) | | 지원 |
+| 그 밖의 DB | `Store` 또는 `Target` 인터페이스 구현 | 플러그인 | 플러그인 |
 
 **근거 벡터**(qaechi-sink `vectors`)에는 pgvector 0.8 이상이 설치된 PostgreSQL과 OpenAI 호환
 임베딩 API가 필요합니다. sink는 검증된 값마다 인용문, 페이지와 함께 벡터 하나를 저장하므로 검색
@@ -92,29 +96,42 @@ URL 스킴으로 고릅니다. 같은 DB를 parser의 작업 저장소(`QAECHI_D
 
 ## 스택 실행
 
-```bash
-git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
-cp .env.example .env        # 비밀번호와 내부 토큰 설정
-docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
-scripts/smoke.sh scale
-```
+=== "Lite"
 
-추가 구성은 `.env`의 `COMPOSE_PROFILES`로 켭니다. `lake`는 SeaweedFS 객체 저장소를 추가하고 모든
-결과를 Parquet으로 저장하며, `vectors`는 pgvector에 근거 벡터를 저장합니다(임베딩 API를 먼저 설정).
-batch coordinator는 Scale 스택에 포함되어 있습니다. [Batch](stacks.md#batch)를 참고하세요.
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
+    docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh
+    ```
+
+    [바로 시작하기](start.md)에서 각 단계 설명과 첫 문서 파싱까지 안내합니다.
+
+=== "Scale"
+
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # 비밀번호와 내부 토큰 설정
+    docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh scale
+    ```
+
+    추가 구성은 `.env`의 `COMPOSE_PROFILES`로 활성화합니다. `lake`는 SeaweedFS 객체 저장소를 추가하고 모든
+    결과를 Parquet으로 저장하며, `vectors`는 pgvector에 근거 벡터를 저장합니다(임베딩 API 사전 설정 필요).
+    batch coordinator는 Scale 스택에 포함되어 있습니다. 자세한 내용은 [Batch](stacks.md#batch)를 참고하시기 바랍니다.
 
 ## 버전 { #versions }
 
-qaechi-stack 릴리스 하나는 함께 테스트한 정확한 버전 묶음입니다. 나중에 같은 구성을 다시 띄우려면
-해당 태그를 checkout하세요.
+qaechi-stack 릴리스 하나는 함께 검증을 마친 버전 조합입니다. 동일한 구성을 다시 기동하려면 해당 태그를
+checkout하면 됩니다.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 |
 |---|---|---|---|---|---|
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
 
 모듈은 qaechi-contracts의 메시지로만 통신하므로, 같은 스키마 버전 안에서는 릴리스가 달라도 함께
-동작합니다. 새 qaechi-batch와 이전 parser를 섞어도 실행되며, 결과의 실행 ID와 오류 코드 필드만
-비어 있습니다. 패키지를 직접 설치할 때는 `qaechi-parser>=2.6,<3`처럼 범위로 고정하세요.
+동작합니다. 새 qaechi-batch와 이전 parser를 함께 써도 동작하며, 결과의 실행 ID와 오류 코드 필드만
+비어 있습니다. 패키지를 직접 설치할 때는 `qaechi-parser>=2.6,<3`처럼 버전 범위를 고정하시기 바랍니다.
 
 어떤 언어에서든 작업을 발행하거나 결과를 읽을 때 쓰는 JSON Schema(v1):
 [작업 요청](../schemas/v1/job-request.schema.json),
@@ -124,11 +141,12 @@ qaechi-stack 릴리스 하나는 함께 테스트한 정확한 버전 묶음입�
 
 ## 보안 점검
 
-- parser API를 인터넷에 열지 마세요. 내부 토큰을 가진 호출자를 믿으므로, 앞에 자체 인증을 두세요.
-- 비밀번호와 토큰은 이미지나 Git이 아니라 비밀 관리 도구에 두세요.
-- qaechi-stack의 모든 이미지는 정확한 버전으로 고정되고 CI에서 스캔됩니다. 보안 업데이트가 담긴
-  qaechi-stack 릴리스가 나오면 다시 빌드하세요.
-- Supabase에서는 sink 테이블을 API로 노출하기 전에 Row Level Security를 켜세요.
-- 문서에는 개인 정보가 있을 수 있습니다. 파서는 작업마다 임시 사본을 지우고, 로그에 문서 내용을 남기지
-  않습니다.
+!!! warning "운영 전 필수 점검"
 
+    - parser API를 인터넷에 노출하지 않습니다. 내부 토큰을 가진 호출자를 모두 신뢰하므로, 앞단에 자체 인증을 둡니다.
+    - 비밀번호와 토큰은 이미지나 Git이 아닌 시크릿 관리 도구(Vault, AWS Secrets Manager 등)에 보관합니다.
+    - qaechi-stack의 모든 이미지는 정확한 버전으로 고정되고 CI에서 스캔됩니다. 보안 업데이트가 담긴
+      qaechi-stack 릴리스가 나오면 이미지를 재빌드합니다.
+    - Supabase에서는 sink 테이블을 API로 노출하기 전에 Row Level Security(RLS)를 활성화합니다.
+    - 문서에는 개인 정보가 있을 수 있습니다. 파서는 작업마다 임시 사본을 삭제하고, 로그에 문서 내용을 남기지
+      않습니다.

@@ -5,6 +5,8 @@ description: How to prepare servers for qaechi, where each module runs, minimum 
 
 # Deployment
 
+<p class="qaechi-motto">Pin a release tag, keep secrets out of Git, and <mark>keep the API off the internet</mark>.</p>
+
 ## Prepare the servers
 
 | | Requirement |
@@ -50,26 +52,26 @@ Ports, all on the internal network unless you publish them:
 Starting points; very large PDFs need more memory per worker.
 Measure your own documents with `scripts/loadtest.py` in qaechi-stack.
 
-### By stack
+=== "By stack"
 
-| Stack | Minimum | Recommended | Notes |
-|---|---|---|---|
-| Library | 1 vCPU, 1 GB RAM | 2 vCPU, 2 GB | Inside your app's own limits |
-| Lite (one host) | 2 vCPU, 4 GB RAM, 20 GB SSD | 4 vCPU, 8 GB, 50 GB | Parser, VictoriaMetrics, Tempo, Grafana |
-| Scale (one host) | 4 vCPU, 8 GB RAM, 50 GB SSD | 8 vCPU, 16 GB, 100 GB | Everything in one Compose project; good for PoC and moderate volume |
-| Scale (production) | see below | | Split across hosts or a cluster |
+    | Stack | Minimum | Recommended | Notes |
+    |---|---|---|---|
+    | Library | 1 vCPU, 1 GB RAM | 2 vCPU, 2 GB | Inside your app's own limits |
+    | Lite (one host) | 2 vCPU, 4 GB RAM, 20 GB SSD | 4 vCPU, 8 GB, 50 GB | Parser, VictoriaMetrics, Tempo, Grafana |
+    | Scale (one host) | 4 vCPU, 8 GB RAM, 50 GB SSD | 8 vCPU, 16 GB, 100 GB | Everything in one Compose project; good for PoC and moderate volume |
+    | Scale (production) | see below | | Split across hosts or a cluster |
 
-### By component, production
+=== "By component, production"
 
-| Component | Each instance | How many |
-|---|---|---|
-| parser API | 1 vCPU, 1 GB | 2 or more, behind a load balancer |
-| Worker process | 1 vCPU, 1 to 2 GB | As many as you need, up to the job topic's partitions |
-| qaechi-sink | 0.5 vCPU, 512 MB | 1 or 2 |
-| Kafka broker | 2 vCPU, 8 GB, 100 GB SSD | 3 (or a managed service) |
-| Database | 2 vCPU, 8 GB, 50 GB SSD | 1 primary plus a standby (or a managed service) |
-| Redis | 1 vCPU, 2 GB | 1 (or a managed service) |
-| Observability | 2 vCPU, 4 GB, 50 GB SSD | 1 |
+    | Component | Each instance | How many |
+    |---|---|---|
+    | parser API | 1 vCPU, 1 GB | 2 or more, behind a load balancer |
+    | Worker process | 1 vCPU, 1 to 2 GB | As many as you need, up to the job topic's partitions |
+    | qaechi-sink | 0.5 vCPU, 512 MB | 1 or 2 |
+    | Kafka broker | 2 vCPU, 8 GB, 100 GB SSD | 3 (or a managed service) |
+    | Database | 2 vCPU, 8 GB, 50 GB SSD | 1 primary plus a standby (or a managed service) |
+    | Redis | 1 vCPU, 2 GB | 1 (or a managed service) |
+    | Observability | 2 vCPU, 4 GB, 50 GB SSD | 1 |
 
 ## Databases
 
@@ -92,16 +94,29 @@ pgvector.
 
 ## Run a stack
 
-```bash
-git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
-cp .env.example .env        # set the passwords and the internal token
-docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
-scripts/smoke.sh scale
-```
+=== "Lite"
 
-Turn on extra parts with `COMPOSE_PROFILES` in `.env`: `lake` adds a SeaweedFS object store and
-writes every result as Parquet to it, `vectors` adds evidence vectors in pgvector (set the
-embeddings API first). The batch coordinator is part of the Scale stack; see [Batch](stacks.md#batch).
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
+    docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh
+    ```
+
+    The [quick start](start.md) walks through each line and reads a first document.
+
+=== "Scale"
+
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # set the passwords and the internal token
+    docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh scale
+    ```
+
+    Turn on extra parts with `COMPOSE_PROFILES` in `.env`: `lake` adds a SeaweedFS object store and
+    writes every result as Parquet to it, `vectors` adds evidence vectors in pgvector (set the
+    embeddings API first). The batch coordinator is part of the Scale stack; see [Batch](stacks.md#batch).
 
 ## Versions { #versions }
 
@@ -125,12 +140,13 @@ JSON Schemas (v1), for publishing jobs or reading results in any language:
 
 ## Security checklist
 
-- Keep the parser API off the internet. It trusts callers that hold the internal token; put your
-  own authentication in front of it.
-- Store passwords and tokens in a secret manager, not in images or Git.
-- Every image in qaechi-stack is pinned to an exact version and scanned in CI; rebuild when a new
-  qaechi-stack release ships security updates.
-- On Supabase, enable Row Level Security on the sink's tables before exposing them through its API.
-- Documents may contain personal data: the parser deletes its temporary copies after each job, and
-  logs never contain document text.
+!!! warning "Check these before you go to production"
 
+    - Keep the parser API off the internet. It trusts callers that hold the internal token; put your
+      own authentication in front of it.
+    - Store passwords and tokens in a secret manager, not in images or Git.
+    - Every image in qaechi-stack is pinned to an exact version and scanned in CI; rebuild when a new
+      qaechi-stack release ships security updates.
+    - On Supabase, enable Row Level Security on the sink's tables before exposing them through its API.
+    - Documents may contain personal data: the parser deletes its temporary copies after each job, and
+      logs never contain document text.

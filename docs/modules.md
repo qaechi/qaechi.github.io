@@ -40,50 +40,54 @@ flowchart TB
 
 </div>
 
-## Libraries
+## Libraries and servers { #libraries-and-servers }
 
-| Module | Install | Gives you |
-|---|---|---|
-| **qaechi-parser** | `pip install "qaechi-parser[parse]"` | Parse files in-process: `parse_file(path, doc_type)` returns values with quote and page |
-| <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | Message and API models (Python) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
-| qaechi-client | PyPI, Maven, npm | One client for HTTP and Kafka; switch from Lite to Scale with one setting |
-| qaechi-outbox | Spring Boot starter, PyPI | Save a business change and its parse request in one transaction |
-| qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI |
+=== "Libraries"
 
-## Servers
+    | Module | Install | Gives you |
+    |---|---|---|
+    | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | Parse files in-process: `parse_file(path, doc_type)` returns values with quote and page |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | Message and API models (Python) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
+    | qaechi-client | PyPI, Maven, npm | One client for HTTP and Kafka; switch from Lite to Scale with one setting |
+    | qaechi-outbox | Spring Boot starter, PyPI | Save a business change and its parse request in one transaction |
+    | qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI |
 
-| Module | Command | Runs where | Scale out by |
-|---|---|---|---|
-| **parser API** | `qaechi-parser serve` | Container or service next to your apps, behind your gateway | Replicas behind a load balancer (stateless with a database) |
-| **parser worker** | `qaechi-parser worker --processes N` | Container on CPU nodes | Processes per replica x replicas, up to the topic's partitions |
-| **qaechi-sink** | `qaechi-sink run` | Container near your database | Replicas (one consumer group) |
-| **batch coordinator** | `qaechi-batch serve` | Container near the database and Kafka | One per deployment; runs share it |
+=== "Servers"
 
-Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.com/qaechi/qaechi-stack).
+    | Module | Command | Runs where | Scale out by |
+    |---|---|---|---|
+    | **parser API** | `qaechi-parser serve` | Container or service next to your apps, behind your gateway | Replicas behind a load balancer (stateless with a database) |
+    | **parser worker** | `qaechi-parser worker --processes N` | Container on CPU nodes | Processes per replica x replicas, up to the topic's partitions |
+    | **qaechi-sink** | `qaechi-sink run` | Container near your database | Replicas (one consumer group) |
+    | **batch coordinator** | `qaechi-batch serve` | Container near the database and Kafka | One per deployment; runs share it |
 
-## Extras of qaechi-parser
+    Prebuilt stacks with all of these wired together: [qaechi-stack](https://github.com/qaechi/qaechi-stack).
 
-| Extra | Adds |
-|---|---|
-| *(none)* | The engine: CSV and text, plugins |
-| `parse` | PDF, PPTX, XLSX, HTTP sources |
-| `llm` | LLM extraction and grading (any OpenAI-compatible endpoint, including local models) |
-| `server` | The HTTP API |
-| `otel` | OpenTelemetry metrics and traces |
-| `kafka` | Queue mode: the worker and publishing from the API |
-| `postgres`, `mysql`, `mongodb` | Shared job and result store; install the one you run |
-| `redis` | Result cache and LLM rate limit shared by every process |
-| `s3` | Sources in AWS S3 or an S3-compatible store (SeaweedFS, Ceph, Cloudflare R2) |
+## Extras { #extras }
 
-## Extras of qaechi-sink
+=== "qaechi-parser"
 
-| Extra | Adds |
-|---|---|
-| `kafka` | Reading result events from Kafka (needed to run the sink) |
-| `postgres`, `mysql`, `mongodb` | Writing values and evidence to that database |
-| `parquet` | Parquet files in a folder or in S3, partitioned by date and run |
-| `vectors` | Evidence vectors in PostgreSQL with pgvector, from any OpenAI-compatible embeddings API |
-| `otel` | Metrics: events written, skipped or sent to the dead-letter topic, retries, flush time, vectors |
+    | Extra | Adds |
+    |---|---|
+    | *(none)* | The engine: CSV and text, plugins |
+    | `parse` | PDF, PPTX, XLSX, HTTP sources |
+    | `llm` | LLM extraction and grading (any OpenAI-compatible endpoint, including local models) |
+    | `server` | The HTTP API |
+    | `otel` | OpenTelemetry metrics and traces |
+    | `kafka` | Queue mode: the worker and publishing from the API |
+    | `postgres`, `mysql`, `mongodb` | Shared job and result store; install the one you run |
+    | `redis` | Result cache and LLM rate limit shared by every process |
+    | `s3` | Sources in AWS S3 or an S3-compatible store (SeaweedFS, Ceph, Cloudflare R2) |
+
+=== "qaechi-sink"
+
+    | Extra | Adds |
+    |---|---|
+    | `kafka` | Reading result events from Kafka (needed to run the sink) |
+    | `postgres`, `mysql`, `mongodb` | Writing values and evidence to that database |
+    | `parquet` | Parquet files in a folder or in S3, partitioned by date and run |
+    | `vectors` | Evidence vectors in PostgreSQL with pgvector, from any OpenAI-compatible embeddings API |
+    | `otel` | Metrics: events written, skipped or sent to the dead-letter topic, retries, flush time, vectors |
 
 ## Which modules for which feature
 

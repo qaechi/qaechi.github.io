@@ -6,8 +6,8 @@ description: qaechi의 모든 모듈, 라이브러리인지 서버인지, 어디
 
 # 모듈 구성
 
-Qaechi는 작은 모듈의 묶음입니다. **라이브러리**는 업무 애플리케이션에 의존성으로 들어가고, **서버**는 내
-서버에서 컨테이너나 서비스로 실행됩니다. 필요한 기능에 맞는 것만 고르세요.
+qaechi는 작은 모듈로 구성됩니다. **라이브러리**는 업무 애플리케이션에 의존성으로 추가하고, **서버**는 자체
+서버에서 컨테이너나 서비스로 기동합니다. 필요한 기능에 맞는 모듈만 선택해 구성하면 됩니다.
 
 <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
@@ -41,66 +41,70 @@ flowchart TB
 
 </div>
 
-## 라이브러리
+## 라이브러리와 서버 { #libraries-and-servers }
 
-| 모듈 | 설치 | 제공하는 것 |
-|---|---|---|
-| **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 프로세스 안에서 파싱: `parse_file(path, doc_type)`이 인용과 페이지가 붙은 값을 돌려줌 |
-| <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 메시지와 API 모델(Python), 어떤 언어든 쓸 수 있는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
-| qaechi-client | PyPI, Maven, npm | HTTP와 Kafka를 같은 클라이언트로. 설정 하나로 Lite에서 Scale로 |
-| qaechi-outbox | Spring Boot starter, PyPI | 업무 변경과 파싱 요청을 하나의 트랜잭션으로 |
-| qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 추적: `BatchClient`와 `qaechi-batch` CLI |
+=== "라이브러리"
 
-## 서버
+    | 모듈 | 설치 | 제공 기능 |
+    |---|---|---|
+    | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 인프로세스 파싱: `parse_file(path, doc_type)`이 인용과 페이지가 붙은 값을 반환 |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 메시지와 API 모델(Python), 언어 무관하게 쓰는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
+    | qaechi-client | PyPI, Maven, npm | HTTP와 Kafka를 단일 클라이언트로 지원. 설정 변경만으로 Lite에서 Scale로 전환 |
+    | qaechi-outbox | Spring Boot starter, PyPI | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 처리 |
+    | qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 모니터링: `BatchClient`와 `qaechi-batch` CLI |
 
-| 모듈 | 명령 | 실행 위치 | 확장 방법 |
-|---|---|---|---|
-| **parser API** | `qaechi-parser serve` | 업무 애플리케이션 근처, 게이트웨이 뒤의 컨테이너나 서비스 | 로드밸런서 뒤 복제본(DB를 쓰면 상태 없음) |
-| **parser worker** | `qaechi-parser worker --processes N` | CPU 노드의 컨테이너 | 복제본당 프로세스 수 x 복제본 수, 최대 토픽 파티션 수 |
-| **qaechi-sink** | `qaechi-sink run` | 운영 DB 근처의 컨테이너 | 복제본(같은 consumer group) |
-| **batch coordinator** | `qaechi-batch serve` | DB와 Kafka 근처의 컨테이너 | 배포당 하나, 여러 실행이 공유 |
+=== "서버"
 
-모두 연결해 둔 스택: [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md).
+    | 모듈 | 기동 명령 | 배치 위치 | 확장 방식 |
+    |---|---|---|---|
+    | **parser API** | `qaechi-parser serve` | 업무 애플리케이션 근처, API 게이트웨이 뒤의 컨테이너나 서비스 | 로드밸런서 뒤 레플리카 증설(DB 사용 시 stateless) |
+    | **parser worker** | `qaechi-parser worker --processes N` | CPU 노드의 컨테이너 | 레플리카당 프로세스 수 x 레플리카 수(최대 토픽 파티션 수) |
+    | **qaechi-sink** | `qaechi-sink run` | 운영 DB 근처의 컨테이너 | 레플리카 증설(같은 consumer group) |
+    | **batch coordinator** | `qaechi-batch serve` | DB와 Kafka 근처의 컨테이너 | 배포당 1개, 여러 배치 실행이 공유 |
 
-## qaechi-parser의 extras
+    모두 연결해 둔 스택: [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md).
 
-| Extra | 추가되는 것 |
-|---|---|
-| *(없음)* | 엔진: CSV와 텍스트, 플러그인 |
-| `parse` | PDF, PPTX, XLSX, HTTP 소스 |
-| `llm` | LLM 추출과 등급 판정(사내 모델을 포함한 OpenAI 호환 엔드포인트) |
-| `server` | HTTP API |
-| `otel` | OpenTelemetry 지표와 trace |
-| `kafka` | 큐 모드: worker와 API의 발행 |
-| `postgres`, `mysql`, `mongodb` | 공유 작업, 결과 저장소. 운영 중인 것 하나만 설치 |
-| `redis` | 모든 프로세스가 공유하는 결과 캐시와 LLM 호출 한도 |
-| `s3` | AWS S3나 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2)의 소스 |
+## 설치 옵션 (extras) { #extras }
 
-## qaechi-sink의 extras
+=== "qaechi-parser"
 
-| Extra | 추가 기능 |
-|---|---|
-| `kafka` | Kafka에서 결과 이벤트 읽기(sink 실행에 필요) |
-| `postgres`, `mysql`, `mongodb` | 해당 DB에 값과 근거 저장 |
-| `parquet` | 폴더나 S3에 Parquet 파일 저장, 날짜와 실행별 파티션 |
-| `vectors` | pgvector를 쓰는 PostgreSQL에 근거 벡터 저장, OpenAI 호환 임베딩 API 사용 |
-| `otel` | 메트릭: 저장, 건너뜀, dead-letter 토픽 전송 건수, 재시도, flush 시간, 벡터 수 |
+    | Extra | 추가 기능 |
+    |---|---|
+    | *(없음)* | 엔진: CSV와 텍스트, 플러그인 |
+    | `parse` | PDF, PPTX, XLSX, HTTP 소스 |
+    | `llm` | LLM 추출과 등급 판정(사내 모델을 포함한 OpenAI 호환 엔드포인트) |
+    | `server` | HTTP API |
+    | `otel` | OpenTelemetry 지표와 trace |
+    | `kafka` | 큐 모드: worker 기동과 API의 작업 발행 |
+    | `postgres`, `mysql`, `mongodb` | 공유 작업 및 결과 저장소. 운영 중인 DB에 맞는 것 하나만 설치 |
+    | `redis` | 모든 프로세스가 공유하는 결과 캐시와 LLM 호출 한도 |
+    | `s3` | AWS S3나 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2)의 원본 문서 읽기 |
+
+=== "qaechi-sink"
+
+    | Extra | 추가 기능 |
+    |---|---|
+    | `kafka` | Kafka 결과 이벤트 consume(sink 기동에 필수) |
+    | `postgres`, `mysql`, `mongodb` | 해당 DB에 값과 근거 저장 |
+    | `parquet` | 폴더나 S3에 Parquet 파일 저장, 날짜와 실행별 파티션 |
+    | `vectors` | pgvector를 쓰는 PostgreSQL에 근거 벡터 저장, OpenAI 호환 임베딩 API 사용 |
+    | `otel` | 지표: 적재, skip, DLQ 전송 건수, 재시도, flush 시간, 벡터 수 |
 
 ## 기능별 필요한 모듈
 
-| 하고 싶은 것 | 모듈 | 인프라 | 스택 |
+| 요구 기능 | 모듈 | 인프라 | 스택 |
 |---|---|---|---|
 | Python 애플리케이션 안에서 파일 파싱 | qaechi-parser `[parse]` | 없음 | Library |
-| 어떤 문서든 LLM으로 근거와 함께 추출 | qaechi-parser `[llm]` | LLM 엔드포인트(클라우드 또는 사내) | 전부 |
+| 모든 문서 유형을 LLM으로 근거와 함께 추출 | qaechi-parser `[llm]` | LLM 엔드포인트(클라우드 또는 사내) | 전체 |
 | Java, Node.js 등에서 HTTP로 호출 | qaechi-parser `[server]` | 서버 1대 | Lite |
-| 처리량, 지연, 근거 품질 보기 | `[otel]`과 대시보드 | VictoriaMetrics, Tempo, Grafana | Lite 이상 |
-| 재시작해도 작업과 결과 유지 | `[postgres]`, `[mysql]`, `[mongodb]` 중 하나 | 운영 DB | Lite 이상 |
+| 처리량, 지연 시간, 근거 품질 모니터링 | `[otel]`과 대시보드 | VictoriaMetrics, Tempo, Grafana | Lite 이상 |
+| 재기동 후에도 작업과 결과 유지(영속화) | `[postgres]`, `[mysql]`, `[mongodb]` 중 하나 | 운영 DB | Lite 이상 |
 | 여러 worker로 대용량 처리 | `[kafka]`와 DB extra | Kafka, DB | Scale |
-| 결과를 운영 DB나 앱으로 자동 전달 | qaechi-sink | Kafka, 운영 DB, webhook 또는 오브젝트 스토리지(Parquet) | Scale, Batch |
+| 결과를 운영 DB나 애플리케이션에 자동 적재 | qaechi-sink | Kafka, 운영 DB, webhook 또는 오브젝트 스토리지(Parquet) | Scale, Batch |
 | 다른 서비스나 언어에서 작업 발행 | qaechi-contracts(스키마) | Kafka | Scale |
-| 업무 트랜잭션에 속한 요청을 절대 잃지 않기 | outbox와 CDC relay | Kafka, CDC | Enterprise |
+| 업무 트랜잭션에 속한 요청의 무손실 처리 | outbox와 CDC relay | Kafka, CDC | Enterprise |
 | 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator | Kafka, 객체 저장소 | Batch |
-| Airflow에서 일정에 맞춰 아카이브 처리 | qaechi-batch 클라이언트 | Batch 스택 | Batch |
-| 의미로 값을 검색하고 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
-| 문서와 모델을 사내 네트워크 안에 두기 | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
+| Airflow로 아카이브 배치 스케줄링 | qaechi-batch 클라이언트 | Batch 스택 | Batch |
+| 시맨틱 검색, 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
+| 문서와 모델을 사내망에서 운영(폐쇄망) | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
 

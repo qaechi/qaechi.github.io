@@ -18,11 +18,14 @@ hide: [navigation, toc]
 <p lang="zh">AI 抽取的每个值都附带一张收据。引擎会与原文核对，评估模型再为依据打一次分；想确认时，翻到标注的那一页即可。</p>
 
 <div class="qaechi-actions" markdown>
-[技术栈选型](stacks.md){ .md-button .md-button--primary }
+[:material-rocket-launch: 快速开始（Lite）](start.md){ .md-button .md-button--primary }
+[技术栈选型](stacks.md){ .md-button }
 [qaechi-parser 文档](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
+
+<p class="qaechi-start-note">取一个发布标签，填好 <code>.env</code>，整个技术栈就启动了。</p>
 
 </div>
 
