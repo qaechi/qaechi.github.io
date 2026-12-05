@@ -58,7 +58,7 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 | [Lite](stacks.md#lite) | チーム、1 日数千件まで | 小さなサーバー 1 台でパーサーとダッシュボード |
 | [Scale](stacks.md#scale) | 複数システム、常時大量 | API、ワーカー、Kafka、自社 DB、sink |
 | [Batch](stacks.md#batch) | アーカイブ全体を一度に、または毎晩 | Scale に batch coordinator とオブジェクトストレージ |
-| [Enterprise](enterprise.md) | 基幹業務、規制データ | Scale に outbox、CDC、社内 LLM、Kubernetes |
+| [Enterprise](enterprise.md) | 基幹業務、規制データ | Scale に 欠損のない業務連携、社内 LLM、Kubernetes |
 
 </div>
 

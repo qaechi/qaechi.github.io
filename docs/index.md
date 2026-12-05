@@ -60,7 +60,7 @@ not a rewrite.
 | [Lite](stacks.md#lite) | A team, up to thousands of documents a day | One parser service and dashboards on one small server |
 | [Scale](stacks.md#scale) | Many systems, steady high volume | API, workers, Kafka, your database and the sink |
 | [Batch](stacks.md#batch) | Whole archives, once or nightly | Scale plus the batch coordinator and object storage |
-| [Enterprise](enterprise.md) | Core business flows, regulated data | Scale plus outbox, CDC, private LLM, Kubernetes |
+| [Enterprise](enterprise.md) | Core business flows, regulated data | Scale plus lossless business integration, private LLM, Kubernetes |
 
 </div>
 

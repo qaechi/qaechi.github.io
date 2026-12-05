@@ -129,26 +129,9 @@ DB と Kafka をまたぐ分散トランザクションは選択肢になりま�
 サービスは業務レコードと **outbox** レコードを 1 つのローカルトランザクションで書きます。CDC relay が
 outbox を読んで Kafka に発行します。両方起きるか、どちらも起きないかのどちらかです。
 
-<div class="qaechi-diagram" data-hint="左右にスクロールして図全体を表示" markdown>
-
-```mermaid
-sequenceDiagram
-  participant S as 自社サービス
-  participant DB as 自社 DB
-  participant R as CDC relay
-  participant K as Kafka
-  S->>DB: BEGIN
-  S->>DB: 契約を保存
-  S->>DB: outbox を保存(解析リクエスト)
-  S->>DB: COMMIT
-  R->>DB: 新しい outbox を読む
-  R->>K: ジョブメッセージを発行
-```
-
-</div>
-
-Spring Boot と Python 向けの outbox starter は [エンタープライズ](enterprise.md) の段階に含まれます。
-発行するジョブメッセージは API と同じ[契約](modules.md#contracts)なので、ワーカーには違いがわかりません。
+Spring Boot と Python 向けの outbox ライブラリはオープンソースです。お客様の環境に合わせた relay の構成と運用は、
+[エンタープライズ](enterprise.md) の構築でご一緒します。書き込むジョブメッセージは API と同じ[契約](modules.md#contracts)なので、
+ワーカーには違いがわかりません。
 
 ## すべてを見渡す
 

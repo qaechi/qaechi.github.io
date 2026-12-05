@@ -57,7 +57,7 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 | [Lite](stacks.md#lite) | 팀 단위, 일 수천 건 규모 | 소형 서버 1대에 파서 서비스와 대시보드 |
 | [Scale](stacks.md#scale) | 여러 시스템, 상시 대용량 | API, worker, Kafka, 운영 DB, sink |
 | [Batch](stacks.md#batch) | 문서 아카이브 일괄 처리(일회성 또는 야간 배치) | Scale에 batch coordinator와 객체 저장소 |
-| [Enterprise](enterprise.md) | 핵심 업무 프로세스, 규제 대상 데이터 | Scale에 outbox, CDC, 사내 LLM, Kubernetes |
+| [Enterprise](enterprise.md) | 핵심 업무 프로세스, 규제 대상 데이터 | Scale에 무손실 업무 연계, 사내 LLM, Kubernetes |
 
 </div>
 

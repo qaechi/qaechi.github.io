@@ -57,7 +57,7 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 | [Lite](stacks.md#lite) | 团队，每天最多数千份 | 一台小服务器上的解析服务和仪表盘 |
 | [Scale](stacks.md#scale) | 多个系统，持续大量 | API、worker、Kafka、你的数据库、sink |
 | [Batch](stacks.md#batch) | 整个文档归档，一次性或每晚 | Scale 加上 batch coordinator 和对象存储 |
-| [Enterprise](enterprise.md) | 核心业务，受监管数据 | Scale 加上 outbox、CDC、私有 LLM、Kubernetes |
+| [Enterprise](enterprise.md) | 核心业务，受监管数据 | Scale 加上 无丢失业务集成、私有 LLM、Kubernetes |
 
 </div>
 

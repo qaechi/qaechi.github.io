@@ -21,7 +21,7 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <tr class="qaechi-matrix__group"><th colspan="6">概览</th></tr>
 <tr><th>适用场景</th><td>单个 Python 应用</td><td>团队业务、PoC、<br>内部工具</td><td>多系统对接、<br>持续大批量处理</td><td>大批量处理、<br>夜间导入</td><td>核心业务流程</td></tr>
 <tr><th>处理规模</th><td>按需逐份处理</td><td>每天数千份</td><td>每天数万份以上</td><td>每次数十万份</td><td>不限</td></tr>
-<tr><th>组成部分</th><td>无（库）</td><td>1 个解析服务、<br>监控仪表盘</td><td>API、worker、Kafka、<br>数据库、Redis、sink</td><td>协调器、worker、<br>Kafka、存储</td><td>Scale 配置 + outbox、<br>CDC、Kubernetes</td></tr>
+<tr><th>组成部分</th><td>无（库）</td><td>1 个解析服务、<br>监控仪表盘</td><td>API、worker、Kafka、<br>数据库、Redis、sink</td><td>协调器、worker、<br>Kafka、存储</td><td>Scale 配置 +<br>企业级建设（协商确定）</td></tr>
 <tr><th>服务器配置</th><td>现有应用服务器</td><td>1 台小型服务器</td><td>1 台大型服务器，<br>或按角色拆分多台</td><td>多台<br>（仅运行期间）</td><td>客户自有平台</td></tr>
 <tr class="qaechi-matrix__group"><th colspan="6">最低配置 <span class="qaechi-matrix__note">（括号内为推荐值）</span></th></tr>
 <tr><th>操作系统</th><td>Linux、macOS、Windows</td><td>64 位 Linux<br>（x86_64、arm64）<br>Ubuntu 22.04+、<br>Debian 12+、Rocky 9+</td><td>与 Lite 相同</td><td>与 Scale 相同</td><td>与 Scale 相同</td></tr>
@@ -46,24 +46,25 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
 <div class="qaechi-matrix" markdown="0">
 <table>
 <thead>
-<tr><th>模块</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th><th>Enterprise</th></tr>
+<tr><th>模块</th><th>Library</th><th>Lite</th><th>Scale</th><th>Batch</th></tr>
 </thead>
 <tbody>
-<tr><th>qaechi-parser 库<span class="qaechi-matrix__kind">库</span></th><td>应用服务器<br>（进程内）</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-<tr><th>parser API<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>解析服务器</td><td>2 台以上 API 服务器<br>（负载均衡之后）</td><td>API 服务器</td><td>Kubernetes Pod</td></tr>
-<tr><th>parser worker<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>内置于 API<br>（后台处理）</td><td>N 台 worker 节点</td><td>worker 节点<br>（运行期间扩容）</td><td>Kubernetes Pod<br>（KEDA 自动扩缩）</td></tr>
-<tr><th>qaechi-sink<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>靠近数据库的服务器</td><td>靠近数据库的服务器</td><td>Kubernetes Pod</td></tr>
-<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">库</span></th><td>-</td><td>可选<br>（调用方应用）</td><td>发布作业的服务</td><td>发布作业的服务</td><td>业务服务</td></tr>
-<tr><th>Kafka<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>-</td><td>3 台消息服务器<br>或托管服务（MSK）</td><td>与 Scale 共用</td><td>托管 Kafka</td></tr>
-<tr><th>作业存储数据库<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>可选：解析服务器<br>或托管数据库</td><td>数据库服务器<br>（主 1 台 + 备 1 台）</td><td>与 Scale 共用</td><td>托管数据库</td></tr>
-<tr><th>Redis<span class="qaechi-matrix__kind">基础设施：结果缓存、<br>共享调用限额</span></th><td>-</td><td>-</td><td>1 台 Redis 服务器<br>或托管服务（ElastiCache）</td><td>与 Scale 共用</td><td>托管 Redis</td></tr>
-<tr><th>可观测性<span class="qaechi-matrix__kind">基础设施：VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>解析服务器</td><td>监控服务器</td><td>监控服务器</td><td>ELK 或<br>客户自有监控平台</td></tr>
-<tr><th>batch coordinator<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>API 旁<br>（可选）</td><td>1 个常驻服务</td><td>-</td></tr>
-<tr><th>对象存储<span class="qaechi-matrix__kind">基础设施：S3、<br>SeaweedFS（<code>lake</code>）</span></th><td>-</td><td>可选<br>（源文档）</td><td>可选：源文档、<br>Parquet 结果</td><td>源文档、清单、<br>报告、Parquet</td><td>你的对象存储</td></tr>
-<tr><th>outbox、CDC relay<span class="qaechi-matrix__kind">库与服务</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>业务服务服务器、<br>CDC 服务器</td></tr>
+<tr><th>qaechi-parser 库<span class="qaechi-matrix__kind">库</span></th><td>应用服务器<br>（进程内）</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><th>parser API<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>解析服务器</td><td>2 台以上 API 服务器<br>（负载均衡之后）</td><td>API 服务器</td></tr>
+<tr><th>parser worker<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>内置于 API<br>（后台处理）</td><td>N 台 worker 节点</td><td>worker 节点<br>（运行期间扩容）</td></tr>
+<tr><th>qaechi-sink<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>靠近数据库的服务器</td><td>靠近数据库的服务器</td></tr>
+<tr><th>qaechi-contracts<span class="qaechi-matrix__kind">库</span></th><td>-</td><td>可选<br>（调用方应用）</td><td>发布作业的服务</td><td>发布作业的服务</td></tr>
+<tr><th>Kafka<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>-</td><td>3 台消息服务器<br>或托管服务（MSK）</td><td>与 Scale 共用</td></tr>
+<tr><th>作业存储数据库<span class="qaechi-matrix__kind">基础设施</span></th><td>-</td><td>可选：解析服务器<br>或托管数据库</td><td>数据库服务器<br>（主 1 台 + 备 1 台）</td><td>与 Scale 共用</td></tr>
+<tr><th>Redis<span class="qaechi-matrix__kind">基础设施：结果缓存、<br>共享调用限额</span></th><td>-</td><td>-</td><td>1 台 Redis 服务器<br>或托管服务（ElastiCache）</td><td>与 Scale 共用</td></tr>
+<tr><th>可观测性<span class="qaechi-matrix__kind">基础设施：VictoriaMetrics、<br>Tempo、Grafana</span></th><td>-</td><td>解析服务器</td><td>监控服务器</td><td>监控服务器</td></tr>
+<tr><th>batch coordinator<span class="qaechi-matrix__kind">服务</span></th><td>-</td><td>-</td><td>API 旁<br>（可选）</td><td>1 个常驻服务</td></tr>
+<tr><th>对象存储<span class="qaechi-matrix__kind">基础设施：S3、<br>SeaweedFS（<code>lake</code>）</span></th><td>-</td><td>可选<br>（源文档）</td><td>可选：源文档、<br>Parquet 结果</td><td>源文档、清单、<br>报告、Parquet</td></tr>
 </tbody>
 </table>
 </div>
+
+Enterprise 的模块组成与部署位置在[导入咨询](enterprise.md)中共同设计。
 
 各模块的安装命令与扩展方式：[模块组成](modules.md)。
 
@@ -255,36 +256,11 @@ description: 按处理量和运行环境选择 qaechi 技术栈：各技术栈�
     <div class="qaechi-diagram" data-hint="左右滚动查看完整图示" markdown>
 
     ```mermaid
-    flowchart TB
-      subgraph svc["① 业务事务（单次提交）"]
-        direction LR
-        biz["业务数据<br/>（订单、理赔）"] ~~~ out["outbox 记录<br/>（解析请求）"]
-      end
-      subgraph relay["② 请求转发"]
-        direction LR
-        cdc["CDC relay<br/>（Eventuate、Debezium）"] --> jobs[("Kafka<br/>作业主题")]
-      end
-      subgraph proc["③ 处理与写入"]
-        direction LR
-        w["parser worker × N"] --> results[("结果主题")] --> sink["qaechi-sink"] --> back[("业务数据库")]
-      end
-      svc --> relay --> proc
+    flowchart LR
+      biz["业务系统<br/>（订单、理赔、合同）"] --> ent["qaechi Enterprise<br/>（按你的环境建设）"] --> back[("业务数据库与<br/>核心系统")]
     ```
 
     </div>
 
-    业务数据变更与解析请求在同一事务中提交，由 CDC 发布请求。没有双写，请求就不会丢失。再加上内部 LLM、
-    按队列积压自动扩缩的 Kubernetes 以及 ELK。[联系我们](enterprise.md)
-
-    ??? info "服务器部署"
-
-        <span id="enterprise-placement"></span>
-
-        | 服务器角色 | 部署模块 | 说明 |
-        |---|---|---|
-        | 业务服务服务器 | 业务应用 + qaechi-outbox | outbox 表与业务数据库处于同一事务 |
-        | CDC 服务器 | Eventuate 或 Debezium | 将业务数据库的 outbox 转发到 Kafka |
-        | Kubernetes 集群 | parser API、parser worker（KEDA）、qaechi-sink | Helm Chart |
-        | 消息、数据库 | 托管 Kafka、托管数据库 | 位于客户的云或数据中心 |
-        | 推理服务器 | 内部 LLM（GPU 或 CPU） | 无外部调用 |
-        | 监控 | ELK 或客户自有监控平台 | 通过 OpenTelemetry 对接 |
+    在 Scale 配置的基础上，按你的环境建设无丢失业务集成、私有 LLM、Kubernetes 自动扩缩，以及与现有可观测性平台的对接。
+    架构与服务器部署在导入咨询中共同设计。[咨询](enterprise.md)
