@@ -8,7 +8,6 @@ description: "LLM 근거 인용 추출은 모든 값을 원문 인용과 페이�
 authors: [taeyong]
 categories: [LLM]
 tags: [pdf, hallucination, citations, python]
-pin: true
 ---
 
 # LLM 근거 인용 추출 뜻, 프롬프트보다 인용 검증이 중요한 이유
