@@ -8,7 +8,6 @@ description: "LLM extraction with citations returns every value with the exact q
 authors: [taeyong]
 categories: [LLM]
 tags: [pdf, hallucination, citations, python]
-pin: true
 ---
 
 # LLM extraction with citations: what it means, and why the quote check matters more than the prompt
