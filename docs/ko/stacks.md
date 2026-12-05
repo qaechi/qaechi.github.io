@@ -6,6 +6,8 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 
 # 스택 선정
 
+<p class="qaechi-motto">모든 스택이 같은 API를 씁니다. 코드는 그대로, <mark>규모만 바뀝니다</mark>.</p>
+
 현재 요구 사항을 충족하는 가장 작은 스택으로 시작하십시오. 모든 스택이 같은 API와 같은 메시지 규격
 ([qaechi-contracts](modules.md#contracts))을 사용하므로, 상위 스택으로 전환해도 애플리케이션 코드는 변경되지 않습니다.
 
@@ -29,7 +31,7 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 <tr><th>CPU</th><td>1 vCPU (2)</td><td>2 vCPU (4)</td><td>단일 서버: 4 vCPU (8)<br>운영: <a href="#scale-placement">구성 요소별</a></td><td>구성 요소별</td><td>구성 요소별</td></tr>
 <tr><th>메모리</th><td>1 GB (2)</td><td>4 GB (8)</td><td>단일 서버: 8 GB (16)<br>운영: 구성 요소별</td><td>구성 요소별</td><td>구성 요소별</td></tr>
 <tr><th>디스크</th><td>여유 공간 1 GB</td><td>SSD 20 GB (50)</td><td>단일 서버: SSD 50 GB<br>(100), 운영: 구성 요소별</td><td>SSD, 객체 저장소</td><td>SSD, 영구 볼륨</td></tr>
-<tr><th>네트워크</th><td>LLM 엔드포인트<br>(선택)</td><td>+ 빌드 시 PyPI,<br>Docker Hub</td><td>Lite와 동일,<br>관리형 Kafka·DB 주소</td><td>Scale과 동일</td><td>폐쇄망 구성 가능<br>(이미지 미러)</td></tr>
+<tr><th>네트워크</th><td>LLM 엔드포인트<br>(선택)</td><td>+ 빌드 시 PyPI,<br>Docker Hub</td><td>Lite와 동일,<br>관리형 Kafka, DB 주소</td><td>Scale과 동일</td><td>폐쇄망 구성 가능<br>(이미지 미러)</td></tr>
 </tbody>
 </table>
 </div>
@@ -49,228 +51,246 @@ description: 처리 규모와 운영 환경에 맞는 qaechi 스택 선정 기�
 </thead>
 <tbody>
 <tr><th>qaechi-parser 라이브러리<span class="qaechi-matrix__kind">라이브러리</span></th><td>애플리케이션 서버<br>(프로세스 내장)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-<tr><th>parser API<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>파서 서버</td><td>API 서버 2대 이상<br>(로드밸런서 뒤)</td><td>API 서버</td><td>Kubernetes 파드</td></tr>
+<tr><th>parser API<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>파서 서버</td><td>API 서버 2대 이상<br>(로드밸런서 연동)</td><td>API 서버</td><td>Kubernetes 파드</td></tr>
 <tr><th>parser worker<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>API에 내장<br>(백그라운드 처리)</td><td>worker 노드 N대</td><td>worker 노드<br>(실행 중 확장)</td><td>Kubernetes 파드<br>(KEDA 자동 확장)</td></tr>
 <tr><th>qaechi-sink<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>-</td><td>DB 인접 서버</td><td>DB 인접 서버</td><td>Kubernetes 파드</td></tr>
 <tr><th>qaechi-contracts<span class="qaechi-matrix__kind">라이브러리</span></th><td>-</td><td>선택<br>(호출 애플리케이션)</td><td>작업 발행 서비스</td><td>작업 발행 서비스</td><td>업무 서비스</td></tr>
 <tr><th>Kafka<span class="qaechi-matrix__kind">인프라</span></th><td>-</td><td>-</td><td>메시징 서버 3대<br>또는 관리형(MSK)</td><td>Scale과 공유</td><td>관리형 Kafka</td></tr>
-<tr><th>작업 저장소 DB<span class="qaechi-matrix__kind">인프라</span></th><td>-</td><td>선택: 파서 서버<br>또는 관리형 DB</td><td>DB 서버<br>(주 1대 + 대기 1대)</td><td>Scale과 공유</td><td>관리형 DB</td></tr>
+<tr><th>작업 저장소 DB<span class="qaechi-matrix__kind">인프라</span></th><td>-</td><td>선택: 파서 서버<br>또는 관리형 DB</td><td>DB 서버<br>(Primary 1대 + Standby 1대)</td><td>Scale과 공유</td><td>관리형 DB</td></tr>
 <tr><th>Redis<span class="qaechi-matrix__kind">인프라: 결과 캐시,<br>공유 호출 한도</span></th><td>-</td><td>-</td><td>Redis 서버 1대<br>또는 관리형(ElastiCache)</td><td>Scale과 공유</td><td>관리형 Redis</td></tr>
 <tr><th>관측성 스택<span class="qaechi-matrix__kind">인프라: VictoriaMetrics,<br>Tempo, Grafana</span></th><td>-</td><td>파서 서버</td><td>운영 모니터링 서버</td><td>운영 모니터링 서버</td><td>ELK 또는<br>고객사 관측성 플랫폼</td></tr>
 <tr><th>batch coordinator<span class="qaechi-matrix__kind">서버</span></th><td>-</td><td>-</td><td>API 옆<br>(선택)</td><td>상시 실행<br>서비스 1개</td><td>-</td></tr>
 <tr><th>객체 저장소<span class="qaechi-matrix__kind">인프라: S3,<br>SeaweedFS (<code>lake</code>)</span></th><td>-</td><td>선택<br>(원본 문서)</td><td>선택: 원본 문서,<br>Parquet 결과</td><td>원본 문서, 매니페스트,<br>리포트, Parquet</td><td>고객 객체 저장소</td></tr>
-<tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">라이브러리·서버</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>업무 서비스 서버,<br>CDC 서버</td></tr>
+<tr><th>outbox, CDC relay<span class="qaechi-matrix__kind">라이브러리, 서버</span></th><td>-</td><td>-</td><td>-</td><td>-</td><td>업무 서비스 서버,<br>CDC 서버</td></tr>
 </tbody>
 </table>
 </div>
 
 모듈별 설치 명령과 확장 방법은 [모듈 구성](modules.md)을 참고하십시오.
 
-## Library { #library }
+## 스택별 상세 { #stack-details }
 
-**권장 환경:** 단일 Python 애플리케이션이 문서를 직접 파싱하고 결과를 동기식으로 받습니다.
+=== "Library"
 
-<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
+    <span id="library"></span>
 
-```mermaid
-flowchart LR
-  app["업무 애플리케이션<br/>(Python)"] -- "parse_file(path)" --> lib["qaechi-parser<br/>(동일 프로세스)"]
-  lib --> res["인용·페이지가<br/>포함된 값"]
-  res --> app
-```
+    **권장 환경:** 단일 Python 애플리케이션이 문서를 직접 파싱하고 결과를 동기식으로 받습니다.
 
-</div>
+    <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
-1. `pip install "qaechi-parser[parse]"`로 설치합니다. LLM 추출이 필요하면 `llm`을 추가합니다.
-2. `qaechi.parser.parse_file(path, doc_type)`을 호출하면 `Extraction` 객체가 반환됩니다.
-3. 결과를 업무 시스템의 저장소에 기록합니다.
+    ```mermaid
+    flowchart LR
+      app["업무 애플리케이션<br/>(Python)"] -- "parse_file(path)" --> lib["qaechi-parser<br/>(동일 프로세스)"]
+      lib --> res["인용과 페이지가<br/>포함된 값"]
+      res --> app
+    ```
 
-### 서버 배치 { #library-placement }
+    </div>
 
-| 서버 | 설치 모듈 | 비고 |
-|---|---|---|
-| 기존 애플리케이션 서버 | 업무 애플리케이션 + `qaechi-parser[parse]` | 별도 서버 불필요. 애플리케이션 자원 안에서 동작 |
-| LLM 엔드포인트 (선택) | 클라우드 또는 사내 LLM | LLM을 쓸 때만 필요 |
+    1. `pip install "qaechi-parser[parse]"`로 설치합니다. LLM 추출이 필요하면 `llm` extra를 추가합니다.
+    2. `qaechi.parser.parse_file(path, doc_type)`을 호출하면 `Extraction` 객체가 반환됩니다.
+    3. 결과를 업무 시스템의 저장소에 기록합니다.
 
-다른 언어의 서비스에서 호출해야 하거나 처리량과 품질을 대시보드로 관리해야 한다면 Lite로 전환하십시오.
+    <span id="library-placement"></span>**서버 배치**
 
-## Lite { #lite }
+    | 서버 | 설치 모듈 | 비고 |
+    |---|---|---|
+    | 기존 애플리케이션 서버 | 업무 애플리케이션 + `qaechi-parser[parse]` | 별도 서버 불필요. 애플리케이션 자원 안에서 동작 |
+    | LLM 엔드포인트 (선택) | 클라우드 또는 사내 LLM | LLM 사용 시에만 필요 |
 
-**권장 환경:** 여러 애플리케이션 또는 소규모 팀이 HTTP로 문서를 전송하고, 처리 현황을 모니터링해야 합니다.
+    다른 언어의 서비스에서 호출해야 하거나 처리량과 품질을 대시보드로 관리해야 한다면 Lite로 전환하십시오.
 
-<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
+=== "Lite"
 
-```mermaid
-flowchart LR
-  subgraph yours["업무 시스템"]
-    app["업무 애플리케이션<br/>(언어 무관)"]
-  end
-  subgraph lite["Lite 스택 (서버 1대)"]
-    api["qaechi-parser<br/>HTTP 서비스"]
-    obs["지표, trace,<br/>Grafana 대시보드"]
-  end
-  app -- "1. POST /jobs" --> api
-  api -- "2. jobId 즉시 반환" --> app
-  app -- "3. GET /jobs/{id}, /results/{id}" --> api
-  api -. "지표와 trace" .-> obs
-```
+    <span id="lite"></span>
 
-</div>
+    **권장 환경:** 여러 애플리케이션 또는 소규모 팀이 HTTP로 문서를 전송하고, 처리 현황을 모니터링해야 합니다.
 
-1. 애플리케이션이 작업을 등록하면 작업 ID를 즉시 받고, 파싱은 백그라운드에서 진행됩니다.
-2. 작업 상태를 조회한 뒤 결과를 가져옵니다. 모든 값에 인용과 페이지가 포함됩니다.
-3. 대시보드에서 분당 처리 건수, p95 지연 시간, 근거 확인 비율을 모니터링합니다.
+    <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
-### 서버 배치 { #lite-placement }
+    ```mermaid
+    flowchart LR
+      subgraph yours["업무 시스템"]
+        app["업무 애플리케이션<br/>(언어 무관)"]
+      end
+      subgraph lite["Lite 스택 (서버 1대)"]
+        api["qaechi-parser<br/>HTTP 서비스"]
+        obs["지표, trace,<br/>Grafana 대시보드"]
+      end
+      app -- "1. POST /jobs" --> api
+      api -- "2. jobId 즉시 반환" --> app
+      app -- "3. GET /jobs/{id}, /results/{id}" --> api
+      api -. "지표와 trace" .-> obs
+    ```
 
-| 서버 | 설치 모듈 | 사양 |
-|---|---|---|
-| 파서 서버 (1대) | parser API (`qaechi-parser serve`), VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, SSD 20 GB (권장 4 vCPU, 8 GB) |
-| DB (선택) | PostgreSQL, MySQL, MongoDB 중 하나 | 파서 서버에 함께 두거나 관리형 DB 사용 |
-| 업무 애플리케이션 서버 | 기존 애플리케이션 (HTTP 호출만) | 추가 설치 없음 |
+    </div>
 
-**구성 방법:** [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `stacks/lite`.
-결과는 기본적으로 메모리에 보관되며, `QAECHI_DATABASE_URL`을 설정하면 PostgreSQL, MySQL, MongoDB에 영구 저장됩니다.
+    1. 애플리케이션이 작업을 등록하면 작업 ID를 즉시 받고, 파싱은 백그라운드에서 진행됩니다.
+    2. 작업 상태를 조회한 뒤 결과를 가져옵니다. 모든 값에 인용과 페이지가 포함됩니다.
+    3. 대시보드에서 분당 처리 건수, p95 지연 시간, 근거 확인 비율을 모니터링합니다.
 
-## Scale { #scale }
+    <span id="lite-placement"></span>**서버 배치**
 
-**권장 환경:** 여러 시스템에서 문서가 상시 유입되어 단일 프로세스로는 처리량이 부족하거나, 결과를
-polling 없이 운영 DB에 바로 적재해야 합니다.
+    | 서버 | 설치 모듈 | 사양 |
+    |---|---|---|
+    | 파서 서버 (1대) | parser API (`qaechi-parser serve`), VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, SSD 20 GB (권장 4 vCPU, 8 GB) |
+    | DB (선택) | PostgreSQL, MySQL, MongoDB 중 하나 | 파서 서버에 함께 두거나 관리형 DB 사용 |
+    | 업무 애플리케이션 서버 | 기존 애플리케이션 (HTTP 호출만) | 추가 설치 없음 |
 
-<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
+    **구성 방법:** [바로 시작하기](start.md) 런북 절차대로 진행하시면 됩니다. [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `stacks/lite`.
+    결과는 기본적으로 메모리에 보관되며, `QAECHI_DATABASE_URL`을 설정하면 PostgreSQL, MySQL, MongoDB에 영구 저장됩니다.
 
-```mermaid
-flowchart TB
-  subgraph intake["① 작업 접수"]
-    direction LR
-    app["업무 애플리케이션"] -- "POST /jobs" --> api["parser API"] -- "발행" --> jobs[("Kafka<br/>작업 토픽")]
-  end
-  subgraph proc["② 병렬 처리와 결과 적재"]
-    direction LR
-    w["parser worker × N"] -- "결과 이벤트" --> results[("Kafka<br/>결과 토픽")] --> sink["qaechi-sink"] -- "값과 근거" --> db[("운영 DB<br/>PostgreSQL (pgvector), Supabase,<br/>MySQL, MongoDB, webhook,<br/>S3의 Parquet")]
-  end
-  intake --> proc
-```
+=== "Scale"
 
-</div>
+    <span id="scale"></span>
 
-1. 애플리케이션은 Lite와 동일하게 작업을 등록합니다. API가 작업을 저장하고 Kafka에 발행합니다.
-2. worker 프로세스가 병렬로 파싱합니다. 처리량은 복제본 수로 조정합니다.
-3. 작업이 끝날 때마다 결과 이벤트가 발행되며, 다른 서비스도 구독할 수 있습니다.
-4. **qaechi-sink**가 값, 페이지, 인용을 운영 DB에 적재하거나, webhook을 호출하거나, S3에 Parquet 파일로 씁니다. `vectors`를 켜면 검증된 값마다 근거 벡터를
-   pgvector에 저장해, 검색 결과가 출처를 인용할 수 있습니다.
-5. 애플리케이션은 기존에 데이터를 조회하던 위치에서 결과를 조회합니다.
+    **권장 환경:** 여러 시스템에서 문서가 상시 유입되어 단일 프로세스로는 처리량이 부족하거나, 결과를
+    polling 없이 운영 DB에 자동 적재해야 합니다.
 
-중복 전달된 메시지는 건너뛰고, 처리 중 중단된 작업은 정해진 횟수만큼 재시도하며, 처리할 수 없는 메시지는
-dead-letter 토픽으로 보냅니다. 상세 내용: [아키텍처](how-it-works.md#scale).
+    <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
-### 서버 배치 (운영 환경) { #scale-placement }
+    ```mermaid
+    flowchart TB
+      subgraph intake["① 작업 접수"]
+        direction LR
+        app["업무 애플리케이션"] -- "POST /jobs" --> api["parser API"] -- "발행" --> jobs[("Kafka<br/>작업 토픽")]
+      end
+      subgraph proc["② 병렬 처리와 결과 적재"]
+        direction LR
+        w["parser worker × N"] -- "결과 이벤트" --> results[("Kafka<br/>결과 토픽")] --> sink["qaechi-sink"] -- "값과 근거" --> db[("운영 DB<br/>PostgreSQL (pgvector), Supabase,<br/>MySQL, MongoDB, webhook,<br/>S3의 Parquet")]
+      end
+      intake --> proc
+    ```
 
-| 서버 역할 | 설치 모듈 | 인스턴스당 사양 | 수량 |
-|---|---|---|---|
-| API 서버 | parser API | 1 vCPU, 1 GB | 2대 이상, 로드밸런서 뒤 |
-| worker 노드 | parser worker (`qaechi-parser worker`) | 프로세스당 1 vCPU, 1~2 GB | 필요한 만큼 (작업 토픽 파티션 수 이내) |
-| 메시징 서버 | Kafka 4.4 (KRaft) | 2 vCPU, 8 GB, SSD 100 GB | 3대 또는 관리형(Amazon MSK) |
-| DB 서버 | PostgreSQL, MySQL, MongoDB (작업 저장소 + 적재 대상) | 2 vCPU, 8 GB, SSD 50 GB | 주 1대 + 대기 1대 또는 관리형 |
-| 캐시 서버 | Redis 7+ 또는 호환 서버 (결과 캐시 + 공유 LLM 호출 한도) | 1 vCPU, 2 GB | 1대 또는 관리형(Amazon ElastiCache) |
-| 적재 서버 | qaechi-sink (DB와 같은 네트워크) | 0.5 vCPU, 512 MB | 1~2대 |
-| 모니터링 서버 | VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, SSD 50 GB | 1대 |
+    </div>
 
-PoC나 중간 규모에서는 위 구성 전체를 서버 1대(4 vCPU, 8 GB, SSD 50 GB 이상)의 Compose 하나로 운영할 수 있습니다.
+    1. 애플리케이션은 Lite와 동일하게 작업을 등록합니다. API가 작업을 저장하고 Kafka에 발행합니다.
+    2. worker 프로세스가 병렬로 파싱합니다. 처리량은 레플리카 수로 조정합니다.
+    3. 작업이 끝날 때마다 결과 이벤트가 발행되며, 다른 서비스도 구독할 수 있습니다.
+    4. **qaechi-sink**가 값, 페이지, 인용을 운영 DB에 적재하거나, webhook을 호출하거나, S3에 Parquet 파일로 기록합니다. `vectors` extra를 활성화하면 검증된 값마다 근거 벡터를
+       pgvector에 저장해, 검색 결과가 출처를 인용할 수 있습니다.
+    5. 애플리케이션은 기존에 데이터를 조회하던 위치에서 결과를 조회합니다.
 
-**구성 방법:** [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `stacks/scale`.
-운영 환경에서는 관리형 Kafka(예: Amazon MSK), 관리형 DB, 관리형 Redis(예: Amazon ElastiCache) 사용을 권장합니다.
+    중복 전달된 메시지는 멱등 처리로 건너뛰고, 처리 중 중단된 작업은 설정된 횟수만큼 재시도하며, 처리할 수 없는 메시지는
+    dead-letter 토픽으로 보냅니다. 상세 내용: [아키텍처](how-it-works.md#scale).
 
-## Batch { #batch }
+    ??? info "서버 배치 (운영 환경)"
 
-**권장 환경:** 대량의 문서를 일괄 또는 매일 야간에 적재합니다. 예: RAG 색인 구축.
+        <span id="scale-placement"></span>
 
-<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
+        | 서버 역할 | 설치 모듈 | 인스턴스당 사양 | 수량 |
+        |---|---|---|---|
+        | API 서버 | parser API | 1 vCPU, 1 GB | 2대 이상(로드밸런서 연동) |
+        | worker 노드 | parser worker (`qaechi-parser worker`) | 프로세스당 1 vCPU, 1~2 GB | 처리량에 따라 (작업 토픽 파티션 수 이내) |
+        | 메시징 서버 | Kafka 4.4 (KRaft) | 2 vCPU, 8 GB, SSD 100 GB | 3대 또는 관리형(Amazon MSK) |
+        | DB 서버 | PostgreSQL, MySQL, MongoDB (작업 저장소 + 적재 대상) | 2 vCPU, 8 GB, SSD 50 GB | Primary 1대 + Standby 1대 또는 관리형 |
+        | 캐시 서버 | Redis 7+ 또는 호환 서버 (결과 캐시 + 공유 LLM 호출 한도) | 1 vCPU, 2 GB | 1대 또는 관리형(Amazon ElastiCache) |
+        | 적재 서버 | qaechi-sink (DB와 같은 네트워크) | 0.5 vCPU, 512 MB | 1~2대 |
+        | 모니터링 서버 | VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, SSD 50 GB | 1대 |
 
-```mermaid
-flowchart LR
-  t["CLI, POST /runs<br/>또는 Airflow"] --> c
-  m["매니페스트 또는 폴더<br/>(파일 10만 개, s3:// 또는 dir:)"] --> c["batch coordinator"]
-  c -- "속도 조절, 재시도" --> jobs[("Kafka 작업")]
-  jobs --> w["worker × N<br/>(실행 중 확장)"]
-  w --> results[("결과")]
-  results --> c
-  results --> sink["sink"] --> out[("Parquet, pgvector,<br/>운영 DB")]
-  c --> rep["진행률, Grafana,<br/>최종 리포트"]
-```
+    PoC나 중간 규모에서는 위 구성 전체를 서버 1대(4 vCPU, 8 GB, SSD 50 GB 이상)의 Compose 하나로 운영할 수 있습니다.
 
-</div>
+    **구성 방법:** [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `stacks/scale`.
+    운영 환경에서는 관리형 Kafka(예: Amazon MSK), 관리형 DB, 관리형 Redis(예: Amazon ElastiCache) 사용을 권장합니다.
 
-Scale의 worker와 sink에, 매니페스트를 분할하고 진행률을 추적하며 리포트(JSON, CSV, HTML)를 작성하는 coordinator를
-추가합니다. coordinator는 HTTP API로 실행을 받는 상시 실행 서비스 하나(`qaechi-batch serve`, PyPI 0.2.0부터)이며,
-[qaechi-stack](https://github.com/qaechi/qaechi-stack)의 `stacks/scale`에 포함되어 있습니다. Batch 구성은 Scale 구성에 coordinator를 더하고 실행 동안
-worker를 늘린 형태입니다.
+=== "Batch"
 
-실행 흐름:
+    <span id="batch"></span>
 
-1. 매니페스트를 **제출**합니다. 문서 목록(JSONL, CSV) 또는 폴더(`s3://bucket/prefix/`,
-   `dir:/path/`)와 run spec을 함께 줍니다. run spec에는 기본 `docType`과 필드, 파일 패턴별 규칙,
-   재시도, 동시에 큐에 넣을 문서 수, `failThreshold`가 들어갑니다. `incremental`을 켜면 이전
-   실행에서 처리한 파일은 건너뜁니다.
-2. coordinator가 worker가 따라올 수 있는 속도로 문서를 jobs 토픽에 **발행**하고, 실패는 오류
-   코드별로 **재시도**합니다(시간 초과나 호출 제한은 재시도, 없거나 읽을 수 없는 파일은 재시도하지 않음).
-3. `qaechi-batch status <runId>`로 진행률, 처리 속도, 남은 시간을 보고, 일시 중지, 재개, 취소할 수
-   있으며, 실패한 문서만 `retry-failed`로 다시 보냅니다. Grafana의 **Qaechi: batch runs** 대시보드에서
-   모든 실행의 흐름, 품질, 적재 현황을 봅니다.
-4. 실행은 `succeeded`로 끝나거나, 최종 실패 문서 비율이 `failThreshold`를 넘으면
-   `completed_with_failures`로 끝납니다. **리포트**(JSON, CSV, HTML)에 모든 실패와 오류 코드가 남습니다.
+    **권장 환경:** 대량의 문서를 일괄 처리하거나 야간 배치로 적재합니다. 예: RAG 색인 구축.
 
-실행은 CLI, HTTP(`POST /runs`), Python의 `BatchClient`(`pip install qaechi-batch`, 클라이언트만
-설치)로 시작합니다. 일정 실행은 [Airflow 예제](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)에 deferrable operator와 야간·backfill
-DAG가 있습니다. qaechi-stack의 `lake` profile을 켜면 SeaweedFS 객체 저장소가 추가되어 원본,
-매니페스트, 리포트를 `s3://`에 두고 모든 결과를 Parquet으로 저장합니다.
+    <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
 
-### 서버 배치 { #batch-placement }
+    ```mermaid
+    flowchart LR
+      t["CLI, POST /runs<br/>또는 Airflow"] --> c
+      m["매니페스트 또는 폴더<br/>(파일 10만 개, s3:// 또는 dir:)"] --> c["batch coordinator"]
+      c -- "속도 조절, 재시도" --> jobs[("Kafka 작업")]
+      jobs --> w["worker × N<br/>(실행 중 확장)"]
+      w --> results[("결과")]
+      results --> c
+      results --> sink["sink"] --> out[("Parquet, pgvector,<br/>운영 DB")]
+      c --> rep["진행률, Grafana,<br/>최종 리포트"]
+    ```
 
-| 서버 역할 | 설치 모듈 | 비고 |
-|---|---|---|
-| coordinator | batch coordinator (`qaechi-batch serve`) | 상시 실행 서비스 1개. 상태가 DB에 있어 재시작해도 실행을 이어서 진행 |
-| worker 노드 | parser worker | 실행 시간 동안만 확장 후 축소 |
-| 메시징, DB, 적재 서버 | Kafka, DB, qaechi-sink | Scale 구성과 공유 가능 |
-| 저장소 | S3 또는 S3 호환 객체 저장소(qaechi-stack은 SeaweedFS), Parquet, pgvector를 쓰는 PostgreSQL | 원본 문서, 매니페스트, 리포트, 적재 결과 보관 |
+    </div>
 
-## Enterprise { #enterprise }
+    Scale의 worker와 sink에, 매니페스트를 분할하고 진행률을 추적하며 리포트(JSON, CSV, HTML)를 작성하는 coordinator를
+    추가합니다. coordinator는 HTTP API로 실행 요청을 받는 상주 서비스 1개(`qaechi-batch serve`, PyPI 0.2.0부터)이며,
+    [qaechi-stack](https://github.com/qaechi/qaechi-stack)의 `stacks/scale`에 포함되어 있습니다. Batch 구성은 Scale 구성에 coordinator를 추가하고 실행 중에만
+    worker를 스케일 아웃하는 형태입니다.
 
-**권장 환경:** 파싱 요청이 업무 트랜잭션(주문, 청구, 계약)의 일부여서 유실이 허용되지 않거나, 데이터가
-사내 네트워크를 벗어날 수 없습니다.
+    실행 흐름:
 
-<div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
+    1. 매니페스트를 **제출**합니다. 문서 목록(JSONL, CSV) 또는 폴더(`s3://bucket/prefix/`,
+       `dir:/path/`)와 run spec을 함께 전달합니다. run spec에는 기본 `docType`과 필드, 파일 패턴별 규칙,
+       재시도 정책, 동시 처리(in-flight) 문서 수, `failThreshold`를 지정합니다. `incremental`을 활성화하면
+       이전 실행에서 처리한 파일은 건너뜁니다(증분 처리).
+    2. coordinator가 worker 처리 속도에 맞춰(백프레셔) 문서를 jobs 토픽에 **발행**하고, 실패는 오류
+       코드별로 **재시도**합니다(시간 초과나 호출 제한은 재시도, 없거나 읽을 수 없는 파일은 재시도하지 않음).
+    3. `qaechi-batch status <runId>`로 진행률, 처리 속도, 예상 잔여 시간을 조회하고 일시 중지, 재개, 취소할 수
+       있으며, 실패한 문서만 `retry-failed`로 재처리합니다. Grafana의 **Qaechi: batch runs** 대시보드에서
+       모든 실행의 처리 흐름, 품질, 적재 현황을 모니터링합니다.
+    4. 실행은 `succeeded`로 끝나거나, 최종 실패 문서 비율이 `failThreshold`를 넘으면
+       `completed_with_failures`로 끝납니다. **리포트**(JSON, CSV, HTML)에 모든 실패와 오류 코드가 남습니다.
 
-```mermaid
-flowchart TB
-  subgraph svc["① 업무 트랜잭션 (단일 commit)"]
-    direction LR
-    biz["업무 데이터<br/>(주문, 청구)"] ~~~ out["outbox 레코드<br/>(파싱 요청)"]
-  end
-  subgraph relay["② 요청 전달"]
-    direction LR
-    cdc["CDC relay<br/>(Eventuate, Debezium)"] --> jobs[("Kafka<br/>작업 토픽")]
-  end
-  subgraph proc["③ 처리와 적재"]
-    direction LR
-    w["parser worker × N"] --> results[("결과 토픽")] --> sink["qaechi-sink"] --> back[("운영 DB")]
-  end
-  svc --> relay --> proc
-```
+    실행은 CLI, HTTP(`POST /runs`), Python의 `BatchClient`(`pip install qaechi-batch`, 클라이언트만
+    설치)로 트리거합니다. 스케줄 실행은 [Airflow 예제](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)에 deferrable operator와 야간 및 backfill
+    DAG가 있습니다. qaechi-stack의 `lake` profile을 활성화하면 SeaweedFS 객체 저장소가 추가되어 원본,
+    매니페스트, 리포트를 `s3://`에 두고 모든 결과를 Parquet으로 저장합니다.
 
-</div>
+    ??? info "서버 배치"
 
-업무 데이터 변경과 파싱 요청이 하나의 트랜잭션으로 commit되고, CDC가 요청을 발행합니다. 이중 쓰기가
-없으므로 요청이 유실되지 않습니다. 여기에 사내 LLM, 큐 적체에 따라 자동 확장되는 Kubernetes, ELK를
-더합니다. [도입 문의](enterprise.md)
+        <span id="batch-placement"></span>
 
-### 서버 배치 { #enterprise-placement }
+        | 서버 역할 | 설치 모듈 | 비고 |
+        |---|---|---|
+        | coordinator | batch coordinator (`qaechi-batch serve`) | 상주 서비스 1개. 상태를 DB에 영속화하므로 재기동 후에도 실행을 이어서 진행 |
+        | worker 노드 | parser worker | 실행 중에만 스케일 아웃 후 축소 |
+        | 메시징, DB, 적재 서버 | Kafka, DB, qaechi-sink | Scale 구성과 공유 가능 |
+        | 저장소 | S3 또는 S3 호환 객체 저장소(qaechi-stack은 SeaweedFS), Parquet, pgvector 확장 PostgreSQL | 원본 문서, 매니페스트, 리포트, 적재 결과 보관 |
 
-| 서버 역할 | 설치 모듈 | 비고 |
-|---|---|---|
-| 업무 서비스 서버 | 업무 애플리케이션 + qaechi-outbox | outbox 테이블은 업무 DB와 같은 트랜잭션 |
-| CDC 서버 | Eventuate 또는 Debezium | 업무 DB의 outbox를 Kafka로 전달 |
-| Kubernetes 클러스터 | parser API, parser worker (KEDA), qaechi-sink | Helm 차트 |
-| 메시징, DB | 관리형 Kafka, 관리형 DB | 고객사 클라우드 또는 데이터센터 |
-| 추론 서버 | 사내 LLM (GPU 또는 CPU) | 외부 호출 없이 운영 |
-| 모니터링 | ELK 또는 고객사 관측성 플랫폼 | OpenTelemetry로 연동 |
+=== "Enterprise"
+
+    <span id="enterprise"></span>
+
+    **권장 환경:** 파싱 요청이 업무 트랜잭션(주문, 청구, 계약)의 일부여서 유실이 허용되지 않거나, 데이터가
+    사내 네트워크를 벗어날 수 없습니다.
+
+    <div class="qaechi-diagram" data-hint="좌우로 스크롤하여 전체 다이어그램 보기" markdown>
+
+    ```mermaid
+    flowchart TB
+      subgraph svc["① 업무 트랜잭션 (단일 commit)"]
+        direction LR
+        biz["업무 데이터<br/>(주문, 청구)"] ~~~ out["outbox 레코드<br/>(파싱 요청)"]
+      end
+      subgraph relay["② 요청 전달"]
+        direction LR
+        cdc["CDC relay<br/>(Eventuate, Debezium)"] --> jobs[("Kafka<br/>작업 토픽")]
+      end
+      subgraph proc["③ 처리와 적재"]
+        direction LR
+        w["parser worker × N"] --> results[("결과 토픽")] --> sink["qaechi-sink"] --> back[("운영 DB")]
+      end
+      svc --> relay --> proc
+    ```
+
+    </div>
+
+    업무 데이터 변경과 파싱 요청이 하나의 트랜잭션으로 commit되고, CDC가 요청을 발행합니다. dual write가
+    없으므로 요청이 유실되지 않습니다. 여기에 사내 LLM, 큐 적체량 기반 오토스케일링 Kubernetes, ELK를
+    추가합니다. [도입 문의](enterprise.md)
+
+    ??? info "서버 배치"
+
+        <span id="enterprise-placement"></span>
+
+        | 서버 역할 | 설치 모듈 | 비고 |
+        |---|---|---|
+        | 업무 서비스 서버 | 업무 애플리케이션 + qaechi-outbox | outbox 테이블은 업무 DB와 동일 트랜잭션으로 commit |
+        | CDC 서버 | Eventuate 또는 Debezium | 업무 DB의 outbox를 Kafka로 전달 |
+        | Kubernetes 클러스터 | parser API, parser worker (KEDA), qaechi-sink | Helm 차트 |
+        | 메시징, DB | 관리형 Kafka, 관리형 DB | 고객사 클라우드 또는 데이터센터 |
+        | 추론 서버 | 사내 LLM (GPU 또는 CPU) | 외부 호출 없이 운영 |
+        | 모니터링 | ELK 또는 고객사 관측성 플랫폼 | OpenTelemetry로 연동 |

@@ -6,6 +6,8 @@ template: enterprise.html
 
 # 企业版
 
+<p class="qaechi-motto">可以自行运行的开源软件；进入核心业务时，<mark>我们与你同行</mark>。</p>
+
 qaechi 的所有组件均为开源，可免费使用。将 qaechi 应用于核心业务流程时，我们提供从规划、建设到运维的全程支持。
 
 | 需求 | 提供方案 |

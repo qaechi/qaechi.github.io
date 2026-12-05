@@ -13,6 +13,7 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 
 ## Get started
 
+- [Quick start](https://qaechi.github.io/start/): get one release tag, fill in .env and the Lite stack is up; then read a first document with its quote and page
 - [Choosing a stack](https://qaechi.github.io/stacks/): Lite, Scale and Batch stacks by volume and environment
 - [Deployment](https://qaechi.github.io/deploy/): servers, minimum and recommended specs, supported databases, tested versions per qaechi-stack release
 - [qaechi-parser: Getting started](https://qaechi.github.io/qaechi-parser/latest/getting-started/): install and parse a first document from the CLI, Python or HTTP

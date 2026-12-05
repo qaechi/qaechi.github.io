@@ -18,11 +18,14 @@ hide: [navigation, toc]
 <p lang="ja">AI が取り出した値には、どれも領収書が付きます。エンジンが原文と照合し、評価モデルが根拠をもう一度採点するので、気になるときは書かれたページを開くだけです。</p>
 
 <div class="qaechi-actions" markdown>
-[スタック選定](stacks.md){ .md-button .md-button--primary }
+[:material-rocket-launch: クイックスタート (Lite)](start.md){ .md-button .md-button--primary }
+[スタック選定](stacks.md){ .md-button }
 [qaechi-parser ドキュメント](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
+
+<p class="qaechi-start-note">リリースタグを 1 つ取得して <code>.env</code> を埋めるだけで、全体が立ち上がります。</p>
 
 </div>
 

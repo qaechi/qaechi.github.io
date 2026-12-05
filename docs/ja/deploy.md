@@ -5,6 +5,8 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 
 # 導入・サーバー構成
 
+<p class="qaechi-motto">リリースタグでバージョンを固定し、秘密情報は Git の外に、<mark>API は内部ネットワークだけに</mark>。</p>
+
 ## サーバーの準備
 
 | | 要件 |
@@ -50,26 +52,28 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 目安です。非常に大きな PDF はワーカーあたりのメモリが多く必要です。
 自社の文書で qaechi-stack の `scripts/loadtest.py` を実行して確認してください。
 
-### スタックごと
+=== "スタックごと"
 
-| スタック | 最小 | 推奨 | 備考 |
-|---|---|---|---|
-| Library | 1 vCPU、1 GB RAM | 2 vCPU、2 GB | アプリのリソースの範囲内 |
-| Lite(サーバー 1 台) | 2 vCPU、4 GB RAM、SSD 20 GB | 4 vCPU、8 GB、50 GB | パーサー、VictoriaMetrics、Tempo、Grafana |
-| Scale(サーバー 1 台) | 4 vCPU、8 GB RAM、SSD 50 GB | 8 vCPU、16 GB、100 GB | Compose 1 つですべて。PoC と中規模向け |
-| Scale(本番) | 下の表 | | 複数サーバーやクラスターに分割 |
+    | スタック | 最小 | 推奨 | 備考 |
+    |---|---|---|---|
+    | Library | 1 vCPU、1 GB RAM | 2 vCPU、2 GB | アプリのリソースの範囲内 |
+    | Lite(サーバー 1 台) | 2 vCPU、4 GB RAM、SSD 20 GB | 4 vCPU、8 GB、50 GB | パーサー、VictoriaMetrics、Tempo、Grafana |
+    | Scale(サーバー 1 台) | 4 vCPU、8 GB RAM、SSD 50 GB | 8 vCPU、16 GB、100 GB | Compose 1 つですべて。PoC と中規模向け |
+    | Scale(本番) | 下の表 | | 複数サーバーやクラスターに分割 |
 
-### コンポーネントごと、本番 { #by-component-production }
+=== "コンポーネントごと、本番"
 
-| コンポーネント | インスタンスあたり | 台数 |
-|---|---|---|
-| parser API | 1 vCPU、1 GB | 2 台以上、ロードバランサーの背後 |
-| ワーカープロセス | 1 vCPU、1 から 2 GB | 必要なだけ、ジョブトピックのパーティション数まで |
-| qaechi-sink | 0.5 vCPU、512 MB | 1 から 2 |
-| Kafka ブローカー | 2 vCPU、8 GB、SSD 100 GB | 3(またはマネージドサービス) |
-| データベース | 2 vCPU、8 GB、SSD 50 GB | プライマリ 1 とスタンバイ 1(またはマネージドサービス) |
-| Redis | 1 vCPU、2 GB | 1(またはマネージドサービス) |
-| 可観測性 | 2 vCPU、4 GB、SSD 50 GB | 1 |
+    <span id="by-component-production"></span>
+
+    | コンポーネント | インスタンスあたり | 台数 |
+    |---|---|---|
+    | parser API | 1 vCPU、1 GB | 2 台以上、ロードバランサーの背後 |
+    | ワーカープロセス | 1 vCPU、1 から 2 GB | 必要なだけ、ジョブトピックのパーティション数まで |
+    | qaechi-sink | 0.5 vCPU、512 MB | 1 から 2 |
+    | Kafka ブローカー | 2 vCPU、8 GB、SSD 100 GB | 3(またはマネージドサービス) |
+    | データベース | 2 vCPU、8 GB、SSD 50 GB | プライマリ 1 とスタンバイ 1(またはマネージドサービス) |
+    | Redis | 1 vCPU、2 GB | 1(またはマネージドサービス) |
+    | 可観測性 | 2 vCPU、4 GB、SSD 50 GB | 1 |
 
 ## データベース
 
@@ -91,17 +95,30 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 
 ## スタックの実行
 
-```bash
-git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
-cp .env.example .env        # パスワードと内部トークンを設定
-docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
-scripts/smoke.sh scale
-```
+=== "Lite"
 
-追加の構成は `.env` の `COMPOSE_PROFILES` で有効にします。`lake` は SeaweedFS のオブジェクト
-ストレージを加えてすべての結果を Parquet で保存し、`vectors` は根拠ベクトルを pgvector に保存します
-(先に埋め込み API を設定)。バッチコーディネーターは Scale スタックに含まれています。
-[Batch](stacks.md#batch) を参照してください。
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
+    docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh
+    ```
+
+    [クイックスタート](start.md)で各ステップと最初の文書の解析まで案内しています。
+
+=== "Scale"
+
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # パスワードと内部トークンを設定
+    docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh scale
+    ```
+
+    追加の構成は `.env` の `COMPOSE_PROFILES` で有効にします。`lake` は SeaweedFS のオブジェクト
+    ストレージを加えてすべての結果を Parquet で保存し、`vectors` は根拠ベクトルを pgvector に保存します
+    (先に埋め込み API を設定)。バッチコーディネーターは Scale スタックに含まれています。
+    [Batch](stacks.md#batch) を参照してください。
 
 ## バージョン { #versions }
 
@@ -125,11 +142,13 @@ qaechi-stack のリリース 1 つは、一緒にテストした正確なバー�
 
 ## セキュリティチェック
 
-- parser API をインターネットに公開しないでください。内部トークンを持つ呼び出し元を信頼するので、
-  前段に自社の認証を置いてください。
-- パスワードとトークンはイメージや Git ではなく、シークレット管理ツールに置いてください。
-- qaechi-stack のすべてのイメージはバージョンを固定し CI でスキャンしています。セキュリティ更新を含む
-  qaechi-stack のリリースが出たら再ビルドしてください。
-- Supabase では、sink のテーブルを API で公開する前に Row Level Security を有効にしてください。
-- 文書には個人情報が含まれることがあります。パーサーはジョブごとに一時コピーを削除し、ログに文書の
-  本文を残しません。
+!!! warning "本番運用の前に必ず確認"
+
+    - parser API をインターネットに公開しないでください。内部トークンを持つ呼び出し元を信頼するので、
+      前段に自社の認証を置いてください。
+    - パスワードとトークンはイメージや Git ではなく、シークレット管理ツールに置いてください。
+    - qaechi-stack のすべてのイメージはバージョンを固定し CI でスキャンしています。セキュリティ更新を含む
+      qaechi-stack のリリースが出たら再ビルドしてください。
+    - Supabase では、sink のテーブルを API で公開する前に Row Level Security を有効にしてください。
+    - 文書には個人情報が含まれることがあります。パーサーはジョブごとに一時コピーを削除し、ログに文書の
+      本文を残しません。

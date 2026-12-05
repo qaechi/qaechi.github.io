@@ -715,3 +715,46 @@ body, input { -webkit-font-smoothing: antialiased; }
 /* Numbers on the /blog/ cards (overrides/partials/post.html). */
 .qaechi-post__stat { display: inline-flex; align-items: center; gap: .2rem; }
 .qaechi-post__stat svg { width: .8rem; height: .8rem; fill: currentColor; }
+
+/* Quick start: the one-line promise at the top of /start/ and under the home buttons. */
+.md-typeset p.qaechi-motto { margin: 1.2rem 0 .6rem; font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 700;
+  line-height: 1.45; letter-spacing: -.01em; text-wrap: balance; }
+.md-typeset p.qaechi-motto:lang(ko) { word-break: keep-all; }
+.md-typeset p.qaechi-motto code { font-size: .85em; }
+.md-typeset .qaechi-hero p.qaechi-start-note { margin-top: 1rem; font-size: .78rem; color: #8a949f; }
+.md-typeset .qaechi-hero p.qaechi-start-note code { color: #e8ebef; background: rgba(255, 255, 255, .08); }
+
+/* Table of contents (right sidebar, desktop): a quiet card with a localized title, dot markers and
+   the current section as a soft highlighter pill. No side stripes. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--secondary .md-nav--secondary { margin: .4rem 0 0; padding: .8rem .5rem .7rem .6rem; border-radius: .8rem;
+    background: var(--qaechi-panel); border: 1px solid var(--md-default-fg-color--lightest); }
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__title { position: static; margin: 0 0 .5rem; padding: 0 .4rem;
+    box-shadow: none; background: none; font-size: 0; line-height: 1; }
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__title::before { content: "On this page"; display: inline-block;
+    padding: .12em .3em; border-radius: .2em; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--md-default-fg-color); background: linear-gradient(var(--qaechi-highlight-soft), var(--qaechi-highlight-soft)) left 72% / 100% 45% no-repeat; }
+  html:lang(ko) .md-sidebar--secondary .md-nav--secondary > .md-nav__title::before { content: "이 페이지 목차"; letter-spacing: 0; }
+  html:lang(ja) .md-sidebar--secondary .md-nav--secondary > .md-nav__title::before { content: "このページの目次"; letter-spacing: 0; }
+  html:lang(zh) .md-sidebar--secondary .md-nav--secondary > .md-nav__title::before { content: "本页目录"; letter-spacing: 0; }
+
+  .md-sidebar--secondary .md-nav--secondary .md-nav__item { padding: 0; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link { position: relative; display: block; margin: .1rem 0;
+    padding: .28rem .5rem .28rem 1.1rem; border-radius: .5rem; font-size: .66rem; line-height: 1.4;
+    color: var(--md-default-fg-color--light); transition: color .15s, background-color .15s; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link::before { content: ""; position: absolute; left: .45rem; top: .72em;
+    width: .3rem; height: .3rem; border-radius: 50%; background: var(--md-default-fg-color--lighter); transition: background-color .15s, transform .15s; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link:hover { color: var(--md-default-fg-color); background: var(--md-default-fg-color--lightest); }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link--passed { color: var(--md-default-fg-color--light); }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link--active { font-weight: 700; color: var(--md-default-fg-color);
+    background: var(--md-accent-fg-color--transparent); }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link--active::before { background: var(--qaechi-highlight); transform: scale(1.5);
+    box-shadow: 0 0 0 2px var(--qaechi-panel), 0 0 0 3px var(--qaechi-highlight-soft); }
+
+  /* Second level: indented, smaller, hollow dots. */
+  .md-sidebar--secondary .md-nav--secondary .md-nav .md-nav { margin-left: .6rem; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav .md-nav__link { font-size: .62rem; padding-top: .2rem; padding-bottom: .2rem; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav .md-nav__link::before { background: none;
+    border: 1px solid var(--md-default-fg-color--lighter); width: .26rem; height: .26rem; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav .md-nav__link--active::before { background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); }
+}

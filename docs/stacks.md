@@ -5,6 +5,8 @@ description: How to choose a qaechi stack for your volume and environment, with 
 
 # Choosing a stack
 
+<p class="qaechi-motto">Every stack speaks the same API. Your code stays the same; <mark>only the scale changes</mark>.</p>
+
 Start with the smallest stack that meets today's needs. Every stack uses the same API and the same messages
 ([qaechi-contracts](modules.md#contracts)), so your application code does not change when you move up.
 
@@ -65,215 +67,233 @@ Each cell names **the server the module is installed on**. A dash means the stac
 
 Install commands and how each module scales: [Modules](modules.md).
 
-## Library { #library }
+## Each stack in detail { #stack-details }
 
-**Best for:** one Python application that parses documents itself and waits for the result.
+=== "Library"
 
-<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+    <span id="library"></span>
 
-```mermaid
-flowchart LR
-  app["Your application<br/>(Python)"] -- "parse_file(path)" --> lib["qaechi-parser<br/>(same process)"]
-  lib --> res["Values with<br/>quote and page"]
-  res --> app
-```
+    **Best for:** one Python application that parses documents itself and waits for the result.
 
-</div>
+    <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
-1. Install with `pip install "qaechi-parser[parse]"`; add `llm` for LLM extraction.
-2. Call `qaechi.parser.parse_file(path, doc_type)` and get an `Extraction` back.
-3. Store the result wherever your system keeps its data.
+    ```mermaid
+    flowchart LR
+      app["Your application<br/>(Python)"] -- "parse_file(path)" --> lib["qaechi-parser<br/>(same process)"]
+      lib --> res["Values with<br/>quote and page"]
+      res --> app
+    ```
 
-### Server layout { #library-placement }
+    </div>
 
-| Server | Installed | Notes |
-|---|---|---|
-| Your existing application server | Your application + `qaechi-parser[parse]` | No extra server; runs within your application's resources |
-| LLM endpoint (optional) | A cloud or in-house LLM | Only if you use one |
+    1. Install with `pip install "qaechi-parser[parse]"`; add `llm` for LLM extraction.
+    2. Call `qaechi.parser.parse_file(path, doc_type)` and get an `Extraction` back.
+    3. Store the result wherever your system keeps its data.
 
-Move to Lite when services in other languages need to call it, or when you want throughput and quality on a dashboard.
+    <span id="library-placement"></span>**Server layout**
 
-## Lite { #lite }
+    | Server | Installed | Notes |
+    |---|---|---|
+    | Your existing application server | Your application + `qaechi-parser[parse]` | No extra server; runs within your application's resources |
+    | LLM endpoint (optional) | A cloud or in-house LLM | Only if you use one |
 
-**Best for:** several applications or a small team sending documents over HTTP, with visibility into processing.
+    Move to Lite when services in other languages need to call it, or when you want throughput and quality on a dashboard.
 
-<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+=== "Lite"
 
-```mermaid
-flowchart LR
-  subgraph yours["Your systems"]
-    app["Your application<br/>(any language)"]
-  end
-  subgraph lite["Lite stack (one server)"]
-    api["qaechi-parser<br/>HTTP service"]
-    obs["Metrics, traces,<br/>Grafana dashboard"]
-  end
-  app -- "1. POST /jobs" --> api
-  api -- "2. jobId right away" --> app
-  app -- "3. GET /jobs/{id}, /results/{id}" --> api
-  api -. "metrics and traces" .-> obs
-```
+    <span id="lite"></span>
 
-</div>
+    **Best for:** several applications or a small team sending documents over HTTP, with visibility into processing.
 
-1. Your application submits a job and gets a job ID right away; parsing runs in the background.
-2. It checks the job status, then reads the result: every value with its quote and page.
-3. The dashboard shows jobs per minute, p95 latency and the share of values with verified evidence.
+    <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
-### Server layout { #lite-placement }
+    ```mermaid
+    flowchart LR
+      subgraph yours["Your systems"]
+        app["Your application<br/>(any language)"]
+      end
+      subgraph lite["Lite stack (one server)"]
+        api["qaechi-parser<br/>HTTP service"]
+        obs["Metrics, traces,<br/>Grafana dashboard"]
+      end
+      app -- "1. POST /jobs" --> api
+      api -- "2. jobId right away" --> app
+      app -- "3. GET /jobs/{id}, /results/{id}" --> api
+      api -. "metrics and traces" .-> obs
+    ```
 
-| Server | Installed | Size |
-|---|---|---|
-| Parser server (1) | parser API (`qaechi-parser serve`), VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, 20 GB SSD (recommended 4 vCPU, 8 GB) |
-| Database (optional) | PostgreSQL, MySQL or MongoDB | On the parser server or a managed database |
-| Application servers | Your applications (HTTP calls only) | Nothing to install |
+    </div>
 
-**Set up:** `stacks/lite` in [qaechi-stack](https://github.com/qaechi/qaechi-stack). Results are kept in memory
-by default; set `QAECHI_DATABASE_URL` to persist them in PostgreSQL, MySQL or MongoDB.
+    1. Your application submits a job and gets a job ID right away; parsing runs in the background.
+    2. It checks the job status, then reads the result: every value with its quote and page.
+    3. The dashboard shows jobs per minute, p95 latency and the share of values with verified evidence.
 
-## Scale { #scale }
+    <span id="lite-placement"></span>**Server layout**
 
-**Best for:** documents arriving all day from several systems, more than one process can handle, or results
-that must land in your operational database without polling.
+    | Server | Installed | Size |
+    |---|---|---|
+    | Parser server (1) | parser API (`qaechi-parser serve`), VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, 20 GB SSD (recommended 4 vCPU, 8 GB) |
+    | Database (optional) | PostgreSQL, MySQL or MongoDB | On the parser server or a managed database |
+    | Application servers | Your applications (HTTP calls only) | Nothing to install |
 
-<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+    **Set up:** follow the [quick start](start.md). `stacks/lite` in [qaechi-stack](https://github.com/qaechi/qaechi-stack). Results are kept in memory
+    by default; set `QAECHI_DATABASE_URL` to persist them in PostgreSQL, MySQL or MongoDB.
 
-```mermaid
-flowchart TB
-  subgraph intake["① Intake"]
-    direction LR
-    app["Your application"] -- "POST /jobs" --> api["parser API"] -- "publish" --> jobs[("Kafka<br/>jobs topic")]
-  end
-  subgraph proc["② Parallel processing and delivery"]
-    direction LR
-    w["parser workers × N"] -- "result event" --> results[("Kafka<br/>results topic")] --> sink["qaechi-sink"] -- "values and evidence" --> db[("Your database<br/>PostgreSQL (pgvector), Supabase,<br/>MySQL, MongoDB, webhook,<br/>Parquet in S3")]
-  end
-  intake --> proc
-```
+=== "Scale"
 
-</div>
+    <span id="scale"></span>
 
-1. Your application submits jobs exactly as with Lite. The API stores each job and publishes it to Kafka.
-2. Worker processes parse in parallel; throughput scales with the number of replicas.
-3. Each finished job produces a result event that any service can subscribe to.
-4. **qaechi-sink** writes values, pages and quotes into your database, calls your webhook, or writes
-   Parquet files to S3. With `vectors` it also stores one evidence vector per verified value in
-   pgvector, for search that cites its source.
-5. Your application reads the results where it already reads its data.
+    **Best for:** documents arriving all day from several systems, more than one process can handle, or results
+    that must land in your operational database without polling.
 
-Redelivered messages are skipped, interrupted jobs are retried a bounded number of times, and unreadable
-messages go to a dead-letter topic. Details: [Architecture](how-it-works.md#scale).
+    <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
-### Server layout (production) { #scale-placement }
+    ```mermaid
+    flowchart TB
+      subgraph intake["① Intake"]
+        direction LR
+        app["Your application"] -- "POST /jobs" --> api["parser API"] -- "publish" --> jobs[("Kafka<br/>jobs topic")]
+      end
+      subgraph proc["② Parallel processing and delivery"]
+        direction LR
+        w["parser workers × N"] -- "result event" --> results[("Kafka<br/>results topic")] --> sink["qaechi-sink"] -- "values and evidence" --> db[("Your database<br/>PostgreSQL (pgvector), Supabase,<br/>MySQL, MongoDB, webhook,<br/>Parquet in S3")]
+      end
+      intake --> proc
+    ```
 
-| Server role | Installed | Per instance | Count |
-|---|---|---|---|
-| API servers | parser API | 1 vCPU, 1 GB | 2 or more, behind a load balancer |
-| Worker nodes | parser worker (`qaechi-parser worker`) | 1 vCPU, 1 to 2 GB per process | As needed, up to the jobs topic's partitions |
-| Messaging servers | Kafka 4.4 (KRaft) | 2 vCPU, 8 GB, 100 GB SSD | 3, or managed (Amazon MSK) |
-| Database servers | PostgreSQL, MySQL or MongoDB (job store and sink target) | 2 vCPU, 8 GB, 50 GB SSD | Primary + standby, or managed |
-| Cache server | Redis 7+ or compatible (result cache and shared LLM rate limit) | 1 vCPU, 2 GB | 1, or managed (Amazon ElastiCache) |
-| Sink server | qaechi-sink (same network as the database) | 0.5 vCPU, 512 MB | 1 to 2 |
-| Monitoring server | VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, 50 GB SSD | 1 |
+    </div>
 
-For a PoC or medium volume, all of the above runs from one Compose file on a single server (4 vCPU, 8 GB, 50 GB SSD or more).
+    1. Your application submits jobs exactly as with Lite. The API stores each job and publishes it to Kafka.
+    2. Worker processes parse in parallel; throughput scales with the number of replicas.
+    3. Each finished job produces a result event that any service can subscribe to.
+    4. **qaechi-sink** writes values, pages and quotes into your database, calls your webhook, or writes
+       Parquet files to S3. With `vectors` it also stores one evidence vector per verified value in
+       pgvector, for search that cites its source.
+    5. Your application reads the results where it already reads its data.
 
-**Set up:** `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack). In production, use a
-managed Kafka (for example Amazon MSK), a managed database and a managed Redis (for example Amazon ElastiCache).
+    Redelivered messages are skipped, interrupted jobs are retried a bounded number of times, and unreadable
+    messages go to a dead-letter topic. Details: [Architecture](how-it-works.md#scale).
 
-## Batch { #batch }
+    ??? info "Server layout (production)"
 
-**Best for:** loading a large archive once, or every night, for example to build a RAG index.
+        <span id="scale-placement"></span>
 
-<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+        | Server role | Installed | Per instance | Count |
+        |---|---|---|---|
+        | API servers | parser API | 1 vCPU, 1 GB | 2 or more, behind a load balancer |
+        | Worker nodes | parser worker (`qaechi-parser worker`) | 1 vCPU, 1 to 2 GB per process | As needed, up to the jobs topic's partitions |
+        | Messaging servers | Kafka 4.4 (KRaft) | 2 vCPU, 8 GB, 100 GB SSD | 3, or managed (Amazon MSK) |
+        | Database servers | PostgreSQL, MySQL or MongoDB (job store and sink target) | 2 vCPU, 8 GB, 50 GB SSD | Primary + standby, or managed |
+        | Cache server | Redis 7+ or compatible (result cache and shared LLM rate limit) | 1 vCPU, 2 GB | 1, or managed (Amazon ElastiCache) |
+        | Sink server | qaechi-sink (same network as the database) | 0.5 vCPU, 512 MB | 1 to 2 |
+        | Monitoring server | VictoriaMetrics, Tempo, Grafana | 2 vCPU, 4 GB, 50 GB SSD | 1 |
 
-```mermaid
-flowchart LR
-  t["CLI, POST /runs<br/>or Airflow"] --> c
-  m["Manifest or folder<br/>(100k files, s3:// or dir:)"] --> c["batch coordinator"]
-  c -- "paced, retried" --> jobs[("Kafka jobs")]
-  jobs --> w["workers × N<br/>(scaled for the run)"]
-  w --> results[("results")]
-  results --> c
-  results --> sink["sink"] --> out[("Parquet, pgvector,<br/>your database")]
-  c --> rep["Progress, Grafana<br/>and final report"]
-```
+    For a PoC or medium volume, all of the above runs from one Compose file on a single server (4 vCPU, 8 GB, 50 GB SSD or more).
 
-</div>
+    **Set up:** `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack). In production, use a
+    managed Kafka (for example Amazon MSK), a managed database and a managed Redis (for example Amazon ElastiCache).
 
-The same workers and sink as Scale, plus a coordinator that splits the manifest, tracks progress and writes
-a report (JSON, CSV, HTML). The coordinator is one long-running service (`qaechi-batch serve`, on PyPI
-from 0.2.0) that takes runs over an HTTP API. `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack) includes it, so a Batch
-deployment is a Scale deployment plus the coordinator, with more workers while a run is going.
+=== "Batch"
 
-How a run works:
+    <span id="batch"></span>
 
-1. **Submit** a manifest: a JSONL or CSV list of documents, or a folder (`s3://bucket/prefix/` or
-   `dir:/path/`), with a run spec: default `docType` and fields, rules per file pattern, retries,
-   how many documents are in the queue at once, and a `failThreshold`. With `incremental`, files
-   already parsed in an earlier run are skipped.
-2. The coordinator **publishes** the documents to the jobs topic at the pace the workers keep up
-   with, and **retries** failures by error code (a timeout or a rate limit is retried, a missing or
-   unreadable file is not).
-3. Follow it with `qaechi-batch status <runId>` (progress, rate, time left), pause, resume or
-   cancel it, and send failed documents again with `retry-failed`. The **Qaechi: batch runs**
-   dashboard in Grafana shows every run's flow, quality and loading.
-4. At the end the run is `succeeded`, or `completed_with_failures` when more than `failThreshold`
-   of the documents failed for good. Its **report** (JSON, CSV, HTML) lists every failure with its
-   error code.
+    **Best for:** loading a large archive once, or every night, for example to build a RAG index.
 
-Start runs from the CLI, over HTTP (`POST /runs`), or from Python with `BatchClient`
-(`pip install qaechi-batch`, the client only). For schedules, the
-[Airflow sample](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow) has a deferrable operator and nightly and backfill DAGs.
-With the `lake` profile, qaechi-stack adds a SeaweedFS object store: sources, manifests and
-reports in `s3://`, and every result as Parquet.
+    <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
 
-### Server layout { #batch-placement }
+    ```mermaid
+    flowchart LR
+      t["CLI, POST /runs<br/>or Airflow"] --> c
+      m["Manifest or folder<br/>(100k files, s3:// or dir:)"] --> c["batch coordinator"]
+      c -- "paced, retried" --> jobs[("Kafka jobs")]
+      jobs --> w["workers × N<br/>(scaled for the run)"]
+      w --> results[("results")]
+      results --> c
+      results --> sink["sink"] --> out[("Parquet, pgvector,<br/>your database")]
+      c --> rep["Progress, Grafana<br/>and final report"]
+    ```
 
-| Server role | Installed | Notes |
-|---|---|---|
-| Coordinator | batch coordinator (`qaechi-batch serve`) | One long-running service; its state is in the database, so a restart picks up where a run left off |
-| Worker nodes | parser worker | Scaled out for the run, then back down |
-| Messaging, database, sink | Kafka, database, qaechi-sink | Can be shared with a Scale deployment |
-| Storage | S3 or S3-compatible object storage (SeaweedFS in qaechi-stack), Parquet, PostgreSQL with pgvector | Source documents, manifests, reports and loaded results |
+    </div>
 
-## Enterprise { #enterprise }
+    The same workers and sink as Scale, plus a coordinator that splits the manifest, tracks progress and writes
+    a report (JSON, CSV, HTML). The coordinator is one long-running service (`qaechi-batch serve`, on PyPI
+    from 0.2.0) that takes runs over an HTTP API. `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack) includes it, so a Batch
+    deployment is a Scale deployment plus the coordinator, with more workers while a run is going.
 
-**Best for:** parse requests that are part of a business transaction (an order, a claim, a contract) and
-must never be lost, or data that may not leave your network.
+    How a run works:
 
-<div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+    1. **Submit** a manifest: a JSONL or CSV list of documents, or a folder (`s3://bucket/prefix/` or
+       `dir:/path/`), with a run spec: default `docType` and fields, rules per file pattern, retries,
+       how many documents are in the queue at once, and a `failThreshold`. With `incremental`, files
+       already parsed in an earlier run are skipped.
+    2. The coordinator **publishes** the documents to the jobs topic at the pace the workers keep up
+       with, and **retries** failures by error code (a timeout or a rate limit is retried, a missing or
+       unreadable file is not).
+    3. Follow it with `qaechi-batch status <runId>` (progress, rate, time left), pause, resume or
+       cancel it, and send failed documents again with `retry-failed`. The **Qaechi: batch runs**
+       dashboard in Grafana shows every run's flow, quality and loading.
+    4. At the end the run is `succeeded`, or `completed_with_failures` when more than `failThreshold`
+       of the documents failed for good. Its **report** (JSON, CSV, HTML) lists every failure with its
+       error code.
 
-```mermaid
-flowchart TB
-  subgraph svc["① Business transaction (one commit)"]
-    direction LR
-    biz["Business data<br/>(order, claim)"] ~~~ out["Outbox record<br/>(parse request)"]
-  end
-  subgraph relay["② Request relay"]
-    direction LR
-    cdc["CDC relay<br/>(Eventuate, Debezium)"] --> jobs[("Kafka<br/>jobs topic")]
-  end
-  subgraph proc["③ Processing and delivery"]
-    direction LR
-    w["parser workers × N"] --> results[("results topic")] --> sink["qaechi-sink"] --> back[("Your database")]
-  end
-  svc --> relay --> proc
-```
+    Start runs from the CLI, over HTTP (`POST /runs`), or from Python with `BatchClient`
+    (`pip install qaechi-batch`, the client only). For schedules, the
+    [Airflow sample](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow) has a deferrable operator and nightly and backfill DAGs.
+    With the `lake` profile, qaechi-stack adds a SeaweedFS object store: sources, manifests and
+    reports in `s3://`, and every result as Parquet.
 
-</div>
+    ??? info "Server layout"
 
-The business change and the parse request commit in one transaction, and change data capture publishes the
-request. No dual write, so no lost request. Add an in-house LLM, Kubernetes that scales on queue lag, and ELK.
-[Contact us](enterprise.md)
+        <span id="batch-placement"></span>
 
-### Server layout { #enterprise-placement }
+        | Server role | Installed | Notes |
+        |---|---|---|
+        | Coordinator | batch coordinator (`qaechi-batch serve`) | One long-running service; its state is in the database, so a restart picks up where a run left off |
+        | Worker nodes | parser worker | Scaled out for the run, then back down |
+        | Messaging, database, sink | Kafka, database, qaechi-sink | Can be shared with a Scale deployment |
+        | Storage | S3 or S3-compatible object storage (SeaweedFS in qaechi-stack), Parquet, PostgreSQL with pgvector | Source documents, manifests, reports and loaded results |
 
-| Server role | Installed | Notes |
-|---|---|---|
-| Business service servers | Your application + qaechi-outbox | The outbox table shares the business database transaction |
-| CDC server | Eventuate or Debezium | Relays the outbox to Kafka |
-| Kubernetes cluster | parser API, parser workers (KEDA), qaechi-sink | Helm chart |
-| Messaging, database | Managed Kafka, managed database | In your cloud or data center |
-| Inference servers | In-house LLM (GPU or CPU) | No external calls |
-| Monitoring | ELK or your observability platform | Connected over OpenTelemetry |
+=== "Enterprise"
+
+    <span id="enterprise"></span>
+
+    **Best for:** parse requests that are part of a business transaction (an order, a claim, a contract) and
+    must never be lost, or data that may not leave your network.
+
+    <div class="qaechi-diagram" data-hint="Scroll sideways to see the whole diagram" markdown>
+
+    ```mermaid
+    flowchart TB
+      subgraph svc["① Business transaction (one commit)"]
+        direction LR
+        biz["Business data<br/>(order, claim)"] ~~~ out["Outbox record<br/>(parse request)"]
+      end
+      subgraph relay["② Request relay"]
+        direction LR
+        cdc["CDC relay<br/>(Eventuate, Debezium)"] --> jobs[("Kafka<br/>jobs topic")]
+      end
+      subgraph proc["③ Processing and delivery"]
+        direction LR
+        w["parser workers × N"] --> results[("results topic")] --> sink["qaechi-sink"] --> back[("Your database")]
+      end
+      svc --> relay --> proc
+    ```
+
+    </div>
+
+    The business change and the parse request commit in one transaction, and change data capture publishes the
+    request. No dual write, so no lost request. Add an in-house LLM, Kubernetes that scales on queue lag, and ELK.
+    [Contact us](enterprise.md)
+
+    ??? info "Server layout"
+
+        <span id="enterprise-placement"></span>
+
+        | Server role | Installed | Notes |
+        |---|---|---|
+        | Business service servers | Your application + qaechi-outbox | The outbox table shares the business database transaction |
+        | CDC server | Eventuate or Debezium | Relays the outbox to Kafka |
+        | Kubernetes cluster | parser API, parser workers (KEDA), qaechi-sink | Helm chart |
+        | Messaging, database | Managed Kafka, managed database | In your cloud or data center |
+        | Inference servers | In-house LLM (GPU or CPU) | No external calls |
+        | Monitoring | ELK or your observability platform | Connected over OpenTelemetry |

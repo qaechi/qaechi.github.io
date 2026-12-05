@@ -40,50 +40,54 @@ flowchart TB
 
 </div>
 
-## 库
+## 库与服务器 { #libraries-and-servers }
 
-| 模块 | 安装 | 提供 |
-|---|---|---|
-| **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 在进程内解析：`parse_file(path, doc_type)` 返回附带引用和页码的值 |
-| <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 消息和 API 模型（Python），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
-| qaechi-client | PyPI、Maven、npm | HTTP 和 Kafka 用同一个客户端；一项设置即可从 Lite 切换到 Scale |
-| qaechi-outbox | Spring Boot starter、PyPI | 在一个事务中保存业务变更和解析请求 |
-| qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI |
+=== "库"
 
-## 服务器
+    | 模块 | 安装 | 提供 |
+    |---|---|---|
+    | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 在进程内解析：`parse_file(path, doc_type)` 返回附带引用和页码的值 |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 消息和 API 模型（Python），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
+    | qaechi-client | PyPI、Maven、npm | HTTP 和 Kafka 用同一个客户端；一项设置即可从 Lite 切换到 Scale |
+    | qaechi-outbox | Spring Boot starter、PyPI | 在一个事务中保存业务变更和解析请求 |
+    | qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI |
 
-| 模块 | 命令 | 运行位置 | 扩展方式 |
-|---|---|---|---|
-| **parser API** | `qaechi-parser serve` | 靠近你的应用、位于网关之后的容器或服务 | 负载均衡器后的副本（使用数据库时无状态） |
-| **parser worker** | `qaechi-parser worker --processes N` | CPU 节点上的容器 | 每副本进程数 x 副本数，最多为主题分区数 |
-| **qaechi-sink** | `qaechi-sink run` | 靠近你的数据库的容器 | 副本（同一消费者组） |
-| **批处理协调器** | `qaechi-batch serve` | 靠近数据库和 Kafka 的容器 | 每个部署一个，多次运行共享 |
+=== "服务器"
 
-预先连接好全部组件的技术栈：[qaechi-stack](https://github.com/qaechi/qaechi-stack)
+    | 模块 | 命令 | 运行位置 | 扩展方式 |
+    |---|---|---|---|
+    | **parser API** | `qaechi-parser serve` | 靠近你的应用、位于网关之后的容器或服务 | 负载均衡器后的副本（使用数据库时无状态） |
+    | **parser worker** | `qaechi-parser worker --processes N` | CPU 节点上的容器 | 每副本进程数 x 副本数，最多为主题分区数 |
+    | **qaechi-sink** | `qaechi-sink run` | 靠近你的数据库的容器 | 副本（同一消费者组） |
+    | **批处理协调器** | `qaechi-batch serve` | 靠近数据库和 Kafka 的容器 | 每个部署一个，多次运行共享 |
 
-## qaechi-parser 的 extras
+    预先连接好全部组件的技术栈：[qaechi-stack](https://github.com/qaechi/qaechi-stack)
 
-| Extra | 增加的内容 |
-|---|---|
-| *（无）* | 引擎：CSV 和文本、插件 |
-| `parse` | PDF、PPTX、XLSX、HTTP 来源 |
-| `llm` | LLM 抽取和评级（任何 OpenAI 兼容端点，包括本地模型） |
-| `server` | HTTP API |
-| `otel` | OpenTelemetry 指标和链路追踪 |
-| `kafka` | 队列模式：worker 和 API 的发布 |
-| `postgres`、`mysql`、`mongodb` | 共享的作业和结果存储；只安装你在用的那一个 |
-| `redis` | 所有进程共享的结果缓存与 LLM 调用限额 |
-| `s3` | AWS S3 或 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2）中的来源 |
+## 安装选项（extras） { #extras }
 
-## qaechi-sink 的 extras
+=== "qaechi-parser"
 
-| Extra | 增加的功能 |
-|---|---|
-| `kafka` | 从 Kafka 读取结果事件（运行 sink 所需） |
-| `postgres`、`mysql`、`mongodb` | 把值和证据写入对应数据库 |
-| `parquet` | 在文件夹或 S3 中写入 Parquet 文件，按日期和运行分区 |
-| `vectors` | 把证据向量写入带 pgvector 的 PostgreSQL，使用兼容 OpenAI 的嵌入 API |
-| `otel` | 指标：写入、跳过、发送到 dead-letter 主题的事件数，重试，flush 耗时，向量数 |
+    | Extra | 增加的内容 |
+    |---|---|
+    | *（无）* | 引擎：CSV 和文本、插件 |
+    | `parse` | PDF、PPTX、XLSX、HTTP 来源 |
+    | `llm` | LLM 抽取和评级（任何 OpenAI 兼容端点，包括本地模型） |
+    | `server` | HTTP API |
+    | `otel` | OpenTelemetry 指标和链路追踪 |
+    | `kafka` | 队列模式：worker 和 API 的发布 |
+    | `postgres`、`mysql`、`mongodb` | 共享的作业和结果存储；只安装你在用的那一个 |
+    | `redis` | 所有进程共享的结果缓存与 LLM 调用限额 |
+    | `s3` | AWS S3 或 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2）中的来源 |
+
+=== "qaechi-sink"
+
+    | Extra | 增加的功能 |
+    |---|---|
+    | `kafka` | 从 Kafka 读取结果事件（运行 sink 所需） |
+    | `postgres`、`mysql`、`mongodb` | 把值和证据写入对应数据库 |
+    | `parquet` | 在文件夹或 S3 中写入 Parquet 文件，按日期和运行分区 |
+    | `vectors` | 把证据向量写入带 pgvector 的 PostgreSQL，使用兼容 OpenAI 的嵌入 API |
+    | `otel` | 指标：写入、跳过、发送到 dead-letter 主题的事件数，重试，flush 耗时，向量数 |
 
 ## 每项功能需要哪些模块
 

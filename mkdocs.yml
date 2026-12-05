@@ -33,7 +33,7 @@ theme:
       primary: custom
       accent: custom
       toggle: { icon: material/weather-sunny, name: Switch to light mode }
-  features: [navigation.tabs, navigation.tabs.sticky, navigation.footer, navigation.top, content.code.copy, toc.follow]
+  features: [navigation.tabs, navigation.tabs.sticky, navigation.footer, navigation.top, content.code.copy, content.tabs.link, toc.follow]
 
 plugins:
   - search
@@ -127,6 +127,7 @@ nav:
           - From the team: team.md
           - Brand: brand.md
       - Get started:
+          - Quick start: start.md
           - Choosing a stack: stacks.md
           - Deployment: deploy.md
       - Technical docs:
@@ -142,6 +143,7 @@ nav:
           - 팀 인사말: ko/team.md
           - 브랜드: ko/brand.md
       - 도입 가이드:
+          - 바로 시작하기: ko/start.md
           - 스택 선정: ko/stacks.md
           - 설치 및 서버 구성: ko/deploy.md
       - 기술 문서:
@@ -157,6 +159,7 @@ nav:
           - チームより: ja/team.md
           - ブランド: ja/brand.md
       - 導入ガイド:
+          - クイックスタート: ja/start.md
           - スタック選定: ja/stacks.md
           - 導入・サーバー構成: ja/deploy.md
       - 技術資料:
@@ -171,6 +174,7 @@ nav:
           - 团队寄语: zh/team.md
           - 品牌: zh/brand.md
       - 部署指南:
+          - 快速开始: zh/start.md
           - 技术栈选型: zh/stacks.md
           - 部署与服务器配置: zh/deploy.md
       - 技术文档:
@@ -187,6 +191,8 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.mark
   - pymdownx.superfences:
       custom_fences:
@@ -331,6 +337,8 @@ extra_css:
 extra_javascript:
   - javascripts/qaechi-hero.js
   - javascripts/qaechi-overview.js
+  # Links into a content tab or a collapsed block open it first.
+  - javascripts/qaechi-tabs.js
   # Brand page: a click on a color chip copies its hex.
   - javascripts/qaechi-brand.js
   # Blog post meta line: views (GoatCounter), reactions and comments (giscus); giscus theme sync.

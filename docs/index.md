@@ -19,11 +19,14 @@ Every AI-extracted value comes with a receipt. The engine checks it against the 
 model scores how well it holds up, and when you want to be sure, just turn to the page.
 
 <div class="qaechi-actions" markdown>
-[Choose a stack](stacks.md){ .md-button .md-button--primary }
+[:material-rocket-launch: Quick start (Lite)](start.md){ .md-button .md-button--primary }
+[Choose a stack](stacks.md){ .md-button }
 [qaechi-parser docs](https://qaechi.github.io/qaechi-parser/){ .md-button }
 [:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
 [:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
+
+<p class="qaechi-start-note">One release tag and a filled-in <code>.env</code>: the whole stack is up.</p>
 
 </div>
 

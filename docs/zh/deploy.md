@@ -5,6 +5,8 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 
 # 部署与服务器配置
 
+<p class="qaechi-motto">用发布标签固定版本，密钥不进 Git，<mark>API 只留在内网</mark>。</p>
+
 ## 准备服务器
 
 | | 要求 |
@@ -49,26 +51,28 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 
 以下是参考起点；非常大的 PDF 每个 worker 需要更多内存。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。
 
-### 按技术栈
+=== "按技术栈"
 
-| 技术栈 | 最低 | 建议 | 说明 |
-|---|---|---|---|
-| Library | 1 vCPU，1 GB 内存 | 2 vCPU，2 GB | 在你应用自身的资源范围内 |
-| Lite（单台服务器） | 2 vCPU，4 GB 内存，SSD 20 GB | 4 vCPU，8 GB，50 GB | 解析器、VictoriaMetrics、Tempo、Grafana |
-| Scale（单台服务器） | 4 vCPU，8 GB 内存，SSD 50 GB | 8 vCPU，16 GB，100 GB | 一个 Compose 项目包含全部；适合 PoC 和中等规模 |
-| Scale（生产环境） | 见下表 | | 拆分到多台服务器或集群 |
+    | 技术栈 | 最低 | 建议 | 说明 |
+    |---|---|---|---|
+    | Library | 1 vCPU，1 GB 内存 | 2 vCPU，2 GB | 在你应用自身的资源范围内 |
+    | Lite（单台服务器） | 2 vCPU，4 GB 内存，SSD 20 GB | 4 vCPU，8 GB，50 GB | 解析器、VictoriaMetrics、Tempo、Grafana |
+    | Scale（单台服务器） | 4 vCPU，8 GB 内存，SSD 50 GB | 8 vCPU，16 GB，100 GB | 一个 Compose 项目包含全部；适合 PoC 和中等规模 |
+    | Scale（生产环境） | 见下表 | | 拆分到多台服务器或集群 |
 
-### 按组件，生产环境 { #by-component-production }
+=== "按组件，生产环境"
 
-| 组件 | 每个实例 | 数量 |
-|---|---|---|
-| parser API | 1 vCPU，1 GB | 2 个或以上，置于负载均衡器之后 |
-| worker 进程 | 1 vCPU，1 至 2 GB | 按需，最多为作业主题的分区数 |
-| qaechi-sink | 0.5 vCPU，512 MB | 1 至 2 |
-| Kafka broker | 2 vCPU，8 GB，SSD 100 GB | 3（或托管服务） |
-| 数据库 | 2 vCPU，8 GB，SSD 50 GB | 1 个主库加 1 个备库（或托管服务） |
-| Redis | 1 vCPU，2 GB | 1（或托管服务） |
-| 可观测性 | 2 vCPU，4 GB，SSD 50 GB | 1 |
+    <span id="by-component-production"></span>
+
+    | 组件 | 每个实例 | 数量 |
+    |---|---|---|
+    | parser API | 1 vCPU，1 GB | 2 个或以上，置于负载均衡器之后 |
+    | worker 进程 | 1 vCPU，1 至 2 GB | 按需，最多为作业主题的分区数 |
+    | qaechi-sink | 0.5 vCPU，512 MB | 1 至 2 |
+    | Kafka broker | 2 vCPU，8 GB，SSD 100 GB | 3（或托管服务） |
+    | 数据库 | 2 vCPU，8 GB，SSD 50 GB | 1 个主库加 1 个备库（或托管服务） |
+    | Redis | 1 vCPU，2 GB | 1（或托管服务） |
+    | 可观测性 | 2 vCPU，4 GB，SSD 50 GB | 1 |
 
 ## 数据库
 
@@ -90,16 +94,29 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 
 ## 运行一个技术栈
 
-```bash
-git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
-cp .env.example .env        # 设置密码和内部令牌
-docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
-scripts/smoke.sh scale
-```
+=== "Lite"
 
-在 `.env` 中用 `COMPOSE_PROFILES` 开启额外组件：`lake` 增加 SeaweedFS 对象存储并把所有结果以 Parquet
-写入其中，`vectors` 把证据向量写入 pgvector（先设置嵌入 API）。批处理协调器已包含在 Scale 技术栈中，
-参见 [Batch](stacks.md#batch)。
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
+    docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh
+    ```
+
+    [快速开始](start.md)逐步讲解每一行，并带你读取第一份文档。
+
+=== "Scale"
+
+    ```bash
+    git clone --branch 2026.12.0 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    cp .env.example .env        # 设置密码和内部令牌
+    docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
+    scripts/smoke.sh scale
+    ```
+
+    在 `.env` 中用 `COMPOSE_PROFILES` 开启额外组件：`lake` 增加 SeaweedFS 对象存储并把所有结果以 Parquet
+    写入其中，`vectors` 把证据向量写入 pgvector（先设置嵌入 API）。批处理协调器已包含在 Scale 技术栈中，
+    参见 [Batch](stacks.md#batch)。
 
 ## 版本 { #versions }
 
@@ -121,8 +138,10 @@ scripts/smoke.sh scale
 
 ## 安全检查清单
 
-- 不要把 parser API 暴露在互联网上。它信任持有内部令牌的调用方，请在前面放置你自己的认证。
-- 把密码和令牌放在密钥管理工具中，而不是镜像或 Git 里。
-- qaechi-stack 中的每个镜像都固定了版本并在 CI 中扫描；当 qaechi-stack 发布包含安全更新的版本时，请重新构建。
-- 在 Supabase 中，通过其 API 暴露 sink 的表之前，请先启用 Row Level Security。
-- 文档可能包含个人信息：解析器在每个作业后删除临时副本，日志中不会出现文档内容。
+!!! warning "上线前务必检查"
+
+    - 不要把 parser API 暴露在互联网上。它信任持有内部令牌的调用方，请在前面放置你自己的认证。
+    - 把密码和令牌放在密钥管理工具中，而不是镜像或 Git 里。
+    - qaechi-stack 中的每个镜像都固定了版本并在 CI 中扫描；当 qaechi-stack 发布包含安全更新的版本时，请重新构建。
+    - 在 Supabase 中，通过其 API 暴露 sink 的表之前，请先启用 Row Level Security。
+    - 文档可能包含个人信息：解析器在每个作业后删除临时副本，日志中不会出现文档内容。
