@@ -127,7 +127,7 @@ checkout하면 됩니다.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.1 | 1.0.1 |
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 
@@ -136,7 +136,7 @@ checkout하면 됩니다.
 비어 있습니다. 패키지를 직접 설치할 때는 `qaechi-parser>=2.6,<3`처럼 버전 범위를 고정하시기 바랍니다.
 
 Java 모듈(`io.github.qaechi`, BOM으로 한 버전)과 qaechi-outbox는 스택이 아니라 업무 앱에
-포함됩니다. 해당 열은 릴리스 시점의 최신 버전이며, 1.x는 모두 스키마 v1을 따르므로 위의 모든
+포함됩니다. 해당 열은 그 스택 릴리스가 최신인 동안 나온 가장 새로운 버전이며, 1.x는 모두 스키마 v1을 따르므로 위의 모든
 릴리스와 함께 동작합니다. 이 둘도 `qaechi-bom` 1.x, `qaechi-outbox>=1.0,<2`처럼 범위로 고정하시기
 바랍니다.
 
