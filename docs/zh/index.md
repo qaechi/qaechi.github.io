@@ -43,7 +43,7 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 
 <!-- overview:start -->
 <!-- Written by tools/make_overview.py: edit CARDS there. -->
-<div class="qaechi-overview" data-label="qaechi 技术栈" data-prev="上一个技术栈" data-next="下一个技术栈" data-open="查看大图">
+<div class="qaechi-overview" data-label="qaechi 技术栈">
 <img src="../assets/concept/qaechi-stack-library-zh.svg" alt="qaechi Library：业务应用把 qaechi-parser 作为 Python 库调用，抽取的每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python 库">
 <img class="is-default" src="../assets/concept/qaechi-stack-lite-zh.svg" alt="qaechi Lite：在一台服务器上增加 parser API 和仪表盘，业务应用通过 API 请求抽取" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="单台服务器运行">
 <img src="../assets/concept/qaechi-stack-scale-zh.svg" alt="qaechi Scale：增加 Kafka、parser workers 和 qaechi-sink，持续处理大量文档，sink 写入业务数据库和 RAG 索引" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="大规模常态处理">

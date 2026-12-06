@@ -95,5 +95,6 @@
   <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
   <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
   
+  
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>

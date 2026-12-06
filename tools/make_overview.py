@@ -299,7 +299,7 @@ CARDS = {
             "qaechi Batch: qaechi-batch feeds a whole document archive through Kafka and writes a report per run, and qaechi-sink also writes a Parquet data lake",
             "qaechi Enterprise: a parse request committed with the business transaction reaches Kafka through a CDC relay with nothing lost, and parser workers that scale on Kubernetes use an in-house LLM; settings are not shown",
         ],
-        label="qaechi stacks", prev="Previous stack", next="Next stack", open="Open full size",
+        label="qaechi stacks", more="And more components not shown here",
         added="Added in this stack", dashboard="Dashboards",
         tx="Business transaction", tx_data="Business data", tx_req="Parse request", tx_note="One commit, no request lost",
         relay_note="In order, nothing lost", llm="In-house LLM", llm_note="No outside traffic",
@@ -318,7 +318,7 @@ CARDS = {
             "qaechi Batch: qaechi-batch가 문서 보관소 전체를 Kafka로 발행하고 실행마다 리포트를 생성하며, qaechi-sink는 Parquet 데이터 레이크에도 적재합니다",
             "qaechi Enterprise: 업무 트랜잭션과 함께 commit된 파싱 요청이 CDC relay를 거쳐 유실 없이 Kafka로 전달되고, Kubernetes에서 자동 확장되는 parser workers가 사내 LLM을 사용합니다. 세부 설정은 표시하지 않습니다",
         ],
-        label="qaechi 스택", prev="이전 스택", next="다음 스택", open="크게 보기",
+        label="qaechi 스택", more="이 밖에도 더 많은 구성이 포함됩니다",
         added="이 스택에서 추가", dashboard="대시보드",
         tx="업무 트랜잭션", tx_data="업무 데이터", tx_req="파싱 요청", tx_note="한 번에 commit하여 요청 유실 없음",
         relay_note="유실 없이 순서대로 전달", llm="사내 LLM", llm_note="외부 통신 차단",
@@ -337,7 +337,7 @@ CARDS = {
             "qaechi Batch: qaechi-batch がアーカイブ全体を Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます",
             "qaechi Enterprise: 業務トランザクションと一緒に commit された解析リクエストが CDC relay を通って欠けずに Kafka に届き、Kubernetes で自動スケールする parser workers が社内 LLM を使います。設定の詳細は表示しません",
         ],
-        label="qaechi スタック", prev="前のスタック", next="次のスタック", open="拡大して見る",
+        label="qaechi スタック", more="ほかにも多くの構成を含みます",
         added="このスタックで追加", dashboard="ダッシュボード",
         tx="業務トランザクション", tx_data="業務データ", tx_req="解析リクエスト", tx_note="一度に commit し、要求を失わない",
         relay_note="欠けずに順番どおり配送", llm="社内 LLM", llm_note="外部通信を遮断",
@@ -356,7 +356,7 @@ CARDS = {
             "qaechi Batch：qaechi-batch 把整个文档归档送入 Kafka 并为每次运行生成报告，qaechi-sink 也写入 Parquet 数据湖",
             "qaechi Enterprise：与业务事务一起提交的解析请求经 CDC relay 无丢失地送达 Kafka，在 Kubernetes 上自动扩缩的 parser workers 使用内部 LLM；不显示具体配置",
         ],
-        label="qaechi 技术栈", prev="上一个技术栈", next="下一个技术栈", open="查看大图",
+        label="qaechi 技术栈", more="另含更多未列出的组件",
         added="本栈新增", dashboard="仪表盘",
         tx="业务事务", tx_data="业务数据", tx_req="解析请求", tx_note="一次提交，请求不丢失",
         relay_note="按顺序送达，不丢失", llm="内部 LLM", llm_note="阻断外部通信",
@@ -557,6 +557,12 @@ def card(lang: str, i: int) -> str:
              f'<tspan style="font-size:14px;fill:{GREY}">{tag}</tspan>'
              f'<tspan dx="12" style="font-size:20px;font-weight:700;fill:{TEAL}">{name}</tspan></text></g>')
     body = enterprise(t, c, 112 if top else 140) if i == 4 else grow(i, t, c)
+    more = ""
+    if i == 4:  # Enterprise: more than the picture shows
+        mw = round(text_w(c["more"], 13) + 46)
+        more = (f'<g><rect class="tdash" x="336" y="630" width="{mw}" height="30" rx="15"/>'
+                f'<text x="354" y="645" dominant-baseline="central" style="font-size:16px;font-weight:700;fill:{TEAL}">+</text>'
+                f'<text x="372" y="645" dominant-baseline="central" style="font-size:13px;fill:#c9d0d8">{c["more"]}</text></g>')
     legend = (f'<g><rect x="760" y="636" width="18" height="18" rx="5" class="nw"/>'
               f'<text x="786" y="650" class="lb" style="font-size:13px">{c["added"]}</text></g>') if i else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" class="qov" viewBox="0 0 {W} {H}" width="{W}" height="{H}" lang="{lang}" role="img" aria-labelledby="qov-s-{lang}">
@@ -573,6 +579,7 @@ def card(lang: str, i: int) -> str:
   <text class="mono" x="115" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
   <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
   <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+  {more}
   {legend}
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>
@@ -594,8 +601,7 @@ def block(lang: str) -> str:
         imgs.append(f'<img{cls} src="{up}assets/concept/qaechi-stack-{key}-{lang}.svg" alt="{alt}" '
                     f'width="{W}" height="{H}" loading="lazy" data-name="{name}" data-tag="{c["tags"][i]}">')
     return ("<!-- overview:start -->\n<!-- Written by tools/make_overview.py: edit CARDS there. -->\n"
-            f'<div class="qaechi-overview" data-label="{c["label"]}" data-prev="{c["prev"]}" '
-            f'data-next="{c["next"]}" data-open="{c["open"]}">\n' + "\n".join(imgs) + "\n</div>\n<!-- overview:end -->")
+            f'<div class="qaechi-overview" data-label="{c["label"]}">\n' +"\n".join(imgs) + "\n</div>\n<!-- overview:end -->")
 
 
 def main() -> None:

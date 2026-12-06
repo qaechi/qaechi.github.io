@@ -43,7 +43,7 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 
 <!-- overview:start -->
 <!-- Written by tools/make_overview.py: edit CARDS there. -->
-<div class="qaechi-overview" data-label="qaechi 스택" data-prev="이전 스택" data-next="다음 스택" data-open="크게 보기">
+<div class="qaechi-overview" data-label="qaechi 스택">
 <img src="../assets/concept/qaechi-stack-library-ko.svg" alt="qaechi Library: 업무 앱이 qaechi-parser를 Python 라이브러리로 불러오고, 추출한 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python 라이브러리">
 <img class="is-default" src="../assets/concept/qaechi-stack-lite-ko.svg" alt="qaechi Lite: 서버 1대에 parser API와 대시보드가 추가되어 업무 앱이 API로 추출을 요청합니다" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="서버 1대 운영">
 <img src="../assets/concept/qaechi-stack-scale-ko.svg" alt="qaechi Scale: Kafka, parser workers, qaechi-sink가 추가되어 대용량을 상시 처리하고, sink가 업무 DB와 RAG 인덱스에 적재합니다" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="대규모 상시 처리">

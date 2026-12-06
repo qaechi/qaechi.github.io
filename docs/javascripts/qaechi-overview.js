@@ -1,13 +1,12 @@
 /* Home overview (.qaechi-overview): the stack cards as a coverflow. The page ships one <img> per
    stack (written by tools/make_overview.py, with data-name and data-tag); without JS only the
    default one (.is-default, Lite) shows. Here they become a deck the reader flips through with
-   the stack rail above it, the arrows, a drag, a tap on a side card or the arrow keys; a tap on
-   the front card opens it full size. The deck moves on a critically damped spring, so the speed
-   never jumps, even when the target changes mid-move; the rail's thumb and meter follow the same
+   the stack names above it, a drag, a tap on a side card or the arrow keys; a tap on the front
+   card opens it full size. The deck moves on a critically damped spring, so the speed never
+   jumps, even when the target changes mid-move; the line under the names follows the same
    fractional position. Reduced motion: no tilt in between, the card just changes. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pad = (i) => String(i + 1).padStart(2, "0");
 
   document.querySelectorAll(".qaechi-overview").forEach((box) => {
     const imgs = [...box.querySelectorAll(":scope > img[data-name]")];
@@ -23,29 +22,18 @@
     const rail = el("div", "qcf-rail", { role: "tablist", "aria-label": d.label || "" });
     const thumb = el("span", "qcf-thumb", { "aria-hidden": "true" });
     rail.append(thumb);
-    const meter = el("div", "qcf-meter", { "aria-hidden": "true" });
-    const fill = el("i");
-    meter.append(fill);
     const stage = el("div", "qcf-stage", { tabindex: "0", "aria-roledescription": "carousel", "aria-label": d.label || "" });
     const deck = el("div", "qcf-deck");
     stage.append(deck);
-    const now = el("div", "qcf-now", { "aria-live": "polite" });
-    const prev = el("button", "qcf-arrow", { type: "button", "aria-label": d.prev || "" });
-    const next = el("button", "qcf-arrow", { type: "button", "aria-label": d.next || "" });
-    prev.textContent = "‹";
-    next.textContent = "›";
-    const label = el("span", "qcf-label");
-    now.append(prev, label, next);
 
-    const btns = [], dots = [], cards = [];
+    const btns = [], cards = [];
     items.forEach((it, i) => {
       const b = el("button", "", { type: "button", role: "tab", "aria-selected": "false", tabindex: "-1" });
-      b.innerHTML = `<span class="qcf-idx">${pad(i)}</span><span class="qcf-nm"></span>`;
-      b.lastChild.textContent = it.name;
+      b.textContent = it.name;
+      b.title = it.tag;
       b.addEventListener("click", () => go(i));
       rail.append(b);
       btns.push(b);
-      dots.push(meter.appendChild(el("b")));
       const f = el("figure", "qcf-card");
       const img = el("img", "", { src: it.src, alt: it.alt, width: "1090", height: "680", draggable: "false" });
       if (Math.abs(i - start) > 1) img.loading = "lazy";
@@ -55,16 +43,12 @@
       deck.append(f);
       cards.push(f);
     });
-    const head = el("div", "qcf-head");
-    head.append(rail, meter);
-    box.replaceChildren(head, stage, now);
+    box.replaceChildren(rail, stage);
     box.classList.add("is-flow");
 
     let geo = [];
     function measure() {
       geo = btns.map((b) => ({ x: b.offsetLeft, w: b.offsetWidth }));
-      meter.style.width = rail.offsetWidth - 10 + "px";
-      dots.forEach((dot, i) => { dot.style.left = geo[i].x - 5 + geo[i].w / 2 + "px"; });
     }
 
     // pos: fractional index on screen; target: the card to settle on.
@@ -75,7 +59,7 @@
       cards.forEach((c, i) => {
         const dd = i - pos, a = Math.abs(dd), s = Math.sign(dd);
         const near = Math.min(a, 1), far = Math.max(a - 1, 0);
-        const x = s * (near * 52 + far * 20);
+        const x = s * (near * 50 + far * 18);
         const z = -(near * 260 + far * 160);
         const ry = -s * near * 48 - s * Math.min(far, 1) * 8;
         c.style.transform = `translate(-50%, -50%) translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg) scale(${1 - near * 0.06})`;
@@ -87,29 +71,17 @@
       const p = Math.max(0, Math.min(n - 1, pos)), i0 = Math.floor(p), i1 = Math.min(i0 + 1, n - 1), f = p - i0;
       if (geo.length) {
         const x = geo[i0].x + (geo[i1].x - geo[i0].x) * f, w = geo[i0].w + (geo[i1].w - geo[i0].w) * f;
-        thumb.style.transform = `translateX(${x}px)`;
-        thumb.style.width = w + "px";
-        fill.style.width = Math.max(0, x - 5 + w / 2) + "px";
+        thumb.style.transform = `translateX(${x}px) scaleX(${w})`;
       }
-      btns.forEach((b, i) => {
-        b.style.setProperty("--near", String(1 - Math.min(1, Math.abs(i - p))));
-        dots[i].className = i <= p + 0.001 ? (i < n - 1 ? "on y" : "on") : "";
-      });
+      btns.forEach((b, i) => b.style.setProperty("--near", String(1 - Math.min(1, Math.abs(i - p)))));
       const k = Math.round(p);
       if (k !== shown) {
         shown = k;
         btns.forEach((b, i) => {
           b.setAttribute("aria-selected", String(i === k));
           b.tabIndex = i === k ? 0 : -1;
-          b.classList.toggle("is-on", i === k);
-          b.classList.toggle("is-last", i === k && i === n - 1);
         });
         cards.forEach((c, i) => c.setAttribute("aria-hidden", String(i !== k)));
-        label.innerHTML = `<b>${pad(k)}</b><span class="qcf-nm"></span><span class="qcf-tg"></span>`;
-        label.children[1].textContent = items[k].name;
-        label.children[2].textContent = items[k].tag;
-        prev.disabled = k === 0;
-        next.disabled = k === n - 1;
       }
     }
     function tick(t) {
@@ -173,8 +145,6 @@
     stage.addEventListener("pointerup", release);
     stage.addEventListener("pointercancel", release);
 
-    prev.addEventListener("click", () => go(target - 1));
-    next.addEventListener("click", () => go(target + 1));
     const keys = (e) => {
       const to = { ArrowLeft: target - 1, ArrowRight: target + 1, Home: 0, End: n - 1 }[e.key];
       if (to === undefined) return;
