@@ -124,7 +124,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema | Java 模块 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.1 | 1.0.1 |
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 
@@ -133,7 +133,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 请用范围固定版本，例如 `qaechi-parser>=2.6,<3`。
 
 Java 模块（`io.github.qaechi`，通过 BOM 统一版本）和 qaechi-outbox 放在业务应用中，而不是技术栈里。
-这两列是发布时的最新版本；所有 1.x 都遵循 schema v1，因此可与上表每个版本协同工作。同样请按范围
+这两列是该技术栈版本作为最新版本期间发布的最新版本；所有 1.x 都遵循 schema v1，因此可与上表每个版本协同工作。同样请按范围
 固定版本，例如 `qaechi-bom` 1.x、`qaechi-outbox>=1.0,<2`。
 
 用任何语言发布作业或读取结果时使用的 JSON Schema（v1）：

@@ -127,7 +127,7 @@ qaechi-stack のリリース 1 つは、一緒にテストした正確なバー�
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ | Java モジュール | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.1 | 1.0.1 |
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 
@@ -137,7 +137,7 @@ qaechi-stack のリリース 1 つは、一緒にテストした正確なバー�
 `qaechi-parser>=2.6,<3` のように範囲で固定してください。
 
 Java モジュール(`io.github.qaechi`、BOM で 1 つのバージョン)と qaechi-outbox はスタックではなく
-業務アプリに入ります。この列はリリース時点の最新版です。1.x はすべてスキーマ v1 に従うため、上の
+業務アプリに入ります。この列は、そのスタックリリースが最新である間に出た最も新しい版です。1.x はすべてスキーマ v1 に従うため、上の
 どのリリースとも連携します。こちらも `qaechi-bom` 1.x、`qaechi-outbox>=1.0,<2` のように範囲で
 固定してください。
 
