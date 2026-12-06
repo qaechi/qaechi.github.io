@@ -47,10 +47,12 @@ flowchart TB
     | 模块 | 安装 | 提供 |
     |---|---|---|
     | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 在进程内解析：`parse_file(path, doc_type)` 返回附带引用和页码的值 |
-    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 消息和 API 模型（Python），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
-    | qaechi-client | PyPI、Maven、npm | HTTP 和 Kafka 用同一个客户端；一项设置即可从 Lite 切换到 Scale |
-    | qaechi-outbox | Spring Boot starter、PyPI | 在一个事务中保存业务变更和解析请求 |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`、Maven `io.github.qaechi:qaechi-contracts` | 消息和 API 模型（Python、Java record），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
+    | qaechi-client | Maven `io.github.qaechi:qaechi-client`、Spring Boot starter | 面向 parser HTTP API 的 Java 客户端：提交作业、等待完成、读取结果 |
+    | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 在一个事务中保存业务变更和解析请求 |
     | qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI |
+
+    Java 模块（Java 17 及以上，[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)）版本统一：引入 BOM `io.github.qaechi:qaechi-bom` 即可保持一致。用法：[qaechi-java](https://github.com/qaechi/qaechi-java)。
 
 === "服务器"
 
