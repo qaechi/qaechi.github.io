@@ -41,9 +41,16 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 
 [qaechi を選ぶ理由](why.md)
 
-<div class="qaechi-overview">
-<img src="../assets/concept/qaechi-overview-ja.svg" alt="qaechi の概要: 定型文書と非定型文書を qaechi-parser が抽出し、すべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります。評価モデル(LangChain)が根拠を採点し、qaechi-batch がアーカイブ全体を Kafka に流して実行ごとにレポート(JSON、CSV、HTML)を作り、qaechi-sink は Parquet のデータレイクにも書き込みます" width="1090" height="680" loading="lazy">
+<!-- overview:start -->
+<!-- Written by tools/make_overview.py: edit CARDS there. -->
+<div class="qaechi-overview" data-label="qaechi スタック" data-prev="前のスタック" data-next="次のスタック" data-open="拡大して見る">
+<img src="../assets/concept/qaechi-stack-library-ja.svg" alt="qaechi Library: 業務アプリが qaechi-parser を Python ライブラリとして読み込み、抽出したすべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python ライブラリ">
+<img class="is-default" src="../assets/concept/qaechi-stack-lite-ja.svg" alt="qaechi Lite: サーバー 1 台に parser API とダッシュボードが加わり、業務アプリは API で抽出を依頼します" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="サーバー 1 台で運用">
+<img src="../assets/concept/qaechi-stack-scale-ja.svg" alt="qaechi Scale: Kafka、parser workers、qaechi-sink が加わって大量の処理を常時こなし、sink が業務 DB と RAG 索引に書き込みます" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="大規模な常時処理">
+<img src="../assets/concept/qaechi-stack-batch-ja.svg" alt="qaechi Batch: qaechi-batch がアーカイブ全体を Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="アーカイブの一括処理">
+<img src="../assets/concept/qaechi-stack-enterprise-ja.svg" alt="qaechi Enterprise: 業務トランザクションと一緒に commit された解析リクエストが CDC relay を通って欠けずに Kafka に届き、Kubernetes で自動スケールする parser workers が社内 LLM を使います。設定の詳細は表示しません" width="1090" height="680" loading="lazy" data-name="Enterprise" data-tag="トランザクション連携の大規模処理">
 </div>
+<!-- overview:end -->
 
 ## 小さく始めて、書き直さずに拡張
 
