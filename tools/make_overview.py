@@ -9,8 +9,11 @@ whole archives into the same Kafka topic and writes a report per run. qaechi mod
 brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
 common symbol.
 
-The file is a still picture on its own. On the home page, javascripts/qaechi-overview.js
-inlines it and stylesheets/extra.css animates it through these hooks, so keep them:
+It also writes the five stack cards (qaechi-stack-<stack>-<lang>.svg, see CARDS below) and the
+block between <!-- overview:start --> and <!-- overview:end --> in each home page: the home page
+shows the cards as a coverflow (javascripts/qaechi-overview.js), not the overview itself. The
+overview stays the one still picture of everything (READMEs, the PNGs). Its animation hooks
+(no longer used on the site, kept so an inlined copy can still be animated):
   .ov-n  a node, --i = its step in the flow (reveal order); its inner .ov-b takes hover
   .ov-f  a flow line (pathLength 1, drawn in at step --i); .ov-beam (+ .ov-beam-tail) a light
          running along it now and then
@@ -271,12 +274,346 @@ def svg(lang: str, t: dict) -> str:
 """
 
 
+# ---- Stack cards for the home page coverflow ----------------------------------------------
+# Five cards per language, docs/assets/concept/qaechi-stack-<key>-<lang>.svg: the overview above
+# as each stack runs it. Library to Batch share the overview's layout and grow card by card;
+# Enterprise has its own layout in the same frame. What a stack adds is teal; what it keeps from
+# the stack before looks as on the overview. Title, background and footer are the overview's, and
+# a badge says which stack it is. Enterprise shows features only: the relay's tool and settings,
+# the scaling threshold and the runbook count are empty hatched bars (no hidden text in the file).
+# The home page block between the overview markers in each index.md is written from CARDS too.
+
+TEAL = "#2fd3c2"
+STACK_KEYS = ["library", "lite", "scale", "batch", "enterprise"]
+STACK_NAMES = ["Library", "Lite", "Scale", "Batch", "Enterprise"]
+DEFAULT_STACK = 1  # Lite: the card shown first, and the picture without JS
+
+CARDS = {
+    "en": dict(
+        tags=["Python library", "One server", "Large-scale, always on", "Whole archives in bulk",
+              "Large-scale, tied to transactions"],
+        alts=[
+            "qaechi Library: your app imports qaechi-parser as a Python library; every extracted value passes the evidence check, and only verified values reach the RAG index and your DB",
+            "qaechi Lite: on one server, the parser API and dashboards are added, and your apps call extraction over the API",
+            "qaechi Scale: Kafka, parser workers and qaechi-sink are added for steady high volume, and the sink writes to your DB and the RAG index",
+            "qaechi Batch: qaechi-batch feeds a whole document archive through Kafka and writes a report per run, and qaechi-sink also writes a Parquet data lake",
+            "qaechi Enterprise: a parse request committed with the business transaction reaches Kafka through a CDC relay with nothing lost, and parser workers that scale on Kubernetes use an in-house LLM; settings are not shown",
+        ],
+        label="qaechi stacks", prev="Previous stack", next="Next stack", open="Open full size",
+        added="Added in this stack", dashboard="Dashboards",
+        tx="Business transaction", tx_data="Business data", tx_req="Parse request", tx_note="One commit, no request lost",
+        relay_note="In order, nothing lost", llm="In-house LLM", llm_note="No outside traffic",
+        k8s="Kubernetes autoscaling", k8s_note="0 to N with the load, threshold", relay_cfg="Relay settings",
+        chips=[("Observability", ["Logs, metrics, traces to your platform"]),
+               ("Alerts and incidents", ["Runbooks", "and recovery drills"]),
+               ("Air-gapped deploy", ["Image mirrors, signature checks"]),
+               ("Managed services", ["Managed Kafka and databases"])],
+    ),
+    "ko": dict(
+        tags=["Python 라이브러리", "서버 1대 운영", "대규모 상시 처리", "문서 아카이브 일괄 처리", "트랜잭션 연계 대규모 처리"],
+        alts=[
+            "qaechi Library: 업무 앱이 qaechi-parser를 Python 라이브러리로 불러오고, 추출한 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다",
+            "qaechi Lite: 서버 1대에 parser API와 대시보드가 추가되어 업무 앱이 API로 추출을 요청합니다",
+            "qaechi Scale: Kafka, parser workers, qaechi-sink가 추가되어 대용량을 상시 처리하고, sink가 업무 DB와 RAG 인덱스에 적재합니다",
+            "qaechi Batch: qaechi-batch가 문서 보관소 전체를 Kafka로 발행하고 실행마다 리포트를 생성하며, qaechi-sink는 Parquet 데이터 레이크에도 적재합니다",
+            "qaechi Enterprise: 업무 트랜잭션과 함께 commit된 파싱 요청이 CDC relay를 거쳐 유실 없이 Kafka로 전달되고, Kubernetes에서 자동 확장되는 parser workers가 사내 LLM을 사용합니다. 세부 설정은 표시하지 않습니다",
+        ],
+        label="qaechi 스택", prev="이전 스택", next="다음 스택", open="크게 보기",
+        added="이 스택에서 추가", dashboard="대시보드",
+        tx="업무 트랜잭션", tx_data="업무 데이터", tx_req="파싱 요청", tx_note="한 번에 commit하여 요청 유실 없음",
+        relay_note="유실 없이 순서대로 전달", llm="사내 LLM", llm_note="외부 통신 차단",
+        k8s="Kubernetes 자동 확장", k8s_note="처리량에 따라 0에서 N까지, 기준값", relay_cfg="relay 설정",
+        chips=[("관측성 연동", ["로그, 지표, 트레이스를 사내 플랫폼으로"]),
+               ("경보와 장애 대응", ["운영 런북", "종과 복구 검증"]),
+               ("폐쇄망 배포", ["이미지 미러와 서명 확인"]),
+               ("관리형 서비스 연동", ["관리형 Kafka와 DB"])],
+    ),
+    "ja": dict(
+        tags=["Python ライブラリ", "サーバー 1 台で運用", "大規模な常時処理", "アーカイブの一括処理", "トランザクション連携の大規模処理"],
+        alts=[
+            "qaechi Library: 業務アプリが qaechi-parser を Python ライブラリとして読み込み、抽出したすべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります",
+            "qaechi Lite: サーバー 1 台に parser API とダッシュボードが加わり、業務アプリは API で抽出を依頼します",
+            "qaechi Scale: Kafka、parser workers、qaechi-sink が加わって大量の処理を常時こなし、sink が業務 DB と RAG 索引に書き込みます",
+            "qaechi Batch: qaechi-batch がアーカイブ全体を Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます",
+            "qaechi Enterprise: 業務トランザクションと一緒に commit された解析リクエストが CDC relay を通って欠けずに Kafka に届き、Kubernetes で自動スケールする parser workers が社内 LLM を使います。設定の詳細は表示しません",
+        ],
+        label="qaechi スタック", prev="前のスタック", next="次のスタック", open="拡大して見る",
+        added="このスタックで追加", dashboard="ダッシュボード",
+        tx="業務トランザクション", tx_data="業務データ", tx_req="解析リクエスト", tx_note="一度に commit し、要求を失わない",
+        relay_note="欠けずに順番どおり配送", llm="社内 LLM", llm_note="外部通信を遮断",
+        k8s="Kubernetes 自動スケール", k8s_note="処理量に応じて 0 から N まで、しきい値", relay_cfg="relay 設定",
+        chips=[("可観測性の連携", ["ログ、指標、トレースを社内基盤へ"]),
+               ("アラートと障害対応", ["運用ランブック", "本と復旧検証"]),
+               ("閉域網への配備", ["イメージのミラーと署名確認"]),
+               ("マネージド連携", ["マネージド Kafka と DB"])],
+    ),
+    "zh": dict(
+        tags=["Python 库", "单台服务器运行", "大规模常态处理", "文档归档批量处理", "与事务联动的大规模处理"],
+        alts=[
+            "qaechi Library：业务应用把 qaechi-parser 作为 Python 库调用，抽取的每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库",
+            "qaechi Lite：在一台服务器上增加 parser API 和仪表盘，业务应用通过 API 请求抽取",
+            "qaechi Scale：增加 Kafka、parser workers 和 qaechi-sink，持续处理大量文档，sink 写入业务数据库和 RAG 索引",
+            "qaechi Batch：qaechi-batch 把整个文档归档送入 Kafka 并为每次运行生成报告，qaechi-sink 也写入 Parquet 数据湖",
+            "qaechi Enterprise：与业务事务一起提交的解析请求经 CDC relay 无丢失地送达 Kafka，在 Kubernetes 上自动扩缩的 parser workers 使用内部 LLM；不显示具体配置",
+        ],
+        label="qaechi 技术栈", prev="上一个技术栈", next="下一个技术栈", open="查看大图",
+        added="本栈新增", dashboard="仪表盘",
+        tx="业务事务", tx_data="业务数据", tx_req="解析请求", tx_note="一次提交，请求不丢失",
+        relay_note="按顺序送达，不丢失", llm="内部 LLM", llm_note="阻断外部通信",
+        k8s="Kubernetes 自动扩缩", k8s_note="按处理量从 0 到 N，阈值", relay_cfg="relay 配置",
+        chips=[("可观测性对接", ["日志、指标、链路追踪接入内部平台"]),
+               ("告警与故障处理", ["运维手册", "份及恢复演练"]),
+               ("离线网络部署", ["镜像同步与签名校验"]),
+               ("托管服务对接", ["托管 Kafka 与数据库"])],
+    ),
+}
+
+CARD_CSS = f"""
+      svg.qov .nw   {{ fill: #0f1c1d; stroke: {TEAL}; stroke-width: 2; }}
+      svg.qov .tl   {{ stroke: {TEAL}; stroke-width: 2.5; fill: none; }}
+      svg.qov .tdash {{ fill: none; stroke: {TEAL}; stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 6 6; }}
+      svg.qov .ht   {{ font-size: 17px; font-weight: 700; fill: {TEAL}; }}
+      svg.qov .sm   {{ font-size: 12.5px; fill: {GREY}; }}
+      svg.qov .rd   {{ fill: url(#qov-hatch); }}
+    </style>
+    <marker id="qov-at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{TEAL}"/></marker>
+    <pattern id="qov-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#2a323c"/><rect width="3" height="8" fill="#353f4b"/></pattern>
+    <g id="qov-lock"><rect x="1" y="8" width="14" height="10" rx="2.5" fill="{TEAL}"/><path d="M4,8 V5.5 A4,4 0 0 1 12,5.5 V8" fill="none" stroke="{TEAL}" stroke-width="2"/><circle cx="8" cy="13" r="1.6" fill="#0f1c1d"/></g>"""
+
+
+def text_w(s: str, size: float, bold: bool = False) -> float:
+    """Rough rendered width in px (placement only: wide CJK, narrow Latin)."""
+    em = 0.0
+    for ch in s:
+        o = ord(ch)
+        if o >= 0x1100 and not 0xFF61 <= o <= 0xFFDC:
+            em += 1.0
+        elif ch == " ":
+            em += 0.28
+        elif ch in "il.,:;|!'()-":
+            em += 0.3
+        elif ch.isupper() or ch in "mwMW":
+            em += 0.68
+        else:
+            em += 0.55
+    return em * size * (1.06 if bold else 1.0)
+
+
+def card_node(x, y, w, h, label, kind="ext", icon=None, new=False, tcls="h", mono=False):
+    return node(0, x, y, w, h, label, kind=kind, icon=icon, tcls=tcls, mono=mono, extra=" nw" if new else "")
+
+
+def card_line(d, new=False, gold=False):
+    c, m = ("tl", "qov-at") if new else (("gl", "qov-ay") if gold else ("ln", "qov-ah"))
+    return f'<path class="{c}" d="{d}" marker-end="url(#{m})"/>'
+
+
+def bars(x, y, widths, gap=8):
+    out, cx = [], x
+    for w in widths:
+        out.append(f'<rect class="rd" x="{cx:g}" y="{y}" width="{w}" height="11" rx="3"/>')
+        cx += w + gap
+    return "".join(out)
+
+
+def badge_top(lang: str, t: dict, c: dict) -> bool:
+    """The stack badge sits on the title line when every card's badge fits beside the title."""
+    title_end = 108 + text_w("qaechi", 32, True) + text_w(t["title_rest"] + t["title_tail"], 32) + text_w(t["title_hl"], 32, True)
+    widest = max(badge_w(n, g) for n, g in zip(STACK_NAMES, c["tags"]))
+    return title_end + 28 < 1050 - widest
+
+
+def badge_w(name: str, tag: str) -> float:
+    return round(text_w(tag, 14) + text_w(name, 20, True) + 12 + 44)
+
+
+def grow(level: int, t: dict, c: dict) -> str:
+    """The overview's layout as Library (0), Lite (1), Scale (2) and Batch (3) run it."""
+    master = svg("ko", TEXT["ko"])
+    json_card = master[master.index("<!-- example JSON -->"):master.index("<!-- destinations -->")]
+    json_card = re.sub(r' class="ov-n" style="--i:\d+"', "", json_card)
+    parts = [
+        '<rect class="mod" x="250" y="128" width="380" height="196" rx="16" style="fill:#13171c"/>',
+        '<text x="272" y="160" class="mono" style="font-size:17px;font-weight:700;fill:#ffd84d">qaechi-parser</text>',
+        card_line("M218,186 C240,186 246,214 270,214"), card_line("M218,286 C240,286 246,254 270,254"),
+        card_line("M404,234 L432,234"), card_line("M523,270 L523,352"), card_line("M612,234 L666,234", gold=True),
+        card_line("M830,206 C850,206 848,180 866,180", gold=True), card_line("M830,262 C850,262 848,280 866,280", gold=True),
+        card_line("M646,384 C618,384 604,330 604,274"),
+        f'<text class="lb" x="533" y="343">{t["no"]}</text><text class="lb" x="636" y="222" style="fill:#ffd84d">{t["yes"]}</text>',
+        card_node(40, 154, 178, 64, t["structured"], icon="doc"), card_node(40, 254, 178, 64, t["unstructured"], icon="doc2"),
+        card_node(274, 198, 130, 72, t["extract"]),
+        node(0, 436, 198, 176, 72, t["check"], kind="ext", tcls="hy", extra=" gold"),
+        card_node(433, 356, 180, 56, t["review"], kind="dash", icon="admin", tcls="hm"),
+        card_node(646, 356, 212, 56, t["evaluator"], icon="model"),
+        '<text class="lb mono" x="752" y="430" text-anchor="middle" style="font-size:13px">LangChain</text>',
+        json_card,
+        card_node(870, 148, 180, 64, t["rag"], icon="rag"), card_node(870, 248, 180, 64, t["db"], icon="db"),
+        card_node(40, 440, 170, 64, t["apps"], icon="app"),
+    ]
+    if level == 0:
+        parts += [card_line("M210,472 L276,472 C296,472 300,460 300,330"),
+                  '<text class="lb mono" x="222" y="462" style="font-size:13px">import</text>']
+    if level >= 1:
+        n = level == 1
+        parts += [card_node(240, 440, 156, 64, "parser API", kind="mod", new=n),
+                  card_line("M210,472 L236,472", new=n),
+                  card_node(870, 352, 180, 60, c["dashboard"], new=n)]
+    if level == 1:
+        parts.append(card_line("M318,440 L318,330", new=True))
+    if level >= 2:
+        n = level == 2
+        parts += [card_node(426, 440, 136, 64, "Kafka", icon="kafka", new=n),
+                  card_node(592, 440, 176, 64, "parser workers", kind="mod", new=n),
+                  card_node(798, 440, 156, 64, "qaechi-sink", kind="mod", mono=True, new=n),
+                  card_line("M396,472 L422,472", new=n), card_line("M562,472 L588,472", new=n),
+                  card_line("M768,472 L794,472", new=n), card_line("M954,472 C1000,472 1004,440 1004,316", new=n),
+                  card_line("M954,490 C1036,490 1068,476 1068,436 L1068,198 C1068,186 1064,180 1056,180", new=n)]
+    if level >= 3:
+        parts += [card_node(40, 530, 170, 64, t["archive"], icon="doc", new=True),
+                  card_node(240, 530, 156, 64, "qaechi-batch", kind="mod", mono=True, new=True),
+                  card_node(798, 530, 196, 64, t["lake"], icon="lake", new=True),
+                  card_node(516, 552, 260, 48, t["report"], icon="doc", new=True),
+                  '<text class="lb mono" x="762" y="576" text-anchor="end" dominant-baseline="central" style="font-size:12px">'
+                  'JSON<tspan dx="10">CSV</tspan><tspan dx="10">HTML</tspan></text>',
+                  card_line("M210,562 L236,562", new=True), card_line("M396,548 C452,548 494,540 494,508", new=True),
+                  card_line("M396,576 L512,576", new=True), card_line("M876,504 L876,526", new=True)]
+    return "\n  ".join(parts)
+
+
+def enterprise(t: dict, c: dict, llm_y: int) -> str:
+    k = TEAL
+    note_end = 50 + text_w(c["k8s_note"], 12.5) + 10
+    k8s_w = round(text_w(c["k8s"], 12.5) + 30)
+    p = [
+        # your app and the business transaction (new)
+        card_node(40, 112, 262, 56, t["apps"], icon="app"),
+        card_line("M171,168 L171,196"),
+        '<rect class="nw" x="40" y="200" width="262" height="176" rx="14"/>',
+        f'<text class="ht" x="58" y="230">{c["tx"]}</text>',
+        f'<rect class="box" x="58" y="246" width="226" height="42" rx="10"/><text class="h" x="76" y="267" dominant-baseline="central" style="font-size:16px">{c["tx_data"]}</text>',
+        f'<rect class="mod" x="58" y="296" width="226" height="42" rx="10"/><text class="h" x="76" y="317" dominant-baseline="central" style="font-size:16px">{c["tx_req"]}</text>',
+        f'<text class="sm" x="171" y="362" text-anchor="middle">{c["tx_note"]}</text>',
+        # the relay (new; its tool is not named)
+        card_line("M302,298 L352,298", new=True),
+        '<rect class="nw" x="356" y="250" width="236" height="96" rx="14"/>',
+        '<text class="ht" x="376" y="280">CDC relay</text><use href="#qov-lock" x="556" y="266"/>',
+        bars(376, 294, [132, 58]),
+        f'<text class="sm" x="376" y="330">{c["relay_note"]}</text>',
+        # Kafka (kept from Scale)
+        card_line("M592,298 L640,298", new=True),
+        card_node(644, 268, 170, 60, "Kafka", icon="kafka"),
+        # in-house LLM (new)
+        f'<rect class="nw" x="860" y="{llm_y}" width="190" height="64" rx="12"/>',
+        f'<g transform="translate(876,{llm_y + 18})">{ICONS["model"].replace(GREY, k)}</g>',
+        f'<text class="h" x="914" y="{llm_y + 26}" style="font-size:16px">{c["llm"]}</text>'
+        f'<text class="sm" x="914" y="{llm_y + 46}">{c["llm_note"]}</text>',
+        f'<path d="M955,{llm_y + 64} L955,394" stroke="{k}" stroke-width="2" stroke-dasharray="4 5" fill="none" marker-end="url(#qov-at)"/>',
+        # Kubernetes (new)
+        '<rect class="tdash" x="340" y="398" width="710" height="150" rx="16"/>',
+        f'<g transform="translate({838 - k8s_w},410)"><rect width="{k8s_w}" height="26" rx="13" fill="#0f1c1d"/>'
+        f'<text x="14" y="18" class="sm" style="fill:{k}">{c["k8s"]}</text></g>',
+        card_line("M729,328 C729,380 470,372 470,440", new=True),
+        '<rect class="box" x="384" y="420" width="206" height="58" rx="12" opacity=".45"/>',
+        '<rect class="box" x="372" y="432" width="206" height="58" rx="12" opacity=".7"/>',
+        '<rect class="mod" x="360" y="444" width="206" height="58" rx="12"/>',
+        '<text class="h" x="380" y="473" dominant-baseline="central">parser workers</text>',
+        f'<text x="526" y="473" dominant-baseline="central" style="font-size:19px;font-weight:700;fill:{k}">×N</text>',
+        f'<g transform="translate(360,514)"><rect x="0" y="12" width="8" height="6" rx="1.5" fill="{k}" opacity=".5"/>'
+        f'<rect x="11" y="8" width="8" height="10" rx="1.5" fill="{k}" opacity=".65"/><rect x="22" y="3" width="8" height="15" rx="1.5" fill="{k}" opacity=".8"/>'
+        f'<rect x="33" y="0" width="8" height="18" rx="1.5" fill="{k}"/><text x="50" y="15" class="sm">{c["k8s_note"]}</text>'
+        f'{bars(note_end, 5, [70])}</g>',
+        card_line("M566,473 L638,473"),
+        card_node(642, 444, 160, 58, "qaechi-sink", kind="mod", mono=True),
+        card_line("M802,473 L860,473"),
+        card_node(864, 444, 170, 58, t["db"], icon="db"),
+        # relay settings: bars only
+        '<rect x="40" y="392" width="262" height="146" rx="12" fill="#12191c" stroke="#2a323c"/>',
+        f'<text class="sm" x="58" y="416">{c["relay_cfg"]}</text><use href="#qov-lock" x="270" y="402"/>',
+        bars(58, 430, [64, 120]), bars(58, 450, [88, 70]), bars(58, 470, [52, 140]), bars(58, 490, [96, 48]), bars(58, 510, [70, 104]),
+    ]
+    for x, w, (title, sub) in zip((40, 310, 550, 790), (262, 232, 232, 260), c["chips"]):
+        if len(sub) == 2:  # "before [count] after": the count is a bar
+            bx = 18 + text_w(sub[0], 12.5) + 6
+            subs = (f'<text class="sm" x="18" y="40">{sub[0]}</text>{bars(bx, 31, [30])}'
+                    f'<text class="sm" x="{bx + 36:g}" y="40">{sub[1]}</text>')
+        else:
+            subs = f'<text class="sm" x="18" y="40">{sub[0]}</text>'
+        p.append(f'<g transform="translate({x},552)"><rect class="nw" width="{w}" height="50" rx="12"/>'
+                 f'<text x="18" y="22" style="font-size:15px;font-weight:700">{title}</text>{subs}</g>')
+    return "\n  ".join(p)
+
+
+def card(lang: str, i: int) -> str:
+    t, c = TEXT[lang], CARDS[lang]
+    name, tag = STACK_NAMES[i], c["tags"][i]
+    master = svg(lang, t)
+    defs = master[master.index("<defs>"):master.index("</defs>")].replace("    </style>", CARD_CSS, 1)
+    title = master[master.index("<!-- Title -->"):master.index("<!-- qaechi-parser")]
+    top = badge_top(lang, t, c)
+    pw = badge_w(name, tag)
+    by, bh = (36, 46) if top else (88, 36)
+    badge = (f'<g><rect x="{1050 - pw}" y="{by}" width="{pw}" height="{bh}" rx="{bh // 2}" fill="#161b21" stroke="#2a323c"/>'
+             f'<text x="1030" y="{by + bh / 2:g}" text-anchor="end" dominant-baseline="central">'
+             f'<tspan style="font-size:14px;fill:{GREY}">{tag}</tspan>'
+             f'<tspan dx="12" style="font-size:20px;font-weight:700;fill:{TEAL}">{name}</tspan></text></g>')
+    body = enterprise(t, c, 112 if top else 140) if i == 4 else grow(i, t, c)
+    legend = (f'<g><rect x="760" y="636" width="18" height="18" rx="5" class="nw"/>'
+              f'<text x="786" y="650" class="lb" style="font-size:13px">{c["added"]}</text></g>') if i else ""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" class="qov" viewBox="0 0 {W} {H}" width="{W}" height="{H}" lang="{lang}" role="img" aria-labelledby="qov-s-{lang}">
+  <title id="qov-s-{lang}">{c["alts"][i]}</title>
+  <!-- Generated by tools/make_overview.py (stack cards): edit CARDS there, not this file. -->
+  {defs}</defs>
+  <rect width="{W}" height="{H}" fill="#101418"/>
+  <rect width="{W}" height="{H}" fill="url(#qov-grid)" mask="url(#qov-vignette)"/>
+  {title}
+  {badge}
+  {body}
+  <line x1="40" y1="614" x2="1050" y2="614" stroke="#2a323c"/>
+  <rect class="mod" x="40" y="630" width="150" height="30" rx="8" style="stroke-width:1.5"/>
+  <text class="mono" x="115" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
+  <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
+  <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+  {legend}
+  <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
+</svg>
+"""
+
+
+PAGES = {"en": "docs/index.md", "ko": "docs/ko/index.md", "ja": "docs/ja/index.md", "zh": "docs/zh/index.md"}
+BLOCK = re.compile(r"<!-- overview:start -->.*?<!-- overview:end -->", re.S)
+
+
+def block(lang: str) -> str:
+    """The home page's coverflow markup: one <img> per stack; without JS only the default shows."""
+    c = CARDS[lang]
+    up = "" if lang == "en" else "../"
+    imgs = []
+    for i, (key, name) in enumerate(zip(STACK_KEYS, STACK_NAMES)):
+        cls = ' class="is-default"' if i == DEFAULT_STACK else ""
+        alt = c["alts"][i].replace('"', "&quot;")
+        imgs.append(f'<img{cls} src="{up}assets/concept/qaechi-stack-{key}-{lang}.svg" alt="{alt}" '
+                    f'width="{W}" height="{H}" loading="lazy" data-name="{name}" data-tag="{c["tags"][i]}">')
+    return ("<!-- overview:start -->\n<!-- Written by tools/make_overview.py: edit CARDS there. -->\n"
+            f'<div class="qaechi-overview" data-label="{c["label"]}" data-prev="{c["prev"]}" '
+            f'data-next="{c["next"]}" data-open="{c["open"]}">\n' + "\n".join(imgs) + "\n</div>\n<!-- overview:end -->")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for lang, t in TEXT.items():
         path = OUT / f"qaechi-overview-{lang}.svg"
         path.write_text(svg(lang, t), encoding="utf-8", newline="\n")
         print(path.relative_to(ROOT))
+        for i, key in enumerate(STACK_KEYS):
+            path = OUT / f"qaechi-stack-{key}-{lang}.svg"
+            path.write_text(card(lang, i), encoding="utf-8", newline="\n")
+            print(path.relative_to(ROOT))
+        page = ROOT / PAGES[lang]
+        text = page.read_text(encoding="utf-8")
+        if not BLOCK.search(text):
+            raise SystemExit(f"{page.relative_to(ROOT)}: no <!-- overview:start --> ... <!-- overview:end --> block")
+        page.write_text(BLOCK.sub(lambda _: block(lang), text), encoding="utf-8", newline="\n")
+        print(page.relative_to(ROOT))
 
 
 if __name__ == "__main__":
