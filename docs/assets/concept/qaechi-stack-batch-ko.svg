@@ -112,6 +112,7 @@
   <text class="mono" x="115" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
   <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
   <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+  
   <g><rect x="760" y="636" width="18" height="18" rx="5" class="nw"/><text x="786" y="650" class="lb" style="font-size:13px">이 스택에서 추가</text></g>
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>

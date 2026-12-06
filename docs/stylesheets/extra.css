@@ -514,19 +514,12 @@ body, input { -webkit-font-smoothing: antialiased; }
 
 /* ---- Home overview (.qaechi-overview): the stack cards as a coverflow ----
    assets/concept/qaechi-stack-<stack>-<lang>.svg (tools/make_overview.py), built into a deck by
-   javascripts/qaechi-overview.js (.is-flow). Above it a rail names the stacks: a glass thumb and a
-   meter that fills from yellow to teal follow the deck as it moves. Without JS only the default
-   card shows, as a still picture. Only transforms and opacity change per frame (no filters). */
-.qaechi-overview {
-  --qcf-rail-bg: linear-gradient(180deg, #ffffff, #f3f5f8); --qcf-rail-bd: #dfe4ea; --qcf-ink: #1b2128;
-  --qcf-mute: #66727f; --qcf-idx: #9aa4af; --qcf-track: #e3e8ee; --qcf-dot: #cfd6de; --qcf-teal: #0e9488;
-  --qcf-gold: #b58900; --qcf-shadow: 0 10px 30px -12px rgba(16, 20, 24, .25);
-}
-[data-md-color-scheme="slate"] .qaechi-overview {
-  --qcf-rail-bg: linear-gradient(180deg, #131920, #0d1217); --qcf-rail-bd: #222b34; --qcf-ink: #e8ebef;
-  --qcf-mute: #8b96a3; --qcf-idx: #55616d; --qcf-track: #1c242c; --qcf-dot: #2a333d; --qcf-teal: #2fd3c2;
-  --qcf-gold: #ffd84d; --qcf-shadow: 0 10px 30px rgba(0, 0, 0, .35);
-}
+   javascripts/qaechi-overview.js (.is-flow). Above it the stack names, with a thin line that slides
+   under the current one as the deck moves. The deck runs the full width of the window and is as
+   large as the window's height allows. Without JS only the default card shows, as a still picture.
+   Only transforms and opacity change per frame (no filters). */
+.qaechi-overview { --qcf-ink: #1b2128; --qcf-mute: #7a8591; --qcf-line: #e3e8ee; --qcf-teal: #0e9488; }
+[data-md-color-scheme="slate"] .qaechi-overview { --qcf-ink: #e8ebef; --qcf-mute: #7d8894; --qcf-line: #222b34; --qcf-teal: #2fd3c2; }
 .md-typeset .qaechi-overview { position: relative; isolation: isolate; margin: 2.2em 0 2.6em; padding: 1rem 0; }
 .md-typeset .qaechi-overview > img { display: block; width: 100%; height: auto; border-radius: 18px;
   box-shadow: 0 22px 60px -24px rgba(16, 20, 24, .6), 0 0 0 1px rgba(255, 255, 255, .05); }
@@ -540,47 +533,31 @@ body, input { -webkit-font-smoothing: antialiased; }
 .qaechi-overview::after { background:
   radial-gradient(36% 48% at 78% 44%, rgba(47, 211, 194, .16), transparent 70%),
   radial-gradient(28% 36% at 40% 16%, rgba(74, 85, 98, .2), transparent 70%); }
+/* the deck is wider than the content column: no sideways scroll for it */
+.md-main:has(.qaechi-overview.is-flow) { overflow-x: clip; }
 
-/* the rail */
-.qcf-head { display: flex; flex-direction: column; align-items: center; }
-.qcf-rail { position: relative; display: inline-flex; gap: 2px; max-width: 100%; padding: 5px; border-radius: 16px;
-  background: var(--qcf-rail-bg); border: 1px solid var(--qcf-rail-bd);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), var(--qcf-shadow); }
-.qcf-thumb { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 12px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(47, 211, 194, .2), rgba(47, 211, 194, .05));
-  border: 1px solid rgba(47, 211, 194, .55);
-  box-shadow: 0 0 0 4px rgba(47, 211, 194, .05), 0 8px 26px rgba(47, 211, 194, .2), inset 0 1px 0 rgba(255, 255, 255, .1); }
-.qcf-thumb::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -1px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #2fd3c2, transparent); }
-.md-typeset .qcf-rail button { position: relative; z-index: 1; display: flex; flex: 1 1 0; flex-direction: column;
-  align-items: center; gap: 3px; min-width: 6.4em; padding: .55em 1.1em .6em; border: 0; border-radius: 12px;
-  background: none; cursor: pointer; font: inherit; color: var(--qcf-mute); }
-.qcf-idx { font: 600 .62em/1 var(--md-code-font-family, ui-monospace), monospace; letter-spacing: .16em; color: var(--qcf-idx);
-  transition: color .3s; }
-.qcf-rail .qcf-nm { font-size: .82em; font-weight: 600; line-height: 1.2; white-space: nowrap;
+/* the stack names */
+.qcf-rail { position: relative; display: flex; width: max-content; max-width: 100%; margin: 0 auto;
+  border-bottom: 1px solid var(--qcf-line); }
+.md-typeset .qcf-rail button { padding: .45em 1.1em .7em; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap;
   color: color-mix(in srgb, var(--qcf-ink) calc(var(--near, 0) * 100%), var(--qcf-mute)); }
-.qcf-rail button:hover .qcf-nm { color: var(--qcf-ink); }
-.qcf-rail button.is-on .qcf-idx { color: var(--qcf-gold); }
-.qcf-rail button.is-last .qcf-idx { color: var(--qcf-teal); }
-.qcf-rail button:focus-visible { outline: 2px solid rgba(47, 211, 194, .7); outline-offset: 2px; }
-.qcf-meter { position: relative; height: 2px; margin-top: 12px; border-radius: 2px; background: var(--qcf-track); }
-.qcf-meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px;
-  background: linear-gradient(90deg, #ffd84d, #2fd3c2 85%); box-shadow: 0 0 10px rgba(47, 211, 194, .45); }
-.qcf-meter b { position: absolute; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
-  background: var(--qcf-dot); }
-.qcf-meter b.on { background: #2fd3c2; box-shadow: 0 0 8px rgba(47, 211, 194, .7); }
-.qcf-meter b.on.y { background: #ffd84d; box-shadow: 0 0 8px rgba(255, 216, 77, .6); }
+.md-typeset .qcf-rail button:hover { color: var(--qcf-ink); }
+.md-typeset .qcf-rail button:focus-visible { outline: 2px solid var(--qcf-teal); outline-offset: -2px; border-radius: 6px; }
+.qcf-thumb { position: absolute; left: 0; bottom: -1px; width: 1px; height: 2px; transform-origin: 0 0;
+  background: var(--qcf-teal); pointer-events: none; }
 
 /* the deck: the front card, one each side tilted back, the next ones fainter; a floor reflection */
-.qcf-stage { position: relative; aspect-ratio: 100 / 52; margin-top: .4rem; perspective: 1700px;
-  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.qcf-stage { --cw: min(72vw, 1360px, calc((100vh - 12rem) * 1.6)); position: relative;
+  width: 100vw; height: calc(var(--cw) * .624 + 4rem); margin: .6rem 0 0 calc(50% - 50vw); overflow: hidden;
+  perspective: 1800px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .qcf-stage.is-dragging { cursor: grabbing; }
-.qcf-stage:focus-visible .qcf-card[aria-hidden="false"] img { outline: 2px solid rgba(47, 211, 194, .7); outline-offset: 4px; }
+.qcf-stage:focus-visible .qcf-card[aria-hidden="false"] img { outline: 2px solid var(--qcf-teal); outline-offset: 4px; }
 .qcf-deck { position: absolute; inset: 0; transform-style: preserve-3d; }
-.md-typeset .qcf-card { position: absolute; left: 50%; top: 46%; width: 64%; aspect-ratio: 1090 / 680; margin: 0;
-  transform-style: preserve-3d; will-change: transform, opacity; }
+.md-typeset .qcf-card { position: absolute; left: 50%; top: calc(var(--cw) * .312 + 1rem); width: var(--cw);
+  aspect-ratio: 1090 / 680; margin: 0; transform-style: preserve-3d; will-change: transform, opacity; }
 .md-typeset .qcf-card img { display: block; width: 100%; height: 100%; border-radius: 16px; pointer-events: none;
   box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .05); }
 .qcf-shade { position: absolute; inset: 0; border-radius: 16px; background: #06080b; opacity: var(--shade, 0);
@@ -592,36 +569,17 @@ body, input { -webkit-font-smoothing: antialiased; }
   mask-image: linear-gradient(to top, rgba(0, 0, 0, .9), transparent 70%); }
 [data-md-color-scheme="default"] .qcf-card::after { opacity: .1; }
 
-/* the line under the deck: arrows around the stack's name */
-.qcf-now { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: -.2rem; }
-.qcf-label { display: inline-flex; align-items: baseline; gap: .6em; min-width: 16em; justify-content: center;
-  font-size: .8rem; color: var(--qcf-mute); }
-.qcf-label b { font: 600 .72em/1 var(--md-code-font-family, ui-monospace), monospace; letter-spacing: .14em; color: var(--qcf-gold); }
-.qcf-label .qcf-nm { font-weight: 700; color: var(--qcf-ink); }
-.md-typeset .qcf-arrow { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0 0 .1rem;
-  border-radius: 50%; border: 1px solid var(--qcf-rail-bd); background: var(--qcf-rail-bg); color: var(--qcf-ink);
-  font: 400 1.1rem/1 inherit; cursor: pointer; transition: border-color .2s, opacity .2s; }
-.md-typeset .qcf-arrow:hover:not(:disabled) { border-color: rgba(47, 211, 194, .6); }
-.md-typeset .qcf-arrow:disabled { opacity: .35; cursor: default; }
-.md-typeset .qcf-arrow:focus-visible { outline: 2px solid rgba(47, 211, 194, .7); outline-offset: 2px; }
-
-/* Phones and small tablets: the cards fill more of the width and run edge to edge; a tap on the
-   front card opens it full size. Without JS the picture keeps a readable width and scrolls. */
+/* Phones and small tablets: the card takes most of the width; a tap on the front card opens it
+   full size. Without JS the picture keeps a readable width and scrolls. */
 @media screen and (max-width: 60em) {
   .md-typeset .qaechi-overview { margin-left: -.8rem; margin-right: -.8rem; padding: 1rem .8rem; }
   .md-typeset .qaechi-overview:not(.is-flow) { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scrollbar-width: thin; }
   .md-typeset .qaechi-overview > img { min-width: 680px; }
-  .qcf-stage { aspect-ratio: 100 / 66; margin-left: -.8rem; margin-right: -.8rem; }
-  .md-typeset .qcf-card { width: 82%; }
+  .qcf-stage { --cw: 86vw; height: calc(var(--cw) * .624 + 2.5rem); }
 }
 @media screen and (max-width: 37.5em) {
-  .md-typeset .qcf-rail button { min-width: 0; padding: .5em .55em .55em; }
-  .qcf-rail .qcf-nm { font-size: .72em; }
-  .qcf-label { min-width: 0; flex-wrap: wrap; justify-content: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .qcf-idx { transition: none; }
+  .md-typeset .qcf-rail button { padding: .45em .6em .65em; font-size: .72rem; }
 }
 
 /* ---- Footer link columns (overrides/partials/footer.html, extra.footer in mkdocs.yml) ---- */

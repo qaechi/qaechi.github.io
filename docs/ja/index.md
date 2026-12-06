@@ -43,7 +43,7 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 
 <!-- overview:start -->
 <!-- Written by tools/make_overview.py: edit CARDS there. -->
-<div class="qaechi-overview" data-label="qaechi スタック" data-prev="前のスタック" data-next="次のスタック" data-open="拡大して見る">
+<div class="qaechi-overview" data-label="qaechi スタック">
 <img src="../assets/concept/qaechi-stack-library-ja.svg" alt="qaechi Library: 業務アプリが qaechi-parser を Python ライブラリとして読み込み、抽出したすべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python ライブラリ">
 <img class="is-default" src="../assets/concept/qaechi-stack-lite-ja.svg" alt="qaechi Lite: サーバー 1 台に parser API とダッシュボードが加わり、業務アプリは API で抽出を依頼します" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="サーバー 1 台で運用">
 <img src="../assets/concept/qaechi-stack-scale-ja.svg" alt="qaechi Scale: Kafka、parser workers、qaechi-sink が加わって大量の処理を常時こなし、sink が業務 DB と RAG 索引に書き込みます" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="大規模な常時処理">
