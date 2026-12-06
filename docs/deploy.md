@@ -123,16 +123,21 @@ pgvector.
 Each qaechi-stack release is one tested set of exact versions. Check out its tag to start the same
 set again later.
 
-| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas |
-|---|---|---|---|---|---|
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 |
-| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
-| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas | Java modules | qaechi-outbox |
+|---|---|---|---|---|---|---|---|
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.1 | 1.0.1 |
+| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 
 Modules talk only through the messages in qaechi-contracts, so within one schema version they work
 together across releases. A newer qaechi-batch with an older parser still runs; only the run ID
 and error code fields of the results stay empty. When you install the packages yourself, pin a
 range such as `qaechi-parser>=2.6,<3`.
+
+The Java modules (`io.github.qaechi`, one version through the BOM) and qaechi-outbox go into
+your application, not into the stack. Their columns show the release that was current; any 1.x
+works with schema v1, so with every release above. Pin them by range as well:
+`qaechi-bom` 1.x, `qaechi-outbox>=1.0,<2`.
 
 JSON Schemas (v1), for publishing jobs or reading results in any language:
 [job request](schemas/v1/job-request.schema.json),

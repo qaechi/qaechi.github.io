@@ -125,16 +125,21 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 qaechi-stack のリリース 1 つは、一緒にテストした正確なバージョンの組み合わせです。後で同じ構成を
 起動するには、そのタグを checkout してください。
 
-| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ |
-|---|---|---|---|---|---|
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 |
-| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
-| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ | Java モジュール | qaechi-outbox |
+|---|---|---|---|---|---|---|---|
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.1 | 1.0.1 |
+| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 
 モジュールは qaechi-contracts のメッセージだけでやり取りするため、同じスキーマバージョンの中では
 リリースが異なっても連携します。新しい qaechi-batch と以前の parser を組み合わせても動作し、結果の
 実行 ID とエラーコードのフィールドだけが空になります。パッケージを直接インストールする場合は
 `qaechi-parser>=2.6,<3` のように範囲で固定してください。
+
+Java モジュール(`io.github.qaechi`、BOM で 1 つのバージョン)と qaechi-outbox はスタックではなく
+業務アプリに入ります。この列はリリース時点の最新版です。1.x はすべてスキーマ v1 に従うため、上の
+どのリリースとも連携します。こちらも `qaechi-bom` 1.x、`qaechi-outbox>=1.0,<2` のように範囲で
+固定してください。
 
 どの言語からでもジョブを発行し、結果を読むための JSON Schema(v1):
 [ジョブリクエスト](../schemas/v1/job-request.schema.json)、
