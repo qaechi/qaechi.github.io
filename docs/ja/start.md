@@ -9,7 +9,7 @@ description: リリースタグを 1 つ取得して .env を埋めるだけで 
 <p class="qaechi-motto">リリースタグを 1 つ取得して <code>.env</code> を埋めるだけで、<mark>全体が立ち上がります</mark>。</p>
 
 ```bash
-git clone --branch 2026.12.1 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # change-me を 2 つ置き換えるだけ
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -91,11 +91,11 @@ docker --version && docker compose version
 ## 1. ダウンロード { #download }
 
 ```bash
-git clone --branch 2026.12.1 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.1` はリリース名で、一緒に検証されたバージョンの組み合わせ 1 つを指します。タグで取得すれば、
+`2026.12.2` はリリース名で、一緒に検証されたバージョンの組み合わせ 1 つを指します。タグで取得すれば、
 検証済みのものをそのまま使えます。
 
 ## 2. パスワードを 2 つ設定 { #configure }
