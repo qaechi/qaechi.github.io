@@ -47,10 +47,12 @@ flowchart TB
     | モジュール | インストール | 提供するもの |
     |---|---|---|
     | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | プロセス内で解析: `parse_file(path, doc_type)` が引用とページつきの値を返す |
-    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | メッセージと API のモデル(Python)、どの言語でも使える [JSON Schema](../schemas/v1/job-message.schema.json)。モジュール間の互換性の基準 |
-    | qaechi-client | PyPI、Maven、npm | HTTP と Kafka を同じクライアントで。設定 1 つで Lite から Scale へ |
-    | qaechi-outbox | Spring Boot starter、PyPI | 業務の変更と解析リクエストを 1 つのトランザクションで |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`、Maven `io.github.qaechi:qaechi-contracts` | メッセージと API のモデル(Python、Java record)、どの言語でも使える [JSON Schema](../schemas/v1/job-message.schema.json)。モジュール間の互換性の基準 |
+    | qaechi-client | Maven `io.github.qaechi:qaechi-client`、Spring Boot starter | parser HTTP API の Java クライアント: ジョブの投入、完了待ち、結果の取得 |
+    | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 業務の変更と解析リクエストを 1 つのトランザクションで |
     | qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI |
+
+    Java モジュール (Java 17 以上、[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) はすべて同じバージョンです。BOM `io.github.qaechi:qaechi-bom` を取り込んでそろえてください。使い方: [qaechi-java](https://github.com/qaechi/qaechi-java)。
 
 === "サーバー"
 

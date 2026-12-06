@@ -47,10 +47,12 @@ flowchart TB
     | Module | Install | Gives you |
     |---|---|---|
     | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | Parse files in-process: `parse_file(path, doc_type)` returns values with quote and page |
-    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | Message and API models (Python) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
-    | qaechi-client | PyPI, Maven, npm | One client for HTTP and Kafka; switch from Lite to Scale with one setting |
-    | qaechi-outbox | Spring Boot starter, PyPI | Save a business change and its parse request in one transaction |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`, Maven `io.github.qaechi:qaechi-contracts` | Message and API models (Python, Java records) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
+    | qaechi-client | Maven `io.github.qaechi:qaechi-client`, Spring Boot starter | Java client for the parser HTTP API: submit a job, wait for it, read the extraction |
+    | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | Save a business change and its parse request in one transaction |
     | qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI |
+
+    The Java modules (Java 17 or later, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) share one version: import the BOM `io.github.qaechi:qaechi-bom` to keep them in step. Usage: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
 === "Servers"
 

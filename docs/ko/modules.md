@@ -48,10 +48,12 @@ flowchart TB
     | 모듈 | 설치 | 제공 기능 |
     |---|---|---|
     | **qaechi-parser** | `pip install "qaechi-parser[parse]"` | 인프로세스 파싱: `parse_file(path, doc_type)`이 인용과 페이지가 붙은 값을 반환 |
-    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts` | 메시지와 API 모델(Python), 언어 무관하게 쓰는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
-    | qaechi-client | PyPI, Maven, npm | HTTP와 Kafka를 단일 클라이언트로 지원. 설정 변경만으로 Lite에서 Scale로 전환 |
-    | qaechi-outbox | Spring Boot starter, PyPI | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 처리 |
+    | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`, Maven `io.github.qaechi:qaechi-contracts` | 메시지와 API 모델(Python, Java record), 언어 무관하게 쓰는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
+    | qaechi-client | Maven `io.github.qaechi:qaechi-client`, Spring Boot starter | parser HTTP API용 Java 클라이언트: 작업 제출, 완료 대기, 결과 조회 |
+    | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 처리 |
     | qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 모니터링: `BatchClient`와 `qaechi-batch` CLI |
+
+    Java 모듈(Java 17 이상, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi))은 버전이 모두 같으므로 BOM `io.github.qaechi:qaechi-bom`을 가져와 버전을 맞추십시오. 사용법: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
 === "서버"
 
