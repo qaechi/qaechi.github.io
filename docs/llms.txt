@@ -37,8 +37,10 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [qaechi-contracts on PyPI](https://pypi.org/project/qaechi-contracts/): message formats as Python models and JSON Schema
 - [qaechi-sink on PyPI](https://pypi.org/project/qaechi-sink/): writes results to PostgreSQL, pgvector, MySQL, MongoDB or Parquet
 - [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files
+- [qaechi-outbox on PyPI](https://pypi.org/project/qaechi-outbox/): saves a business change and its parse request in one transaction
+- [Java modules on Maven Central](https://central.sonatype.com/namespace/io.github.qaechi): contracts, HTTP client, outbox and Spring Boot starters, one version through `io.github.qaechi:qaechi-bom`
 - [qaechi-stack](https://github.com/qaechi/qaechi-stack): Lite and Scale stacks with Docker Compose, one tested version set per release
-- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python, Node.js, TypeScript and Java, and an Airflow DAG for batch runs
+- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python, Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and an Airflow DAG for batch runs
 
 ## Optional
 

@@ -15,9 +15,9 @@ business process, we support you from planning through build and operation.
 |---|---|
 | **Zero request loss** (transactional) | Parse requests committed with your business transaction and delivered without loss |
 | **Data residency** (on-premises, air-gapped) | In-house or dedicated LLM endpoints, no outbound calls, image mirrors for closed networks |
-| **Scalable platform** (Kubernetes) | Kubernetes deployment, workers that scale with load, managed Kafka and databases |
+| **Scalable platform** (Kubernetes) | Kubernetes deployment with a Helm chart, workers that scale with load, managed Kafka and databases |
 | **Enterprise system integration** | ERP, document management, search and RAG platforms |
-| **Operations and monitoring** | Your observability platform, alerting, capacity planning on your own documents |
+| **Operations and monitoring** | Your observability platform, logs searchable in your log platform, alerting, capacity planning on your own documents |
 | **Support and assurance** | Architecture review, security review, production incident support |
 
 ## Inquiry { #inquiry }

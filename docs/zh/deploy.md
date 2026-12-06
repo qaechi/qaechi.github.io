@@ -122,15 +122,19 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 
 每个 qaechi-stack 版本都是一组一起测试过的确切版本。之后要启动相同的组合，checkout 对应的标签即可。
 
-| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema |
-|---|---|---|---|---|---|
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 |
-| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
-| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 |
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema | Java 模块 | qaechi-outbox |
+|---|---|---|---|---|---|---|---|
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.1 | 1.0.1 |
+| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 
 模块之间只通过 qaechi-contracts 中的消息通信，因此在同一 schema 版本内，不同版本的模块可以协同工作。
 较新的 qaechi-batch 搭配较旧的 parser 也能运行，只是结果中的运行 ID 和错误码字段为空。自行安装包时，
 请用范围固定版本，例如 `qaechi-parser>=2.6,<3`。
+
+Java 模块（`io.github.qaechi`，通过 BOM 统一版本）和 qaechi-outbox 放在业务应用中，而不是技术栈里。
+这两列是发布时的最新版本；所有 1.x 都遵循 schema v1，因此可与上表每个版本协同工作。同样请按范围
+固定版本，例如 `qaechi-bom` 1.x、`qaechi-outbox>=1.0,<2`。
 
 用任何语言发布作业或读取结果时使用的 JSON Schema（v1）：
 [作业请求](../schemas/v1/job-request.schema.json)、
