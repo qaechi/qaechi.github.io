@@ -1,6 +1,6 @@
 # qaechi
 
-> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, DOCX, HTML, CSV and text and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
+> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML, CSV and text and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
 
 The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chinese (/zh/) versions of every page. The qaechi-parser docs are in English and Korean.
 

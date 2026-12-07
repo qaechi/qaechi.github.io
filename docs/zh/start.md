@@ -9,7 +9,7 @@ description: 取一个发布标签，填好 .env，qaechi Lite 技术栈就启�
 <p class="qaechi-motto">取一个发布标签，填好 <code>.env</code>，<mark>整个技术栈就启动了</mark>。</p>
 
 ```bash
-git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.4 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # 只需替换两个 change-me
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -90,11 +90,11 @@ docker --version && docker compose version
 ## 1. 下载 { #download }
 
 ```bash
-git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.4 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.3` 是一个发布版本，即一组经过共同测试的版本组合。使用标签获取，就能得到与测试时完全相同的内容。
+`2026.12.4` 是一个发布版本，即一组经过共同测试的版本组合。使用标签获取，就能得到与测试时完全相同的内容。
 
 ## 2. 设置两个密码 { #configure }
 

@@ -21,7 +21,7 @@ qaechi-parser는 모든 값을 **원문 인용과 페이지와 함께** 반환�
 
 ```mermaid
 flowchart LR
-  doc["문서<br/>(PDF, PPTX, XLSX, DOCX, HTML, CSV)"] --> ex["추출"]
+  doc["문서<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV)"] --> ex["추출"]
   ex --> v["값: 1,225,000<br/>페이지: 3<br/>인용: 'Total 1,225,000'"]
   v --> chk{"인용이 문서에<br/>있는가?"}
   chk -- "예" --> ok["확인됨"]

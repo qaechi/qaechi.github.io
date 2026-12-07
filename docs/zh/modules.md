@@ -74,7 +74,7 @@ flowchart TB
     | Extra | 增加的内容 |
     |---|---|
     | *（无）* | 引擎：CSV 和文本、插件 |
-    | `parse` | PDF、PPTX、XLSX、DOCX、HTML 和 MHTML、HTTP 来源 |
+    | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韩国 Hancom Office)、HTML 和 MHTML、HTTP 来源 |
     | `html` | 更好地识别网页正文（去掉导航和横幅） |
     | `llm` | LLM 抽取和评级（任何 OpenAI 兼容端点，包括本地模型） |
     | `server` | HTTP API |
