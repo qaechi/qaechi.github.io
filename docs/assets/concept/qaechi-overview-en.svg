@@ -70,6 +70,7 @@
   <!-- documents -->
   <g class="ov-n" style="--i:0"><g class="ov-b"><rect class="box" x="40" y="154" width="178" height="64" rx="12"/><g transform="translate(56,172)"><rect x="4" y="1" width="20" height="26" rx="3" fill="none" stroke="#8b96a3" stroke-width="2"/><path d="M8,8 h12 M8,13 h12 M8,18 h8" stroke="#8b96a3" stroke-width="2" stroke-linecap="round"/></g><text class="h" x="96" y="186" dominant-baseline="central">Structured</text></g></g>
   <g class="ov-n" style="--i:0"><g class="ov-b"><rect class="box" x="40" y="254" width="178" height="64" rx="12"/><g transform="translate(56,272)"><rect x="4" y="1" width="20" height="26" rx="3" fill="none" stroke="#8b96a3" stroke-width="2"/><path d="M8,8 h7 M8,13 h12 M8,18 h5 M15,18 h5" stroke="#8b96a3" stroke-width="2" stroke-linecap="round"/></g><text class="h" x="96" y="286" dominant-baseline="central">Unstructured</text></g></g>
+  <text class="lb mono ov-n" x="44" y="336" dominant-baseline="central" style="--i:0;font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>
 
   <!-- inside qaechi-parser -->
   <g class="ov-n" style="--i:2"><g class="ov-b"><rect class="box" x="274" y="198" width="130" height="72" rx="12"/><text class="h" x="339" y="234" text-anchor="middle" dominant-baseline="central">Extract</text></g></g>

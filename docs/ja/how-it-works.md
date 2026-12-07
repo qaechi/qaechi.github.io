@@ -20,7 +20,7 @@ qaechi-parser はすべての値を**原文の引用とページとともに**�
 
 ```mermaid
 flowchart LR
-  doc["文書<br/>(PDF, PPTX, XLSX, DOCX, HTML, CSV)"] --> ex["抽出"]
+  doc["文書<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV)"] --> ex["抽出"]
   ex --> v["値: 1,225,000<br/>ページ: 3<br/>引用: 'Total 1,225,000'"]
   v --> chk{"引用は文書に<br/>あるか?"}
   chk -- "はい" --> ok["確認済み"]

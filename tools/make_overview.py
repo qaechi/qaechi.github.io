@@ -222,6 +222,7 @@ def svg(lang: str, t: dict) -> str:
   <!-- documents -->
   {node(0, 40, 154, 178, 64, t['structured'], icon="doc")}
   {node(0, 40, 254, 178, 64, t['unstructured'], icon="doc2")}
+  <text class="lb mono ov-n" x="44" y="336" dominant-baseline="central" style="--i:0;font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>
 
   <!-- inside qaechi-parser -->
   {node(2, 274, 198, 130, 72, t['extract'])}
@@ -446,6 +447,7 @@ def grow(level: int, t: dict, c: dict) -> str:
         card_line("M646,384 C618,384 604,330 604,274"),
         f'<text class="lb" x="533" y="343">{t["no"]}</text><text class="lb" x="636" y="222" style="fill:#ffd84d">{t["yes"]}</text>',
         card_node(40, 154, 178, 64, t["structured"], icon="doc"), card_node(40, 254, 178, 64, t["unstructured"], icon="doc2"),
+        '<text class="lb mono" x="44" y="336" dominant-baseline="central" style="font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>',
         card_node(274, 198, 130, 72, t["extract"]),
         node(0, 436, 198, 176, 72, t["check"], kind="ext", tcls="hy", extra=" gold"),
         card_node(433, 356, 180, 56, t["review"], kind="dash", icon="admin", tcls="hm"),

@@ -74,7 +74,7 @@ flowchart TB
     | Extra | Adds |
     |---|---|
     | *(none)* | The engine: CSV and text, plugins |
-    | `parse` | PDF, PPTX, XLSX, DOCX, HTML and MHTML, HTTP sources |
+    | `parse` | PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML and MHTML, HTTP sources |
     | `html` | Better main-content detection in web pages (leaves out navigation and banners) |
     | `llm` | LLM extraction and grading (any OpenAI-compatible endpoint, including local models) |
     | `server` | The HTTP API |

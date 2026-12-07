@@ -9,7 +9,7 @@ description: 릴리스 태그 하나를 받아서 .env만 채우면 qaechi Lite 
 <p class="qaechi-motto">릴리스 태그 하나를 받아서 <code>.env</code>만 채우면, <mark>전체가 기동됩니다</mark>.</p>
 
 ```bash
-git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.4 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # change-me 두 개만 변경
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -91,11 +91,11 @@ docker --version && docker compose version
 ## 1. 저장소 복제 { #download }
 
 ```bash
-git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.4 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.3`은 릴리스 태그로, 함께 검증을 마친 버전 조합 하나를 가리킵니다. 태그로 복제하면 검증된
+`2026.12.4`은 릴리스 태그로, 함께 검증을 마친 버전 조합 하나를 가리킵니다. 태그로 복제하면 검증된
 구성을 그대로 사용하게 됩니다.
 
 ## 2. 토큰/비밀번호 세팅 { #configure }

@@ -103,7 +103,7 @@ instead of guessed. [Architecture](how-it-works.md)
     ---
 
     The extraction engine: library, CLI, HTTP service and Kafka worker.
-    PDF, PPTX, XLSX, DOCX, HTML and CSV in; values with `quote` and `page` out.
+    PDF, PPTX, XLSX, DOCX, HWPX, HTML and CSV in; values with `quote` and `page` out.
 
     [Docs](https://qaechi.github.io/qaechi-parser/)
     [PyPI](https://pypi.org/project/qaechi-parser/)

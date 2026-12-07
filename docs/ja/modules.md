@@ -74,7 +74,7 @@ flowchart TB
     | Extra | 追加されるもの |
     |---|---|
     | *(なし)* | エンジン: CSV とテキスト、プラグイン |
-    | `parse` | PDF、PPTX、XLSX、DOCX、HTML と MHTML、HTTP ソース |
+    | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韓国 Hancom Office)、HTML と MHTML、HTTP ソース |
     | `html` | Web ページの本文判定の向上(メニューやバナーを除外) |
     | `llm` | LLM 抽出と判定(社内モデルを含む OpenAI 互換エンドポイント) |
     | `server` | HTTP API |
