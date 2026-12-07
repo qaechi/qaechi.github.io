@@ -254,10 +254,13 @@ extra:
     - https://github.com/qaechi/qaechi-batch
     - https://github.com/qaechi/qaechi-stack
     - https://github.com/qaechi/qaechi-examples
+    - https://github.com/qaechi/qaechi-outbox
+    - https://github.com/qaechi/qaechi-java
     - https://pypi.org/project/qaechi-parser/
     - https://pypi.org/project/qaechi-contracts/
     - https://pypi.org/project/qaechi-sink/
     - https://pypi.org/project/qaechi-batch/
+    - https://pypi.org/project/qaechi-outbox/
     - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-bom
     - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-client
     - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-client-spring-boot-starter
@@ -299,6 +302,8 @@ extra:
         - { name: qaechi-sink, link: "https://github.com/qaechi/qaechi-sink" }
         - { name: qaechi-batch, link: "https://github.com/qaechi/qaechi-batch" }
         - { name: qaechi-contracts, link: "https://github.com/qaechi/qaechi-contracts" }
+        - { name: qaechi-java, link: "https://github.com/qaechi/qaechi-java" }
+        - { name: qaechi-outbox, link: "https://github.com/qaechi/qaechi-outbox" }
         - { name: qaechi-examples, link: "https://github.com/qaechi/qaechi-examples" }
     - title: { en: Packages (PyPI), ko: 패키지 (PyPI), ja: パッケージ (PyPI), zh: 软件包 (PyPI) }
       links:
@@ -306,6 +311,7 @@ extra:
         - { name: qaechi-contracts, link: "https://pypi.org/project/qaechi-contracts/" }
         - { name: qaechi-sink, link: "https://pypi.org/project/qaechi-sink/" }
         - { name: qaechi-batch, link: "https://pypi.org/project/qaechi-batch/" }
+        - { name: qaechi-outbox, link: "https://pypi.org/project/qaechi-outbox/" }
     - title: { en: Packages (Maven Central), ko: 패키지 (Maven Central), ja: パッケージ (Maven Central), zh: 软件包 (Maven Central) }
       links:
         - { name: qaechi-bom, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-bom" }
