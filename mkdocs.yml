@@ -344,6 +344,8 @@ hooks:
   - hooks/html_lang.py
 
 extra_css:
+  - assets/fonts/pretendard/pretendard.css
+  - assets/fonts/jetbrains-mono/jetbrains-mono.css
   - stylesheets/extra.css
   - stylesheets/brand.css
 
