@@ -244,7 +244,7 @@ extra:
     - { code: ja, lang: ja, name: 日本語 }
     - { code: zh, lang: zh-Hans, name: 中文 (简体) }
   # Profiles of the same organization, for the home page's structured data (overrides/main.html).
-  # One per repository and PyPI package (they link back here as their homepage), so search engines
+  # One per repository, PyPI package and Maven Central artifact (they link back here as their homepage), so search engines
   # tie them all to one entity. Add a line when a new module is published.
   same_as:
     - https://github.com/qaechi
@@ -258,6 +258,12 @@ extra:
     - https://pypi.org/project/qaechi-contracts/
     - https://pypi.org/project/qaechi-sink/
     - https://pypi.org/project/qaechi-batch/
+    - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-bom
+    - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-client
+    - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-client-spring-boot-starter
+    - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-outbox
+    - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-outbox-spring-boot-starter
+    - https://central.sonatype.com/artifact/io.github.qaechi/qaechi-contracts
     - https://www.instagram.com/legacyadaptor/
     - https://www.threads.com/@legacyadaptor
   generator: false        # footer: drop the "Made with Material for MkDocs" credit
@@ -300,6 +306,14 @@ extra:
         - { name: qaechi-contracts, link: "https://pypi.org/project/qaechi-contracts/" }
         - { name: qaechi-sink, link: "https://pypi.org/project/qaechi-sink/" }
         - { name: qaechi-batch, link: "https://pypi.org/project/qaechi-batch/" }
+    - title: { en: Packages (Maven Central), ko: 패키지 (Maven Central), ja: パッケージ (Maven Central), zh: 软件包 (Maven Central) }
+      links:
+        - { name: qaechi-bom, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-bom" }
+        - { name: qaechi-client, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-client" }
+        - { name: qaechi-client-spring-boot-starter, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-client-spring-boot-starter" }
+        - { name: qaechi-outbox, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-outbox" }
+        - { name: qaechi-outbox-spring-boot-starter, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-outbox-spring-boot-starter" }
+        - { name: qaechi-contracts, link: "https://central.sonatype.com/artifact/io.github.qaechi/qaechi-contracts" }
     - title: { en: Docs, ko: 문서, ja: ドキュメント, zh: 文档 }
       links:
         - name: { en: qaechi-parser docs, ko: qaechi-parser 문서, ja: qaechi-parser ドキュメント, zh: qaechi-parser 文档 }
