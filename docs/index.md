@@ -53,7 +53,7 @@ empty rather than guess it.
 <img src="assets/concept/qaechi-stack-library-en.svg" alt="qaechi Library: your app imports qaechi-parser as a Python library; every extracted value passes the evidence check, and only verified values reach the RAG index and your DB" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python library">
 <img class="is-default" src="assets/concept/qaechi-stack-lite-en.svg" alt="qaechi Lite: on one server, the parser API and dashboards are added, and your apps call extraction over the API" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="One server">
 <img src="assets/concept/qaechi-stack-scale-en.svg" alt="qaechi Scale: Kafka, parser workers and qaechi-sink are added for steady high volume, and the sink writes to your DB and the RAG index" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="Large-scale, always on">
-<img src="assets/concept/qaechi-stack-batch-en.svg" alt="qaechi Batch: qaechi-batch feeds a whole document archive through Kafka and writes a report per run, and qaechi-sink also writes a Parquet data lake" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="Whole archives in bulk">
+<img src="assets/concept/qaechi-stack-batch-en.svg" alt="qaechi Batch: qaechi-batch feeds a whole document archive, or the web pages it crawls, through Kafka and writes a report per run, and qaechi-sink also writes a Parquet data lake" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="Whole archives in bulk">
 <img src="assets/concept/qaechi-stack-enterprise-en.svg" alt="qaechi Enterprise: a parse request committed with the business transaction reaches Kafka through a CDC relay with nothing lost, and parser workers that scale on Kubernetes use an in-house LLM; settings are not shown" width="1090" height="680" loading="lazy" data-name="Enterprise" data-tag="Large-scale, tied to transactions">
 </div>
 <!-- overview:end -->
@@ -103,7 +103,7 @@ instead of guessed. [Architecture](how-it-works.md)
     ---
 
     The extraction engine: library, CLI, HTTP service and Kafka worker.
-    PDF, PPTX, XLSX and CSV in; values with `quote` and `page` out.
+    PDF, PPTX, XLSX, DOCX, HTML and CSV in; values with `quote` and `page` out.
 
     [Docs](https://qaechi.github.io/qaechi-parser/)
     [PyPI](https://pypi.org/project/qaechi-parser/)
@@ -136,7 +136,8 @@ instead of guessed. [Architecture](how-it-works.md)
     ---
 
     Runs extraction over whole archives: a coordinator that paces, retries and reports each run,
-    and a client and CLI to start runs from scripts or Airflow.
+    a client and CLI to start runs from scripts or Airflow, and a crawler that turns web pages into
+    a run.
 
     [GitHub](https://github.com/qaechi/qaechi-batch)
     [PyPI](https://pypi.org/project/qaechi-batch/)
@@ -157,7 +158,7 @@ instead of guessed. [Architecture](how-it-works.md)
     ---
 
     Runnable sample apps calling the parser from Python, Node.js, TypeScript and Java, and an
-    Airflow DAG that runs qaechi-batch on a schedule.
+    Airflow DAGs that run qaechi-batch on a schedule, one of them over a crawled site.
 
     [GitHub](https://github.com/qaechi/qaechi-examples)
 

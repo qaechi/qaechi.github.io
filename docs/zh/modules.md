@@ -33,6 +33,8 @@ flowchart TB
   w --> db
   k --> sink --> db
   bc -- "运行" --> k
+  web["网页<br/>（内网、公告）"] -- "抓取" --> bc
+  bc -- "保存的页面" --> s3
   s3 -. "源文档" .-> w
   sink -- "Parquet" --> s3
   api & w & sink & bc -. "指标、链路追踪" .-> obs
@@ -50,7 +52,7 @@ flowchart TB
     | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`、Maven `io.github.qaechi:qaechi-contracts` | 消息和 API 模型（Python、Java record），以及任何语言都能使用的 [JSON Schema](../schemas/v1/job-message.schema.json)。模块之间兼容性的基准 |
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`、Spring Boot starter | 面向 parser HTTP API 的 Java 客户端：提交作业、等待完成、读取结果 |
     | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 在一个事务中保存业务变更和解析请求 |
-    | qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI |
+    | qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI。安装 `[crawl]` 后，`qaechi-batch crawl` 保存网页及其附件并生成清单 |
 
     Java 模块（Java 17 及以上，[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)）版本统一：引入 BOM `io.github.qaechi:qaechi-bom` 即可保持一致。用法：[qaechi-java](https://github.com/qaechi/qaechi-java)。
 
@@ -72,7 +74,8 @@ flowchart TB
     | Extra | 增加的内容 |
     |---|---|
     | *（无）* | 引擎：CSV 和文本、插件 |
-    | `parse` | PDF、PPTX、XLSX、HTTP 来源 |
+    | `parse` | PDF、PPTX、XLSX、DOCX、HTML 和 MHTML、HTTP 来源 |
+    | `html` | 更好地识别网页正文（去掉导航和横幅） |
     | `llm` | LLM 抽取和评级（任何 OpenAI 兼容端点，包括本地模型） |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 指标和链路追踪 |
@@ -106,5 +109,6 @@ flowchart TB
 | 绝不丢失属于业务事务的请求 | outbox 和 CDC relay | Kafka、CDC | Enterprise |
 | 一次性或每晚导入大量文档 | 批处理协调器 | Kafka、对象存储 | Batch |
 | 从 Airflow 定时处理归档 | qaechi-batch 客户端 | Batch 技术栈 | Batch |
+| 从网页（内网、Wiki、公开公告）抽取，并带回每个页面的链接 | qaechi-batch `[crawl]` | 对象存储 | Batch |
 | 按语义搜索值，并给出引文和页码 | qaechi-sink `[vectors]` | 带 pgvector 的 PostgreSQL、嵌入 API | Scale、Batch |
 | 让文档和模型留在我的网络内 | `[llm]` 加本地模型 | GPU 或 CPU 推理服务器 | Enterprise |

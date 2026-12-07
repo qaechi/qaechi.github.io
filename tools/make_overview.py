@@ -5,7 +5,7 @@ the strings in TEXT differ. Keep it a flow: short labels, no sub-lines, and do n
 extraction works inside (no route names): it is "extract", then "evidence check".
 The evaluator model (LangChain) is outside qaechi and grades the evidence; qaechi-sink writes to
 your DB and, with pgvector, to the RAG index (evidence vectors); qaechi-batch feeds
-whole archives into the same Kafka topic and writes a report per run. qaechi modules have a
+whole archives, and web pages it crawls, into the same Kafka topic and writes a report per run. qaechi modules have a
 brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
 common symbol.
 
@@ -37,25 +37,25 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", lake="Data lake", report="Report",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", web="Web pages", lake="Data lake", report="Report",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", lake="데이터 레이크", report="리포트",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", lake="データレイク", report="レポート",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", lake="数据湖", report="报告",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", web="网页", lake="数据湖", report="报告",
     ),
 }
 
@@ -88,6 +88,9 @@ ICONS = {
     "lake": f'<g fill="none" stroke="{GREY}" stroke-width="2"><rect x="2" y="3" width="24" height="22" rx="3"/>'
             f'<path d="M10,3 V25 M18,3 V25"/></g><g fill="{GREY}"><rect x="4.5" y="7" width="3" height="3"/>'
             f'<rect x="12.5" y="12" width="3" height="3"/><rect x="20.5" y="17" width="3" height="3"/></g>',
+    # a globe: web pages
+    "web": f'<g fill="none" stroke="{GREY}" stroke-width="2"><circle cx="14" cy="14" r="11"/>'
+           f'<ellipse cx="14" cy="14" rx="4.6" ry="11"/><path d="M3,14 H25 M5.5,8 H22.5 M5.5,20 H22.5"/></g>',
     "admin": f'<g fill="none" stroke="{GREY}" stroke-width="2"><circle cx="14" cy="8" r="5"/>'
              f'<path d="M4,26 C4,19 9,16 14,16 C19,16 24,19 24,26"/></g>',
 }
@@ -207,7 +210,8 @@ def svg(lang: str, t: dict) -> str:
   {flow(11, "M954,472 C1000,472 1004,440 1004,316")}
   {flow(11, "M954,490 C1036,490 1068,476 1068,436 L1068,198 C1068,186 1064,180 1056,180")}
   {flow(3, "M646,384 C618,384 604,330 604,274")}
-  {flow(9, "M210,562 L236,562")}
+  {flow(9, "M210,543 C224,543 222,552 236,552")}
+  {flow(9, "M210,587 C224,587 222,572 236,572")}
   {flow(10, "M396,548 C452,548 494,540 494,508")}
   {flow(10, "M396,576 L512,576")}
   {flow(12, "M876,504 L876,526")}
@@ -255,7 +259,8 @@ def svg(lang: str, t: dict) -> str:
   {node(11, 798, 440, 156, 64, "qaechi-sink", kind="mod", mono=True)}
 
   <!-- whole archives -->
-  {node(8, 40, 530, 170, 64, t['archive'], icon="doc")}
+  {node(8, 40, 524, 170, 38, t['archive'], icon="doc")}
+  {node(8, 40, 568, 170, 38, t['web'], icon="web")}
   {node(9, 240, 530, 156, 64, "qaechi-batch", kind="mod", mono=True)}
   {node(12, 798, 530, 196, 64, t['lake'], icon="lake")}
   {node(11, 516, 552, 260, 48, t['report'], icon="doc")}
@@ -296,7 +301,7 @@ CARDS = {
             "qaechi Library: your app imports qaechi-parser as a Python library; every extracted value passes the evidence check, and only verified values reach the RAG index and your DB",
             "qaechi Lite: on one server, the parser API and dashboards are added, and your apps call extraction over the API",
             "qaechi Scale: Kafka, parser workers and qaechi-sink are added for steady high volume, and the sink writes to your DB and the RAG index",
-            "qaechi Batch: qaechi-batch feeds a whole document archive through Kafka and writes a report per run, and qaechi-sink also writes a Parquet data lake",
+            "qaechi Batch: qaechi-batch feeds a whole document archive, or the web pages it crawls, through Kafka and writes a report per run, and qaechi-sink also writes a Parquet data lake",
             "qaechi Enterprise: a parse request committed with the business transaction reaches Kafka through a CDC relay with nothing lost, and parser workers that scale on Kubernetes use an in-house LLM; settings are not shown",
         ],
         label="qaechi stacks", more="And more components not shown here",
@@ -315,7 +320,7 @@ CARDS = {
             "qaechi Library: 업무 앱이 qaechi-parser를 Python 라이브러리로 불러오고, 추출한 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다",
             "qaechi Lite: 서버 1대에 parser API와 대시보드가 추가되어 업무 앱이 API로 추출을 요청합니다",
             "qaechi Scale: Kafka, parser workers, qaechi-sink가 추가되어 대용량을 상시 처리하고, sink가 업무 DB와 RAG 인덱스에 적재합니다",
-            "qaechi Batch: qaechi-batch가 문서 보관소 전체를 Kafka로 발행하고 실행마다 리포트를 생성하며, qaechi-sink는 Parquet 데이터 레이크에도 적재합니다",
+            "qaechi Batch: qaechi-batch가 문서 보관소 전체나 크롤링한 웹 페이지를 Kafka로 발행하고 실행마다 리포트를 생성하며, qaechi-sink는 Parquet 데이터 레이크에도 적재합니다",
             "qaechi Enterprise: 업무 트랜잭션과 함께 commit된 파싱 요청이 CDC relay를 거쳐 유실 없이 Kafka로 전달되고, Kubernetes에서 자동 확장되는 parser workers가 사내 LLM을 사용합니다. 세부 설정은 표시하지 않습니다",
         ],
         label="qaechi 스택", more="이 밖에도 더 많은 구성이 포함됩니다",
@@ -334,7 +339,7 @@ CARDS = {
             "qaechi Library: 業務アプリが qaechi-parser を Python ライブラリとして読み込み、抽出したすべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります",
             "qaechi Lite: サーバー 1 台に parser API とダッシュボードが加わり、業務アプリは API で抽出を依頼します",
             "qaechi Scale: Kafka、parser workers、qaechi-sink が加わって大量の処理を常時こなし、sink が業務 DB と RAG 索引に書き込みます",
-            "qaechi Batch: qaechi-batch がアーカイブ全体を Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます",
+            "qaechi Batch: qaechi-batch がアーカイブ全体やクロールした Web ページを Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます",
             "qaechi Enterprise: 業務トランザクションと一緒に commit された解析リクエストが CDC relay を通って欠けずに Kafka に届き、Kubernetes で自動スケールする parser workers が社内 LLM を使います。設定の詳細は表示しません",
         ],
         label="qaechi スタック", more="ほかにも多くの構成を含みます",
@@ -353,7 +358,7 @@ CARDS = {
             "qaechi Library：业务应用把 qaechi-parser 作为 Python 库调用，抽取的每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库",
             "qaechi Lite：在一台服务器上增加 parser API 和仪表盘，业务应用通过 API 请求抽取",
             "qaechi Scale：增加 Kafka、parser workers 和 qaechi-sink，持续处理大量文档，sink 写入业务数据库和 RAG 索引",
-            "qaechi Batch：qaechi-batch 把整个文档归档送入 Kafka 并为每次运行生成报告，qaechi-sink 也写入 Parquet 数据湖",
+            "qaechi Batch：qaechi-batch 把整个文档归档或抓取的网页送入 Kafka 并为每次运行生成报告，qaechi-sink 也写入 Parquet 数据湖",
             "qaechi Enterprise：与业务事务一起提交的解析请求经 CDC relay 无丢失地送达 Kafka，在 Kubernetes 上自动扩缩的 parser workers 使用内部 LLM；不显示具体配置",
         ],
         label="qaechi 技术栈", more="另含更多未列出的组件",
@@ -469,13 +474,15 @@ def grow(level: int, t: dict, c: dict) -> str:
                   card_line("M768,472 L794,472", new=n), card_line("M954,472 C1000,472 1004,440 1004,316", new=n),
                   card_line("M954,490 C1036,490 1068,476 1068,436 L1068,198 C1068,186 1064,180 1056,180", new=n)]
     if level >= 3:
-        parts += [card_node(40, 530, 170, 64, t["archive"], icon="doc", new=True),
+        parts += [card_node(40, 524, 170, 38, t["archive"], icon="doc", new=True),
+                  card_node(40, 568, 170, 38, t["web"], icon="web", new=True),
                   card_node(240, 530, 156, 64, "qaechi-batch", kind="mod", mono=True, new=True),
                   card_node(798, 530, 196, 64, t["lake"], icon="lake", new=True),
                   card_node(516, 552, 260, 48, t["report"], icon="doc", new=True),
                   '<text class="lb mono" x="762" y="576" text-anchor="end" dominant-baseline="central" style="font-size:12px">'
                   'JSON<tspan dx="10">CSV</tspan><tspan dx="10">HTML</tspan></text>',
-                  card_line("M210,562 L236,562", new=True), card_line("M396,548 C452,548 494,540 494,508", new=True),
+                  card_line("M210,543 C224,543 222,552 236,552", new=True),
+                  card_line("M210,587 C224,587 222,572 236,572", new=True), card_line("M396,548 C452,548 494,540 494,508", new=True),
                   card_line("M396,576 L512,576", new=True), card_line("M876,504 L876,526", new=True)]
     return "\n  ".join(parts)
 

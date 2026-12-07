@@ -51,7 +51,7 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 <img src="../assets/concept/qaechi-stack-library-ja.svg" alt="qaechi Library: 業務アプリが qaechi-parser を Python ライブラリとして読み込み、抽出したすべての値が根拠チェックを通り、確認できた値だけが RAG 索引と業務 DB に入ります" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python ライブラリ">
 <img class="is-default" src="../assets/concept/qaechi-stack-lite-ja.svg" alt="qaechi Lite: サーバー 1 台に parser API とダッシュボードが加わり、業務アプリは API で抽出を依頼します" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="サーバー 1 台で運用">
 <img src="../assets/concept/qaechi-stack-scale-ja.svg" alt="qaechi Scale: Kafka、parser workers、qaechi-sink が加わって大量の処理を常時こなし、sink が業務 DB と RAG 索引に書き込みます" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="大規模な常時処理">
-<img src="../assets/concept/qaechi-stack-batch-ja.svg" alt="qaechi Batch: qaechi-batch がアーカイブ全体を Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="アーカイブの一括処理">
+<img src="../assets/concept/qaechi-stack-batch-ja.svg" alt="qaechi Batch: qaechi-batch がアーカイブ全体やクロールした Web ページを Kafka に流して実行ごとにレポートを作り、qaechi-sink は Parquet のデータレイクにも書き込みます" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="アーカイブの一括処理">
 <img src="../assets/concept/qaechi-stack-enterprise-ja.svg" alt="qaechi Enterprise: 業務トランザクションと一緒に commit された解析リクエストが CDC relay を通って欠けずに Kafka に届き、Kubernetes で自動スケールする parser workers が社内 LLM を使います。設定の詳細は表示しません" width="1090" height="680" loading="lazy" data-name="Enterprise" data-tag="トランザクション連携の大規模処理">
 </div>
 <!-- overview:end -->
@@ -99,9 +99,9 @@ flowchart LR
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、pgvector 入りの PostgreSQL、Redis、Grafana、任意の SeaweedFS データレイク、セキュリティスキャン、負荷テスト。リリースごとに検証済みのバージョンの組み合わせ |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook、S3 の Parquet ファイルに書き込み。RAG 用の根拠ベクトルを pgvector に書き、OpenTelemetry メトリクスを出力 · [PyPI](https://pypi.org/project/qaechi-sink/) |
-| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | アーカイブ全体の抽出: 実行ごとにペース調整、再試行、レポートを担う coordinator と、スクリプトや Airflow から実行を始めるクライアントと CLI · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch スタック](stacks.md#batch) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | アーカイブ全体の抽出: 実行ごとにペース調整、再試行、レポートを担う coordinator と、スクリプトや Airflow から実行を始めるクライアントと CLI、Web ページをクロールして実行に渡すクローラー · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch スタック](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
-| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリと、qaechi-batch を定期実行する Airflow DAG |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリと、qaechi-batch を定期実行する Airflow DAG(サイトをクロールする DAG を含む) |
 
 ## 連絡先
 

@@ -203,6 +203,7 @@ Enterprise 的模块组成与部署位置在[导入咨询](enterprise.md)中共�
     ```mermaid
     flowchart LR
       t["CLI、POST /runs<br/>或 Airflow"] --> c
+      cr["qaechi-batch crawl<br/>（网页）"] -. "写入" .-> m
       m["清单或文件夹<br/>（10 万个文件，s3:// 或 dir:）"] --> c["batch coordinator"]
       c -- "控制节奏、重试" --> jobs[("Kafka 作业")]
       jobs --> w["worker × N<br/>（运行期间扩容）"]
@@ -232,9 +233,11 @@ Enterprise 的模块组成与部署位置在[导入咨询](enterprise.md)中共�
        `completed_with_failures` 结束。**报告**（JSON、CSV、HTML）列出每个失败及其错误码。
 
     可以通过 CLI、HTTP（`POST /runs`）或 Python 的 `BatchClient`（`pip install qaechi-batch`，仅客户端）
-    启动运行。定时运行可参考 [Airflow 示例](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)，其中包含 deferrable operator 以及夜间和
-    backfill DAG。开启 qaechi-stack 的 `lake` profile 后会增加 SeaweedFS 对象存储：源文档、清单和报告
-    放在 `s3://`，所有结果以 Parquet 保存。
+    启动运行。定时运行可参考 [Airflow 示例](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)，其中包含 deferrable operator 以及夜间、
+    backfill 和站点抓取 DAG。开启 qaechi-stack 的 `lake` profile 后会增加 SeaweedFS 对象存储：源文档、清单和报告
+    放在 `s3://`，所有结果以 Parquet 保存。网页由 `qaechi-batch crawl` 把站点的页面和附件保存到对象存储并
+    生成清单。默认遵守 robots.txt、按主机限速并拒绝私有地址；增量运行只重新处理文字有变化的页面。每个结果都保留
+    页面 URL，每个值都保留它在页面中的位置。
 
     ??? info "服务器部署"
 

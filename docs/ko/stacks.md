@@ -205,6 +205,7 @@ Enterprise의 모듈 구성과 배치는 [도입 상담](enterprise.md)에서 �
     ```mermaid
     flowchart LR
       t["CLI, POST /runs<br/>또는 Airflow"] --> c
+      cr["qaechi-batch crawl<br/>(웹 페이지)"] -. "작성" .-> m
       m["매니페스트 또는 폴더<br/>(파일 10만 개, s3:// 또는 dir:)"] --> c["batch coordinator"]
       c -- "속도 조절, 재시도" --> jobs[("Kafka 작업")]
       jobs --> w["worker × N<br/>(실행 중 확장)"]
@@ -236,8 +237,10 @@ Enterprise의 모듈 구성과 배치는 [도입 상담](enterprise.md)에서 �
        `completed_with_failures`로 끝납니다. **리포트**(JSON, CSV, HTML)에 모든 실패와 오류 코드가 남습니다.
 
     실행은 CLI, HTTP(`POST /runs`), Python의 `BatchClient`(`pip install qaechi-batch`, 클라이언트만
-    설치)로 트리거합니다. 스케줄 실행은 [Airflow 예제](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)에 deferrable operator와 야간 및 backfill
-    DAG가 있습니다. qaechi-stack의 `lake` profile을 활성화하면 SeaweedFS 객체 저장소가 추가되어 원본,
+    설치)로 트리거합니다. 스케줄 실행은 [Airflow 예제](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)에 deferrable operator와 야간, backfill,
+    사이트 크롤링 DAG가 있습니다. 웹 페이지는 `qaechi-batch crawl`이 사이트의 페이지와 첨부 파일을 객체 저장소에 저장하고
+    매니페스트를 작성합니다. robots.txt 준수, 호스트별 속도 제한, 사설 주소 차단이 기본으로 켜져 있으며, 증분 실행은 글자가
+    바뀐 페이지만 다시 처리합니다. 모든 결과에 페이지 URL이, 값마다 페이지 안 위치가 남습니다. qaechi-stack의 `lake` profile을 활성화하면 SeaweedFS 객체 저장소가 추가되어 원본,
     매니페스트, 리포트를 `s3://`에 두고 모든 결과를 Parquet으로 저장합니다.
 
     ??? info "서버 배치"

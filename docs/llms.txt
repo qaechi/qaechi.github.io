@@ -1,6 +1,6 @@
 # qaechi
 
-> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, CSV and text and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
+> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, DOCX, HTML, CSV and text and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
 
 The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chinese (/zh/) versions of every page. The qaechi-parser docs are in English and Korean.
 
@@ -36,11 +36,11 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [qaechi-parser on PyPI](https://pypi.org/project/qaechi-parser/)
 - [qaechi-contracts on PyPI](https://pypi.org/project/qaechi-contracts/): message formats as Python models and JSON Schema
 - [qaechi-sink on PyPI](https://pypi.org/project/qaechi-sink/): writes results to PostgreSQL, pgvector, MySQL, MongoDB or Parquet
-- [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files
+- [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files, and crawls web pages into a run
 - [qaechi-outbox on PyPI](https://pypi.org/project/qaechi-outbox/): saves a business change and its parse request in one transaction
 - [Java modules on Maven Central](https://central.sonatype.com/namespace/io.github.qaechi): contracts, HTTP client, outbox and Spring Boot starters, one version through `io.github.qaechi:qaechi-bom`
 - [qaechi-stack](https://github.com/qaechi/qaechi-stack): Lite and Scale stacks with Docker Compose, one tested version set per release
-- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python, Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and an Airflow DAG for batch runs
+- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python, Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and Airflow DAGs for batch runs and site crawls
 
 ## Optional
 

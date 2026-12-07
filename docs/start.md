@@ -9,7 +9,7 @@ description: Get one release tag, fill in .env, and the qaechi Lite stack is up.
 <p class="qaechi-motto">Get one release tag, fill in <code>.env</code>, and <mark>the whole stack is up</mark>.</p>
 
 ```bash
-git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # change the two change-me values
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -92,11 +92,11 @@ If both print a version, go on to step 1. If you see `command not found`, pick y
 ## 1. Download { #download }
 
 ```bash
-git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.2` is a release: one tested set of versions. Using the tag means you get exactly what was
+`2026.12.3` is a release: one tested set of versions. Using the tag means you get exactly what was
 tested.
 
 ## 2. Set two passwords { #configure }

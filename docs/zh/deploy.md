@@ -97,7 +97,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -108,14 +108,15 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 设置密码和内部令牌
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
     ```
 
     在 `.env` 中用 `COMPOSE_PROFILES` 开启额外组件：`lake` 增加 SeaweedFS 对象存储并把所有结果以 Parquet
-    写入其中，`vectors` 把证据向量写入 pgvector（先设置嵌入 API）。批处理协调器已包含在 Scale 技术栈中，
+    写入其中，`vectors` 把证据向量写入 pgvector（先设置嵌入 API），`sample-site` 在技术栈网络内
+    启动一个小型静态站点，用来试用网页抓取。批处理协调器已包含在 Scale 技术栈中，
     参见 [Batch](stacks.md#batch)。
 
 ## 版本 { #versions }
@@ -124,6 +125,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema | Java 模块 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |

@@ -204,6 +204,7 @@ Enterprise のモジュール構成と配置は、[導入相談](enterprise.md)�
     ```mermaid
     flowchart LR
       t["CLI、POST /runs<br/>または Airflow"] --> c
+      cr["qaechi-batch crawl<br/>(Web ページ)"] -. "作成" .-> m
       m["マニフェストまたはフォルダ<br/>(10 万ファイル、s3:// または dir:)"] --> c["batch coordinator"]
       c -- "ペース調整、再試行" --> jobs[("Kafka ジョブ")]
       jobs --> w["ワーカー × N<br/>(実行中に拡張)"]
@@ -237,10 +238,13 @@ Enterprise のモジュール構成と配置は、[導入相談](enterprise.md)�
        コードが残ります。
 
     実行は CLI、HTTP(`POST /runs`)、Python の `BatchClient`(`pip install qaechi-batch`、クライアント
-    のみ)から開始します。定期実行には、deferrable operator と夜間・backfill の DAG を含む
+    のみ)から開始します。定期実行には、deferrable operator と夜間・backfill・サイトクロールの DAG を含む
     [Airflow のサンプル](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow)があります。qaechi-stack の `lake` プロファイルを有効にすると
     SeaweedFS のオブジェクトストレージが加わり、元文書、マニフェスト、レポートを `s3://` に置き、
-    すべての結果を Parquet で保存します。
+    すべての結果を Parquet で保存します。Web ページは `qaechi-batch crawl` がサイトのページと添付ファイルを
+    オブジェクトストレージに保存し、マニフェストを作ります。robots.txt の順守、ホストごとの速度制限、
+    プライベートアドレスの遮断が既定で有効で、増分実行では文字が変わったページだけを処理し直します。
+    すべての結果にページの URL が、値ごとにページ内の位置が残ります。
 
     ??? info "サーバー配置"
 

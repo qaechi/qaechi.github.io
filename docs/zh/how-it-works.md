@@ -18,7 +18,7 @@ qaechi-parser 为每个值返回**原文引用和页码**，并核对该引用�
 
 ```mermaid
 flowchart LR
-  doc["文档<br/>(PDF, PPTX, XLSX, CSV)"] --> ex["抽取"]
+  doc["文档<br/>(PDF, PPTX, XLSX, DOCX, HTML, CSV)"] --> ex["抽取"]
   ex --> v["值: 1,225,000<br/>页码: 3<br/>引用: 'Total 1,225,000'"]
   v --> chk{"引用在文档中<br/>吗？"}
   chk -- "是" --> ok["已核实"]

@@ -34,6 +34,8 @@ flowchart TB
   w --> db
   k --> sink --> db
   bc -- "실행" --> k
+  web["웹 페이지<br/>(인트라넷, 공지)"] -- "크롤링" --> bc
+  bc -- "저장한 페이지" --> s3
   s3 -. "원본" .-> w
   sink -- "Parquet" --> s3
   api & w & sink & bc -. "지표, trace" .-> obs
@@ -51,7 +53,7 @@ flowchart TB
     | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`, Maven `io.github.qaechi:qaechi-contracts` | 메시지와 API 모델(Python, Java record), 언어 무관하게 쓰는 [JSON Schema](../schemas/v1/job-message.schema.json). 모듈 간 호환성의 기준 |
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`, Spring Boot starter | parser HTTP API용 Java 클라이언트: 작업 제출, 완료 대기, 결과 조회 |
     | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 처리 |
-    | qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 모니터링: `BatchClient`와 `qaechi-batch` CLI |
+    | qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 모니터링: `BatchClient`와 `qaechi-batch` CLI. `[crawl]`을 설치하면 `qaechi-batch crawl`이 웹 페이지와 첨부 파일을 저장하고 manifest를 작성 |
 
     Java 모듈(Java 17 이상, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi))은 버전이 모두 같으므로 BOM `io.github.qaechi:qaechi-bom`을 가져와 버전을 맞추십시오. 사용법: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
@@ -73,7 +75,8 @@ flowchart TB
     | Extra | 추가 기능 |
     |---|---|
     | *(없음)* | 엔진: CSV와 텍스트, 플러그인 |
-    | `parse` | PDF, PPTX, XLSX, HTTP 소스 |
+    | `parse` | PDF, PPTX, XLSX, DOCX, HTML과 MHTML, HTTP 소스 |
+    | `html` | 웹 페이지의 본문 판별 향상(메뉴와 배너 제외) |
     | `llm` | LLM 추출과 등급 판정(사내 모델을 포함한 OpenAI 호환 엔드포인트) |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 지표와 trace |
@@ -107,6 +110,7 @@ flowchart TB
 | 업무 트랜잭션에 속한 요청의 무손실 처리 | outbox와 CDC relay | Kafka, CDC | Enterprise |
 | 대량 문서를 한 번에 또는 매일 밤 적재 | batch coordinator | Kafka, 객체 저장소 | Batch |
 | Airflow로 아카이브 배치 스케줄링 | qaechi-batch 클라이언트 | Batch 스택 | Batch |
+| 웹 페이지(인트라넷, 위키, 공공 공지)에서 페이지 링크와 함께 추출 | qaechi-batch `[crawl]` | 객체 저장소 | Batch |
 | 시맨틱 검색, 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
 | 문서와 모델을 사내망에서 운영(폐쇄망) | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
 

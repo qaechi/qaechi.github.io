@@ -51,7 +51,7 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 <img src="../assets/concept/qaechi-stack-library-zh.svg" alt="qaechi Library：业务应用把 qaechi-parser 作为 Python 库调用，抽取的每个值都经过依据校验，只有已验证的值进入 RAG 索引和业务数据库" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python 库">
 <img class="is-default" src="../assets/concept/qaechi-stack-lite-zh.svg" alt="qaechi Lite：在一台服务器上增加 parser API 和仪表盘，业务应用通过 API 请求抽取" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="单台服务器运行">
 <img src="../assets/concept/qaechi-stack-scale-zh.svg" alt="qaechi Scale：增加 Kafka、parser workers 和 qaechi-sink，持续处理大量文档，sink 写入业务数据库和 RAG 索引" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="大规模常态处理">
-<img src="../assets/concept/qaechi-stack-batch-zh.svg" alt="qaechi Batch：qaechi-batch 把整个文档归档送入 Kafka 并为每次运行生成报告，qaechi-sink 也写入 Parquet 数据湖" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="文档归档批量处理">
+<img src="../assets/concept/qaechi-stack-batch-zh.svg" alt="qaechi Batch：qaechi-batch 把整个文档归档或抓取的网页送入 Kafka 并为每次运行生成报告，qaechi-sink 也写入 Parquet 数据湖" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="文档归档批量处理">
 <img src="../assets/concept/qaechi-stack-enterprise-zh.svg" alt="qaechi Enterprise：与业务事务一起提交的解析请求经 CDC relay 无丢失地送达 Kafka，在 Kubernetes 上自动扩缩的 parser workers 使用内部 LLM；不显示具体配置" width="1090" height="680" loading="lazy" data-name="Enterprise" data-tag="与事务联动的大规模处理">
 </div>
 <!-- overview:end -->
@@ -98,9 +98,9 @@ flowchart LR
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、带 pgvector 的 PostgreSQL、Redis、Grafana、可选的 SeaweedFS 数据湖、安全扫描、压测。每个版本都是一组经过测试的版本组合 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB、webhook 或 S3 中的 Parquet 文件；还把用于 RAG 的依据向量写入 pgvector，并输出 OpenTelemetry 指标 · [PyPI](https://pypi.org/project/qaechi-sink/) |
-| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | 对整个文档归档进行提取：负责每次运行的节奏控制、重试和报告的 coordinator，以及从脚本或 Airflow 启动运行的客户端和 CLI · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch 技术栈](stacks.md#batch) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | 对整个文档归档进行提取：负责每次运行的节奏控制、重试和报告的 coordinator，以及从脚本或 Airflow 启动运行的客户端和 CLI，以及把网页抓取后交给运行的爬虫 · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch 技术栈](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
-| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用，以及按计划运行 qaechi-batch 的 Airflow DAG |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用，以及按计划运行 qaechi-batch 的 Airflow DAG（包括抓取站点的 DAG） |
 
 ## 联系方式
 

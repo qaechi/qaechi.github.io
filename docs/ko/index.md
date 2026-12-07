@@ -51,7 +51,7 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 <img src="../assets/concept/qaechi-stack-library-ko.svg" alt="qaechi Library: 업무 앱이 qaechi-parser를 Python 라이브러리로 불러오고, 추출한 모든 값이 근거 검증을 거쳐 검증된 값만 RAG 인덱스와 업무 DB에 적재됩니다" width="1090" height="680" loading="lazy" data-name="Library" data-tag="Python 라이브러리">
 <img class="is-default" src="../assets/concept/qaechi-stack-lite-ko.svg" alt="qaechi Lite: 서버 1대에 parser API와 대시보드가 추가되어 업무 앱이 API로 추출을 요청합니다" width="1090" height="680" loading="lazy" data-name="Lite" data-tag="서버 1대 운영">
 <img src="../assets/concept/qaechi-stack-scale-ko.svg" alt="qaechi Scale: Kafka, parser workers, qaechi-sink가 추가되어 대용량을 상시 처리하고, sink가 업무 DB와 RAG 인덱스에 적재합니다" width="1090" height="680" loading="lazy" data-name="Scale" data-tag="대규모 상시 처리">
-<img src="../assets/concept/qaechi-stack-batch-ko.svg" alt="qaechi Batch: qaechi-batch가 문서 보관소 전체를 Kafka로 발행하고 실행마다 리포트를 생성하며, qaechi-sink는 Parquet 데이터 레이크에도 적재합니다" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="문서 아카이브 일괄 처리">
+<img src="../assets/concept/qaechi-stack-batch-ko.svg" alt="qaechi Batch: qaechi-batch가 문서 보관소 전체나 크롤링한 웹 페이지를 Kafka로 발행하고 실행마다 리포트를 생성하며, qaechi-sink는 Parquet 데이터 레이크에도 적재합니다" width="1090" height="680" loading="lazy" data-name="Batch" data-tag="문서 아카이브 일괄 처리">
 <img src="../assets/concept/qaechi-stack-enterprise-ko.svg" alt="qaechi Enterprise: 업무 트랜잭션과 함께 commit된 파싱 요청이 CDC relay를 거쳐 유실 없이 Kafka로 전달되고, Kubernetes에서 자동 확장되는 parser workers가 사내 LLM을 사용합니다. 세부 설정은 표시하지 않습니다" width="1090" height="680" loading="lazy" data-name="Enterprise" data-tag="트랜잭션 연계 대규모 처리">
 </div>
 <!-- overview:end -->
@@ -98,9 +98,9 @@ flowchart LR
 | [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/), [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, pgvector 확장을 포함한 PostgreSQL, Redis, Grafana, 선택형 SeaweedFS 데이터 레이크, 보안 스캔, 부하 테스트. 릴리스마다 검증된 버전 조합을 고정 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink/blob/main/README.ko.md) | 완료된 작업의 값과 근거를 PostgreSQL, Supabase, MySQL, MongoDB, webhook, S3의 Parquet 파일로 적재. RAG용 근거 벡터를 pgvector에 적재하고 OpenTelemetry 지표를 노출, [PyPI](https://pypi.org/project/qaechi-sink/) |
-| [qaechi-batch](https://github.com/qaechi/qaechi-batch/blob/main/README.ko.md) | 문서 아카이브 일괄 추출: 실행(run)별 처리율 제어, 재시도, 리포트를 담당하는 coordinator와, 스크립트나 Airflow에서 실행을 트리거하는 클라이언트와 CLI, [PyPI](https://pypi.org/project/qaechi-batch/), [Batch 스택](stacks.md#batch) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch/blob/main/README.ko.md) | 문서 아카이브 일괄 추출: 실행(run)별 처리율 제어, 재시도, 리포트를 담당하는 coordinator와, 스크립트나 Airflow에서 실행을 트리거하는 클라이언트와 CLI, 웹 페이지를 크롤링해 실행으로 넘기는 크롤러, [PyPI](https://pypi.org/project/qaechi-batch/), [Batch 스택](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts/blob/main/README.ko.md) | 모든 모듈이 공유하는 메시지와 API 스키마(Python 모델, JSON Schema) |
-| [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 애플리케이션과 qaechi-batch를 스케줄 실행하는 Airflow DAG |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 애플리케이션과 qaechi-batch를 스케줄 실행하는 Airflow DAG(사이트 크롤링 DAG 포함) |
 
 ## 문의처
 

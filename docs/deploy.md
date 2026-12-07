@@ -97,7 +97,7 @@ pgvector.
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -108,7 +108,7 @@ pgvector.
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # set the passwords and the internal token
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -116,7 +116,8 @@ pgvector.
 
     Turn on extra parts with `COMPOSE_PROFILES` in `.env`: `lake` adds a SeaweedFS object store and
     writes every result as Parquet to it, `vectors` adds evidence vectors in pgvector (set the
-    embeddings API first). The batch coordinator is part of the Scale stack; see [Batch](stacks.md#batch).
+    embeddings API first), `sample-site` adds a small static site on the stack's network to try
+    crawling web pages. The batch coordinator is part of the Scale stack; see [Batch](stacks.md#batch).
 
 ## Versions { #versions }
 
@@ -125,6 +126,7 @@ set again later.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas | Java modules | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
