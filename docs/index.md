@@ -22,11 +22,15 @@ model scores how well it holds up, and when you want to be sure, just turn to th
 [:material-rocket-launch: Quick start (Lite)](start.md){ .md-button .md-button--primary }
 [Choose a stack](stacks.md){ .md-button }
 [qaechi-parser docs](https://qaechi.github.io/qaechi-parser/){ .md-button }
-[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
-[:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
 <p class="qaechi-start-note">One release tag and a filled-in <code>.env</code>: the whole stack is up.</p>
+
+<div class="qaechi-links" markdown>
+[:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
+[:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
+[:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+</div>
 
 </div>
 

@@ -21,11 +21,15 @@ hide: [navigation, toc]
 [:material-rocket-launch: 快速开始（Lite）](start.md){ .md-button .md-button--primary }
 [技术栈选型](stacks.md){ .md-button }
 [qaechi-parser 文档](https://qaechi.github.io/qaechi-parser/){ .md-button }
-[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
-[:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
 <p class="qaechi-start-note">取一个发布标签，填好 <code>.env</code>，整个技术栈就启动了。</p>
+
+<div class="qaechi-links" markdown>
+[:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
+[:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
+[:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+</div>
 
 </div>
 

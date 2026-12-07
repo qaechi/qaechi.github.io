@@ -21,11 +21,15 @@ hide: [navigation, toc]
 [:material-rocket-launch: クイックスタート (Lite)](start.md){ .md-button .md-button--primary }
 [スタック選定](stacks.md){ .md-button }
 [qaechi-parser ドキュメント](https://qaechi.github.io/qaechi-parser/){ .md-button }
-[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
-[:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
 <p class="qaechi-start-note">リリースタグを 1 つ取得して <code>.env</code> を埋めるだけで、全体が立ち上がります。</p>
+
+<div class="qaechi-links" markdown>
+[:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
+[:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
+[:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+</div>
 
 </div>
 

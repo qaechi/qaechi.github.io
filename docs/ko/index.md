@@ -21,11 +21,15 @@ hide: [navigation, toc]
 [:material-rocket-launch: 바로 시작하기 (Lite)](start.md){ .md-button .md-button--primary }
 [스택 선정](stacks.md){ .md-button }
 [qaechi-parser 문서](https://qaechi.github.io/qaechi-parser/latest/ko/){ .md-button }
-[:fontawesome-brands-python: PyPI](https://pypi.org/project/qaechi-parser/){ .md-button }
-[:fontawesome-brands-github: GitHub](https://github.com/qaechi){ .md-button }
 </div>
 
 <p class="qaechi-start-note">릴리스 태그 하나를 받아서 <code>.env</code>만 채우면, 전체가 기동됩니다.</p>
+
+<div class="qaechi-links" markdown>
+[:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
+[:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
+[:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+</div>
 
 </div>
 
