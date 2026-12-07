@@ -1,4 +1,4 @@
-/* qaechi site style: plain and quiet, system fonts, a single highlight color.
+/* qaechi site style: plain and quiet, one typeface (Pretendard), a single highlight color.
    ink        #101418   header, text on highlight
    slate      #4a5562   secondary lines
    highlight  #ffd84d   the highlighter stroke: "this is the evidence" */
@@ -8,14 +8,15 @@
   --qaechi-slate: #4a5562;
   --qaechi-highlight: #ffd84d;
   --qaechi-highlight-soft: rgba(255, 216, 77, .38);
-  /* System fonts only, no web font download. Korean falls back to the OS face. */
-  --md-text-font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic",
-                         "Noto Sans KR", sans-serif;
-  --md-code-font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  /* The variables Material itself reads (font: false in mkdocs.yml). */
-  --md-text-font: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR";
-  --md-code-font: "SFMono-Regular", Menlo, Consolas, "Liberation Mono";
+  /* Pretendard for Latin and Hangul and JetBrains Mono for code, served from assets/fonts, so every
+     OS shows the same faces. Kana and Han fall back to the OS face of the page's language (:lang
+     below), as Pretendard has neither. */
+  --qaechi-cjk-font: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP";
+  /* The variables Material reads (font: false in mkdocs.yml); it appends its system stack. */
+  --md-text-font: "Pretendard Variable", Pretendard, var(--qaechi-cjk-font);
+  --md-code-font: "JetBrains Mono", Consolas, "Liberation Mono";
 }
+:lang(zh) { --qaechi-cjk-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"; }
 body, input { -webkit-font-smoothing: antialiased; }
 
 /* Light scheme: ink header, amber links (yellow on white fails contrast). */
@@ -169,6 +170,9 @@ body, input { -webkit-font-smoothing: antialiased; }
   .qaechi-menu { display: flex; align-self: stretch; flex-shrink: 0; margin: 0 auto 0 1rem; }
   /* The title's text is absolutely placed, so it needs a width of its own: the brand's. */
   .md-header__title { flex: 0 0 auto; width: 3.6rem; margin-right: 0; }
+  /* The logo and the name read as one brand: about .6rem between them instead of Material's 1.7rem. */
+  .md-header__button.md-logo { margin-right: 0; }
+  [dir="ltr"] .md-header__title { margin-left: .2rem; }
   /* With the menu in the bar the title stays "qaechi"; Material would swap it for the page title
      on scroll, which does not fit the brand's width. */
   .md-header__title--active .md-header__topic:first-child { opacity: 1; transform: none; z-index: 0;
