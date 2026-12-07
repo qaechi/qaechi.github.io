@@ -20,7 +20,7 @@ that the quote really is in the document. A value it cannot support comes back e
 
 ```mermaid
 flowchart LR
-  doc["Document<br/>(PDF, PPTX, XLSX, CSV)"] --> ex["Extract"]
+  doc["Document<br/>(PDF, PPTX, XLSX, DOCX, HTML, CSV)"] --> ex["Extract"]
   ex --> v["value: 1,225,000<br/>page: 3<br/>quote: 'Total 1,225,000'"]
   v --> chk{"Is the quote<br/>in the document?"}
   chk -- "yes" --> ok["verified"]

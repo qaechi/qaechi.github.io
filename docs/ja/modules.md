@@ -33,6 +33,8 @@ flowchart TB
   w --> db
   k --> sink --> db
   bc -- "実行" --> k
+  web["Web ページ<br/>(イントラネット、お知らせ)"] -- "クロール" --> bc
+  bc -- "保存したページ" --> s3
   s3 -. "元文書" .-> w
   sink -- "Parquet" --> s3
   api & w & sink & bc -. "メトリクス、トレース" .-> obs
@@ -50,7 +52,7 @@ flowchart TB
     | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`、Maven `io.github.qaechi:qaechi-contracts` | メッセージと API のモデル(Python、Java record)、どの言語でも使える [JSON Schema](../schemas/v1/job-message.schema.json)。モジュール間の互換性の基準 |
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`、Spring Boot starter | parser HTTP API の Java クライアント: ジョブの投入、完了待ち、結果の取得 |
     | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 業務の変更と解析リクエストを 1 つのトランザクションで |
-    | qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI |
+    | qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI。`[crawl]` を入れると `qaechi-batch crawl` が Web ページと添付ファイルを保存し、マニフェストを作成 |
 
     Java モジュール (Java 17 以上、[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) はすべて同じバージョンです。BOM `io.github.qaechi:qaechi-bom` を取り込んでそろえてください。使い方: [qaechi-java](https://github.com/qaechi/qaechi-java)。
 
@@ -72,7 +74,8 @@ flowchart TB
     | Extra | 追加されるもの |
     |---|---|
     | *(なし)* | エンジン: CSV とテキスト、プラグイン |
-    | `parse` | PDF、PPTX、XLSX、HTTP ソース |
+    | `parse` | PDF、PPTX、XLSX、DOCX、HTML と MHTML、HTTP ソース |
+    | `html` | Web ページの本文判定の向上(メニューやバナーを除外) |
     | `llm` | LLM 抽出と判定(社内モデルを含む OpenAI 互換エンドポイント) |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry のメトリクスとトレース |
@@ -106,5 +109,6 @@ flowchart TB
 | 業務トランザクションに属するリクエストを絶対に失わない | outbox と CDC relay | Kafka、CDC | Enterprise |
 | 大量の文書を一度に、または毎晩取り込む | バッチコーディネーター | Kafka、オブジェクトストレージ | Batch |
 | Airflow から定期的にアーカイブを処理する | qaechi-batch クライアント | Batch スタック | Batch |
+| Web ページ(イントラネット、Wiki、公的なお知らせ)から、ページへのリンク付きで抽出する | qaechi-batch `[crawl]` | オブジェクトストレージ | Batch |
 | 意味で値を検索し、引用とページを示す | qaechi-sink `[vectors]` | pgvector を使う PostgreSQL、埋め込み API | Scale、Batch |
 | 文書とモデルを社内ネットワークに置く | `[llm]` と社内モデル | GPU または CPU の推論サーバー | Enterprise |

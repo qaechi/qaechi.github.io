@@ -98,7 +98,7 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -109,7 +109,7 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # パスワードと内部トークンを設定
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -117,7 +117,8 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
 
     追加の構成は `.env` の `COMPOSE_PROFILES` で有効にします。`lake` は SeaweedFS のオブジェクト
     ストレージを加えてすべての結果を Parquet で保存し、`vectors` は根拠ベクトルを pgvector に保存します
-    (先に埋め込み API を設定)。バッチコーディネーターは Scale スタックに含まれています。
+    (先に埋め込み API を設定)。`sample-site` は Web ページのクロールを試せるよう、スタックのネットワーク内に
+    小さな静的サイトを起動します。バッチコーディネーターは Scale スタックに含まれています。
     [Batch](stacks.md#batch) を参照してください。
 
 ## バージョン { #versions }
@@ -127,6 +128,7 @@ qaechi-stack のリリース 1 つは、一緒にテストした正確なバー�
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ | Java モジュール | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |

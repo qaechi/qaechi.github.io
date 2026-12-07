@@ -99,7 +99,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -110,7 +110,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.2 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.3 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 비밀번호와 내부 토큰 설정
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -118,6 +118,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
     추가 구성은 `.env`의 `COMPOSE_PROFILES`로 활성화합니다. `lake`는 SeaweedFS 객체 저장소를 추가하고 모든
     결과를 Parquet으로 저장하며, `vectors`는 pgvector에 근거 벡터를 저장합니다(임베딩 API 사전 설정 필요).
+    `sample-site`는 웹 페이지 크롤링을 시험할 수 있도록 스택 네트워크 안에 작은 정적 사이트를 띄웁니다.
     batch coordinator는 Scale 스택에 포함되어 있습니다. 자세한 내용은 [Batch](stacks.md#batch)를 참고하시기 바랍니다.
 
 ## 버전 { #versions }
@@ -127,6 +128,7 @@ checkout하면 됩니다.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
 | [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
 | [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |

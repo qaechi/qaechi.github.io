@@ -31,6 +31,8 @@ flowchart TB
   con -. "same messages" .- api
   api --> k --> w
   bc -- "runs" --> k
+  web["Web pages<br/>(intranet, notices)"] -- "crawl" --> bc
+  bc -- "saved pages" --> s3
   s3 -. "sources" .-> w
   w --> db
   k --> sink --> db
@@ -50,7 +52,7 @@ flowchart TB
     | <a id="contracts"></a>**qaechi-contracts** | `pip install qaechi-contracts`, Maven `io.github.qaechi:qaechi-contracts` | Message and API models (Python, Java records) and [JSON Schemas](schemas/v1/job-message.schema.json) for any language. The compatibility line between modules |
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`, Spring Boot starter | Java client for the parser HTTP API: submit a job, wait for it, read the extraction |
     | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | Save a business change and its parse request in one transaction |
-    | qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI |
+    | qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI. With `[crawl]`, `qaechi-batch crawl` saves web pages and their attachments and writes a manifest |
 
     The Java modules (Java 17 or later, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) share one version: import the BOM `io.github.qaechi:qaechi-bom` to keep them in step. Usage: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
@@ -72,7 +74,8 @@ flowchart TB
     | Extra | Adds |
     |---|---|
     | *(none)* | The engine: CSV and text, plugins |
-    | `parse` | PDF, PPTX, XLSX, HTTP sources |
+    | `parse` | PDF, PPTX, XLSX, DOCX, HTML and MHTML, HTTP sources |
+    | `html` | Better main-content detection in web pages (leaves out navigation and banners) |
     | `llm` | LLM extraction and grading (any OpenAI-compatible endpoint, including local models) |
     | `server` | The HTTP API |
     | `otel` | OpenTelemetry metrics and traces |
@@ -106,6 +109,7 @@ flowchart TB
 | Never lose a request that belongs to a business transaction | outbox + CDC relay | Kafka, CDC | Enterprise |
 | Load a large archive once or nightly | batch coordinator | Kafka, object storage | Batch |
 | Run archives on a schedule from Airflow | qaechi-batch client | The Batch stack | Batch |
+| Extract from web pages (intranet, wiki, public notices) with a link back to each page | qaechi-batch `[crawl]` | Object storage | Batch |
 | Search values by meaning, with quote and page | qaechi-sink `[vectors]` | PostgreSQL with pgvector, an embeddings API | Scale, Batch |
 | Keep documents and models inside my network | `[llm]` with a local model | GPU or CPU inference server | Enterprise |
 

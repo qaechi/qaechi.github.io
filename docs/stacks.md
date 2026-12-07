@@ -205,6 +205,7 @@ Install commands and how each module scales: [Modules](modules.md).
     ```mermaid
     flowchart LR
       t["CLI, POST /runs<br/>or Airflow"] --> c
+      cr["qaechi-batch crawl<br/>(web pages)"] -. "writes" .-> m
       m["Manifest or folder<br/>(100k files, s3:// or dir:)"] --> c["batch coordinator"]
       c -- "paced, retried" --> jobs[("Kafka jobs")]
       jobs --> w["workers × N<br/>(scaled for the run)"]
@@ -239,7 +240,11 @@ Install commands and how each module scales: [Modules](modules.md).
 
     Start runs from the CLI, over HTTP (`POST /runs`), or from Python with `BatchClient`
     (`pip install qaechi-batch`, the client only). For schedules, the
-    [Airflow sample](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow) has a deferrable operator and nightly and backfill DAGs.
+    [Airflow sample](https://github.com/qaechi/qaechi-examples/tree/main/batch/airflow) has a deferrable operator and nightly, backfill and site crawl DAGs.
+    For web pages, `qaechi-batch crawl` saves a site's pages and their attachments to the object store
+    and writes the manifest. robots.txt, pacing per host and refusing private addresses are on by
+    default, and an incremental run parses only the pages whose text changed. Every result keeps the
+    page URL, and every value where on the page it came from.
     With the `lake` profile, qaechi-stack adds a SeaweedFS object store: sources, manifests and
     reports in `s3://`, and every result as Parquet.
 
