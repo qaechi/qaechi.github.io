@@ -98,7 +98,7 @@ pgvector.
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.4 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -109,7 +109,7 @@ pgvector.
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.4 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # set the passwords and the internal token
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -131,6 +131,7 @@ set again later.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas | Java modules | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.4](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.4) | 2.10.0 | 1.5.0 | 0.5.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |

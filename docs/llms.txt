@@ -1,6 +1,6 @@
 # qaechi
 
-> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML, CSV and text and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
+> qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML, CSV and text (scanned PDF pages and images too, with OCR turned on) and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
 
 The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chinese (/zh/) versions of every page. The qaechi-parser docs are in English and Korean.
 
@@ -9,6 +9,7 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [Home](https://qaechi.github.io/): what qaechi is and how to start
 - [Why qaechi](https://qaechi.github.io/why/): why extracted values need their quote and page, and what that changes
 - [Architecture](https://qaechi.github.io/how-it-works/): engine, quote check, queue and worker pool, outbox
+- [Scanned documents](https://qaechi.github.io/how-it-works/#ocr): OCR with Tesseract, off by default (`QAECHI_OCR=tesseract`, the `-ocr` image tags, or `QAECHI_PARSER_IMAGE_VARIANT=ocr` in a stack); values read by OCR are marked `provenance.ocr` and are never treated as verified, so they go to review
 - [Modules](https://qaechi.github.io/modules/): every library and server, where each runs, and which ones each feature needs
 
 ## Get started
