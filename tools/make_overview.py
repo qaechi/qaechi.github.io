@@ -19,6 +19,13 @@ overview stays the one still picture of everything (READMEs, the PNGs). Its anim
          running along it now and then
   .ov-ring  a light running around the evidence check's border
   .ov-fill  parts of the JSON card that fill in one by one (--i); .ov-hl the highlighted row
+The SVG's own animation, which runs inside <img> too (CSS plus SMIL, every CYCLE seconds):
+  .chip  the format chips under "unstructured" light up one by one; .chip-more ("+ more", dashed)
+         says the list goes on
+  .ocr   the scans and images row, its scanner icon with a .beam moving up and down and a white
+         .glint running along the beam
+  .fl    dotted streams moving along the main lines, .pk a light particle riding each line
+  prefers-reduced-motion: no particles or glint, and the chips, beam and streams stand still.
 All selectors are scoped to svg.qov, so inlining does not restyle the rest of the page.
 One font throughout: the site's system stack, module names included (the "mono" class on some
 labels only marks them as code names; it no longer changes the font). The title mark is the
@@ -37,25 +44,25 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans and images (OCR)",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans, images", more_formats="+ more",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔·이미지 (OCR)",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔 문서, 이미지", more_formats="외 다수",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン・画像 (OCR)",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン、画像", more_formats="ほか",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件·图片 (OCR)",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件、图片", more_formats="等",
     ),
 }
 
@@ -148,6 +155,56 @@ def flow(i, d, gold=False):
             f'<path class="ov-beam ov-beam-tail{g}" {beam}/><path class="ov-beam{g}" {beam}/>')
 
 
+# One loop for everything that moves: the format chips light up in turn, then a light runs along
+# every line from left to right, so a document is seen going in, through the evidence check and
+# out to the destinations. In an <img> only CSS and SMIL run (no script); visitors who ask for
+# less motion get the still picture.
+CYCLE = 5
+# The last chip (TEXT more_formats, "+ more") says the list goes on: more formats than fit here.
+FORMATS = [["PDF", "DOCX", "HWPX", "PPTX"], ["HTML", "XLSX", "CSV", None]]
+# a scanner's frame, its light moving up and down (.beam) with a white glint running along it (.glint), 16 x 16
+SCAN_ICON = (f'<path d="M1,5 V2 A1,1 0 0 1 2,1 H5 M11,1 H14 A1,1 0 0 1 15,2 V5 M15,11 V14 A1,1 0 0 1 14,15 H11 '
+             f'M5,15 H2 A1,1 0 0 1 1,14 V11" fill="none" stroke="#c9d0d8" stroke-width="1.6" stroke-linecap="round"/>'
+             f'<g class="beam"><line class="beam-l" x1="3.5" y1="2.5" x2="12.5" y2="2.5"/>'
+             f'<line class="glint" pathLength="10" x1="3.5" y1="2.5" x2="12.5" y2="2.5"/></g>')
+
+
+def inputs(t: dict) -> str:
+    """Under the documents: the formats as chips, and scans as their own row read by OCR."""
+    out, delay = [], 0.0
+    for r, row in enumerate(FORMATS):
+        x, y = 40.0, 328 + r * 25
+        for f in row:
+            w = (178 - 15) / 4  # a grid: every chip the same width
+            more = f is None
+            f = t["more_formats"] if more else f
+            cls = "chip chip-more" if more else "chip"
+            out.append(f'<rect class="{cls}" x="{x:.1f}" y="{y}" width="{w:.2f}" height="20" rx="10" style="animation-delay:{delay:.2f}s"/>'
+                       f'<text class="chip-t" x="{x + w / 2:.1f}" y="{y + 10.5:g}" text-anchor="middle" dominant-baseline="central"'
+                       f'{" style=\"fill:#8b96a3;letter-spacing:0;font-size:9px\"" if more else ""}>{f}</text>')
+            x += w + 5
+            delay += 0.08
+    y = 380
+    out.append(f'<rect class="ocr" x="40" y="{y}" width="178" height="28" rx="14"/>'
+               f'<g transform="translate(51,{y + 6})">{SCAN_ICON}</g>'
+               f'<text class="ocr-t" x="75" y="{y + 14.5}" dominant-baseline="central">{t["scan"]} (OCR)</text>')
+    return "".join(out)
+
+
+def particle(d: str, kind: str) -> str:
+    """A light that runs along one line once per CYCLE, later the further right the line starts."""
+    length = path_length(d)
+    x0 = float(re.findall(r"-?\d+(?:\.\d+)?", d)[0])
+    begin = round(0.6 + x0 / W * 2.2, 2)
+    run = min(max(length / 140, 0.45), 1.6) / CYCLE
+    fade = min(0.02, run / 4)
+    timing = f'dur="{CYCLE}s" begin="{begin}s" repeatCount="indefinite"'
+    return (f'<g class="pk pk-{kind}" opacity="0"><circle r="10" opacity=".18"/><circle r="6" opacity=".3"/><circle r="3.6"/>'
+            f'<animateMotion {timing} path="{d}" keyPoints="0;1;1" keyTimes="0;{run:.3f};1" calcMode="linear"/>'
+            f'<animate attributeName="opacity" {timing} values="0;1;1;0;0" '
+            f'keyTimes="0;{fade:.3f};{run - fade:.3f};{run:.3f};1"/></g>')
+
+
 def svg(lang: str, t: dict) -> str:
     title = f"qaechi{t['title_rest']}{t['title_hl']}{t['title_tail']}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" class="qov" viewBox="0 0 {W} {H}" width="{W}" height="{H}" lang="{lang}" role="img" aria-labelledby="qov-t-{lang}">
@@ -170,6 +227,22 @@ def svg(lang: str, t: dict) -> str:
       svg.qov .ln {{ stroke: {GREY}; stroke-width: 2; fill: none; }}
       svg.qov .gl {{ stroke: #ffd84d; stroke-width: 2.5; fill: none; }}
       svg.qov .ov-beam, svg.qov .ov-ring {{ display: none; fill: none; }}
+      svg.qov .chip {{ fill: #171d24; stroke: #313b47; stroke-width: 1.2; animation: qov-chip {CYCLE}s ease-out infinite; }}
+      svg.qov .chip-more {{ fill: none; stroke-dasharray: 3 3; animation: none; }}
+      svg.qov .chip-t {{ font-size: 10px; font-weight: 700; letter-spacing: .03em; fill: #c9d0d8; }}
+      svg.qov .ocr {{ fill: #1d1a0e; stroke: #ffd84d; stroke-opacity: .55; stroke-width: 1.2; }}
+      svg.qov .ocr-t {{ font-size: 12px; font-weight: 700; fill: #e8ebef; }}
+      svg.qov .beam {{ animation: qov-scan .6s ease-in-out infinite alternate; }}
+      svg.qov .beam-l {{ stroke: #ffd84d; stroke-width: 1.6; stroke-linecap: round; }}
+      svg.qov .glint {{ stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 30; stroke-dashoffset: 3.5; animation: qov-glint 1.1s linear infinite; }}
+      svg.qov .fl {{ fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 11; animation: qov-flow .9s linear infinite; }}
+      svg.qov .fl-ln {{ stroke: #e8ebef; opacity: .55; }} svg.qov .fl-gl {{ stroke: #fff4bf; opacity: .8; }} svg.qov .fl-tl {{ stroke: #c4fff7; opacity: .75; }}
+      @keyframes qov-flow {{ to {{ stroke-dashoffset: -12; }} }}
+      svg.qov .pk-ln {{ fill: #e8ebef; }} svg.qov .pk-gl {{ fill: #ffd84d; }} svg.qov .pk-tl {{ fill: {TEAL}; }}
+      @keyframes qov-chip {{ 0%, 14%, 100% {{ stroke: #313b47; fill: #171d24; }} 5% {{ stroke: #ffd84d; fill: #262110; }} }}
+      @keyframes qov-glint {{ 0% {{ stroke-dashoffset: 3.5; opacity: 0; }} 12% {{ opacity: 1; }} 60% {{ opacity: 1; }} 72%, 100% {{ stroke-dashoffset: -11.5; opacity: 0; }} }}
+      @keyframes qov-scan {{ from {{ transform: translateY(0); }} to {{ transform: translateY(11px); }} }}
+      @media (prefers-reduced-motion: reduce) {{ svg.qov .pk {{ display: none; }} svg.qov .glint {{ display: none; }} svg.qov .chip, svg.qov .beam, svg.qov .fl {{ animation: none; }} }}
     </style>
     <pattern id="qov-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#2a323c"/></pattern>
     <radialGradient id="qov-fade" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -222,8 +295,7 @@ def svg(lang: str, t: dict) -> str:
   <!-- documents -->
   {node(0, 40, 154, 178, 64, t['structured'], icon="doc")}
   {node(0, 40, 254, 178, 64, t['unstructured'], icon="doc2")}
-  <text class="lb mono ov-n" x="44" y="336" dominant-baseline="central" style="--i:0;font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>
-  <text class="lb ov-n" x="44" y="356" dominant-baseline="central" style="--i:0;font-size:12px">{t['scan']}</text>
+  <g class="ov-n" style="--i:0">{inputs(t)}</g>
 
   <!-- inside qaechi-parser -->
   {node(2, 274, 198, 130, 72, t['extract'])}
@@ -412,7 +484,9 @@ def card_node(x, y, w, h, label, kind="ext", icon=None, new=False, tcls="h", mon
 
 def card_line(d, new=False, gold=False):
     c, m = ("tl", "qov-at") if new else (("gl", "qov-ay") if gold else ("ln", "qov-ah"))
-    return f'<path class="{c}" d="{d}" marker-end="url(#{m})"/>'
+    # the line, a stream of dots moving along it, and now and then a brighter light
+    return (f'<path class="{c}" d="{d}" marker-end="url(#{m})"/><path class="fl fl-{c}" d="{d}"/>'
+            + particle(d, c))
 
 
 def bars(x, y, widths, gap=8):
@@ -448,8 +522,7 @@ def grow(level: int, t: dict, c: dict) -> str:
         card_line("M646,384 C618,384 604,330 604,274"),
         f'<text class="lb" x="533" y="343">{t["no"]}</text><text class="lb" x="636" y="222" style="fill:#ffd84d">{t["yes"]}</text>',
         card_node(40, 154, 178, 64, t["structured"], icon="doc"), card_node(40, 254, 178, 64, t["unstructured"], icon="doc2"),
-        '<text class="lb mono" x="44" y="336" dominant-baseline="central" style="font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>',
-        f'<text class="lb" x="44" y="356" dominant-baseline="central" style="font-size:12px">{t["scan"]}</text>',
+        inputs(t),
         card_node(274, 198, 130, 72, t["extract"]),
         node(0, 436, 198, 176, 72, t["check"], kind="ext", tcls="hy", extra=" gold"),
         card_node(433, 356, 180, 56, t["review"], kind="dash", icon="admin", tcls="hm"),

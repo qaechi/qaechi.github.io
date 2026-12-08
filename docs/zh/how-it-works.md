@@ -18,7 +18,7 @@ qaechi-parser 为每个值返回**原文引用和页码**，并核对该引用�
 
 ```mermaid
 flowchart LR
-  doc["文档<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV)"] --> ex["抽取"]
+  doc["文档<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV,<br/>扫描件和图片用 OCR)"] --> ex["抽取"]
   ex --> v["值: 1,225,000<br/>页码: 3<br/>引用: 'Total 1,225,000'"]
   v --> chk{"引用在文档中<br/>吗？"}
   chk -- "是" --> ok["已核实"]
@@ -42,6 +42,16 @@ flowchart LR
 ```
 
 </div>
+
+## 扫描文档 { #ocr }
+
+扫描的 PDF 页面或表单照片里没有可以引用的文字。开启 OCR 后（`QAECHI_OCR=tesseract`、`-ocr` 容器标签，
+或在技术栈中设置 `QAECHI_PARSER_IMAGE_VARIANT=ocr`），qaechi-parser 在你自己的服务器上用 Tesseract
+读取这些页面，再从读出的文字中抽取值。只有没有文字层的页面才这样读取，PDF 的其他页面仍按文字读取。
+
+OCR 可能读错数字却毫不怀疑。因此这样读出的值会在 provenance 中带有 `ocr`，结果不会被判定为依据充分，
+qaechi-sink 也不会把它标为已验证，而是交给人工复核。像 `1.284.330` 这样看起来读错的数字只在备注中指出，
+从不修改。
 
 ## 问题：处理量 { #scale }
 

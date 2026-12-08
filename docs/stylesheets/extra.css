@@ -285,8 +285,11 @@ body, input { -webkit-font-smoothing: antialiased; }
 /* Korean wraps between words, not inside them (the site's <html lang> stays en, so the pages set lang). */
 .md-typeset .qaechi-hero p:lang(ko) { word-break: keep-all; }
 /* At this size the 80% band leaves the dark letters' tops and bottoms on the dark background.
-   nowrap keeps the highlighted phrase on one line (Japanese broke it inside a word). */
-.md-typeset .qaechi-hero p.qaechi-tagline mark { padding: .04em .25em; background-size: 100% 100%; white-space: nowrap; }
+   nowrap keeps the highlighted phrase on one line (Japanese broke it inside a word). The margin
+   after it keeps the text that follows (Korean 까지, Japanese まで) off the yellow band, so the
+   band's padding does not read as a space that belongs to the phrase. */
+.md-typeset .qaechi-hero p.qaechi-tagline mark { padding: .04em .18em; margin-right: .14em; background-size: 100% 100%;
+  white-space: nowrap; }
 .md-typeset .qaechi-hero p.qaechi-say { margin-top: .7rem; font-size: .78rem; letter-spacing: .05em; color: #8a949f; }
 .md-typeset .qaechi-hero mark { padding: 0 .2em; border-radius: .15em; box-shadow: none; color: var(--qaechi-ink);
   background: linear-gradient(var(--qaechi-highlight), var(--qaechi-highlight)) left center / 100% 80% no-repeat;

@@ -20,7 +20,7 @@ qaechi-parser はすべての値を**原文の引用とページとともに**�
 
 ```mermaid
 flowchart LR
-  doc["文書<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV)"] --> ex["抽出"]
+  doc["文書<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV,<br/>スキャンと画像は OCR)"] --> ex["抽出"]
   ex --> v["値: 1,225,000<br/>ページ: 3<br/>引用: 'Total 1,225,000'"]
   v --> chk{"引用は文書に<br/>あるか?"}
   chk -- "はい" --> ok["確認済み"]
@@ -45,6 +45,17 @@ flowchart LR
 ```
 
 </div>
+
+## スキャン文書 { #ocr }
+
+スキャンした PDF のページや帳票の写真には、引用できる文字がありません。OCR を有効にすると
+(`QAECHI_OCR=tesseract`、`-ocr` のコンテナタグ、スタックでは `QAECHI_PARSER_IMAGE_VARIANT=ocr`)、
+qaechi-parser がそのページを自社のサーバー上で Tesseract で読み、読んだ文字から値を抽出します。
+文字レイヤーのないページだけをこの方法で読み、PDF のほかのページは文字のまま読みます。
+
+OCR は数字を読み違えたまま確信することがあります。そのため、この方法で読んだ値は provenance に `ocr` が付き、
+結果は根拠が十分という判定を受けず、qaechi-sink はこの値を検証済みにしません。人の確認に回します。
+`1.284.330` のように読み違えと思われる数字はノートで知らせるだけで、直しません。
 
 ## 問題: 処理量 { #scale }
 

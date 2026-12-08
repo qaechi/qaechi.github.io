@@ -49,7 +49,7 @@ description: qaechi のためのサーバー準備、モジュールごとの実
 
 ## サーバー構成
 
-目安です。非常に大きな PDF はワーカーあたりのメモリが多く必要です。
+目安です。非常に大きな PDF はワーカーあたりのメモリが多く必要で、OCR はスキャンしたページごとに CPU を約 1 秒使います。
 自社の文書で qaechi-stack の `scripts/loadtest.py` を実行して確認してください。
 
 === "スタックごと"
@@ -120,6 +120,10 @@ URL のスキームで選びます。同じ DB を parser のジョブストア(
     (先に埋め込み API を設定)。`sample-site` は Web ページのクロールを試せるよう、スタックのネットワーク内に
     小さな静的サイトを起動します。バッチコーディネーターは Scale スタックに含まれています。
     [Batch](stacks.md#batch) を参照してください。
+
+    スキャンした PDF のページと画像を読むには、`.env` に `QAECHI_PARSER_IMAGE_VARIANT=ocr` を設定し、`--build` で
+    起動し直します。parser とすべてのワーカーに Tesseract (韓国語、英語のデータ) が入ります (イメージは約 90 MB
+    増加)。[スキャン文書](how-it-works.md#ocr) を参照してください。
 
 ## バージョン { #versions }
 

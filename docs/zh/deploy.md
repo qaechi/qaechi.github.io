@@ -49,7 +49,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 
 ## 服务器规格
 
-以下是参考起点；非常大的 PDF 每个 worker 需要更多内存。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。
+以下是参考起点；非常大的 PDF 每个 worker 需要更多内存，OCR 每读取一页扫描件约多用 1 秒 CPU。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。
 
 === "按技术栈"
 
@@ -118,6 +118,9 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
     写入其中，`vectors` 把证据向量写入 pgvector（先设置嵌入 API），`sample-site` 在技术栈网络内
     启动一个小型静态站点，用来试用网页抓取。批处理协调器已包含在 Scale 技术栈中，
     参见 [Batch](stacks.md#batch)。
+
+    要读取扫描的 PDF 页面和图片，在 `.env` 中设置 `QAECHI_PARSER_IMAGE_VARIANT=ocr`，再用 `--build` 重新启动：
+    parser 和每个 worker 都会带上 Tesseract（韩语和英语数据），镜像约增加 90 MB。参见 [扫描文档](how-it-works.md#ocr)。
 
 ## 版本 { #versions }
 

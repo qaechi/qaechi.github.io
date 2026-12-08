@@ -49,7 +49,8 @@ Ports, all on the internal network unless you publish them:
 
 ## Server sizes
 
-Starting points; very large PDFs need more memory per worker.
+Starting points; very large PDFs need more memory per worker, and OCR adds about 1 s of CPU for
+each scanned page.
 Measure your own documents with `scripts/loadtest.py` in qaechi-stack.
 
 === "By stack"
@@ -118,6 +119,10 @@ pgvector.
     writes every result as Parquet to it, `vectors` adds evidence vectors in pgvector (set the
     embeddings API first), `sample-site` adds a small static site on the stack's network to try
     crawling web pages. The batch coordinator is part of the Scale stack; see [Batch](stacks.md#batch).
+
+    To read scanned PDF pages and images, set `QAECHI_PARSER_IMAGE_VARIANT=ocr` in `.env` and start
+    again with `--build`: the parser and every worker get Tesseract with Korean and English data
+    (about 90 MB more). See [Scanned documents](how-it-works.md#ocr).
 
 ## Versions { #versions }
 

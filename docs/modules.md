@@ -83,6 +83,7 @@ flowchart TB
     | `postgres`, `mysql`, `mongodb` | Shared job and result store; install the one you run |
     | `redis` | Result cache and LLM rate limit shared by every process |
     | `s3` | Sources in AWS S3 or an S3-compatible store (SeaweedFS, Ceph, Cloudflare R2) |
+    | `ocr` | Scanned PDF pages and image files (PNG, JPEG, TIFF), read by Tesseract OCR. Needs the Tesseract program; the `-ocr` container tags have it |
 
 === "qaechi-sink"
 
@@ -112,4 +113,5 @@ flowchart TB
 | Extract from web pages (intranet, wiki, public notices) with a link back to each page | qaechi-batch `[crawl]` | Object storage | Batch |
 | Search values by meaning, with quote and page | qaechi-sink `[vectors]` | PostgreSQL with pgvector, an embeddings API | Scale, Batch |
 | Keep documents and models inside my network | `[llm]` with a local model | GPU or CPU inference server | Enterprise |
+| Read scanned documents and images, and send what OCR read for review | qaechi-parser `[ocr]` and Tesseract | CPU, about 1 s a page | Any (stacks: `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 
