@@ -37,25 +37,25 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", web="Web pages", lake="Data lake", report="Report",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans and images (OCR)",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔·이미지 (OCR)",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン・画像 (OCR)",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", web="网页", lake="数据湖", report="报告",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件·图片 (OCR)",
     ),
 }
 
@@ -223,6 +223,7 @@ def svg(lang: str, t: dict) -> str:
   {node(0, 40, 154, 178, 64, t['structured'], icon="doc")}
   {node(0, 40, 254, 178, 64, t['unstructured'], icon="doc2")}
   <text class="lb mono ov-n" x="44" y="336" dominant-baseline="central" style="--i:0;font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>
+  <text class="lb ov-n" x="44" y="356" dominant-baseline="central" style="--i:0;font-size:12px">{t['scan']}</text>
 
   <!-- inside qaechi-parser -->
   {node(2, 274, 198, 130, 72, t['extract'])}
@@ -448,6 +449,7 @@ def grow(level: int, t: dict, c: dict) -> str:
         f'<text class="lb" x="533" y="343">{t["no"]}</text><text class="lb" x="636" y="222" style="fill:#ffd84d">{t["yes"]}</text>',
         card_node(40, 154, 178, 64, t["structured"], icon="doc"), card_node(40, 254, 178, 64, t["unstructured"], icon="doc2"),
         '<text class="lb mono" x="44" y="336" dominant-baseline="central" style="font-size:12px">PDF<tspan dx="10">DOCX</tspan><tspan dx="10">HWPX</tspan><tspan dx="10">HTML</tspan></text>',
+        f'<text class="lb" x="44" y="356" dominant-baseline="central" style="font-size:12px">{t["scan"]}</text>',
         card_node(274, 198, 130, 72, t["extract"]),
         node(0, 436, 198, 176, 72, t["check"], kind="ext", tcls="hy", extra=" gold"),
         card_node(433, 356, 180, 56, t["review"], kind="dash", icon="admin", tcls="hm"),
