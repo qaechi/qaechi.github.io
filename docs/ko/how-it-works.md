@@ -21,7 +21,7 @@ qaechi-parser는 모든 값을 **원문 인용과 페이지와 함께** 반환�
 
 ```mermaid
 flowchart LR
-  doc["문서<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV)"] --> ex["추출"]
+  doc["문서<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV,<br/>스캔 문서와 이미지는 OCR)"] --> ex["추출"]
   ex --> v["값: 1,225,000<br/>페이지: 3<br/>인용: 'Total 1,225,000'"]
   v --> chk{"인용이 문서에<br/>있는가?"}
   chk -- "예" --> ok["확인됨"]
@@ -47,6 +47,17 @@ flowchart LR
 ```
 
 </div>
+
+## 스캔 문서 { #ocr }
+
+스캔한 PDF 쪽이나 서식을 찍은 사진에는 인용할 글자가 없습니다. OCR을 켜면(`QAECHI_OCR=tesseract`,
+`-ocr` 컨테이너 태그, 스택에서는 `QAECHI_PARSER_IMAGE_VARIANT=ocr`) qaechi-parser가 그 쪽을 사내 서버에서
+Tesseract로 읽고, 읽은 글에서 값을 추출합니다. 글자층이 없는 쪽만 이렇게 읽고, PDF의 나머지 쪽은 글자 그대로
+읽습니다.
+
+OCR은 숫자를 잘못 읽고도 확신할 수 있습니다. 그래서 이렇게 읽은 값은 provenance에 `ocr`이 표시되고, 결과는
+근거가 충분하다는 판정을 받지 않으며, qaechi-sink는 이 값을 검증된 값으로 두지 않습니다. 이런 값은 사람의
+검토로 보냅니다. `1.284.330`처럼 잘못 읽은 것으로 보이는 숫자는 노트로 알려 줄 뿐 고치지 않습니다.
 
 ## 문제: 처리량 { #scale }
 

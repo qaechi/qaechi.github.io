@@ -84,6 +84,7 @@ flowchart TB
     | `postgres`, `mysql`, `mongodb` | 공유 작업 및 결과 저장소. 운영 중인 DB에 맞는 것 하나만 설치 |
     | `redis` | 모든 프로세스가 공유하는 결과 캐시와 LLM 호출 한도 |
     | `s3` | AWS S3나 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2)의 원본 문서 읽기 |
+    | `ocr` | 스캔한 PDF 쪽과 이미지 파일(PNG, JPEG, TIFF)을 Tesseract OCR로 읽기. Tesseract 프로그램 필요(`-ocr` 컨테이너 태그에 포함) |
 
 === "qaechi-sink"
 
@@ -113,4 +114,5 @@ flowchart TB
 | 웹 페이지(인트라넷, 위키, 공공 공지)에서 페이지 링크와 함께 추출 | qaechi-batch `[crawl]` | 객체 저장소 | Batch |
 | 시맨틱 검색, 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
 | 문서와 모델을 사내망에서 운영(폐쇄망) | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
+| 스캔 문서와 이미지를 읽고, OCR로 읽은 값은 검토로 보내기 | qaechi-parser `[ocr]`와 Tesseract | CPU, 쪽당 약 1초 | 모두(스택은 `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 

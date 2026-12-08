@@ -83,6 +83,7 @@ flowchart TB
     | `postgres`、`mysql`、`mongodb` | 共享的作业和结果存储；只安装你在用的那一个 |
     | `redis` | 所有进程共享的结果缓存与 LLM 调用限额 |
     | `s3` | AWS S3 或 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2）中的来源 |
+    | `ocr` | 用 Tesseract OCR 读取扫描 PDF 页面和图片文件（PNG、JPEG、TIFF）。需要 Tesseract 程序（`-ocr` 容器标签已包含） |
 
 === "qaechi-sink"
 
@@ -112,3 +113,4 @@ flowchart TB
 | 从网页（内网、Wiki、公开公告）抽取，并带回每个页面的链接 | qaechi-batch `[crawl]` | 对象存储 | Batch |
 | 按语义搜索值，并给出引文和页码 | qaechi-sink `[vectors]` | 带 pgvector 的 PostgreSQL、嵌入 API | Scale、Batch |
 | 让文档和模型留在我的网络内 | `[llm]` 加本地模型 | GPU 或 CPU 推理服务器 | Enterprise |
+| 读取扫描文档和图片，并把 OCR 读出的值交给人工复核 | qaechi-parser `[ocr]` 加 Tesseract | CPU，每页约 1 秒 | 全部（技术栈用 `QAECHI_PARSER_IMAGE_VARIANT=ocr`） |

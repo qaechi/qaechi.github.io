@@ -50,7 +50,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 
 ## 서버 사양
 
-산정 기준값입니다. 대용량 PDF는 worker당 메모리가 더 필요합니다. 실제 문서로 qaechi-stack의
+산정 기준값입니다. 대용량 PDF는 worker당 메모리가 더 필요하고, OCR은 스캔한 쪽마다 CPU를 약 1초 더 씁니다. 실제 문서로 qaechi-stack의
 `scripts/loadtest.py` 부하 테스트를 수행해 사이징하시기 바랍니다.
 
 === "스택별"
@@ -120,6 +120,10 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
     결과를 Parquet으로 저장하며, `vectors`는 pgvector에 근거 벡터를 저장합니다(임베딩 API 사전 설정 필요).
     `sample-site`는 웹 페이지 크롤링을 시험할 수 있도록 스택 네트워크 안에 작은 정적 사이트를 띄웁니다.
     batch coordinator는 Scale 스택에 포함되어 있습니다. 자세한 내용은 [Batch](stacks.md#batch)를 참고하시기 바랍니다.
+
+    스캔한 PDF 쪽과 이미지를 읽으려면 `.env`에 `QAECHI_PARSER_IMAGE_VARIANT=ocr`을 설정하고 `--build`로 다시
+    기동합니다. parser와 모든 worker에 Tesseract(한국어, 영어 데이터)가 들어갑니다(이미지 약 90 MB 증가).
+    [스캔 문서](how-it-works.md#ocr)를 참고하시기 바랍니다.
 
 ## 버전 { #versions }
 

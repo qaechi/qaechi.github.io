@@ -20,7 +20,7 @@ that the quote really is in the document. A value it cannot support comes back e
 
 ```mermaid
 flowchart LR
-  doc["Document<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV)"] --> ex["Extract"]
+  doc["Document<br/>(PDF, PPTX, XLSX, DOCX, HWPX, HTML, CSV,<br/>scans and images with OCR)"] --> ex["Extract"]
   ex --> v["value: 1,225,000<br/>page: 3<br/>quote: 'Total 1,225,000'"]
   v --> chk{"Is the quote<br/>in the document?"}
   chk -- "yes" --> ok["verified"]
@@ -46,6 +46,18 @@ flowchart LR
 ```
 
 </div>
+
+## Scanned documents { #ocr }
+
+A scanned PDF page or a photo of a form has no text to quote. With OCR turned on
+(`QAECHI_OCR=tesseract`, the `-ocr` container tags, or `QAECHI_PARSER_IMAGE_VARIANT=ocr` in a
+stack), qaechi-parser reads those pages with Tesseract on your own servers and extracts from that
+text. Only pages without a text layer are read this way; the rest of the PDF is read as text.
+
+OCR can misread a digit and be sure of it. So a value read this way carries `ocr` in its
+provenance, the result is never graded fully grounded, and qaechi-sink never marks it verified:
+it goes to a person. Numbers that look misread, such as `1.284.330`, are pointed out in the notes
+and never corrected.
 
 ## The problem with volume { #scale }
 
