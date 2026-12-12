@@ -19,6 +19,8 @@ hide: [navigation, toc]
 [스택 선정](stacks.md){ .md-button }
 </div>
 
+<p class="qaechi-free" markdown="span">모든 스택은 오픈소스로 무료입니다. 대규모 운영이나 기업 도입은 [도입 문의](enterprise.md#inquiry)로 연락해 주십시오.</p>
+
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
@@ -44,6 +46,56 @@ hide: [navigation, toc]
 <div class="qaechi-both">
 <div class="qaechi-both__text"><h2 class="qaechi-both__title">PC에서도, 휴대폰에서도 같은 근거</h2><p lang="ko">결과 형식이 하나라서 어떤 화면을 만들어도 값마다 같은 문장과 페이지가 따라옵니다.</p><p class="qaechi-both__note">두 화면 모두 qaechi API로 만든 예시입니다.</p></div>
 <div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="../assets/home/demo_mobile_ko_poster.jpg" src="../assets/home/demo_mobile_ko.mp4" aria-hidden="true"></video></div></div>
+</div>
+
+## 무료로 직접 운영하고, 규모가 커지면 함께합니다 { #plans }
+
+<div class="qaechi-plans" markdown>
+
+<div class="qaechi-plan" markdown>
+
+<p class="qaechi-plan__tag">무료</p>
+
+### 직접 운영
+
+Library부터 Batch까지 모든 스택을 오픈소스로 씁니다. 회사 업무와 대량 처리에도 비용이 들지 않습니다.
+
+- Library, Lite, Scale, Batch 스택 전체
+- 릴리스마다 검증된 버전 조합
+- 문서와 GitHub Discussions로 지원
+
+[바로 시작하기 (Lite)](start.md){ .md-button .md-button--primary }
+
+</div>
+
+<div class="qaechi-plan qaechi-plan--together" markdown>
+
+<p class="qaechi-plan__tag">도입 문의</p>
+
+### 함께 구축
+
+직접 운영하기 어려운 규모이거나 핵심 업무에 넣을 때는 설계부터 구축, 운영까지 함께합니다.
+
+- 업무 트랜잭션과 연계한 무손실 요청 처리
+- 폐쇄망, 사내 LLM, Kubernetes 확장
+- 실제 문서 기준의 용량 산정
+- 기술 지원과 장애 대응
+
+[도입 문의](enterprise.md#inquiry){ .md-button }
+
+</div>
+
+</div>
+
+### 이럴 때 문의해 주십시오 { #when-to-contact }
+
+<div class="qaechi-when" markdown>
+
+- 문서가 상시 대량으로 들어와 처리량과 서버 구성을 미리 산정해야 할 때
+- ERP, 문서관리시스템 같은 기간 시스템과 연계해야 할 때
+- 규제 대상 데이터를 다뤄 폐쇄망이나 사내 LLM으로 운영해야 할 때
+- 운영 중 장애 대응과 기술 지원이 필요할 때
+
 </div>
 
 ## 도입 효과
@@ -75,13 +127,13 @@ AI는 문서를 읽을 수 있지만, 어디서 읽었는지는 보여 주지 �
 
 <div class="qaechi-stack-table qaechi-keep-words" markdown>
 
-| 스택 | 적용 대상 | 구성 요소 |
-|---|---|---|
-| [Library](stacks.md#library) | 단일 Python 애플리케이션 | 없음: `pip install qaechi-parser` |
-| [Lite](stacks.md#lite) | 팀 단위, 일 수천 건 규모 | 소형 서버 1대에 파서 서비스와 대시보드 |
-| [Scale](stacks.md#scale) | 여러 시스템, 상시 대용량 | API, worker, Kafka, 운영 DB, sink |
-| [Batch](stacks.md#batch) | 문서 아카이브 일괄 처리(일회성 또는 야간 배치) | Scale에 batch coordinator와 객체 저장소 |
-| [Enterprise](enterprise.md) | 핵심 업무 프로세스, 규제 대상 데이터 | Scale에 무손실 업무 연계, 사내 LLM, Kubernetes |
+| 스택 | 적용 대상 | 구성 요소 | 지원 |
+|---|---|---|---|
+| [Library](stacks.md#library) | 단일 Python 애플리케이션 | 없음: `pip install qaechi-parser` | 무료, 커뮤니티 |
+| [Lite](stacks.md#lite) | 팀 단위, 일 수천 건 규모 | 소형 서버 1대에 파서 서비스와 대시보드 | 무료, 커뮤니티 |
+| [Scale](stacks.md#scale) | 여러 시스템, 상시 대용량 | API, worker, Kafka, 운영 DB, sink | 무료, 커뮤니티 |
+| [Batch](stacks.md#batch) | 문서 아카이브 일괄 처리(일회성 또는 야간 배치) | Scale에 batch coordinator와 객체 저장소 | 무료, 커뮤니티 |
+| [Enterprise](enterprise.md) | 핵심 업무 프로세스, 규제 대상 데이터 | Scale에 무손실 업무 연계, 사내 LLM, Kubernetes | 도입 상담 |
 
 </div>
 
@@ -103,6 +155,20 @@ flowchart LR
 
 파서는 **추출 결과를 제안**하고, 최종 결정은 업무 애플리케이션이 합니다. 근거가 없는 값은 추정하지 않고
 빈 값으로 반환합니다. [아키텍처](how-it-works.md)
+
+## 자주 묻는 질문 { #faq }
+
+??? question "정말 무료인가요? 회사 업무에 써도 되나요?"
+
+    네. 모든 스택은 오픈소스이며 회사 업무와 상업적 용도에도 비용 없이 쓸 수 있습니다. 처리량이나 사용자 수에 따른 라이선스 제한도 없습니다.
+
+??? question "기술 지원은 어떻게 받나요?"
+
+    직접 운영할 때는 문서와 [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions), [Issues](https://github.com/qaechi/qaechi-parser/issues)로 지원합니다. 구축, 운영 지원과 장애 대응이 필요하면 [도입 문의](enterprise.md#inquiry)를 남겨 주십시오.
+
+??? question "언제 도입 문의를 하면 좋습니까?"
+
+    처음에는 Lite로 직접 시작하셔도 됩니다. [이럴 때 문의해 주십시오](#when-to-contact)에 해당하는 상황이 생기면 그때 연락해 주십시오. 같은 API를 그대로 쓰므로 재개발 없이 확장합니다.
 
 ## 프로젝트
 

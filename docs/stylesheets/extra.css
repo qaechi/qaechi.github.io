@@ -268,6 +268,38 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-links .twemoji { height: .95rem; }
 .md-typeset .qaechi-links .twemoji svg { width: .95rem; max-height: .95rem; }
 
+/* one line under the buttons: the software is free, and where to go when it gets big */
+.md-typeset .qaechi-vhero p.qaechi-free { margin-top: 1rem; font-size: .74rem; line-height: 1.6; }
+.md-typeset .qaechi-vhero p.qaechi-free a { color: var(--md-default-fg-color); font-weight: 600; text-decoration: underline;
+  text-underline-offset: .2em; }
+
+/* "run it yourself" and "build it with us" side by side, then when to get in touch */
+.qaechi-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1.2rem 0 1.4rem; }
+.qaechi-plan { display: flex; flex-direction: column; padding: 1.3rem 1.4rem 1.4rem; border-radius: .9rem;
+  border: 1px solid var(--md-default-fg-color--lightest); }
+.qaechi-plan--together { background: var(--qaechi-panel); }
+.md-typeset .qaechi-plan p.qaechi-plan__tag { align-self: flex-start; margin: 0; padding: .15em .65em; border-radius: 1em;
+  font-size: .62rem; font-weight: 700; background: var(--qaechi-highlight); color: var(--qaechi-ink); }
+.md-typeset .qaechi-plan--together p.qaechi-plan__tag { background: var(--md-default-fg-color); color: var(--md-default-bg-color); }
+.md-typeset .qaechi-plan h3 { margin: .7rem 0 .4rem; font-size: 1.05rem; font-weight: 700; }
+.md-typeset .qaechi-plan p { margin: 0; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-plan ul { flex: 1; margin: .8rem 0 1.1rem; }
+.md-typeset .qaechi-plan li { margin-bottom: .3em; }
+.md-typeset .qaechi-plan .md-button { align-self: flex-start; margin: 0; font-size: .72rem; border-radius: .5rem; }
+.md-typeset .qaechi-plan .md-button--primary { color: var(--qaechi-ink); background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); }
+.md-typeset .qaechi-plan .md-button:not(.md-button--primary) { color: var(--md-default-fg-color); border-color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-plan > p:last-child { display: flex; }
+.md-typeset .qaechi-when ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.6rem; margin-left: 1.2em; }
+.md-typeset .qaechi-when li { margin: 0; }
+.md-typeset .qaechi-plan :is(p, li):lang(ko), .md-typeset .qaechi-when li:lang(ko) { word-break: keep-all; }
+/* enterprise page: first column bold, the "with us" column a little stronger */
+.md-typeset .qaechi-compare table td:first-child { white-space: nowrap; }
+.md-typeset .qaechi-compare table td:last-child { color: var(--md-default-fg-color); }
+.md-typeset .qaechi-compare table td:nth-child(2) { color: var(--md-default-fg-color--light); }
+@media screen and (max-width: 60em) {
+  .qaechi-plans, .md-typeset .qaechi-when ul { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* device frames */
 .qaechi-browser { border-radius: .7rem; overflow: hidden; background: #fff;
   box-shadow: 0 1.4rem 3.6rem rgba(16, 20, 24, .16), 0 0 0 1px rgba(16, 20, 24, .06); }

@@ -193,6 +193,10 @@ Enterprise のモジュール構成と配置は、[導入相談](enterprise.md)�
     **構築方法:** [qaechi-stack](https://github.com/qaechi/qaechi-stack) の `stacks/scale`。本番環境ではマネージド
     Kafka (例: Amazon MSK)、マネージド DB、マネージド Redis (例: Amazon ElastiCache) の利用を推奨します。
 
+    !!! tip "容量の見積もり"
+
+        自分で構成していただけます。実際の文書で処理量とサーバー構成を事前に見積もりたい場合は[導入のご相談](enterprise.md#inquiry)からご連絡ください。
+
 === "Batch"
 
     <span id="batch"></span>
@@ -256,6 +260,10 @@ Enterprise のモジュール構成と配置は、[導入相談](enterprise.md)�
         | ワーカーノード | parser worker | 実行中のみ拡張し、終了後に縮小 |
         | メッセージング、DB、取り込み | Kafka、DB、qaechi-sink | Scale 構成と共用可能 |
         | ストレージ | S3 または S3 互換オブジェクトストレージ(qaechi-stack では SeaweedFS)、Parquet、pgvector を使う PostgreSQL | 元文書、マニフェスト、レポート、取り込み結果を保管 |
+
+    !!! tip "容量の見積もり"
+
+        自分で実行していただけます。大規模なアーカイブの処理を実際の文書で事前に見積もりたい場合は[導入のご相談](enterprise.md#inquiry)からご連絡ください。
 
 === "Enterprise"
 

@@ -194,6 +194,10 @@ Install commands and how each module scales: [Modules](modules.md).
     **Set up:** `stacks/scale` in [qaechi-stack](https://github.com/qaechi/qaechi-stack). In production, use a
     managed Kafka (for example Amazon MSK), a managed database and a managed Redis (for example Amazon ElastiCache).
 
+    !!! tip "Capacity sizing"
+
+        You can set this up yourself. To size throughput and servers on your real documents first, [contact us](enterprise.md#inquiry).
+
 === "Batch"
 
     <span id="batch"></span>
@@ -258,6 +262,10 @@ Install commands and how each module scales: [Modules](modules.md).
         | Worker nodes | parser worker | Scaled out for the run, then back down |
         | Messaging, database, sink | Kafka, database, qaechi-sink | Can be shared with a Scale deployment |
         | Storage | S3 or S3-compatible object storage (SeaweedFS in qaechi-stack), Parquet, PostgreSQL with pgvector | Source documents, manifests, reports and loaded results |
+
+    !!! tip "Capacity sizing"
+
+        You can run this yourself. To size a large archive run on your real documents first, [contact us](enterprise.md#inquiry).
 
 === "Enterprise"
 

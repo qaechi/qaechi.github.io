@@ -192,6 +192,10 @@ Enterprise 的模块组成与部署位置在[导入咨询](enterprise.md)中共�
     **部署方式：** [qaechi-stack](https://github.com/qaechi/qaechi-stack) 中的 `stacks/scale`。生产环境建议使用托管
     Kafka（例如 Amazon MSK）、托管数据库和托管 Redis（例如 Amazon ElastiCache）。
 
+    !!! tip "容量评估"
+
+        可以自行搭建。如需先用真实文档评估处理量和服务器配置，请通过[部署咨询](enterprise.md#inquiry)联系我们。
+
 === "Batch"
 
     <span id="batch"></span>
@@ -249,6 +253,10 @@ Enterprise 的模块组成与部署位置在[导入咨询](enterprise.md)中共�
         | worker 节点 | parser worker | 仅在运行期间扩容，结束后缩容 |
         | 消息、数据库、写入 | Kafka、数据库、qaechi-sink | 可与 Scale 部署共用 |
         | 存储 | S3 或 S3 兼容对象存储（qaechi-stack 使用 SeaweedFS）、Parquet、带 pgvector 的 PostgreSQL | 保存源文档、清单、报告和导入结果 |
+
+    !!! tip "容量评估"
+
+        可以自行运行。如需先用真实文档评估大型归档的处理，请通过[部署咨询](enterprise.md#inquiry)联系我们。
 
 === "Enterprise"
 

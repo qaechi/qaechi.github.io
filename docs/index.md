@@ -19,6 +19,8 @@ hide: [navigation, toc]
 [Choose a stack](stacks.md){ .md-button }
 </div>
 
+<p class="qaechi-free" markdown="span">Every stack is open source and free. For large-scale operation or a company-wide rollout, [contact us](enterprise.md#inquiry).</p>
+
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
@@ -44,6 +46,56 @@ hide: [navigation, toc]
 <div class="qaechi-both">
 <div class="qaechi-both__text"><h2 class="qaechi-both__title">The same evidence on a laptop and a phone</h2><p lang="en">There is one result format, so whatever screen you build, each value arrives with the same sentence and page.</p><p class="qaechi-both__note">Both screens are examples built on the qaechi API.</p></div>
 <div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="assets/home/demo_desktop_en_poster.jpg" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="assets/home/demo_mobile_en_poster.jpg" src="assets/home/demo_mobile_en.mp4" aria-hidden="true"></video></div></div>
+</div>
+
+## Run it yourself for free, and bring us in as you grow { #plans }
+
+<div class="qaechi-plans" markdown>
+
+<div class="qaechi-plan" markdown>
+
+<p class="qaechi-plan__tag">Free</p>
+
+### Run it yourself
+
+Every stack from Library to Batch is open source. Company use and high volume cost nothing.
+
+- The whole Library, Lite, Scale and Batch stacks
+- A tested set of versions in every release
+- Help through the docs and GitHub Discussions
+
+[Quick start (Lite)](start.md){ .md-button .md-button--primary }
+
+</div>
+
+<div class="qaechi-plan qaechi-plan--together" markdown>
+
+<p class="qaechi-plan__tag">Contact us</p>
+
+### Build it with us
+
+When the scale is more than you want to run alone, or qaechi goes into a core business process, we work with you from design through build and operation.
+
+- Lossless requests tied to your business transactions
+- Air-gapped networks, private LLMs, scaling on Kubernetes
+- Capacity sizing on your real documents
+- Technical support and incident response
+
+[Contact us](enterprise.md#inquiry){ .md-button }
+
+</div>
+
+</div>
+
+### When to contact us { #when-to-contact }
+
+<div class="qaechi-when" markdown>
+
+- Documents arrive in steady high volume and you need throughput and servers sized in advance
+- qaechi has to connect to core systems such as ERP or document management
+- Regulated data means running in an air-gapped network or with a private LLM
+- You need incident response and technical support in production
+
 </div>
 
 ## Why qaechi
@@ -77,13 +129,13 @@ not a rewrite.
 
 <div class="qaechi-stack-table" markdown>
 
-| Stack | Best for | Components |
-|---|---|---|
-| [Library](stacks.md#library) | One Python app | Nothing: `pip install qaechi-parser` |
-| [Lite](stacks.md#lite) | A team, up to thousands of documents a day | One parser service and dashboards on one small server |
-| [Scale](stacks.md#scale) | Many systems, steady high volume | API, workers, Kafka, your database and the sink |
-| [Batch](stacks.md#batch) | Whole archives, once or nightly | Scale plus the batch coordinator and object storage |
-| [Enterprise](enterprise.md) | Core business flows, regulated data | Scale plus lossless business integration, private LLM, Kubernetes |
+| Stack | Best for | Components | Support |
+|---|---|---|---|
+| [Library](stacks.md#library) | One Python app | Nothing: `pip install qaechi-parser` | Free, community |
+| [Lite](stacks.md#lite) | A team, up to thousands of documents a day | One parser service and dashboards on one small server | Free, community |
+| [Scale](stacks.md#scale) | Many systems, steady high volume | API, workers, Kafka, your database and the sink | Free, community |
+| [Batch](stacks.md#batch) | Whole archives, once or nightly | Scale plus the batch coordinator and object storage | Free, community |
+| [Enterprise](enterprise.md) | Core business flows, regulated data | Scale plus lossless business integration, private LLM, Kubernetes | Talk to us |
 
 </div>
 
@@ -105,6 +157,20 @@ flowchart LR
 
 The parser **proposes**; your application decides. A value without evidence comes back empty
 instead of guessed. [Architecture](how-it-works.md)
+
+## Frequently asked questions { #faq }
+
+??? question "Is it really free? Can we use it at work?"
+
+    Yes. Every stack is open source and free for company and commercial use. The license sets no limit on volume or users.
+
+??? question "How do we get support?"
+
+    When you run it yourself, through the docs, [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions) and [Issues](https://github.com/qaechi/qaechi-parser/issues). For help with build and operation, or incident response, [contact us](enterprise.md#inquiry).
+
+??? question "When should we get in touch?"
+
+    You can start on your own with Lite. Contact us when one of the cases in [When to contact us](#when-to-contact) comes up. You grow on the same API, without rewriting.
 
 ## Projects
 

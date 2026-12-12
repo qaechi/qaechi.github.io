@@ -19,6 +19,8 @@ hide: [navigation, toc]
 [技术栈选型](stacks.md){ .md-button }
 </div>
 
+<p class="qaechi-free" markdown="span">所有技术栈均为开源，免费使用。需要大规模运行或在企业中部署时，请通过[部署咨询](enterprise.md#inquiry)联系我们。</p>
+
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
@@ -44,6 +46,56 @@ hide: [navigation, toc]
 <div class="qaechi-both">
 <div class="qaechi-both__text"><h2 class="qaechi-both__title">电脑和手机上是同样的依据</h2><p lang="zh">结果只有一种格式，所以无论做什么界面，每个值都带着同样的句子和页码。</p><p class="qaechi-both__note">两个界面都是用 qaechi API 做的示例。</p></div>
 <div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="../assets/home/demo_desktop_zh_poster.jpg" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="../assets/home/demo_mobile_zh_poster.jpg" src="../assets/home/demo_mobile_zh.mp4" aria-hidden="true"></video></div></div>
+</div>
+
+## 免费自行运行，规模变大时我们一起 { #plans }
+
+<div class="qaechi-plans" markdown>
+
+<div class="qaechi-plan" markdown>
+
+<p class="qaechi-plan__tag">免费</p>
+
+### 自行运行
+
+从 Library 到 Batch，所有技术栈均为开源。用于公司业务和大量处理也不收费。
+
+- 完整的 Library、Lite、Scale、Batch 技术栈
+- 每次发布都附带经过验证的版本组合
+- 通过文档和 GitHub Discussions 获得支持
+
+[快速开始（Lite）](start.md){ .md-button .md-button--primary }
+
+</div>
+
+<div class="qaechi-plan qaechi-plan--together" markdown>
+
+<p class="qaechi-plan__tag">部署咨询</p>
+
+### 一起建设
+
+规模超出自行运行的能力，或要把 qaechi 用于核心业务时，我们从设计、建设到运维全程参与。
+
+- 与业务事务联动的零丢失请求处理
+- 内网隔离、私有 LLM、Kubernetes 扩展
+- 基于真实文档的容量评估
+- 技术支持与故障响应
+
+[部署咨询](enterprise.md#inquiry){ .md-button }
+
+</div>
+
+</div>
+
+### 这些情况请联系我们 { #when-to-contact }
+
+<div class="qaechi-when" markdown>
+
+- 文档持续大量进入，需要提前评估处理量和服务器配置
+- 需要与 ERP、文档管理系统等核心系统集成
+- 处理受监管数据，需要在内网隔离环境或用私有 LLM 运行
+- 运行中需要故障响应和技术支持
+
 </div>
 
 ## 产品优势
@@ -75,13 +127,13 @@ AI 能读文档，却无法告诉你它读的是哪里。qaechi **为每个值�
 
 <div class="qaechi-stack-table" markdown>
 
-| 技术栈 | 适用 | 需要运行 |
-|---|---|---|
-| [Library](stacks.md#library) | 一个 Python 应用 | 无：`pip install qaechi-parser` |
-| [Lite](stacks.md#lite) | 团队，每天最多数千份 | 一台小服务器上的解析服务和仪表盘 |
-| [Scale](stacks.md#scale) | 多个系统，持续大量 | API、worker、Kafka、你的数据库、sink |
-| [Batch](stacks.md#batch) | 整个文档归档，一次性或每晚 | Scale 加上 batch coordinator 和对象存储 |
-| [Enterprise](enterprise.md) | 核心业务，受监管数据 | Scale 加上 无丢失业务集成、私有 LLM、Kubernetes |
+| 技术栈 | 适用 | 需要运行 | 支持 |
+|---|---|---|---|
+| [Library](stacks.md#library) | 一个 Python 应用 | 无：`pip install qaechi-parser` | 免费，社区 |
+| [Lite](stacks.md#lite) | 团队，每天最多数千份 | 一台小服务器上的解析服务和仪表盘 | 免费，社区 |
+| [Scale](stacks.md#scale) | 多个系统，持续大量 | API、worker、Kafka、你的数据库、sink | 免费，社区 |
+| [Batch](stacks.md#batch) | 整个文档归档，一次性或每晚 | Scale 加上 batch coordinator 和对象存储 | 免费，社区 |
+| [Enterprise](enterprise.md) | 核心业务，受监管数据 | Scale 加上 无丢失业务集成、私有 LLM、Kubernetes | 部署咨询 |
 
 </div>
 
@@ -103,6 +155,20 @@ flowchart LR
 
 解析器负责**提议**，由你的应用来决定。没有依据的值会留空返回，而不是被猜出来。
 [系统架构](how-it-works.md)
+
+## 常见问题 { #faq }
+
+??? question "真的免费吗？可以用于公司业务吗？"
+
+    可以。所有技术栈均为开源，用于公司业务和商业用途都免费。许可证对处理量和用户数没有限制。
+
+??? question "如何获得支持？"
+
+    自行运行时，可通过文档、[GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions) 和 [Issues](https://github.com/qaechi/qaechi-parser/issues) 获得支持。需要建设、运维支持或故障响应时，请通过[部署咨询](enterprise.md#inquiry)联系我们。
+
+??? question "什么时候联系比较好？"
+
+    可以先用 Lite 自行开始。出现[这些情况请联系我们](#when-to-contact)中的情况时再联系即可。沿用同一套 API，无需重写即可扩展。
 
 ## 项目
 
