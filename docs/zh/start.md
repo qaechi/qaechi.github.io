@@ -178,7 +178,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 !!! note "用自己的文档试试"
     把文件复制到 `documents/`，并把文件名作为 `source` 发送。像示例这样的 Excel、CSV 账本无需模型即可读取。
     合同、发票、演示文稿等 PDF 由模型读取：在 `.env` 中加入密钥（`OPENAI_API_KEY`，或任何 OpenAI 兼容服务，
-    参见[模型](https://qaechi.github.io/qaechi-parser/latest/models/)），再次运行第 3 步的命令，然后指定需要的字段：
+    参见[模型选型](models.md)），再次运行第 3 步的命令，然后指定需要的字段：
 
     ```json
     {"documentId":"c-1","source":"contract.pdf","docType":"contract",

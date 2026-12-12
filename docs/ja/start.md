@@ -182,7 +182,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 !!! note "自分の文書で試す"
     ファイルを `documents/` にコピーし、そのファイル名を `source` として送ってください。サンプルのような
     Excel や CSV の台帳はモデルなしで読みます。契約書、請求書、プレゼン資料などの PDF はモデルが読みます。
-    `.env` にキーを入れ (`OPENAI_API_KEY`、または OpenAI 互換のサービス。[モデル](https://qaechi.github.io/qaechi-parser/latest/models/)を参照)、
+    `.env` にキーを入れ (`OPENAI_API_KEY`、または OpenAI 互換のサービス。[モデル選定](models.md)を参照)、
     ステップ 3 のコマンドをもう一度実行してから、欲しい項目を指定します。
 
     ```json

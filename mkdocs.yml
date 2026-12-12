@@ -129,6 +129,7 @@ nav:
       - Get started:
           - Quick start: start.md
           - Choosing a stack: stacks.md
+          - Choosing a model: models.md
           - Deployment: deploy.md
       - Technical docs:
           - Architecture: how-it-works.md
@@ -145,6 +146,7 @@ nav:
       - 도입 가이드:
           - 바로 시작하기: ko/start.md
           - 스택 선정: ko/stacks.md
+          - 모델 선정: ko/models.md
           - 설치 및 서버 구성: ko/deploy.md
       - 기술 문서:
           - 아키텍처: ko/how-it-works.md
@@ -161,6 +163,7 @@ nav:
       - 導入ガイド:
           - クイックスタート: ja/start.md
           - スタック選定: ja/stacks.md
+          - モデル選定: ja/models.md
           - 導入・サーバー構成: ja/deploy.md
       - 技術資料:
           - アーキテクチャ: ja/how-it-works.md
@@ -176,6 +179,7 @@ nav:
       - 部署指南:
           - 快速开始: zh/start.md
           - 技术栈选型: zh/stacks.md
+          - 模型选型: zh/models.md
           - 部署与服务器配置: zh/deploy.md
       - 技术文档:
           - 系统架构: zh/how-it-works.md
@@ -326,6 +330,7 @@ extra:
           link: "https://qaechi.github.io/qaechi-parser/latest/"
         - { page: start.md }
         - { page: stacks.md }
+        - { page: models.md }
         - { page: deploy.md }
         - { page: how-it-works.md }
         - { page: modules.md }

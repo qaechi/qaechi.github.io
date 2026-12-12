@@ -185,7 +185,7 @@ find it. `groundedness: yes` means the evidence was checked against the document
     Copy a file into `documents/` and send its file name as `source`. Spreadsheets and CSV ledgers
     like the sample are read without a model. Contracts, invoices, decks and other PDFs are read by a
     model: add your key to `.env` (`OPENAI_API_KEY`, or any OpenAI-compatible service, see
-    [Models](https://qaechi.github.io/qaechi-parser/latest/models/)), run the command from step 3
+    [Choosing a model](models.md)), run the command from step 3
     again, and name the fields you want:
 
     ```json
