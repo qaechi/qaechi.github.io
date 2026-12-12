@@ -30,6 +30,8 @@ model scores how well it holds up, and when you want to be sure, just turn to th
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
 [:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+[:fontawesome-brands-instagram:](https://www.instagram.com/legacyadaptor/ "Instagram @legacyadaptor"){ aria-label="Instagram @legacyadaptor" }
+[:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
 </div>
@@ -154,6 +156,26 @@ instead of guessed. [Architecture](how-it-works.md)
     [GitHub](https://github.com/qaechi/qaechi-contracts)
     [Schemas](schemas/v1/job-message.schema.json)
 
+-   **qaechi-java**
+
+    ---
+
+    Java 17+ libraries on Maven Central: the contracts as records, a parser HTTP client, a
+    transactional outbox, and Spring Boot starters for both. One BOM keeps them in step.
+
+    [GitHub](https://github.com/qaechi/qaechi-java)
+    [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)
+
+-   **qaechi-outbox**
+
+    ---
+
+    Saves a parse request in the same transaction as your own data (PostgreSQL, MySQL), so no
+    request is lost on the way to Kafka. Shares its table with the Java outbox.
+
+    [GitHub](https://github.com/qaechi/qaechi-outbox)
+    [PyPI](https://pypi.org/project/qaechi-outbox/)
+
 -   **qaechi-examples**
 
     ---
@@ -170,5 +192,6 @@ instead of guessed. [Architecture](how-it-works.md)
 - Questions and ideas: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - Bugs and requests: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - Security: [private advisory](https://github.com/qaechi/qaechi-parser/security/advisories/new)
+- Short videos and new posts: [Instagram](https://www.instagram.com/legacyadaptor/) and [Threads](https://www.threads.com/@legacyadaptor) (@legacyadaptor)
 - Enterprise use: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)
 

@@ -29,6 +29,8 @@ hide: [navigation, toc]
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
 [:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+[:fontawesome-brands-instagram:](https://www.instagram.com/legacyadaptor/ "Instagram @legacyadaptor"){ aria-label="Instagram @legacyadaptor" }
+[:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
 </div>
@@ -95,11 +97,13 @@ flowchart LR
 
 | 저장소 | 역할 |
 |---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/), [PyPI](https://pypi.org/project/qaechi-parser/) |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 추출 엔진: 라이브러리, CLI, HTTP 서비스, Kafka worker. PDF, PPTX, XLSX, DOCX, HWPX(한글), HTML, CSV를 읽고, OCR을 켜면 스캔 문서와 이미지도 읽습니다. 값마다 `quote`와 `page`를 함께 반환. [문서](https://qaechi.github.io/qaechi-parser/latest/ko/), [PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md) | 즉시 배포 가능한 Lite, Scale 스택. Kafka, pgvector 확장을 포함한 PostgreSQL, Redis, Grafana, 선택형 SeaweedFS 데이터 레이크, 보안 스캔, 부하 테스트. 릴리스마다 검증된 버전 조합을 고정 |
 | [qaechi-sink](https://github.com/qaechi/qaechi-sink/blob/main/README.ko.md) | 완료된 작업의 값과 근거를 PostgreSQL, Supabase, MySQL, MongoDB, webhook, S3의 Parquet 파일로 적재. RAG용 근거 벡터를 pgvector에 적재하고 OpenTelemetry 지표를 노출, [PyPI](https://pypi.org/project/qaechi-sink/) |
 | [qaechi-batch](https://github.com/qaechi/qaechi-batch/blob/main/README.ko.md) | 문서 아카이브 일괄 추출: 실행(run)별 처리율 제어, 재시도, 리포트를 담당하는 coordinator와, 스크립트나 Airflow에서 실행을 트리거하는 클라이언트와 CLI, 웹 페이지를 크롤링해 실행으로 넘기는 크롤러, [PyPI](https://pypi.org/project/qaechi-batch/), [Batch 스택](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts/blob/main/README.ko.md) | 모든 모듈이 공유하는 메시지와 API 스키마(Python 모델, JSON Schema) |
+| [qaechi-java](https://github.com/qaechi/qaechi-java) | Java 17 이상용 라이브러리: 계약 레코드, 파서 HTTP 클라이언트, 트랜잭셔널 아웃박스와 각각의 Spring Boot 스타터. BOM 하나로 버전을 맞춤, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi) |
+| [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 저장(PostgreSQL, MySQL)해 Kafka로 가는 도중 요청이 사라지지 않게 함. Java 아웃박스와 같은 테이블을 사용, [PyPI](https://pypi.org/project/qaechi-outbox/) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 애플리케이션과 qaechi-batch를 스케줄 실행하는 Airflow DAG(사이트 크롤링 DAG 포함) |
 
 ## 문의처
@@ -107,5 +111,6 @@ flowchart LR
 - 질문과 제안: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - 버그 리포트와 기능 요청: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - 보안 취약점: [비공개 제보](https://github.com/qaechi/qaechi-parser/security/advisories/new)
+- 짧은 영상과 새 글: [Instagram](https://www.instagram.com/legacyadaptor/), [Threads](https://www.threads.com/@legacyadaptor) (@legacyadaptor)
 - 엔터프라이즈 도입 문의: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)
 

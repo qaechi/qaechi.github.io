@@ -29,6 +29,8 @@ hide: [navigation, toc]
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
 [:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+[:fontawesome-brands-instagram:](https://www.instagram.com/legacyadaptor/ "Instagram @legacyadaptor"){ aria-label="Instagram @legacyadaptor" }
+[:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
 </div>
@@ -95,11 +97,13 @@ flowchart LR
 
 | 仓库 | 作用 |
 |---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。[文档](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽取引擎：库、CLI、HTTP 服务、Kafka worker。读取 PDF、PPTX、XLSX、DOCX、HWPX（韩国 Hancom Office）、HTML、CSV，开启 OCR 后也能读取扫描件和图片。每个值都附带 `quote` 和 `page`。[文档](https://qaechi.github.io/qaechi-parser/)、[PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | 开箱即用的 Lite、Scale 技术栈。Kafka、带 pgvector 的 PostgreSQL、Redis、Grafana、可选的 SeaweedFS 数据湖、安全扫描、压测。每个版本都是一组经过测试的版本组合 |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB、webhook 或 S3 中的 Parquet 文件；还把用于 RAG 的依据向量写入 pgvector，并输出 OpenTelemetry 指标 · [PyPI](https://pypi.org/project/qaechi-sink/) |
-| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | 对整个文档归档进行提取：负责每次运行的节奏控制、重试和报告的 coordinator，以及从脚本或 Airflow 启动运行的客户端和 CLI，以及把网页抓取后交给运行的爬虫 · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch 技术栈](stacks.md#batch) |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 把已完成作业的值和依据写入 PostgreSQL、Supabase、MySQL、MongoDB、webhook 或 S3 中的 Parquet 文件；还把用于 RAG 的依据向量写入 pgvector，并输出 OpenTelemetry 指标、[PyPI](https://pypi.org/project/qaechi-sink/) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | 对整个文档归档进行提取：负责每次运行的节奏控制、重试和报告的 coordinator，以及从脚本或 Airflow 启动运行的客户端和 CLI，以及把网页抓取后交给运行的爬虫、[PyPI](https://pypi.org/project/qaechi-batch/)、[Batch 技术栈](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
+| [qaechi-java](https://github.com/qaechi/qaechi-java) | 面向 Java 17 及以上的库：契约记录、解析器 HTTP 客户端、事务性 outbox，以及两者的 Spring Boot starter。一个 BOM 统一版本。[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi) |
+| [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | 在同一事务中保存业务数据变更和解析请求（PostgreSQL、MySQL），请求不会在发往 Kafka 途中丢失。与 Java outbox 共用同一张表。[PyPI](https://pypi.org/project/qaechi-outbox/) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用，以及按计划运行 qaechi-batch 的 Airflow DAG（包括抓取站点的 DAG） |
 
 ## 联系方式
@@ -107,4 +111,5 @@ flowchart LR
 - 问题和想法：[GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - 缺陷和需求：[Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - 安全：[私下报告](https://github.com/qaechi/qaechi-parser/security/advisories/new)
+- 短视频和新帖子：[Instagram](https://www.instagram.com/legacyadaptor/)、[Threads](https://www.threads.com/@legacyadaptor)（@legacyadaptor）
 - 企业采用：[ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)

@@ -7,13 +7,19 @@ evidence-backed data: every value comes with the quote and page it was read from
 
 ## Projects
 
-| Repository | What it is | Status |
-|---|---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | Evidence-first extraction engine: library, CLI, HTTP service and Kafka worker. Job store on PostgreSQL, MySQL or MongoDB. [Docs](https://qaechi.github.io/qaechi-parser/), [PyPI](https://pypi.org/project/qaechi-parser/) | Released |
-| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | Ready-to-run Lite and Scale stacks: Kafka, PostgreSQL, sink, Grafana, Trivy-scanned images and a load test | Lite and Scale available |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | Loads finished jobs, values and evidence into PostgreSQL, Supabase, MySQL, MongoDB or a signed webhook | New |
-| [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | Message and API schemas shared by every module: Python models and JSON Schema | New |
-| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Calling the parser from Python, TypeScript, Java and curl | Available |
+| Repository | What it is |
+|---|---|
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | Extraction engine: library, CLI, HTTP service and Kafka worker. Reads PDF, PPTX, XLSX, DOCX, HWPX, HTML and CSV, and scans and images with OCR. [Docs](https://qaechi.github.io/qaechi-parser/), [PyPI](https://pypi.org/project/qaechi-parser/) |
+| [qaechi-stack](https://github.com/qaechi/qaechi-stack) | Ready-to-run Lite, Scale and Batch stacks with Kafka, PostgreSQL, Grafana, Trivy-scanned images and a load test |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | Writes finished jobs, values and evidence to PostgreSQL, pgvector, MySQL, MongoDB, a signed webhook or Parquet |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | Extraction over whole archives: pacing, retries, reports and a site crawler |
+| [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | Message and API schemas shared by every module: Python models and JSON Schema |
+| [qaechi-java](https://github.com/qaechi/qaechi-java) | Java 17+ libraries on Maven Central: contracts, parser client, outbox and Spring Boot starters |
+| [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | Saves parse requests in the same transaction as your own data, so none is lost on the way to Kafka |
+| [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Sample apps in Python, Node.js, TypeScript and Java, and Airflow DAGs for batch runs |
+
+Short videos about the project are posted on [Instagram](https://www.instagram.com/legacyadaptor/)
+and [Threads](https://www.threads.com/@legacyadaptor) as @legacyadaptor. The site footer links both.
 
 The site is in English, Korean, Japanese and Simplified Chinese (header language picker), and explains why
 qaechi ([Why qaechi](https://qaechi.github.io/why/)) and which modules to run for which needs: [Choose a stack](https://qaechi.github.io/stacks/),
