@@ -5,25 +5,19 @@ description: 根拠つきのドキュメント抽出オープンソース。抽�
 hide: [navigation, toc]
 ---
 
-<div class="qaechi-hero" markdown>
+<div class="qaechi-vhero" markdown>
+<div class="qaechi-vhero__text" markdown>
 
-<img class="qaechi-mark" src="../assets/brand/qaechi-avatar.svg" alt="qaechi ロゴ">
-
-# qaechi
+# 値ごとに出典がついて返ります
 
 <p class="qaechi-say">読み方は「キャッチー」</p>
 
-<p class="qaechi-tagline" lang="ja">値をキャッチして、<mark>領収書（根拠）</mark>まで残す。</p>
-
-<p lang="ja">AI が取り出した値には、どれも領収書が付きます。エンジンが原文と照合し、評価モデルが根拠をもう一度採点するので、気になるときは書かれたページを開くだけです。</p>
+<p lang="ja">契約書、請求書、韓国の公文書(HWPX)を入れると、必要な値を取り出し、値ごとに原文の文とページをつけて返します。動画は qaechi で作った確認アプリを、実際に使う順に見せています。</p>
 
 <div class="qaechi-actions" markdown>
 [:material-rocket-launch: クイックスタート (Lite)](start.md){ .md-button .md-button--primary }
 [スタック選定](stacks.md){ .md-button }
-[qaechi-parser ドキュメント](https://qaechi.github.io/qaechi-parser/){ .md-button }
 </div>
-
-<p class="qaechi-start-note">リリースタグを 1 つ取得して <code>.env</code> を埋めるだけで、全体が立ち上がります。</p>
 
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
@@ -33,6 +27,23 @@ hide: [navigation, toc]
 [:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
+</div>
+<figure class="qaechi-vhero__demo">
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-label="確認アプリに文書をアップロードすると値が入り、値ごとに原文の文とページが表示される動画"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="動画の区間"><button type="button" data-i="0"><i><b></b></i>アップロード</button><button type="button" data-i="1"><i><b></b></i>抽出</button><button type="button" data-i="2"><i><b></b></i>根拠の確認</button><button type="button" data-i="3"><i><b></b></i>空欄</button><button type="button" data-i="4"><i><b></b></i>保存</button></div>
+<figcaption>qaechi API で作った確認アプリの例です。会社名、金額、文書の内容は例です。</figcaption>
+</figure>
+</div>
+
+<div class="qaechi-feats">
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="6.6" data-to="10.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>押すと原文が表示されます</h3><p>値の横の page 3 を押すと、そのページの該当する文に蛍光ペンが引かれます。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="10.6" data-to="13.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>なければ空欄にします</h3><p>文書に書かれていない値は推測せず、「根拠なし」として残します。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="15.7" data-to="17.4" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>根拠ごと保存します</h3><p>承認した値は、出典の文書とページがついたまま業務 DB に入ります。</p></div>
+</div>
+
+<div class="qaechi-both">
+<div class="qaechi-both__text"><h2 class="qaechi-both__title">PC でもスマートフォンでも同じ根拠</h2><p lang="ja">結果の形式がひとつなので、どんな画面を作っても、値ごとに同じ文とページがついてきます。</p><p class="qaechi-both__note">どちらの画面も qaechi API で作った例です。</p></div>
+<div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="../assets/home/demo_mobile_ja_poster.jpg" src="../assets/home/demo_mobile_ja.mp4" aria-hidden="true"></video></div></div>
 </div>
 
 ## 導入効果

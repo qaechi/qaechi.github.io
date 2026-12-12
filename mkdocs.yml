@@ -374,9 +374,9 @@ extra_css:
   - stylesheets/extra.css
   - stylesheets/brand.css
 
-# Home hero: animated background and logo intro (does nothing on pages without .qaechi-hero).
 extra_javascript:
-  - javascripts/qaechi-hero.js
+  # Home: the demo video's parts, and the clips that play only while on screen (does nothing on other pages).
+  - javascripts/qaechi-home.js
   - javascripts/qaechi-overview.js
   # Links into a content tab or a collapsed block open it first.
   - javascripts/qaechi-tabs.js
