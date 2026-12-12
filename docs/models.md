@@ -50,35 +50,35 @@ Check your GPU memory first: the `Memory` value in `nvidia-smi` on NVIDIA, or th
 - The model must fit in memory with room left for the document. If it is close, take the row below.
 - If long documents come back with many `null`s, move one row up.
 - This table follows published specs and hardware needs. We will add qaechi's own measurements when they are done.
-- An Ollama model without the **tools** tag (for example `gemma3`) cannot extract values. Pick others from the [tool-capable models](https://ollama.com/search?c=tools).
+- With `QAECHI_LLM_PROVIDER=ollama` a model does not need the **tools** tag. Through Ollama's OpenAI-compatible address it does: a model without it (for example `gemma3`) cannot extract values there. See the [tool-capable models](https://ollama.com/search?c=tools).
 
 ## Step 3. Connect it { #connect }
 
-Three environment variables choose the model. In a stack, put the same values in `.env` and run the
+A few environment variables choose the model. In a stack, put the same values in `.env` and run the
 [start command](start.md#run) again.
 
 ### Ollama (local) { #connect-ollama }
 
 ```bash
-OLLAMA_CONTEXT_LENGTH=32768 ollama serve      # run the Ollama server in one terminal
-ollama pull qwen3.8:27b                       # download the model in another
-
-export OPENAI_BASE_URL=http://localhost:11434/v1
-export OPENAI_API_KEY=ollama                  # any non-empty value
-export QAECHI_LLM_MODEL=qwen3.8:27b
+ollama pull qwen3.8:27b                 # download the model
+export QAECHI_LLM_PROVIDER=ollama       # no key needed; qwen3.8:27b is the default model
+export QAECHI_LLM_MODEL=gemma4:12b      # only if you picked another model in step 2
+qaechi-parser doctor                    # checks the server, the model and its context
 ```
 
-!!! danger "Keep `OLLAMA_CONTEXT_LENGTH`"
-    When it is smaller than the document, Ollama **drops the start of the document and still answers without an
-    error**. Values then come back `null` or with the wrong evidence, and the model looks weak. Raise it for long
-    documents; larger values use more memory.
+qaechi-parser 2.12.0 and later talk to Ollama directly and size the context to each document. If a
+document still does not fit, it asks again with a larger context, and at the limit it fails with
+`source_too_large` instead of answering from part of the document.
 
-From a stack (Docker) to Ollama on your machine, set `OPENAI_BASE_URL` to:
+From a stack (Docker) to Ollama on your machine, set `QAECHI_OLLAMA_URL=http://host.docker.internal:11434`.
+On a Linux server, start Ollama with `OLLAMA_HOST=0.0.0.0:11434` and block port 11434 from outside
+with a firewall. To run Ollama inside the stack instead, see [Deployment](deploy.md#ollama).
 
-| Environment | Value |
-|---|---|
-| Docker Desktop (Mac, Windows) | `http://host.docker.internal:11434/v1` |
-| Linux server | `http://<server IP>:11434/v1`. Start Ollama with `OLLAMA_HOST=0.0.0.0:11434` and block port 11434 from outside with a firewall |
+??? note "Through Ollama's OpenAI-compatible address"
+    `OPENAI_BASE_URL=http://localhost:11434/v1` with any non-empty `OPENAI_API_KEY` also works, but
+    Ollama then keeps its default context and **drops the start of a longer document without an
+    error**: values come back `null` and the model looks weak. On that route, start Ollama with
+    `OLLAMA_CONTEXT_LENGTH=32768` or more and pick a model with the **tools** tag.
 
 ### Gemini (free tier) { #connect-gemini }
 
@@ -137,7 +137,7 @@ Needed only to store evidence vectors in a database or to turn on retrieval. Pla
 
 - Indexing and search must use the same dimensions. When you change the model, change the dimension setting too.
 - English-first models such as `nomic-embed-text` are reported to do much worse on Korean search.
-- qaechi-parser's retrieval (`QAECHI_RETRIEVE`) is tested with OpenAI embeddings only. Keep it off with a local model.
+- With a local chat model, retrieval (`QAECHI_RETRIEVE`) stays off until you set `QAECHI_EMBEDDING_PROVIDER=ollama`, so document chunks are not sent to a cloud embeddings API. Settings: [Retrieval and embeddings](https://qaechi.github.io/qaechi-parser/latest/models/#embeddings).
 
 ### Licenses (checked at the source on 2026-12-12) { #licenses }
 

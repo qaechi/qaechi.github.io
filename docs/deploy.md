@@ -14,7 +14,7 @@ description: How to prepare servers for qaechi, where each module runs, minimum 
 | **OS** | 64-bit Linux, x86_64 or arm64: Ubuntu 24.04 LTS, Debian 13, RHEL or Rocky 9 and similar. macOS and Windows (WSL 2) for development |
 | **Containers** | Docker Engine 27+ with Compose v2 for a single host; Kubernetes 1.30+ for clusters |
 | **Python** | 3.11 to 3.13, only if you install the packages directly instead of using the images |
-| **Outbound network** | PyPI and Docker Hub while building; your LLM endpoint if you use one. Nothing else |
+| **Outbound network** | PyPI and Docker Hub while building; your LLM endpoint if you use a paid one; the Ollama model library once, to download a local model. Nothing else |
 | **Storage** | SSD. Kafka and the databases need persistent volumes |
 | **Time** | NTP on every host (traces and Kafka timestamps) |
 
@@ -51,7 +51,8 @@ Ports, all on the internal network unless you publish them:
 
 Starting points; very large PDFs need more memory per worker, and OCR adds about 1 s of CPU for
 each scanned page.
-Measure your own documents with `scripts/loadtest.py` in qaechi-stack.
+Measure your own documents with `scripts/loadtest.py` in qaechi-stack. The `ollama` profile needs
+memory for the model on top of these; see [Choosing a model](models.md#step-2).
 
 === "By stack"
 
@@ -98,7 +99,7 @@ pgvector.
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -109,7 +110,7 @@ pgvector.
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # set the passwords and the internal token
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -124,6 +125,33 @@ pgvector.
     again with `--build`: the parser and every worker get Tesseract with Korean and English data
     (about 90 MB more). See [Scanned documents](how-it-works.md#ocr).
 
+### Free local models (Ollama) { #ollama }
+
+Lite and Scale can both run the model inside the stack, so documents stay inside your network and
+nothing is billed per token. Add to `.env`:
+
+```bash
+COMPOSE_PROFILES=ollama          # with others: COMPOSE_PROFILES=lake,ollama
+QAECHI_LLM_PROVIDER=ollama
+QAECHI_LLM_MODEL=qwen3.8:27b     # pick by GPU memory, see Choosing a model
+```
+
+The first two lines go together: the profile starts Ollama, and `QAECHI_LLM_PROVIDER` points the parser (in
+Scale, every worker too) at it. The first start downloads the model into the `ollama-models` volume
+before the parser starts (about 18 GB for `qwen3.8:27b`); later starts reuse it.
+
+| Setup | Do this |
+|---|---|
+| NVIDIA GPU | Add `-f stacks/ollama-gpu.yml` after the stack file. Needs the NVIDIA Container Toolkit on the host |
+| CPU only | Nothing more. Practical only for small models such as `gemma4:e4b` |
+| Mac, or Ollama already on the host | Docker Desktop on a Mac cannot pass the GPU into a container. Run Ollama on the host, leave the profile off and set `QAECHI_OLLAMA_URL=http://host.docker.internal:11434` |
+
+Check the model with `docker compose ... exec parser qaechi-parser doctor`. `OLLAMA_NUM_PARALLEL`
+(default `1`) is how many requests the Ollama server runs at once; every parser process and worker
+shares it. Lower `QAECHI_OLLAMA_MAX_CTX` when memory runs out. The **Model calls** row of the
+dashboard shows tokens per minute and call time per model. Which model to pick:
+[Choosing a model](models.md).
+
 ## Versions { #versions }
 
 Each qaechi-stack release is one tested set of exact versions. Check out its tag to start the same
@@ -131,6 +159,7 @@ set again later.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas | Java modules | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.6.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.4](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.4) | 2.10.0 | 1.5.0 | 0.5.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |

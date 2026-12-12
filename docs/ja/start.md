@@ -9,7 +9,7 @@ description: リリースタグを 1 つ取得して .env を埋めるだけで 
 <p class="qaechi-motto">リリースタグを 1 つ取得して <code>.env</code> を埋めるだけで、<mark>全体が立ち上がります</mark>。</p>
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # change-me を 2 つ置き換えるだけ
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -91,11 +91,11 @@ docker --version && docker compose version
 ## 1. ダウンロード { #download }
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.5` はリリース名で、一緒に検証されたバージョンの組み合わせ 1 つを指します。タグで取得すれば、
+`2026.12.6` はリリース名で、一緒に検証されたバージョンの組み合わせ 1 つを指します。タグで取得すれば、
 検証済みのものをそのまま使えます。
 
 ## 2. パスワードを 2 つ設定 { #configure }
@@ -182,7 +182,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 !!! note "自分の文書で試す"
     ファイルを `documents/` にコピーし、そのファイル名を `source` として送ってください。サンプルのような
     Excel や CSV の台帳はモデルなしで読みます。契約書、請求書、プレゼン資料などの PDF はモデルが読みます。
-    `.env` にキーを入れ (`OPENAI_API_KEY`、または OpenAI 互換のサービス。[モデル選定](models.md)を参照)、
+    [無料のローカルモデル](#local-model)を設定するか、`.env` にキーを入れ (`OPENAI_API_KEY`、または OpenAI 互換のサービス。[モデル選定](models.md)を参照)、
     ステップ 3 のコマンドをもう一度実行してから、欲しい項目を指定します。
 
     ```json
@@ -190,7 +190,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
      "fields":[{"name":"party","kind":"text"},{"name":"fee","kind":"integer"}]}
     ```
 
-    キーがなければ、結果は `"stub": true` と空の値で返ります。推測した値で埋めることはありません。
+    モデルがなければ、結果は `"stub": true` と空の値で返ります。推測した値で埋めることはありません。
 
 ## 6. ダッシュボードを開く { #dashboard }
 
@@ -202,6 +202,62 @@ overview** ダッシュボードが最初に開きます。見るべき数字は
 | Jobs in range、Success rate | どれだけ読み、そのうちどれだけ成功したか |
 | Job p95 | 文書 1 件にかかる時間 |
 | Values with verified evidence | 文書の中で実際に見つかった引用つきの値の割合 |
+
+## 無料のローカルモデルで始める { #local-model }
+
+Ollama で公開モデルをローカルに動かせば、契約書、請求書、プレゼン資料をトークン料金なしで読め、文書も
+マシンの外に出ません。自分の文書で値を取りこぼすようなら、有料モデルに切り替えます
+([モデル選定のステップ 4](models.md#step-4))。
+
+=== "この PC の Ollama"
+
+    Mac、Windows PC、または Ollama をすでに入れたサーバー向けです。[ollama.com/download](https://ollama.com/download)
+    から Ollama をインストールし、モデルをダウンロードします。
+
+    ```bash
+    ollama pull qwen3.8:27b      # 約 18 GB。GPU (または統合) メモリ 24 GB 向け
+    ```
+
+    `.env` に追加します。
+
+    ```bash
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_OLLAMA_URL=http://host.docker.internal:11434
+    ```
+
+    Linux では、コンテナから接続できるように Ollama を `OLLAMA_HOST=0.0.0.0:11434` で起動し、ポート 11434 は
+    ファイアウォールで外部から遮断してください。
+
+=== "スタック内の Ollama"
+
+    Linux サーバー向けです。スタックが Ollama コンテナも起動し、初回起動時にモデルをダウンロードします
+    (`qwen3.8:27b` は約 18 GB)。`.env` に追加します。
+
+    ```bash
+    COMPOSE_PROFILES=ollama
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_LLM_MODEL=qwen3.8:27b
+    ```
+
+    NVIDIA GPU がある場合 (NVIDIA Container Toolkit が必要)、ステップ 3 の起動コマンドでスタックファイルの
+    後ろに `-f stacks/ollama-gpu.yml` を付けます。GPU なしの CPU だけなら、`gemma4:e4b` のような小さな
+    モデルが現実的です。
+
+ステップ 3 の起動コマンドをもう一度実行し、最初の文書を送る前にモデルを確認します。
+
+```bash
+docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml exec parser qaechi-parser doctor
+```
+
+最初の行が次のように `ok` なら準備完了です。
+
+```text
+LLM        ok    ollama  qwen3.8:27b  256K context, thinking off
+```
+
+`doctor` はプロンプトを送らずにサーバーとモデルだけを確認し、問題があれば直し方を表示します。あとは上の
+「自分の文書で試す」のように契約書を送ります。GPU メモリ、Mac、CPU ごとのモデル選びは
+[モデル選定](models.md#step-2)にまとめています。
 
 ## アプリから使う
 
@@ -308,7 +364,7 @@ LITE="docker compose --env-file versions.env --env-file .env -f stacks/lite/dock
 | `port is already allocated` | ほかのプログラムが 3000 か 3100 番ポートを使っています。止めるか、`stacks/lite/docker-compose.yml` の左側のポート番号を変えてください |
 | `401 unauthorized` | 送ったトークンが `.env` の値と違います。ステップ 5 の `TOKEN=` の行で読み直してください |
 | ジョブが `failed`、`source_not_found` | ファイルが `documents/` にないか、`source` の名前が違います |
-| `"stub": true` | この種類の文書を読むモデルが設定されていません。上の「自分の文書で試す」を参照してください |
+| `"stub": true` | この種類の文書を読むモデルが設定されていません。[無料のローカルモデルで始める](#local-model)または上の「自分の文書で試す」を参照してください |
 | Windows で `bad interpreter` や `\r` のエラー | スクリプトが Windows の改行で取得されています。WSL の中で clone し直してください |
 
 それでも解決しなければ [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions) で質問してください。

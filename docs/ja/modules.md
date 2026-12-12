@@ -76,7 +76,7 @@ flowchart TB
     | *(なし)* | エンジン: CSV とテキスト、プラグイン |
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韓国 Hancom Office)、HTML と MHTML、HTTP ソース |
     | `html` | Web ページの本文判定の向上(メニューやバナーを除外) |
-    | `llm` | LLM 抽出と判定(社内モデルを含む OpenAI 互換エンドポイント) |
+    | `llm` | LLM 抽出と判定: ローカルモデル (Ollama)、または OpenAI 互換エンドポイント |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry のメトリクスとトレース |
     | `kafka` | キューモード: ワーカーと API からの発行 |
@@ -84,6 +84,9 @@ flowchart TB
     | `redis` | すべてのプロセスで共有する結果キャッシュと LLM 呼び出し制限 |
     | `s3` | AWS S3 または S3 互換ストレージ (SeaweedFS、Ceph、Cloudflare R2) のソース |
     | `ocr` | スキャンした PDF のページと画像ファイル (PNG、JPEG、TIFF) を Tesseract OCR で読む。Tesseract 本体が必要 (`-ocr` のコンテナタグに同梱) |
+
+    - `qaechi-parser doctor` はプロンプトを送らずに、モデルサーバー、モデル、コンテキストを確認します。モデルの設定を変えたあとに実行します。
+    - retrieval 用の埋め込みは `QAECHI_EMBEDDING_PROVIDER` (`openai` または `ollama`) で別に設定します。チャットモデルがローカルなら、埋め込みもローカルに置けます。
 
 === "qaechi-sink"
 
@@ -100,7 +103,7 @@ flowchart TB
 | やりたいこと | モジュール | インフラ | スタック |
 |---|---|---|---|
 | Python アプリ内でファイルを解析 | qaechi-parser `[parse]` | なし | Library |
-| どんな文書でも LLM で根拠つき抽出 | qaechi-parser `[llm]` | LLM エンドポイント(クラウドまたは社内) | すべて |
+| どんな文書でも LLM で根拠つき抽出 | qaechi-parser `[llm]` | ローカルモデル (Ollama、無料) または有料 API | すべて |
 | Java、Node.js などから HTTP で呼ぶ | qaechi-parser `[server]` | サーバー 1 台 | Lite |
 | 処理量、遅延、根拠の品質を見る | `[otel]` とダッシュボード | VictoriaMetrics、Tempo、Grafana | Lite 以上 |
 | 再起動してもジョブと結果を保持 | `[postgres]`、`[mysql]`、`[mongodb]` のいずれか | 自社 DB | Lite 以上 |
@@ -112,5 +115,5 @@ flowchart TB
 | Airflow から定期的にアーカイブを処理する | qaechi-batch クライアント | Batch スタック | Batch |
 | Web ページ(イントラネット、Wiki、公的なお知らせ)から、ページへのリンク付きで抽出する | qaechi-batch `[crawl]` | オブジェクトストレージ | Batch |
 | 意味で値を検索し、引用とページを示す | qaechi-sink `[vectors]` | pgvector を使う PostgreSQL、埋め込み API | Scale、Batch |
-| 文書とモデルを社内ネットワークに置く | `[llm]` と社内モデル | GPU または CPU の推論サーバー | Enterprise |
+| 文書とモデルを社内ネットワークに置く | `[llm]` と Ollama のローカルモデル | GPU、Mac または CPU | すべて (スタックは `ollama` プロファイル)。外部通信を遮断した閉域網は Enterprise |
 | スキャン文書と画像を読み、OCR で読んだ値は確認に回す | qaechi-parser `[ocr]` と Tesseract | CPU、1 ページ約 1 秒 | すべて (スタックは `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |

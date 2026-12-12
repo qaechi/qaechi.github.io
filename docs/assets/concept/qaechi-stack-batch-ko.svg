@@ -84,7 +84,7 @@
   <g class="ov-n" style="--i:0"><g class="ov-b"><rect class="box gold" x="436" y="198" width="176" height="72" rx="12"/><text class="hy" x="524" y="234" text-anchor="middle" dominant-baseline="central">근거 검증</text></g></g>
   <g class="ov-n" style="--i:0"><g class="ov-b"><rect class="dash" x="433" y="356" width="180" height="56" rx="12"/><g transform="translate(449,370)"><g fill="none" stroke="#8b96a3" stroke-width="2"><circle cx="14" cy="8" r="5"/><path d="M4,26 C4,19 9,16 14,16 C19,16 24,19 24,26"/></g></g><text class="hm" x="489" y="384" dominant-baseline="central">관리자 검토</text></g></g>
   <g class="ov-n" style="--i:0"><g class="ov-b"><rect class="box" x="646" y="356" width="212" height="56" rx="12"/><g transform="translate(662,370)"><g fill="none" stroke="#8b96a3" stroke-width="2"><rect x="6" y="6" width="16" height="16" rx="3"/><path d="M10,2 V6 M18,2 V6 M10,22 V26 M18,22 V26 M2,10 H6 M2,18 H6 M22,10 H26 M22,18 H26"/></g><path d="M14,9 L15.6,12.4 L19,14 L15.6,15.6 L14,19 L12.4,15.6 L9,14 L12.4,12.4 Z" fill="#8b96a3"/></g><text class="h" x="702" y="384" dominant-baseline="central">평가 모델</text></g></g>
-  <text class="lb mono" x="752" y="430" text-anchor="middle" style="font-size:13px">LangChain</text>
+  <text class="lb" x="752" y="430" text-anchor="middle" style="font-size:13px">로컬 무료 또는 유료</text>
   <!-- example JSON -->
   <g><g class="ov-b">
     <rect class="box" x="670" y="168" width="160" height="132" rx="12"/>

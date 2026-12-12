@@ -14,7 +14,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 | **操作系统** | 64 位 Linux，x86_64 或 arm64：Ubuntu 24.04 LTS、Debian 13、RHEL 或 Rocky 9 等。开发可用 macOS、Windows（WSL 2） |
 | **容器** | 单台服务器用 Docker Engine 27+ 和 Compose v2；集群用 Kubernetes 1.30+ |
 | **Python** | 3.11 至 3.13，仅在不使用镜像、直接安装软件包时需要 |
-| **出站网络** | 构建时访问 PyPI 和 Docker Hub；使用 LLM 时访问 LLM 端点。除此之外无需其他 |
+| **出站网络** | 构建时访问 PyPI 和 Docker Hub；使用付费 LLM 时访问其端点；本地模型只在首次下载时访问一次 Ollama 模型库。除此之外无需其他 |
 | **存储** | SSD。Kafka 和数据库需要持久卷 |
 | **时间** | 所有服务器启用 NTP（用于链路追踪和 Kafka 时间戳） |
 
@@ -49,7 +49,7 @@ description: 为 qaechi 准备服务器、各模块的运行位置、各技术�
 
 ## 服务器规格
 
-以下是参考起点；非常大的 PDF 每个 worker 需要更多内存，OCR 每读取一页扫描件约多用 1 秒 CPU。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。
+以下是参考起点；非常大的 PDF 每个 worker 需要更多内存，OCR 每读取一页扫描件约多用 1 秒 CPU。请用 qaechi-stack 中的 `scripts/loadtest.py` 对你自己的文档进行测量。使用 `ollama` profile 时，模型还需要额外的内存，参见[模型选型](models.md#step-2)。
 
 === "按技术栈"
 
@@ -97,7 +97,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -108,7 +108,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 设置密码和内部令牌
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -122,12 +122,36 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
     要读取扫描的 PDF 页面和图片，在 `.env` 中设置 `QAECHI_PARSER_IMAGE_VARIANT=ocr`，再用 `--build` 重新启动：
     parser 和每个 worker 都会带上 Tesseract（韩语和英语数据），镜像约增加 90 MB。参见 [扫描文档](how-it-works.md#ocr)。
 
+### 免费本地模型（Ollama） { #ollama }
+
+Lite 和 Scale 都可以在技术栈内一起运行模型。文档不会离开你的网络，也没有 token 费用。在 `.env` 中加入：
+
+```bash
+COMPOSE_PROFILES=ollama          # 与其他 profile 一起：COMPOSE_PROFILES=lake,ollama
+QAECHI_LLM_PROVIDER=ollama
+QAECHI_LLM_MODEL=qwen3.8:27b     # 按 GPU 内存选择，参见模型选型
+```
+
+前两行要一起设置：profile 启动 Ollama，`QAECHI_LLM_PROVIDER` 让解析器（Scale 中还有所有 worker）使用它。首次
+启动时，会在解析器启动前把模型下载到 `ollama-models` 卷（`qwen3.8:27b` 约 18 GB），之后的启动直接复用。
+
+| 环境 | 设置 |
+|---|---|
+| NVIDIA GPU | 在技术栈文件后加上 `-f stacks/ollama-gpu.yml`。主机需要 NVIDIA Container Toolkit |
+| 仅 CPU | 无需其他设置。只适合 `gemma4:e4b` 这样的小模型 |
+| Mac，或主机上已有 Ollama | Mac 上的 Docker Desktop 无法把 GPU 传给容器。在主机上运行 Ollama，不启用该 profile，并设置 `QAECHI_OLLAMA_URL=http://host.docker.internal:11434` |
+
+用 `docker compose ... exec parser qaechi-parser doctor` 检查模型连接。`OLLAMA_NUM_PARALLEL`（默认 `1`）
+是 Ollama 服务器同时处理的请求数，所有解析器进程和 worker 共用。内存不足时调低 `QAECHI_OLLAMA_MAX_CTX`。
+仪表盘的 **Model calls** 一行显示每个模型每分钟的 token 数和调用耗时。如何选择模型，参见[模型选型](models.md)。
+
 ## 版本 { #versions }
 
 每个 qaechi-stack 版本都是一组一起测试过的确切版本。之后要启动相同的组合，checkout 对应的标签即可。
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema | Java 模块 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.6.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.4](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.4) | 2.10.0 | 1.5.0 | 0.5.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |

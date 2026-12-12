@@ -10,16 +10,16 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [Why qaechi](https://qaechi.github.io/why/): why extracted values need their quote and page, and what that changes
 - [Architecture](https://qaechi.github.io/how-it-works/): engine, quote check, queue and worker pool, outbox
 - [Scanned documents](https://qaechi.github.io/how-it-works/#ocr): OCR with Tesseract, off by default (`QAECHI_OCR=tesseract`, the `-ocr` image tags, or `QAECHI_PARSER_IMAGE_VARIANT=ocr` in a stack); values read by OCR are marked `provenance.ocr` and are never treated as verified, so they go to review
-- [Modules](https://qaechi.github.io/modules/): every library and server, where each runs, and which ones each feature needs
+- [Modules](https://qaechi.github.io/modules/): every library and server, where each runs, and which ones each feature needs; the parser's `llm` extra works with local models (Ollama) and OpenAI-compatible endpoints, `qaechi-parser doctor` checks the model, and `QAECHI_EMBEDDING_PROVIDER` sets embeddings apart
 
 ## Get started
 
-- [Quick start](https://qaechi.github.io/start/): get one release tag, fill in .env and the Lite stack is up; then read a first document with its quote and page
+- [Quick start](https://qaechi.github.io/start/): get one release tag, fill in .env and the Lite stack is up; then read a first document with its quote and page, and read contracts and other PDFs with a free local model (Ollama on the host or inside the stack, `QAECHI_LLM_PROVIDER=ollama`, checked with `qaechi-parser doctor`)
 - [Choosing a stack](https://qaechi.github.io/stacks/): Lite, Scale and Batch stacks by volume and environment
 - [Choosing a model](https://qaechi.github.io/models/): free local models (Ollama) by hardware, free cloud and paid models by cost and accuracy, licenses, and how to measure; dated, as of 2026-12-12
-- [Deployment](https://qaechi.github.io/deploy/): servers, minimum and recommended specs, supported databases, tested versions per qaechi-stack release
+- [Deployment](https://qaechi.github.io/deploy/): servers, minimum and recommended specs, supported databases, tested versions per qaechi-stack release, and the `ollama` profile that runs a free local model inside the stack (`COMPOSE_PROFILES=ollama` with `QAECHI_LLM_PROVIDER=ollama`; NVIDIA GPU with `-f stacks/ollama-gpu.yml`; on a Mac, Ollama on the host through `host.docker.internal`)
 - [qaechi-parser: Getting started](https://qaechi.github.io/qaechi-parser/latest/getting-started/): install and parse a first document from the CLI, Python or HTTP
-- [qaechi-parser: Models](https://qaechi.github.io/qaechi-parser/latest/models/): OpenAI, Gemini or a local model, and what each costs
+- [qaechi-parser: Models](https://qaechi.github.io/qaechi-parser/latest/models/): OpenAI, Gemini or a local model through the native Ollama provider, separate embeddings, `doctor`, and what each costs
 
 ## qaechi-parser docs
 
