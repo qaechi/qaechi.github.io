@@ -1,132 +1,158 @@
 ---
 title: 모델 선정
-og_title: qaechi 모델 선정 가이드 — 무료 로컬 모델부터 유료 모델까지 (2026-12 기준)
-description: qaechi-parser에 연결할 LLM을 고르는 가이드입니다. 무료 로컬 모델(Ollama)을 하드웨어별로, 무료 클라우드와 유료 모델을 비용과 정확도별로 비교하고, 라이선스와 측정 방법을 함께 안내합니다. 2026-12-12 기준.
+og_title: "qaechi 모델 선정: 무료 로컬 모델부터 유료 모델까지 (2026-12 기준)"
+description: qaechi-parser에 연결할 LLM을 네 단계로 고릅니다. 문서를 밖으로 보내도 되는지 정하고, 장비에 맞는 모델을 고르고, 연결하고, 내 문서로 확인한 뒤 필요할 때만 유료로 올립니다. 2026-12-12 기준.
 ---
 
 # 모델 선정
 
-<p class="qaechi-motto">무료 모델로 끝까지 쓸 수 있습니다. 정확도가 더 필요할 때만 <mark>유료로 올립니다</mark>.</p>
+<p class="qaechi-motto">무료 모델로 시작해서, 내 문서로 확인한 뒤 <mark>필요할 때만 유료로 올립니다</mark>.</p>
 
-!!! warning "이 페이지는 2026년 12월 12일 기준입니다"
-    AI 모델은 몇 달마다 새로 나오고, 가격과 무료 등급 조건도 자주 바뀝니다. 이 페이지의 추천, 모델 크기,
-    라이선스는 **2026-12-12**, 유료 가격은 **2026-11** 공급자 가격표 기준입니다. 분기마다 다시 점검하며,
-    다음 점검은 **2027-03** 예정입니다. 도입 전에는 각 공급자의 원문 페이지를 직접 확인하시기 바랍니다.
+!!! warning "2026년 12월 12일 기준"
+    모델과 가격은 몇 달마다 바뀝니다. 추천, 모델 크기, 라이선스는 **2026-12-12**, 유료 가격은 **2026-11**
+    공급자 가격표 기준입니다. 다음 점검은 **2027-03**입니다.
 
-어떤 모델을 쓰더라도 qaechi의 검증은 똑같이 적용됩니다. 모든 인용은 원문과 글자 그대로 대조하고, 근거를
-찾지 못한 값은 `null`로 돌려줍니다. 약한 모델은 **틀린 숫자가 아니라 `null`과 인용 불일치가 늘어나는
-것**으로 드러납니다. 그래서 무료 모델로 시작해도 위험하지 않고, 부족한 부분이 숫자로 보입니다.
+## 한눈에 고르기 { #quick-pick }
 
-## 고르는 순서 { #how-to-choose }
-
-| 순서 | 질문 | 이렇게 하면 | 고르는 등급 |
-|---|---|---|---|
-| 1 | 문서가 외부로 나가면 안 되는가 (계약, 인사, 의료, NDA) | 내 PC나 사내 서버에서 실행합니다 | [무료 로컬](#local) |
-| 2 | 공개해도 되는 문서로 빠르게 시험하는가 | 키 하나만 받아 바로 씁니다 | [무료 클라우드](#free-cloud) |
-| 3 | 내 문서로 측정해 보니 `null`이 많은가 | 측정 결과가 기준에 못 미칠 때만 올립니다 | [유료](#paid) |
-
-| 등급 | 대상 | 비용 | 문서 반출 |
-|---|---|---|---|
-| **무료 · 로컬** (기본 권장) | 개인, 스타트업, 기밀 문서를 다루는 모든 팀 | 0원 (하드웨어만) | 없음 |
-| 무료 · 클라우드 | 공개 문서로 시험 | 0원, 호출 한도 있음 | 있음, **공급자 개선에 쓰일 수 있음** |
-| **유료** | 계약, 금융, 공공처럼 더 세심해야 하는 업무, 대량 처리 | 토큰당 과금 | 학습 미사용 약정 아래 |
-| 사내 GPU | 외부 통신이 차단된 기업 | 하드웨어 | 없음. [엔터프라이즈](enterprise.md) 구축 |
-
-## 무료 로컬 모델 (Ollama) { #local }
-
-[Ollama](https://ollama.com/)로 공개 모델을 받아 내 PC나 사내 서버에서 실행합니다. 문서가 밖으로 나가지 않고
-토큰 비용이 없습니다. qaechi-parser가 모델에 요구하는 능력은 **tools(함수 호출)** 하나입니다.
-
-### 하드웨어별 추천 (2026-12-12 기준) { #local-hardware }
-
-| 하드웨어 (GPU 메모리, 또는 Apple 통합 메모리) | 추천 모델 | 받는 크기 | 컨텍스트 | 맞는 문서 |
-|---|---|---|---|---|
-| CPU만, 또는 8 GB | `gemma4:e4b` | 약 7~10 GB | 128K | 시험, 짧은 문서. CPU에서는 느립니다 |
-| 12~16 GB | `gemma4:12b` | 약 8 GB | 256K | 표가 적은 문서 |
-| **24 GB** (RTX 4090/5090, Apple 32 GB) | **`qwen3.8:27b`** (기본 권장) | 약 18 GB | 256K | 표, 여러 쪽 문서에서 가장 무난 |
-| 24 GB, 속도 우선 | `gemma4:26b` (MoE) | 약 16~19 GB | 256K | 같은 메모리에서 더 빠름 |
-| 48 GB 이상 (워크스테이션, Apple 64 GB 이상) | `qwen4:35b-a3b` | 약 37 GB | 1M | 긴 계약서, 매뉴얼을 통째로 |
-
-- **`qwen3.8:27b`로 시작합니다.** 메모리가 모자라면 `gemma4:12b`로 내리고, 긴 문서에서 `null`이 많으면 `qwen4:35b-a3b`로 올립니다.
-- 이 추천은 공개된 모델 사양과 하드웨어 기준입니다. qaechi의 측정 결과는 측정이 끝나는 대로 이 페이지에 추가합니다.
-- **쓰지 않을 모델:** Ollama에서 tools 표시가 없는 모델(예: `gemma3` 계열)은 추출에 쓸 수 없습니다. [tools 지원 모델 목록](https://ollama.com/search?c=tools)에서 확인합니다.
-
-!!! danger "Ollama의 컨텍스트 길이를 꼭 늘려 주세요"
-    Ollama는 기본 컨텍스트가 문서보다 짧으면 **앞부분을 조용히 버리고** 답합니다. 이때 값이 `null`로 나오거나
-    근거가 엉뚱해져서, 모델이 약한 것처럼 보입니다. Ollama 서버를 띄울 때 `OLLAMA_CONTEXT_LENGTH`를
-    문서 길이에 맞게(예: `32768` 이상) 지정합니다. 값이 클수록 메모리를 더 씁니다.
-
-### 임베딩 모델 (선택) { #embeddings }
-
-임베딩은 근거 벡터를 DB에 저장하거나 아주 긴 문서에서 retrieval을 켤 때만 필요합니다. 대부분의 문서는
-임베딩 없이 통째로 넣는 편이 정확합니다.
-
-| 모델 | 받는 크기 | 차원 | 추천 |
-|---|---|---|---|
-| **`bge-m3`** | 1.2 GB | 1024 (고정) | 한국어를 포함한 다국어 기본 권장. CPU로도 충분 |
-| `qwen3-embedding:0.6b` | 639 MB | 32~4096 중 선택 | 가장 가벼움 |
-| `qwen3-embedding:4b`, `:8b` | 2.5 GB, 4.7 GB | 32~4096 중 선택 | 다국어 성능이 높은 편, GPU 권장 |
-
-- 영어 중심 임베딩 모델(예: `nomic-embed-text`)은 한국어 검색 품질이 크게 떨어진다는 보고가 있어 권장하지 않습니다.
-- 색인할 때와 검색할 때의 차원이 같아야 합니다. 모델을 바꾸면 차원 설정도 함께 맞춥니다.
-- qaechi-parser의 retrieval은 현재 OpenAI 임베딩으로만 시험했습니다. 로컬 모델에서는 retrieval을 끈 채로 쓰시기 바랍니다.
-
-## 무료 클라우드 (Gemini 무료 등급) { #free-cloud }
-
-카드 없이 [Google AI Studio](https://aistudio.google.com/)에서 키를 받아 바로 씁니다. 품질이 좋고 컨텍스트가 깁니다.
-
-!!! danger "기밀 문서는 보내지 마세요"
-    Google 가격표는 무료 등급의 입력을 *제품 개선에 사용*한다고 표시합니다(유료 등급은 사용하지 않음).
-    계약서, 개인정보, NDA 대상 문서는 무료 등급으로 보내지 말고 로컬 모델이나 유료 등급을 쓰시기 바랍니다.
-
-## 유료 모델 { #paid }
-
-계약, 금융, 공공 문서처럼 더 세심하고 정확해야 하는 업무, 또는 호출 한도 없이 대량으로 처리할 때 씁니다.
-유료 API는 계약상 입력을 학습에 쓰지 않습니다. 도입 전에 공급자의 데이터 약정을 확인하시기 바랍니다.
-
-### 비용과 정확도 (USD / 100만 토큰, 입력 / 출력, 2026-11 기준) { #paid-tiers }
-
-| 등급 | OpenAI | Gemini (유료) | 맞는 업무 |
-|---|---|---|---|
-| 대량, 저비용 | `gpt-6-luna` 0.10 / 0.50, `gpt-4o-mini` 0.15 / 0.60 (현재 기본값) | `gemini-3.5-flash-lite` 0.30 / 2.50 | 단순한 문서를 많이 처리 |
-| **균형** (기업 기본 권장) | `gpt-6.1-terra` 1 / 5 | `gemini-3.8-flash` 0.75 / 3.75 (2026-12-31까지의 가격) | 표, 여러 쪽 문서 |
-| 고정밀 | `gpt-6.2-sol` 2 / 10 | | 계약, 금융처럼 표현이 모호하고 쪽을 넘나드는 문서 |
-| 최고 난도 | `gpt-6.2-astra` 8 / 40 | | 가장 어려운 문서만 |
-
-- 가격은 [OpenAI](https://developers.openai.com/api/docs/pricing), [Gemini](https://aistudio.google.com/docs/pricing) 가격표에서 다시 확인하시기 바랍니다.
-- **Claude**는 아직 지원하지 않습니다. 지원 공급자 확대는 [로드맵](https://github.com/qaechi/qaechi-parser#roadmap)에 있습니다.
-- 몇 달에 걸쳐 같은 결과가 필요하면 `QAECHI_LLM_MODEL`에 정확한 모델 ID를 고정하고, 바꾸기 전에 다시 측정합니다.
-
-## 라이선스 (2026-12-12 원문 확인) { #licenses }
-
-추천한 공개 모델은 모두 상업적으로 사용할 수 있습니다. Ollama 페이지에는 라이선스가 표시되지 않으므로,
-원 저장소의 모델 카드를 기준으로 확인했습니다.
-
-| 모델 | 라이선스 | 확인한 원문 |
+| 내 상황 | 쓸 모델 | 연결 |
 |---|---|---|
-| Qwen3.8 (27B) | Apache 2.0 | [Hugging Face 모델 카드](https://huggingface.co/Qwen/Qwen3.8-27B) |
-| Qwen4 | Apache 2.0 | Hugging Face 모델 카드 |
-| Gemma 4 | Apache 2.0 | [Gemma 4 라이선스](https://gemma.ai/resources/apache-2/). 이전 Gemma 이용약관은 Gemma 4에 적용되지 않습니다 |
-| bge-m3 | MIT | [Hugging Face 모델 카드](https://huggingface.co/BAAI/bge-m3) |
-| qwen3-embedding | Apache 2.0 | [Hugging Face 모델 카드](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) |
+| 기밀 문서, GPU 메모리 24 GB | `qwen3.8:27b` (로컬, 무료) | [Ollama](#connect-ollama) |
+| 기밀 문서, GPU 없음 또는 메모리가 작음 | `gemma4:12b`, CPU만 있으면 `gemma4:e4b` | [Ollama](#connect-ollama) |
+| 공개해도 되는 문서로 먼저 시험 | `gemini-3.8-flash` (무료 등급) | [Gemini](#connect-gemini) |
+| 무료 모델로 측정했더니 `null`이 많음 | `gpt-6.1-terra` (유료) | [OpenAI](#connect-openai) |
 
-- 라이선스는 모델 가중치에 대한 것입니다. 다른 배포처에서 포장된 형태로 받으면 그 배포처의 약관이 따로 붙을 수 있습니다.
-- 같은 이름의 계열이라도 크기에 따라 라이선스가 다를 수 있습니다(예: 초대형 Qwen3.8 모델은 별도 라이선스). 표에 적힌 크기만 확인했습니다.
+표에서 바로 고를 수 있으면 [3단계 연결](#connect)로 넘어갑니다. 아래 1~4단계는 표의 각 행을 어떻게 정했는지와
+다른 경우를 설명합니다.
 
-## 바꾸기 전에 측정 { #measure }
+## 1단계. 문서를 밖으로 보내도 되는지 정하기 { #step-1 }
 
-모델 순위는 문서에 따라 달라집니다. 더 큰 모델에 비용을 쓰기 전에 내 문서로 먼저 측정합니다.
+| 문서 | 고를 곳 | 비용 | 문서가 나가는 곳 |
+|---|---|---|---|
+| 계약, 인사, 의료, NDA 대상 | **로컬 모델** ([2단계](#step-2)) | 0원 (장비만) | 없음 |
+| 공개 보고서, 홍보 자료 | **Gemini 무료 등급** | 0원, 호출 한도 있음 | Google. **무료 등급 입력은 Google 제품 개선에 쓰입니다** |
+| 기밀이지만 로컬 정확도가 모자람 | **유료 API** ([4단계](#step-4)) | 토큰당 과금 | 공급자. 입력을 학습에 쓰지 않는 약정 아래 |
+| 외부 통신이 막힌 사내망 | 사내 GPU 서버 | 장비 | 없음. [엔터프라이즈](enterprise.md) 구축 |
+
+Gemini 무료 등급에는 계약서, 개인정보, NDA 대상 문서를 보내지 않습니다.
+
+## 2단계. 장비에 맞는 로컬 모델 고르기 { #step-2 }
+
+먼저 GPU 메모리를 확인합니다. NVIDIA는 `nvidia-smi`의 `Memory` 값, Mac은 **이 Mac에 관하여**의 메모리 값입니다
+(Apple은 CPU와 GPU가 메모리를 나눠 씁니다).
+
+| GPU 메모리 | 모델 | 받는 크기 | 한 번에 읽는 양 | 맞는 문서 |
+|---|---|---|---|---|
+| 없음 (CPU만) 또는 8 GB | `gemma4:e4b` | 약 7~10 GB | 128K 토큰 | 시험, 짧은 문서. CPU에서는 느립니다 |
+| 12~16 GB | `gemma4:12b` | 약 8 GB | 256K | 표가 적은 문서 |
+| **24 GB** (RTX 4090/5090, Mac 32 GB) | **`qwen3.8:27b`** | 약 18 GB | 256K | 표, 여러 쪽 문서. 기본 추천 |
+| 24 GB, 속도가 더 중요 | `gemma4:26b` | 약 16~19 GB | 256K | 같은 메모리에서 더 빠름 |
+| 48 GB 이상 (Mac 64 GB 이상) | `qwen4:35b-a3b` | 약 37 GB | 1M | 긴 계약서, 매뉴얼을 통째로 |
+
+- 모델 크기는 메모리보다 작아야 하고, 문서를 읽을 여유도 남아야 합니다. 애매하면 한 줄 아래 모델을 고릅니다.
+- 처리해 보고 긴 문서에서 `null`이 많으면 한 줄 위 모델로 올립니다.
+- 이 표는 공개 사양과 장비 기준입니다. qaechi 측정 결과는 나오는 대로 추가합니다.
+- Ollama에서 **tools** 표시가 없는 모델(예: `gemma3`)은 값을 추출하지 못합니다. 다른 모델은 [tools 지원 목록](https://ollama.com/search?c=tools)에서 고릅니다.
+
+## 3단계. 연결하기 { #connect }
+
+qaechi-parser는 환경 변수 세 개로 모델을 정합니다. 스택에서는 같은 값을 `.env`에 넣고
+[기동 명령](start.md#run)을 다시 실행합니다.
+
+### Ollama (로컬) { #connect-ollama }
+
+```bash
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve      # 터미널 하나에서 Ollama 서버 실행
+ollama pull qwen3.8:27b                       # 다른 터미널에서 모델 받기
+
+export OPENAI_BASE_URL=http://localhost:11434/v1
+export OPENAI_API_KEY=ollama                  # 비어 있지 않은 아무 값
+export QAECHI_LLM_MODEL=qwen3.8:27b
+```
+
+!!! danger "`OLLAMA_CONTEXT_LENGTH`를 빼지 마세요"
+    이 값이 문서보다 작으면 Ollama는 **문서 앞부분을 버리고도 오류 없이 답합니다**. 그러면 값이 `null`로 나오거나
+    근거가 엉뚱해져서 모델이 약한 것처럼 보입니다. 긴 문서를 다루면 더 크게 잡습니다. 클수록 메모리를 더 씁니다.
+
+스택(Docker)에서 내 PC의 Ollama에 붙일 때 `OPENAI_BASE_URL`은 다음과 같습니다.
+
+| 환경 | 값 |
+|---|---|
+| Docker Desktop (Mac, Windows) | `http://host.docker.internal:11434/v1` |
+| Linux 서버 | `http://<서버 IP>:11434/v1`. Ollama를 `OLLAMA_HOST=0.0.0.0:11434`로 실행하고, 11434 포트는 방화벽으로 외부에서 막습니다 |
+
+### Gemini (무료 등급) { #connect-gemini }
+
+[Google AI Studio](https://aistudio.google.com/)에서 키를 받습니다. 카드는 필요 없습니다.
+
+```bash
+export OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+export OPENAI_API_KEY=<Gemini 키>
+export QAECHI_LLM_MODEL=gemini-3.8-flash
+```
+
+### OpenAI (유료) { #connect-openai }
+
+```bash
+export OPENAI_API_KEY=<OpenAI 키>
+export QAECHI_LLM_MODEL=gpt-6.1-terra
+```
+
+`OPENAI_BASE_URL`은 비워 둡니다. 설정 전체는 qaechi-parser 문서의
+[LLM 모델 선택](https://qaechi.github.io/qaechi-parser/latest/ko/models/)에 있습니다.
+
+## 4단계. 내 문서로 확인하고, 필요할 때만 올리기 { #step-4 }
+
+모델이 약해도 qaechi는 틀린 값을 내지 않습니다. 근거를 원문과 대조해 찾지 못한 값은 `null`로 돌려주므로,
+약한 모델은 **`null`과 인용 불일치가 늘어나는 것**으로 드러납니다. 그래서 무료로 시작해 숫자를 보고 정하면 됩니다.
 
 1. 실제 문서 20~50건을 골라 기대하는 값을 적어 둡니다.
-2. 후보 두 개(예: 로컬 `qwen3.8:27b`와 유료 `gpt-6.1-terra`)로 같은 문서를 처리합니다.
-3. 필드별로 일치한 값의 수, `null`로 나온 값의 수, `quoteCheck.notInSource`에 들어간 인용의 수를 비교합니다.
-4. 기준을 넘는 가장 저렴한 모델을 골라 모델 ID를 고정합니다.
+2. 지금 모델과 후보 모델 하나로 같은 문서를 처리합니다.
+3. 필드별로 맞은 값, `null`로 나온 값, `quoteCheck.notInSource`에 들어간 인용의 수를 셉니다.
+4. 기준을 넘는 가장 싼 모델을 고르고, `QAECHI_LLM_MODEL`에 정확한 모델 ID를 고정합니다.
 
-## 연결 방법 { #setup }
+### 올릴 때 고르는 유료 모델 (USD / 100만 토큰, 입력 / 출력, 2026-11 기준) { #paid }
 
-환경 변수 세 개(`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `QAECHI_LLM_MODEL`)로 모델을 정합니다. Ollama, Gemini,
-OpenAI별 설정 예시는 qaechi-parser 문서의 [LLM 모델 선택](https://qaechi.github.io/qaechi-parser/latest/ko/models/)에 있습니다.
-스택에서는 같은 변수를 `.env`에 넣고 다시 기동합니다([바로 시작하기](start.md#first-document)).
+| 언제 | OpenAI | Gemini (유료) |
+|---|---|---|
+| 단순한 문서를 많이, 싸게 | `gpt-6-luna` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
+| **표, 여러 쪽 문서 (기업 기본 추천)** | `gpt-6.1-terra` 1 / 5 | `gemini-3.8-flash` 0.75 / 3.75 (2026-12-31까지 가격) |
+| 계약, 금융처럼 표현이 모호하고 쪽을 넘나드는 문서 | `gpt-6.2-sol` 2 / 10 | |
+| 위 모델로도 `null`이 남는 가장 어려운 문서 | `gpt-6.2-astra` 8 / 40 | |
+
+- 현재 기본값 `gpt-4o-mini`(0.15 / 0.60)는 키만 넣었을 때 쓰입니다.
+- 가격은 [OpenAI](https://developers.openai.com/api/docs/pricing), [Gemini](https://aistudio.google.com/docs/pricing) 가격표에서 다시 확인합니다.
+- Claude는 아직 지원하지 않습니다([로드맵](https://github.com/qaechi/qaechi-parser#roadmap)).
+
+## 참고 { #reference }
+
+### 임베딩 모델 { #embeddings }
+
+근거 벡터를 DB에 저장하거나 retrieval을 켤 때만 필요합니다. 기본 추출에는 쓰지 않습니다.
+
+| 모델 | 받는 크기 | 차원 | 언제 |
+|---|---|---|---|
+| **`bge-m3`** | 1.2 GB | 1024 | 한국어를 포함한 다국어 기본 추천. CPU로 충분 |
+| `qwen3-embedding:0.6b` | 639 MB | 32~4096 중 선택 | 가장 가볍게 |
+| `qwen3-embedding:4b`, `:8b` | 2.5 GB, 4.7 GB | 32~4096 중 선택 | GPU가 있고 검색 품질을 더 높일 때 |
+
+- 색인과 검색의 차원은 같아야 합니다. 모델을 바꾸면 차원 설정도 바꿉니다.
+- `nomic-embed-text` 같은 영어 중심 모델은 한국어 검색 품질이 크게 떨어진다는 보고가 있습니다.
+- qaechi-parser의 retrieval(`QAECHI_RETRIEVE`)은 OpenAI 임베딩으로만 시험했습니다. 로컬 모델을 쓸 때는 꺼 둡니다.
+
+### 라이선스 (2026-12-12 원문 확인) { #licenses }
+
+추천한 공개 모델은 모두 상업적으로 쓸 수 있습니다. Ollama 페이지에는 라이선스가 없어서 원 저장소에서 확인했습니다.
+
+| 모델 | 라이선스 | 원문 |
+|---|---|---|
+| Qwen3.8 (27B) | Apache 2.0 | [모델 카드](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Qwen4 | Apache 2.0 | Hugging Face 모델 카드 |
+| Gemma 4 | Apache 2.0 | [Gemma 4 라이선스](https://gemma.ai/resources/apache-2/). 이전 Gemma 이용약관은 적용되지 않음 |
+| bge-m3 | MIT | [모델 카드](https://huggingface.co/BAAI/bge-m3) |
+| qwen3-embedding | Apache 2.0 | [모델 카드](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) |
+
+라이선스는 모델 가중치에 대한 것입니다. 다른 배포처에서 포장된 모델을 받으면 그 배포처 약관이 더 붙을 수 있습니다.
+같은 계열도 크기마다 다를 수 있어(초대형 Qwen3.8은 별도 라이선스) 표에 적은 크기만 확인했습니다.
 
 <div class="qaechi-actions" markdown style="justify-content:flex-start">
 [바로 시작하기](start.md){ .md-button }
