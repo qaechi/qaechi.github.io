@@ -15,7 +15,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 | **OS** | 64비트 Linux, x86_64 또는 arm64: Ubuntu 24.04 LTS, Debian 13, RHEL이나 Rocky 9 등. 개발용으로 macOS, Windows(WSL 2) |
 | **컨테이너** | 서버 1대는 Docker Engine 27+와 Compose v2, 클러스터는 Kubernetes 1.30+ |
 | **Python** | 3.11에서 3.13. 이미지 대신 패키지를 직접 설치할 때만 |
-| **외부 통신** | 빌드할 때 PyPI와 Docker Hub, LLM을 쓰면 LLM 엔드포인트. 그 외에는 없음 |
+| **외부 통신** | 빌드할 때 PyPI와 Docker Hub, 유료 LLM을 쓰면 그 엔드포인트, 로컬 모델을 처음 받을 때 한 번 Ollama 모델 저장소. 그 외에는 없음 |
 | **저장 장치** | SSD. Kafka와 DB는 영구 볼륨 필요 |
 | **시간** | 모든 서버에 NTP(trace와 Kafka 타임스탬프) |
 
@@ -51,7 +51,8 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 ## 서버 사양
 
 산정 기준값입니다. 대용량 PDF는 worker당 메모리가 더 필요하고, OCR은 스캔한 쪽마다 CPU를 약 1초 더 씁니다. 실제 문서로 qaechi-stack의
-`scripts/loadtest.py` 부하 테스트를 수행해 사이징하시기 바랍니다.
+`scripts/loadtest.py` 부하 테스트를 수행해 사이징하시기 바랍니다. `ollama` profile을 쓰면 모델이 쓸 메모리가
+따로 필요합니다([모델 선정](models.md#step-2) 참고).
 
 === "스택별"
 
@@ -99,7 +100,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -110,7 +111,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 비밀번호와 내부 토큰 설정
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -125,6 +126,32 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
     기동합니다. parser와 모든 worker에 Tesseract(한국어, 영어 데이터)가 들어갑니다(이미지 약 90 MB 증가).
     [스캔 문서](how-it-works.md#ocr)를 참고하시기 바랍니다.
 
+### 무료 로컬 모델 (Ollama) { #ollama }
+
+Lite와 Scale 모두 스택 안에서 모델을 함께 기동할 수 있습니다. 문서가 사내망 밖으로 나가지 않고, 토큰
+비용도 없습니다. `.env`에 추가합니다.
+
+```bash
+COMPOSE_PROFILES=ollama          # 다른 profile과 함께: COMPOSE_PROFILES=lake,ollama
+QAECHI_LLM_PROVIDER=ollama
+QAECHI_LLM_MODEL=qwen3.8:27b     # GPU 메모리에 맞춰 선택, 모델 선정 참고
+```
+
+앞의 두 줄은 함께 넣어야 합니다. profile은 Ollama를 기동하고, `QAECHI_LLM_PROVIDER`는 파서(Scale에서는 모든
+worker도)가 그 Ollama를 쓰게 합니다. 최초 기동 때 파서보다 먼저 모델을 `ollama-models` 볼륨에 받고
+(`qwen3.8:27b`는 약 18GB), 이후 기동에서는 받아 둔 모델을 그대로 씁니다.
+
+| 환경 | 설정 |
+|---|---|
+| NVIDIA GPU | 스택 파일 뒤에 `-f stacks/ollama-gpu.yml`을 붙입니다. 호스트에 NVIDIA Container Toolkit이 필요합니다 |
+| CPU만 | 추가 설정은 없습니다. `gemma4:e4b` 같은 작은 모델만 현실적입니다 |
+| Mac, 또는 호스트에 Ollama가 이미 있음 | Mac의 Docker Desktop은 컨테이너에 GPU를 넘기지 못합니다. 호스트에서 Ollama를 실행하고, profile은 끈 채 `QAECHI_OLLAMA_URL=http://host.docker.internal:11434`를 설정합니다 |
+
+모델 연결은 `docker compose ... exec parser qaechi-parser doctor`로 점검합니다. `OLLAMA_NUM_PARALLEL`
+(기본 `1`)은 Ollama 서버가 동시에 처리하는 요청 수이며, 모든 파서 프로세스와 worker가 나눠 씁니다.
+메모리가 부족하면 `QAECHI_OLLAMA_MAX_CTX`를 낮춥니다. 대시보드의 **Model calls** 행에서 모델별 분당
+토큰과 호출 시간을 확인할 수 있습니다. 모델 선택은 [모델 선정](models.md)을 참고합니다.
+
 ## 버전 { #versions }
 
 qaechi-stack 릴리스 하나는 함께 검증을 마친 버전 조합입니다. 동일한 구성을 다시 기동하려면 해당 태그를
@@ -132,6 +159,7 @@ checkout하면 됩니다.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.4](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.4) | 2.10.0 | 1.5.0 | 0.5.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
 | [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |

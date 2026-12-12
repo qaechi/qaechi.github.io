@@ -9,7 +9,7 @@ description: 取一个发布标签，填好 .env，qaechi Lite 技术栈就启�
 <p class="qaechi-motto">取一个发布标签，填好 <code>.env</code>，<mark>整个技术栈就启动了</mark>。</p>
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # 只需替换两个 change-me
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -90,11 +90,11 @@ docker --version && docker compose version
 ## 1. 下载 { #download }
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.5` 是一个发布版本，即一组经过共同测试的版本组合。使用标签获取，就能得到与测试时完全相同的内容。
+`2026.12.6` 是一个发布版本，即一组经过共同测试的版本组合。使用标签获取，就能得到与测试时完全相同的内容。
 
 ## 2. 设置两个密码 { #configure }
 
@@ -177,7 +177,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 
 !!! note "用自己的文档试试"
     把文件复制到 `documents/`，并把文件名作为 `source` 发送。像示例这样的 Excel、CSV 账本无需模型即可读取。
-    合同、发票、演示文稿等 PDF 由模型读取：在 `.env` 中加入密钥（`OPENAI_API_KEY`，或任何 OpenAI 兼容服务，
+    合同、发票、演示文稿等 PDF 由模型读取：设置[免费本地模型](#local-model)，或在 `.env` 中加入密钥（`OPENAI_API_KEY`，或任何 OpenAI 兼容服务，
     参见[模型选型](models.md)），再次运行第 3 步的命令，然后指定需要的字段：
 
     ```json
@@ -185,7 +185,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
      "fields":[{"name":"party","kind":"text"},{"name":"fee","kind":"integer"}]}
     ```
 
-    没有密钥时，结果以 `"stub": true` 和空值返回，绝不会填入猜测的值。
+    没有模型时，结果以 `"stub": true` 和空值返回，绝不会填入猜测的值。
 
 ## 6. 打开仪表盘 { #dashboard }
 
@@ -197,6 +197,59 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 | Jobs in range、Success rate | 读取了多少，其中成功了多少 |
 | Job p95 | 一份文档需要多长时间 |
 | Values with verified evidence | 带有在文档中确实找到的引用的值所占比例 |
+
+## 用免费本地模型开始 { #local-model }
+
+用 Ollama 在本地运行开放模型，读取合同、发票、演示文稿没有 token 费用，文档也不会离开你的机器。如果在
+你的文档上漏掉了值，再换成付费模型（[模型选型第 4 步](models.md#step-4)）。
+
+=== "本机上的 Ollama"
+
+    适用于 Mac、Windows 电脑，或已经装好 Ollama 的服务器。从 [ollama.com/download](https://ollama.com/download)
+    安装 Ollama，然后下载模型：
+
+    ```bash
+    ollama pull qwen3.8:27b      # 约 18 GB，适合 24 GB GPU（或统一）内存
+    ```
+
+    在 `.env` 中加入：
+
+    ```bash
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_OLLAMA_URL=http://host.docker.internal:11434
+    ```
+
+    在 Linux 上，请用 `OLLAMA_HOST=0.0.0.0:11434` 启动 Ollama，让容器能够连接，并用防火墙阻止外部访问
+    11434 端口。
+
+=== "技术栈内的 Ollama"
+
+    适用于 Linux 服务器。技术栈会一起启动 Ollama 容器，并在首次启动时下载模型（`qwen3.8:27b` 约 18 GB）。
+    在 `.env` 中加入：
+
+    ```bash
+    COMPOSE_PROFILES=ollama
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_LLM_MODEL=qwen3.8:27b
+    ```
+
+    有 NVIDIA GPU 时（需要 NVIDIA Container Toolkit），在第 3 步启动命令的技术栈文件后加上
+    `-f stacks/ollama-gpu.yml`。只用 CPU 时，适合 `gemma4:e4b` 这样的小模型。
+
+再次运行第 3 步的启动命令，在发送第一份文档前检查模型：
+
+```bash
+docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml exec parser qaechi-parser doctor
+```
+
+第一行像下面这样显示 `ok` 即可：
+
+```text
+LLM        ok    ollama  qwen3.8:27b  256K context, thinking off
+```
+
+`doctor` 不发送提示词，只检查服务器和模型，有问题时会给出修复方法。之后像上面“用自己的文档试试”那样发送
+合同即可。按 GPU 内存、Mac、CPU 选择模型，参见[模型选型](models.md#step-2)。
 
 ## 在应用中使用
 
@@ -303,7 +356,7 @@ LITE="docker compose --env-file versions.env --env-file .env -f stacks/lite/dock
 | `port is already allocated` | 其他程序占用了 3000 或 3100 端口。停止它，或修改 `stacks/lite/docker-compose.yml` 中左侧的端口号 |
 | `401 unauthorized` | 发送的令牌与 `.env` 中的不同。用第 5 步的 `TOKEN=` 那行重新读取 |
 | 作业 `failed`，`source_not_found` | 文件不在 `documents/` 中，或 `source` 中的名称不一致 |
-| `"stub": true` | 没有为这类文档配置模型。参见上面的“用自己的文档试试” |
+| `"stub": true` | 没有为这类文档配置模型。参见[用免费本地模型开始](#local-model)或上面的“用自己的文档试试” |
 | Windows 上出现 `bad interpreter` 或 `\r` 错误 | 脚本被下载成了 Windows 换行符。请在 WSL 内重新克隆 |
 
 仍然无法解决？请在 [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions) 提问。

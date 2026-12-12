@@ -51,34 +51,35 @@ Gemini 무료 등급에는 계약서, 개인정보, NDA 대상 문서를 보내�
 - 모델 크기는 메모리보다 작아야 하고, 문서를 읽을 여유도 남아야 합니다. 애매하면 한 줄 아래 모델을 고릅니다.
 - 처리해 보고 긴 문서에서 `null`이 많으면 한 줄 위 모델로 올립니다.
 - 이 표는 공개 사양과 장비 기준입니다. qaechi 측정 결과는 나오는 대로 추가합니다.
-- Ollama에서 **tools** 표시가 없는 모델(예: `gemma3`)은 값을 추출하지 못합니다. 다른 모델은 [tools 지원 목록](https://ollama.com/search?c=tools)에서 고릅니다.
+- `QAECHI_LLM_PROVIDER=ollama`로 연결하면 **tools** 표시가 없는 모델도 쓸 수 있습니다. OpenAI 호환 주소로 연결할 때는 tools 표시가 없는 모델(예: `gemma3`)이 값을 추출하지 못하므로 [tools 지원 목록](https://ollama.com/search?c=tools)에서 고릅니다.
 
 ## 3단계. 연결하기 { #connect }
 
-qaechi-parser는 환경 변수 세 개로 모델을 정합니다. 스택에서는 같은 값을 `.env`에 넣고
+qaechi-parser는 환경 변수 몇 개로 모델을 정합니다. 스택에서는 같은 값을 `.env`에 넣고
 [기동 명령](start.md#run)을 다시 실행합니다.
 
 ### Ollama (로컬) { #connect-ollama }
 
 ```bash
-OLLAMA_CONTEXT_LENGTH=32768 ollama serve      # 터미널 하나에서 Ollama 서버 실행
-ollama pull qwen3.8:27b                       # 다른 터미널에서 모델 받기
-
-export OPENAI_BASE_URL=http://localhost:11434/v1
-export OPENAI_API_KEY=ollama                  # 비어 있지 않은 아무 값
-export QAECHI_LLM_MODEL=qwen3.8:27b
+ollama pull qwen3.8:27b                 # 모델 받기
+export QAECHI_LLM_PROVIDER=ollama       # 키 불필요. 기본 모델은 qwen3.8:27b
+export QAECHI_LLM_MODEL=gemma4:12b      # 2단계에서 다른 모델을 골랐을 때만
+qaechi-parser doctor                    # 서버, 모델, 컨텍스트 점검
 ```
 
-!!! danger "`OLLAMA_CONTEXT_LENGTH`를 빼지 마세요"
-    이 값이 문서보다 작으면 Ollama는 **문서 앞부분을 버리고도 오류 없이 답합니다**. 그러면 값이 `null`로 나오거나
-    근거가 엉뚱해져서 모델이 약한 것처럼 보입니다. 긴 문서를 다루면 더 크게 잡습니다. 클수록 메모리를 더 씁니다.
+qaechi-parser 2.12.0부터는 Ollama에 직접 연결해 문서마다 컨텍스트 크기를 맞춥니다. 그래도 문서가 다
+들어가지 않으면 더 큰 컨텍스트로 다시 요청하고, 상한에 닿으면 문서 일부로 답하는 대신 `source_too_large`로
+실패합니다.
 
-스택(Docker)에서 내 PC의 Ollama에 붙일 때 `OPENAI_BASE_URL`은 다음과 같습니다.
+스택(Docker)에서 내 PC의 Ollama에 붙일 때는 `QAECHI_OLLAMA_URL=http://host.docker.internal:11434`를
+설정합니다. Linux 서버에서는 Ollama를 `OLLAMA_HOST=0.0.0.0:11434`로 실행하고, 11434 포트는 방화벽으로
+외부에서 막습니다. Ollama를 스택 안에서 함께 기동하려면 [설치 및 서버 구성](deploy.md#ollama)을 참고합니다.
 
-| 환경 | 값 |
-|---|---|
-| Docker Desktop (Mac, Windows) | `http://host.docker.internal:11434/v1` |
-| Linux 서버 | `http://<서버 IP>:11434/v1`. Ollama를 `OLLAMA_HOST=0.0.0.0:11434`로 실행하고, 11434 포트는 방화벽으로 외부에서 막습니다 |
+??? note "Ollama의 OpenAI 호환 주소로 연결할 때"
+    `OPENAI_BASE_URL=http://localhost:11434/v1`과 비어 있지 않은 `OPENAI_API_KEY`로도 연결할 수 있습니다.
+    다만 이때 Ollama는 기본 컨텍스트를 쓰므로 **긴 문서의 앞부분을 버리고도 오류 없이 답합니다**. 값이
+    `null`로 나와 모델이 약한 것처럼 보입니다. 이 방식에서는 Ollama를 `OLLAMA_CONTEXT_LENGTH=32768` 이상으로
+    실행하고, **tools** 표시가 있는 모델을 고릅니다.
 
 ### Gemini (무료 등급) { #connect-gemini }
 
@@ -137,7 +138,7 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 
 - 색인과 검색의 차원은 같아야 합니다. 모델을 바꾸면 차원 설정도 바꿉니다.
 - `nomic-embed-text` 같은 영어 중심 모델은 한국어 검색 품질이 크게 떨어진다는 보고가 있습니다.
-- qaechi-parser의 retrieval(`QAECHI_RETRIEVE`)은 OpenAI 임베딩으로만 시험했습니다. 로컬 모델을 쓸 때는 꺼 둡니다.
+- 채팅 모델이 로컬이면 `QAECHI_EMBEDDING_PROVIDER=ollama`를 설정하기 전까지 retrieval(`QAECHI_RETRIEVE`)이 꺼져 있습니다. 문서 조각이 클라우드 임베딩 API로 나가지 않게 하기 위해서입니다. 설정: [Retrieval and embeddings](https://qaechi.github.io/qaechi-parser/latest/models/#embeddings).
 
 ### 라이선스 (2026-12-12 원문 확인) { #licenses }
 

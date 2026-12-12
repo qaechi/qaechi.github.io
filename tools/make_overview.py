@@ -3,7 +3,8 @@
 Writes docs/assets/concept/qaechi-overview-<lang>.svg. Same layout for every language; only
 the strings in TEXT differ. Keep it a flow: short labels, no sub-lines, and do not name how
 extraction works inside (no route names): it is "extract", then "evidence check".
-The evaluator model (LangChain) is outside qaechi and grades the evidence; qaechi-sink writes to
+The evaluator model is outside qaechi and grades the evidence; its caption says it can be a free
+local model or a paid one (no product names); qaechi-sink writes to
 your DB and, with pgvector, to the RAG index (evidence vectors); qaechi-batch feeds
 whole archives, and web pages it crawls, into the same Kafka topic and writes a report per run. qaechi modules have a
 brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
@@ -44,25 +45,25 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB", evaluator="Evaluator model", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans, images", more_formats="+ more",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", evaluator_note="Free local or paid", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans, images", more_formats="+ more",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔 문서, 이미지", more_formats="외 다수",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", evaluator_note="로컬 무료 또는 유료", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔 문서, 이미지", more_formats="외 다수",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン、画像", more_formats="ほか",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", evaluator_note="ローカル無料または有料", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン、画像", more_formats="ほか",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库", evaluator="评估模型", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件、图片", more_formats="等",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", evaluator_note="本地免费或付费", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件、图片", more_formats="等",
     ),
 }
 
@@ -304,7 +305,7 @@ def svg(lang: str, t: dict) -> str:
   <rect class="ov-ring" x="436" y="198" width="176" height="72" rx="12" pathLength="1"/>
   {node(4, 433, 356, 180, 56, t['review'], kind="dash", icon="admin", tcls="hm")}
   {node(3, 646, 356, 212, 56, t['evaluator'], icon="model")}
-  <text class="lb mono ov-n" x="752" y="430" text-anchor="middle" style="--i:3;font-size:13px">LangChain</text>
+  <text class="lb ov-n" x="752" y="430" text-anchor="middle" style="--i:3;font-size:13px">{t['evaluator_note']}</text>
 
   <!-- example JSON -->
   <g class="ov-n" style="--i:4"><g class="ov-b">
@@ -527,7 +528,7 @@ def grow(level: int, t: dict, c: dict) -> str:
         node(0, 436, 198, 176, 72, t["check"], kind="ext", tcls="hy", extra=" gold"),
         card_node(433, 356, 180, 56, t["review"], kind="dash", icon="admin", tcls="hm"),
         card_node(646, 356, 212, 56, t["evaluator"], icon="model"),
-        '<text class="lb mono" x="752" y="430" text-anchor="middle" style="font-size:13px">LangChain</text>',
+        f'<text class="lb" x="752" y="430" text-anchor="middle" style="font-size:13px">{t["evaluator_note"]}</text>',
         json_card,
         card_node(870, 148, 180, 64, t["rag"], icon="rag"), card_node(870, 248, 180, 64, t["db"], icon="db"),
         card_node(40, 440, 170, 64, t["apps"], icon="app"),

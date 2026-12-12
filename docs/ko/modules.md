@@ -77,7 +77,7 @@ flowchart TB
     | *(없음)* | 엔진: CSV와 텍스트, 플러그인 |
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX(한글), HTML과 MHTML, HTTP 소스 |
     | `html` | 웹 페이지의 본문 판별 향상(메뉴와 배너 제외) |
-    | `llm` | LLM 추출과 등급 판정(사내 모델을 포함한 OpenAI 호환 엔드포인트) |
+    | `llm` | LLM 추출과 등급 판정: 로컬 모델(Ollama), 또는 OpenAI 호환 엔드포인트 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 지표와 trace |
     | `kafka` | 큐 모드: worker 기동과 API의 작업 발행 |
@@ -85,6 +85,9 @@ flowchart TB
     | `redis` | 모든 프로세스가 공유하는 결과 캐시와 LLM 호출 한도 |
     | `s3` | AWS S3나 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2)의 원본 문서 읽기 |
     | `ocr` | 스캔한 PDF 쪽과 이미지 파일(PNG, JPEG, TIFF)을 Tesseract OCR로 읽기. Tesseract 프로그램 필요(`-ocr` 컨테이너 태그에 포함) |
+
+    - `qaechi-parser doctor`는 프롬프트를 보내지 않고 모델 서버, 모델, 컨텍스트를 점검합니다. 모델 설정을 바꾼 뒤에 실행합니다.
+    - retrieval용 임베딩은 `QAECHI_EMBEDDING_PROVIDER`(`openai` 또는 `ollama`)로 따로 정합니다. 채팅 모델이 로컬이면 임베딩도 로컬에 둘 수 있습니다.
 
 === "qaechi-sink"
 
@@ -101,7 +104,7 @@ flowchart TB
 | 요구 기능 | 모듈 | 인프라 | 스택 |
 |---|---|---|---|
 | Python 애플리케이션 안에서 파일 파싱 | qaechi-parser `[parse]` | 없음 | Library |
-| 모든 문서 유형을 LLM으로 근거와 함께 추출 | qaechi-parser `[llm]` | LLM 엔드포인트(클라우드 또는 사내) | 전체 |
+| 모든 문서 유형을 LLM으로 근거와 함께 추출 | qaechi-parser `[llm]` | 로컬 모델(Ollama, 무료) 또는 유료 API | 전체 |
 | Java, Node.js 등에서 HTTP로 호출 | qaechi-parser `[server]` | 서버 1대 | Lite |
 | 처리량, 지연 시간, 근거 품질 모니터링 | `[otel]`과 대시보드 | VictoriaMetrics, Tempo, Grafana | Lite 이상 |
 | 재기동 후에도 작업과 결과 유지(영속화) | `[postgres]`, `[mysql]`, `[mongodb]` 중 하나 | 운영 DB | Lite 이상 |
@@ -113,6 +116,6 @@ flowchart TB
 | Airflow로 아카이브 배치 스케줄링 | qaechi-batch 클라이언트 | Batch 스택 | Batch |
 | 웹 페이지(인트라넷, 위키, 공공 공지)에서 페이지 링크와 함께 추출 | qaechi-batch `[crawl]` | 객체 저장소 | Batch |
 | 시맨틱 검색, 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
-| 문서와 모델을 사내망에서 운영(폐쇄망) | `[llm]`과 사내 모델 | GPU 또는 CPU 추론 서버 | Enterprise |
+| 문서와 모델을 사내망 안에 두기 | `[llm]`과 Ollama 로컬 모델 | GPU, Mac 또는 CPU | 모두(스택은 `ollama` profile). 외부 통신이 차단된 폐쇄망은 Enterprise |
 | 스캔 문서와 이미지를 읽고, OCR로 읽은 값은 검토로 보내기 | qaechi-parser `[ocr]`와 Tesseract | CPU, 쪽당 약 1초 | 모두(스택은 `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 

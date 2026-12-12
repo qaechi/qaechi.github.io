@@ -50,33 +50,32 @@ description: 分四步为 qaechi-parser 选择 LLM：确定文档能否外发，
 - 模型要能装进显存，还要留出读取文档的余量。比较勉强时，选下一行的模型。
 - 长文档 `null` 较多时，升到上一行的模型。
 - 此表依据公开规格和硬件需求。qaechi 自己的测量结果出来后会补充。
-- Ollama 中没有 **tools** 标记的模型 (例如 `gemma3`) 无法抽取值。其他模型请在 [支持 tools 的模型](https://ollama.com/search?c=tools) 中选择。
+- 用 `QAECHI_LLM_PROVIDER=ollama` 连接时，没有 **tools** 标记的模型也能使用。通过 OpenAI 兼容地址连接时，没有 tools 标记的模型 (例如 `gemma3`) 无法抽取值，请在 [支持 tools 的模型](https://ollama.com/search?c=tools) 中选择。
 
 ## 第 3 步：连接 { #connect }
 
-模型由三个环境变量决定。在技术栈中，把同样的值写入 `.env`，再运行一次 [启动命令](start.md#run)。
+模型由几个环境变量决定。在技术栈中，把同样的值写入 `.env`，再运行一次 [启动命令](start.md#run)。
 
 ### Ollama (本地) { #connect-ollama }
 
 ```bash
-OLLAMA_CONTEXT_LENGTH=32768 ollama serve      # 在一个终端里启动 Ollama 服务
-ollama pull qwen3.8:27b                       # 在另一个终端里下载模型
-
-export OPENAI_BASE_URL=http://localhost:11434/v1
-export OPENAI_API_KEY=ollama                  # 任意非空值
-export QAECHI_LLM_MODEL=qwen3.8:27b
+ollama pull qwen3.8:27b                 # 下载模型
+export QAECHI_LLM_PROVIDER=ollama       # 无需密钥，默认模型是 qwen3.8:27b
+export QAECHI_LLM_MODEL=gemma4:12b      # 仅在第 2 步选了其他模型时设置
+qaechi-parser doctor                    # 检查服务器、模型和上下文
 ```
 
-!!! danger "不要省略 `OLLAMA_CONTEXT_LENGTH`"
-    这个值小于文档长度时，Ollama 会**丢弃文档开头，并且不报错照常回答**。结果值变成 `null` 或依据出错，
-    看起来像是模型太弱。处理长文档时请调大。值越大，占用内存越多。
+qaechi-parser 2.12.0 起直接连接 Ollama，并按每份文档调整上下文大小。文档仍然放不下时，会用更大的上下文
+重新请求；达到上限时以 `source_too_large` 失败，而不是只根据文档的一部分作答。
 
-从技术栈 (Docker) 连接本机的 Ollama 时，`OPENAI_BASE_URL` 如下：
+从技术栈 (Docker) 连接本机的 Ollama 时，设置 `QAECHI_OLLAMA_URL=http://host.docker.internal:11434`。在
+Linux 服务器上，用 `OLLAMA_HOST=0.0.0.0:11434` 启动 Ollama，并用防火墙阻止外部访问 11434 端口。要在技术栈
+内一起运行 Ollama，参见[部署与服务器配置](deploy.md#ollama)。
 
-| 环境 | 值 |
-|---|---|
-| Docker Desktop (Mac、Windows) | `http://host.docker.internal:11434/v1` |
-| Linux 服务器 | `http://<服务器 IP>:11434/v1`。用 `OLLAMA_HOST=0.0.0.0:11434` 启动 Ollama，并用防火墙阻止外部访问 11434 端口 |
+??? note "通过 Ollama 的 OpenAI 兼容地址连接时"
+    也可以用 `OPENAI_BASE_URL=http://localhost:11434/v1` 加任意非空的 `OPENAI_API_KEY` 连接。但这时 Ollama
+    使用默认上下文，**会丢弃长文档的开头，并且不报错照常回答**，结果值变成 `null`，看起来像是模型太弱。用这种
+    方式时，请用 `OLLAMA_CONTEXT_LENGTH=32768` 或更大的值启动 Ollama，并选择带 **tools** 标记的模型。
 
 ### Gemini (免费层级) { #connect-gemini }
 
@@ -135,7 +134,7 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 
 - 建索引和检索的维度必须一致。更换模型时，请同时修改维度设置。
 - 据报告，`nomic-embed-text` 等以英文为主的模型韩文检索质量明显下降。
-- qaechi-parser 的 retrieval (`QAECHI_RETRIEVE`) 只用 OpenAI 嵌入测试过。使用本地模型时请关闭。
+- 聊天模型在本地时，在设置 `QAECHI_EMBEDDING_PROVIDER=ollama` 之前 retrieval (`QAECHI_RETRIEVE`) 保持关闭，以免文档片段被发送到云端嵌入 API。设置：[Retrieval and embeddings](https://qaechi.github.io/qaechi-parser/latest/models/#embeddings)。
 
 ### 许可证 (2026-12-12 核对原文) { #licenses }
 

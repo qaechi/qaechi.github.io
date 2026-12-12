@@ -76,7 +76,7 @@ flowchart TB
     | *（无）* | 引擎：CSV 和文本、插件 |
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韩国 Hancom Office)、HTML 和 MHTML、HTTP 来源 |
     | `html` | 更好地识别网页正文（去掉导航和横幅） |
-    | `llm` | LLM 抽取和评级（任何 OpenAI 兼容端点，包括本地模型） |
+    | `llm` | LLM 抽取和评级：本地模型（Ollama），或任何 OpenAI 兼容端点 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 指标和链路追踪 |
     | `kafka` | 队列模式：worker 和 API 的发布 |
@@ -84,6 +84,9 @@ flowchart TB
     | `redis` | 所有进程共享的结果缓存与 LLM 调用限额 |
     | `s3` | AWS S3 或 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2）中的来源 |
     | `ocr` | 用 Tesseract OCR 读取扫描 PDF 页面和图片文件（PNG、JPEG、TIFF）。需要 Tesseract 程序（`-ocr` 容器标签已包含） |
+
+    - `qaechi-parser doctor` 不发送提示词，检查模型服务器、模型和上下文。修改模型设置后运行它。
+    - 用于 retrieval 的嵌入通过 `QAECHI_EMBEDDING_PROVIDER`（`openai` 或 `ollama`）单独设置，因此聊天模型在本地时，嵌入也可以留在本地。
 
 === "qaechi-sink"
 
@@ -100,7 +103,7 @@ flowchart TB
 | 我想要 | 模块 | 基础设施 | 技术栈 |
 |---|---|---|---|
 | 在我的 Python 应用中解析文件 | qaechi-parser `[parse]` | 无 | Library |
-| 用 LLM 带依据地抽取任何类型的文档 | qaechi-parser `[llm]` | LLM 端点（云端或本地） | 全部 |
+| 用 LLM 带依据地抽取任何类型的文档 | qaechi-parser `[llm]` | 本地模型（Ollama，免费）或付费 API | 全部 |
 | 从 Java、Node.js 等通过 HTTP 调用 | qaechi-parser `[server]` | 1 台服务器 | Lite |
 | 查看处理量、延迟和依据质量 | `[otel]` 和仪表盘 | VictoriaMetrics、Tempo、Grafana | Lite 及以上 |
 | 重启后保留作业和结果 | `[postgres]`、`[mysql]` 或 `[mongodb]` | 你的数据库 | Lite 及以上 |
@@ -112,5 +115,5 @@ flowchart TB
 | 从 Airflow 定时处理归档 | qaechi-batch 客户端 | Batch 技术栈 | Batch |
 | 从网页（内网、Wiki、公开公告）抽取，并带回每个页面的链接 | qaechi-batch `[crawl]` | 对象存储 | Batch |
 | 按语义搜索值，并给出引文和页码 | qaechi-sink `[vectors]` | 带 pgvector 的 PostgreSQL、嵌入 API | Scale、Batch |
-| 让文档和模型留在我的网络内 | `[llm]` 加本地模型 | GPU 或 CPU 推理服务器 | Enterprise |
+| 让文档和模型留在我的网络内 | `[llm]` 加 Ollama 本地模型 | GPU、Mac 或 CPU | 全部（技术栈用 `ollama` profile）。阻断外部通信的封闭网络用 Enterprise |
 | 读取扫描文档和图片，并把 OCR 读出的值交给人工复核 | qaechi-parser `[ocr]` 加 Tesseract | CPU，每页约 1 秒 | 全部（技术栈用 `QAECHI_PARSER_IMAGE_VARIANT=ocr`） |

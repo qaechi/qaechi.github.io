@@ -9,7 +9,7 @@ description: Get one release tag, fill in .env, and the qaechi Lite stack is up.
 <p class="qaechi-motto">Get one release tag, fill in <code>.env</code>, and <mark>the whole stack is up</mark>.</p>
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # change the two change-me values
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -92,11 +92,11 @@ If both print a version, go on to step 1. If you see `command not found`, pick y
 ## 1. Download { #download }
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.5` is a release: one tested set of versions. Using the tag means you get exactly what was
+`2026.12.6` is a release: one tested set of versions. Using the tag means you get exactly what was
 tested.
 
 ## 2. Set two passwords { #configure }
@@ -184,16 +184,16 @@ find it. `groundedness: yes` means the evidence was checked against the document
 !!! note "Your own documents"
     Copy a file into `documents/` and send its file name as `source`. Spreadsheets and CSV ledgers
     like the sample are read without a model. Contracts, invoices, decks and other PDFs are read by a
-    model: add your key to `.env` (`OPENAI_API_KEY`, or any OpenAI-compatible service, see
-    [Choosing a model](models.md)), run the command from step 3
-    again, and name the fields you want:
+    model: set up a [free local model](#local-model), or add your key to `.env`
+    (`OPENAI_API_KEY`, or any OpenAI-compatible service, see [Choosing a model](models.md)). Run the
+    command from step 3 again, and name the fields you want:
 
     ```json
     {"documentId":"c-1","source":"contract.pdf","docType":"contract",
      "fields":[{"name":"party","kind":"text"},{"name":"fee","kind":"integer"}]}
     ```
 
-    Without a key the result comes back with `"stub": true` and empty values, never guesses.
+    Without a model the result comes back with `"stub": true` and empty values, never guesses.
 
 ## 6. Open the dashboard { #dashboard }
 
@@ -205,6 +205,62 @@ Open <http://127.0.0.1:3000> and sign in as `admin` with the password from step 
 | Jobs in range, Success rate | How much was read, and how much of it worked |
 | Job p95 | How long a document takes |
 | Values with verified evidence | How many values came with a quote that was found in the document |
+
+## Read contracts and PDFs with a free local model { #local-model }
+
+A local model through Ollama reads contracts, invoices and decks at no cost per token, and documents
+stay on your machine. If it misses values on your documents, move up to a paid model
+([Choosing a model, step 4](models.md#step-4)).
+
+=== "Ollama on this computer"
+
+    For a Mac, a Windows PC, or a server where Ollama is already installed. Install Ollama from
+    [ollama.com/download](https://ollama.com/download), then download a model:
+
+    ```bash
+    ollama pull qwen3.8:27b      # about 18 GB, for 24 GB of GPU or unified memory
+    ```
+
+    Add to `.env`:
+
+    ```bash
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_OLLAMA_URL=http://host.docker.internal:11434
+    ```
+
+    On Linux, start Ollama with `OLLAMA_HOST=0.0.0.0:11434` so the containers can reach it, and
+    block port 11434 from outside with a firewall.
+
+=== "Ollama inside the stack"
+
+    For a Linux server. The stack starts an Ollama container too and downloads the model at the
+    first start (about 18 GB for `qwen3.8:27b`). Add to `.env`:
+
+    ```bash
+    COMPOSE_PROFILES=ollama
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_LLM_MODEL=qwen3.8:27b
+    ```
+
+    With an NVIDIA GPU (and the NVIDIA Container Toolkit), add `-f stacks/ollama-gpu.yml` after the
+    stack file in the step 3 command. On a CPU alone, only small models such as `gemma4:e4b` are
+    practical.
+
+Run the command from step 3 again, then check the model before the first document:
+
+```bash
+docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml exec parser qaechi-parser doctor
+```
+
+The first line should say `ok`:
+
+```text
+LLM        ok    ollama  qwen3.8:27b  256K context, thinking off
+```
+
+`doctor` checks the server and the model without sending a prompt, and says what to fix. Then send
+a contract as in *Your own documents* above. Which model fits which GPU, Mac or CPU:
+[Choosing a model](models.md#step-2).
 
 ## Using it from your application
 
@@ -313,7 +369,7 @@ LITE="docker compose --env-file versions.env --env-file .env -f stacks/lite/dock
 | `port is already allocated` | Something else uses port 3000 or 3100. Stop it, or change the left-hand port in `stacks/lite/docker-compose.yml` |
 | `401 unauthorized` | The token you send is not the one in `.env`. Read it again with the `TOKEN=` line from step 5 |
 | Job `failed` with `source_not_found` | The file is not in `documents/`, or the name in `source` is different |
-| `"stub": true` | No model is set up for this kind of document. See *Your own documents* above |
+| `"stub": true` | No model is set up for this kind of document. See [the free local model](#local-model) or *Your own documents* above |
 | `bad interpreter` or `\r` errors on Windows | The scripts got Windows line endings. Clone again inside WSL |
 
 Still stuck? Ask in [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions).

@@ -76,7 +76,7 @@ flowchart TB
     | *(none)* | The engine: CSV and text, plugins |
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML and MHTML, HTTP sources |
     | `html` | Better main-content detection in web pages (leaves out navigation and banners) |
-    | `llm` | LLM extraction and grading (any OpenAI-compatible endpoint, including local models) |
+    | `llm` | LLM extraction and grading: local models (Ollama), or any OpenAI-compatible endpoint |
     | `server` | The HTTP API |
     | `otel` | OpenTelemetry metrics and traces |
     | `kafka` | Queue mode: the worker and publishing from the API |
@@ -84,6 +84,9 @@ flowchart TB
     | `redis` | Result cache and LLM rate limit shared by every process |
     | `s3` | Sources in AWS S3 or an S3-compatible store (SeaweedFS, Ceph, Cloudflare R2) |
     | `ocr` | Scanned PDF pages and image files (PNG, JPEG, TIFF), read by Tesseract OCR. Needs the Tesseract program; the `-ocr` container tags have it |
+
+    - `qaechi-parser doctor` checks the model server, the model and its context without sending a prompt. Run it after you change a model setting.
+    - Embeddings for retrieval are set apart with `QAECHI_EMBEDDING_PROVIDER` (`openai` or `ollama`), so a local chat model can keep its embeddings local too.
 
 === "qaechi-sink"
 
@@ -100,7 +103,7 @@ flowchart TB
 | I want to | Modules | Infrastructure | Stack |
 |---|---|---|---|
 | Parse files inside my Python app | qaechi-parser `[parse]` | none | Library |
-| Extract any document type with an LLM, with evidence | qaechi-parser `[llm]` | An LLM endpoint (cloud or local) | Any |
+| Extract any document type with an LLM, with evidence | qaechi-parser `[llm]` | A local model (Ollama, free) or a paid API | Any |
 | Call the parser from Java, Node.js or anything over HTTP | qaechi-parser `[server]` | 1 server | Lite |
 | See throughput, latency and evidence quality | `[otel]` + dashboards | VictoriaMetrics, Tempo, Grafana | Lite and up |
 | Keep jobs and results across restarts | `[postgres]`, `[mysql]` or `[mongodb]` | Your database | Lite and up |
@@ -112,6 +115,6 @@ flowchart TB
 | Run archives on a schedule from Airflow | qaechi-batch client | The Batch stack | Batch |
 | Extract from web pages (intranet, wiki, public notices) with a link back to each page | qaechi-batch `[crawl]` | Object storage | Batch |
 | Search values by meaning, with quote and page | qaechi-sink `[vectors]` | PostgreSQL with pgvector, an embeddings API | Scale, Batch |
-| Keep documents and models inside my network | `[llm]` with a local model | GPU or CPU inference server | Enterprise |
+| Keep documents and models inside my network | `[llm]` with a local model through Ollama | A GPU, a Mac or a CPU | Any (stacks: `ollama` profile). Networks with no outbound access: Enterprise |
 | Read scanned documents and images, and send what OCR read for review | qaechi-parser `[ocr]` and Tesseract | CPU, about 1 s a page | Any (stacks: `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 

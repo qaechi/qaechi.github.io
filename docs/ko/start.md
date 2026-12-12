@@ -9,7 +9,7 @@ description: 릴리스 태그 하나를 받아서 .env만 채우면 qaechi Lite 
 <p class="qaechi-motto">릴리스 태그 하나를 받아서 <code>.env</code>만 채우면, <mark>전체가 기동됩니다</mark>.</p>
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
 cp .env.example .env     # change-me 두 개만 변경
 docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
 ```
@@ -91,11 +91,11 @@ docker --version && docker compose version
 ## 1. 저장소 복제 { #download }
 
 ```bash
-git clone --branch 2026.12.5 https://github.com/qaechi/qaechi-stack
+git clone --branch 2026.12.6 https://github.com/qaechi/qaechi-stack
 cd qaechi-stack
 ```
 
-`2026.12.5`는 릴리스 태그로, 함께 검증을 마친 버전 조합 하나를 가리킵니다. 태그로 복제하면 검증된
+`2026.12.6`는 릴리스 태그로, 함께 검증을 마친 버전 조합 하나를 가리킵니다. 태그로 복제하면 검증된
 구성을 그대로 사용하게 됩니다.
 
 ## 2. 토큰/비밀번호 세팅 { #configure }
@@ -182,8 +182,8 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 
 !!! note "내 문서로 테스트"
     파일을 `documents/`에 넣고 파일명을 `source`로 지정하시면 됩니다. 샘플과 같은 엑셀, CSV 장부는
-    모델 없이 파싱합니다. 계약서, 청구서, 발표 자료 등 PDF는 모델이 읽기 때문에 API 키가 필요합니다.
-    `.env`에 키를 추가하고(`OPENAI_API_KEY`, 또는 OpenAI 호환 서비스. [모델 선정](models.md) 참고)
+    모델 없이 파싱합니다. 계약서, 청구서, 발표 자료 등 PDF는 모델이 읽습니다.
+    [무료 로컬 모델](#local-model)을 설정하거나 `.env`에 키를 추가하고(`OPENAI_API_KEY`, 또는 OpenAI 호환 서비스. [모델 선정](models.md) 참고)
     3단계 기동 명령을 다시 실행한 뒤, 추출할 필드를 지정합니다.
 
     ```json
@@ -191,7 +191,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
      "fields":[{"name":"party","kind":"text"},{"name":"fee","kind":"integer"}]}
     ```
 
-    키가 없으면 결과가 `"stub": true`와 빈 값으로 반환됩니다. 추정한 값으로 채우지 않습니다.
+    모델이 없으면 결과가 `"stub": true`와 빈 값으로 반환됩니다. 추정한 값으로 채우지 않습니다.
 
 ## 6. 대시보드 접속 { #dashboard }
 
@@ -203,6 +203,60 @@ overview** 대시보드가 첫 화면으로 열립니다. 우선 아래 세 지�
 | Jobs in range, Success rate | 처리 건수와 성공률 |
 | Job p95 | 문서 1건당 처리 시간 (p95) |
 | Values with verified evidence | 원문에서 인용이 확인된 값의 비율 |
+
+## 무료 로컬 모델로 시작 { #local-model }
+
+Ollama로 공개 모델을 로컬에서 돌리면 계약서, 청구서, 발표 자료를 토큰 비용 없이 읽고, 문서는 서버 밖으로
+나가지 않습니다. 내 문서에서 값을 놓치면 유료 모델로 올립니다([모델 선정 4단계](models.md#step-4)).
+
+=== "이 PC의 Ollama"
+
+    Mac, Windows PC, 또는 Ollama가 이미 설치된 서버에 맞습니다. [ollama.com/download](https://ollama.com/download)에서
+    Ollama를 설치하고 모델을 받습니다.
+
+    ```bash
+    ollama pull qwen3.8:27b      # 약 18GB, GPU(또는 통합) 메모리 24GB 기준
+    ```
+
+    `.env`에 추가합니다.
+
+    ```bash
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_OLLAMA_URL=http://host.docker.internal:11434
+    ```
+
+    Linux에서는 컨테이너가 접속할 수 있도록 Ollama를 `OLLAMA_HOST=0.0.0.0:11434`로 실행하고, 11434 포트는
+    방화벽으로 외부에서 막습니다.
+
+=== "스택 안의 Ollama"
+
+    Linux 서버에 맞습니다. 스택이 Ollama 컨테이너를 함께 기동하고, 최초 기동 때 모델을 받습니다
+    (`qwen3.8:27b`는 약 18GB). `.env`에 추가합니다.
+
+    ```bash
+    COMPOSE_PROFILES=ollama
+    QAECHI_LLM_PROVIDER=ollama
+    QAECHI_LLM_MODEL=qwen3.8:27b
+    ```
+
+    NVIDIA GPU가 있으면(NVIDIA Container Toolkit 필요) 3단계 기동 명령의 스택 파일 뒤에
+    `-f stacks/ollama-gpu.yml`을 붙입니다. GPU 없이 CPU만 쓰면 `gemma4:e4b` 같은 작은 모델만 현실적입니다.
+
+3단계 기동 명령을 다시 실행한 뒤, 첫 문서를 보내기 전에 모델 연결을 점검합니다.
+
+```bash
+docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml exec parser qaechi-parser doctor
+```
+
+첫 줄이 아래처럼 `ok`이면 준비가 끝난 것입니다.
+
+```text
+LLM        ok    ollama  qwen3.8:27b  256K context, thinking off
+```
+
+`doctor`는 프롬프트를 보내지 않고 서버와 모델만 확인하며, 문제가 있으면 고칠 내용을 알려 줍니다. 이후 위의
+*내 문서로 테스트*처럼 계약서를 보내면 됩니다. GPU 메모리, Mac, CPU별 모델 선택은
+[모델 선정](models.md#step-2)에 정리되어 있습니다.
 
 ## 애플리케이션 연동
 
@@ -309,7 +363,7 @@ LITE="docker compose --env-file versions.env --env-file .env -f stacks/lite/dock
 | `port is already allocated` | 3000 또는 3100 포트가 이미 사용 중입니다. 해당 프로세스를 종료하거나 `stacks/lite/docker-compose.yml`의 호스트 포트(왼쪽)를 변경합니다 |
 | `401 unauthorized` | 전송한 토큰이 `.env` 값과 다릅니다. 5단계의 `TOKEN=` 줄로 다시 읽어 옵니다 |
 | 작업이 `failed`, `source_not_found` | 파일이 `documents/`에 없거나 `source`의 파일명이 다릅니다 |
-| `"stub": true` | 해당 문서 유형을 읽을 모델이 설정되지 않았습니다. 위의 *내 문서로 테스트*를 참고합니다 |
+| `"stub": true` | 해당 문서 유형을 읽을 모델이 설정되지 않았습니다. [무료 로컬 모델로 시작](#local-model) 또는 위의 *내 문서로 테스트*를 참고합니다 |
 | Windows에서 `bad interpreter` 또는 `\r` 오류 | 스크립트가 CRLF 줄바꿈으로 복제되었습니다. WSL 내부에서 다시 복제합니다 |
 
 해결되지 않으면 [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)에 문의해 주시기 바랍니다.
