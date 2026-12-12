@@ -183,7 +183,7 @@ curl -s $API/results/$RESULT -H "X-Internal-Token: $TOKEN" | python3 -m json.too
 !!! note "내 문서로 테스트"
     파일을 `documents/`에 넣고 파일명을 `source`로 지정하시면 됩니다. 샘플과 같은 엑셀, CSV 장부는
     모델 없이 파싱합니다. 계약서, 청구서, 발표 자료 등 PDF는 모델이 읽기 때문에 API 키가 필요합니다.
-    `.env`에 키를 추가하고(`OPENAI_API_KEY`, 또는 OpenAI 호환 서비스. [모델 안내](https://qaechi.github.io/qaechi-parser/latest/ko/models/) 참고)
+    `.env`에 키를 추가하고(`OPENAI_API_KEY`, 또는 OpenAI 호환 서비스. [모델 선정](models.md) 참고)
     3단계 기동 명령을 다시 실행한 뒤, 추출할 필드를 지정합니다.
 
     ```json
