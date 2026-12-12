@@ -5,26 +5,19 @@ description: Open-source, evidence-first document tools. Every extracted value c
 hide: [navigation, toc]
 ---
 
-<div class="qaechi-hero" markdown>
+<div class="qaechi-vhero" markdown>
+<div class="qaechi-vhero__text" markdown>
 
-<img class="qaechi-mark" src="assets/brand/qaechi-avatar.svg" alt="qaechi logo">
+# Every value comes back with its source
 
-# qaechi
+<p class="qaechi-say">qaechi is pronounced <em>"catchy"</em></p>
 
-<p class="qaechi-say">pronounced <em>"catchy"</em></p>
-
-<p class="qaechi-tagline">Catch the value. Keep the <mark>receipts (evidence)</mark>.</p>
-
-Every AI-extracted value comes with a receipt. The engine checks it against the source, an evaluator
-model scores how well it holds up, and when you want to be sure, just turn to the page.
+<p lang="en">Drop in a contract, an invoice or a Korean HWPX letter. qaechi pulls out the values you need and returns each one with the sentence and page it came from. The video shows a review app built on it, in the order you would use it.</p>
 
 <div class="qaechi-actions" markdown>
 [:material-rocket-launch: Quick start (Lite)](start.md){ .md-button .md-button--primary }
 [Choose a stack](stacks.md){ .md-button }
-[qaechi-parser docs](https://qaechi.github.io/qaechi-parser/){ .md-button }
 </div>
-
-<p class="qaechi-start-note">One release tag and a filled-in <code>.env</code>: the whole stack is up.</p>
 
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
@@ -34,6 +27,23 @@ model scores how well it holds up, and when you want to be sure, just turn to th
 [:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
+</div>
+<figure class="qaechi-vhero__demo">
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="assets/home/demo_desktop_en_poster.jpg" src="assets/home/demo_desktop_en.mp4" aria-label="A review app: a document is uploaded, values are filled in, and each value shows its sentence and page"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="Parts of the video"><button type="button" data-i="0"><i><b></b></i>Upload</button><button type="button" data-i="1"><i><b></b></i>Extract</button><button type="button" data-i="2"><i><b></b></i>Evidence</button><button type="button" data-i="3"><i><b></b></i>Blank</button><button type="button" data-i="4"><i><b></b></i>Save</button></div>
+<figcaption>A review app built on the qaechi API. Company names, amounts and the document are examples.</figcaption>
+</figure>
+</div>
+
+<div class="qaechi-feats">
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="6.6" data-to="10.6" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>Click a value, see the sentence</h3><p>Click page 3 next to a value and the sentence on that page is highlighted.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="10.6" data-to="13.6" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>No evidence, no value</h3><p>A value the document does not state is not guessed. It is left empty and marked No evidence.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="15.7" data-to="17.4" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>Saved with its source</h3><p>Approved values go into your database with the document and page attached.</p></div>
+</div>
+
+<div class="qaechi-both">
+<div class="qaechi-both__text"><h2 class="qaechi-both__title">The same evidence on a laptop and a phone</h2><p lang="en">There is one result format, so whatever screen you build, each value arrives with the same sentence and page.</p><p class="qaechi-both__note">Both screens are examples built on the qaechi API.</p></div>
+<div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="assets/home/demo_desktop_en_poster.jpg" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="assets/home/demo_mobile_en_poster.jpg" src="assets/home/demo_mobile_en.mp4" aria-hidden="true"></video></div></div>
 </div>
 
 ## Why qaechi

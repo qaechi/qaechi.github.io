@@ -5,25 +5,19 @@ description: 근거가 붙는 문서 추출 오픈소스. 추출한 모든 값�
 hide: [navigation, toc]
 ---
 
-<div class="qaechi-hero" markdown>
+<div class="qaechi-vhero" markdown>
+<div class="qaechi-vhero__text" markdown>
 
-<img class="qaechi-mark" src="../assets/brand/qaechi-avatar.svg" alt="qaechi 로고">
+# 값마다 출처가 붙어서 돌아옵니다
 
-# qaechi
+<p class="qaechi-say">qaechi는 "캐치"라고 읽습니다</p>
 
-<p class="qaechi-say">"캐치"라고 읽습니다</p>
-
-<p class="qaechi-tagline" lang="ko">값을 캐치하고, <mark>영수증(근거)</mark>까지 챙깁니다.</p>
-
-<p lang="ko">AI가 추출한 값마다 영수증(근거)이 붙습니다. 엔진이 원문과 대조하고 평가 모델이 근거를 한 번 더 검증하므로, 확인이 필요할 때는 표시된 페이지만 열어 보시면 됩니다.</p>
+<p lang="ko">계약서, 청구서, 한글 공문을 넣으면 필요한 값을 뽑고, 값마다 원문 문장과 페이지를 붙여 돌려 드립니다. 영상은 qaechi로 만든 검수 앱을 실제로 쓰는 순서입니다.</p>
 
 <div class="qaechi-actions" markdown>
 [:material-rocket-launch: 바로 시작하기 (Lite)](start.md){ .md-button .md-button--primary }
 [스택 선정](stacks.md){ .md-button }
-[qaechi-parser 문서](https://qaechi.github.io/qaechi-parser/latest/ko/){ .md-button }
 </div>
-
-<p class="qaechi-start-note">릴리스 태그 하나를 받아서 <code>.env</code>만 채우면, 전체가 기동됩니다.</p>
 
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
@@ -33,6 +27,23 @@ hide: [navigation, toc]
 [:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
+</div>
+<figure class="qaechi-vhero__demo">
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-label="검수 앱에서 문서를 올리면 값이 채워지고, 값마다 원문 문장과 페이지가 표시되는 영상"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="영상 구간"><button type="button" data-i="0"><i><b></b></i>업로드</button><button type="button" data-i="1"><i><b></b></i>추출</button><button type="button" data-i="2"><i><b></b></i>근거 확인</button><button type="button" data-i="3"><i><b></b></i>빈칸</button><button type="button" data-i="4"><i><b></b></i>저장</button></div>
+<figcaption>qaechi API로 만든 검수 앱 예시입니다. 회사명, 금액, 문서 내용은 예시입니다.</figcaption>
+</figure>
+</div>
+
+<div class="qaechi-feats">
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="6.6" data-to="10.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>누르면 원문이 표시됩니다</h3><p>값 옆의 page 3을 누르면 그 페이지의 해당 문장에 형광펜이 칠해집니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="10.6" data-to="13.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>없으면 비워 둡니다</h3><p>문서에 적히지 않은 값은 추측하지 않고 "근거 없음"으로 남깁니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="15.7" data-to="17.4" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>근거와 함께 저장합니다</h3><p>승인한 값은 출처 문서와 페이지가 붙은 채로 업무 DB에 들어갑니다.</p></div>
+</div>
+
+<div class="qaechi-both">
+<div class="qaechi-both__text"><h2 class="qaechi-both__title">PC에서도, 휴대폰에서도 같은 근거</h2><p lang="ko">결과 형식이 하나라서 어떤 화면을 만들어도 값마다 같은 문장과 페이지가 따라옵니다.</p><p class="qaechi-both__note">두 화면 모두 qaechi API로 만든 예시입니다.</p></div>
+<div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="../assets/home/demo_mobile_ko_poster.jpg" src="../assets/home/demo_mobile_ko.mp4" aria-hidden="true"></video></div></div>
 </div>
 
 ## 도입 효과

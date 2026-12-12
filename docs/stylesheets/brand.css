@@ -148,17 +148,5 @@
   .md-typeset .qt-bird { width: 3.2rem; }
 }
 
-/* Home hero: Kkachi lands on the highlighter after it is drawn (qaechi-hero.js adds .qm-bird).
-   Tail and body are two groups (the tail goes behind the bar), so they move by translate only. */
-@media (prefers-reduced-motion: no-preference) {
-  .qaechi-hero.is-live .qm-bird { animation: qh-land .75s cubic-bezier(.2, .9, .3, 1.15) 1.05s both; }
-}
-@keyframes qh-land {
-  0% { transform: translate(70px, -90px); opacity: 0; }
-  55% { opacity: 1; }
-  80% { transform: translate(0, 5px); }
-  100% { transform: none; opacity: 1; }
-}
-
 /* Korean wraps between words, not inside them. */
 .md-typeset .qx-head, .md-typeset .qt-layout, .md-typeset .qb-bento, .md-typeset .qb-dos, .md-typeset .qb-legal { word-break: keep-all; }
