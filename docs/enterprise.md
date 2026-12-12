@@ -11,6 +11,21 @@ template: enterprise.html
 Every qaechi stack from Library to Batch is open source and free to run yourself. When qaechi becomes part of a core
 business process, we support you from planning through build and operation.
 
+<div class="qaechi-compare" markdown>
+
+| | Run it yourself (free) | Build it with us (Enterprise) |
+|---|---|---|
+| **Software** | Every stack, open source | The same open source, set up for your environment |
+| **Build** | Start it yourself from the docs | Architecture designed with you |
+| **Integration** | Connect through the API yourself | Lossless business integration, links to core systems |
+| **Environment** | Compose, from one server up | Kubernetes, air-gapped networks, private LLM |
+| **Capacity** | Size it yourself | Sized on your real documents |
+| **Support** | Docs, GitHub Discussions | Technical support, security review, incident response |
+
+</div>
+
+What we provide when qaechi runs a core business process:
+
 | Requirement | What we provide |
 |---|---|
 | **Zero request loss** (transactional) | Parse requests committed with your business transaction and delivered without loss |

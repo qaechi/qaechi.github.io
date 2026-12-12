@@ -194,6 +194,10 @@ Enterprise의 모듈 구성과 배치는 [도입 상담](enterprise.md)에서 �
     **구성 방법:** [qaechi-stack](https://github.com/qaechi/qaechi-stack/blob/main/README.ko.md)의 `stacks/scale`.
     운영 환경에서는 관리형 Kafka(예: Amazon MSK), 관리형 DB, 관리형 Redis(예: Amazon ElastiCache) 사용을 권장합니다.
 
+    !!! tip "용량 산정"
+
+        직접 구성하셔도 됩니다. 실제 문서로 처리량과 서버 구성을 미리 산정하려면 [도입 문의](enterprise.md#inquiry)를 남겨 주십시오.
+
 === "Batch"
 
     <span id="batch"></span>
@@ -253,6 +257,10 @@ Enterprise의 모듈 구성과 배치는 [도입 상담](enterprise.md)에서 �
         | worker 노드 | parser worker | 실행 중에만 스케일 아웃 후 축소 |
         | 메시징, DB, 적재 서버 | Kafka, DB, qaechi-sink | Scale 구성과 공유 가능 |
         | 저장소 | S3 또는 S3 호환 객체 저장소(qaechi-stack은 SeaweedFS), Parquet, pgvector 확장 PostgreSQL | 원본 문서, 매니페스트, 리포트, 적재 결과 보관 |
+
+    !!! tip "용량 산정"
+
+        직접 실행하셔도 됩니다. 대규모 아카이브 처리를 실제 문서로 미리 산정하려면 [도입 문의](enterprise.md#inquiry)를 남겨 주십시오.
 
 === "Enterprise"
 

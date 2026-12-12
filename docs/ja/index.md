@@ -19,6 +19,8 @@ hide: [navigation, toc]
 [スタック選定](stacks.md){ .md-button }
 </div>
 
+<p class="qaechi-free" markdown="span">すべてのスタックはオープンソースで無料です。大規模な運用や企業での導入は[導入のご相談](enterprise.md#inquiry)からご連絡ください。</p>
+
 <div class="qaechi-links" markdown>
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
@@ -44,6 +46,56 @@ hide: [navigation, toc]
 <div class="qaechi-both">
 <div class="qaechi-both__text"><h2 class="qaechi-both__title">PC でもスマートフォンでも同じ根拠</h2><p lang="ja">結果の形式がひとつなので、どんな画面を作っても、値ごとに同じ文とページがついてきます。</p><p class="qaechi-both__note">どちらの画面も qaechi API で作った例です。</p></div>
 <div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="../assets/home/demo_mobile_ja_poster.jpg" src="../assets/home/demo_mobile_ja.mp4" aria-hidden="true"></video></div></div>
+</div>
+
+## 無料で自分で運用し、規模が大きくなったら一緒に { #plans }
+
+<div class="qaechi-plans" markdown>
+
+<div class="qaechi-plan" markdown>
+
+<p class="qaechi-plan__tag">無料</p>
+
+### 自分で運用
+
+Library から Batch まで、すべてのスタックをオープンソースで使えます。業務利用や大量処理でも費用はかかりません。
+
+- Library、Lite、Scale、Batch のスタック全体
+- リリースごとに検証済みのバージョンの組み合わせ
+- ドキュメントと GitHub Discussions でのサポート
+
+[クイックスタート (Lite)](start.md){ .md-button .md-button--primary }
+
+</div>
+
+<div class="qaechi-plan qaechi-plan--together" markdown>
+
+<p class="qaechi-plan__tag">導入のご相談</p>
+
+### 一緒に構築
+
+自分で運用するには大きな規模のときや、基幹業務に組み込むときは、設計から構築、運用までご一緒します。
+
+- 業務トランザクションと連携した欠損のないリクエスト処理
+- 閉域網、社内 LLM、Kubernetes での拡張
+- 実際の文書にもとづく容量の見積もり
+- 技術サポートと障害対応
+
+[導入のご相談](enterprise.md#inquiry){ .md-button }
+
+</div>
+
+</div>
+
+### こんなときはご相談ください { #when-to-contact }
+
+<div class="qaechi-when" markdown>
+
+- 文書が常時大量に届き、処理量とサーバー構成を事前に見積もる必要があるとき
+- ERP や文書管理システムなどの基幹システムと連携するとき
+- 規制対象のデータを扱い、閉域網や社内 LLM で運用する必要があるとき
+- 運用中の障害対応と技術サポートが必要なとき
+
 </div>
 
 ## 導入効果
@@ -76,13 +128,13 @@ AI はドキュメントを読めますが、どこを読んだのかは示せ�
 
 <div class="qaechi-stack-table" markdown>
 
-| スタック | 対象 | 動かすもの |
-|---|---|---|
-| [Library](stacks.md#library) | Python アプリ 1 つ | なし: `pip install qaechi-parser` |
-| [Lite](stacks.md#lite) | チーム、1 日数千件まで | 小さなサーバー 1 台でパーサーとダッシュボード |
-| [Scale](stacks.md#scale) | 複数システム、常時大量 | API、ワーカー、Kafka、自社 DB、sink |
-| [Batch](stacks.md#batch) | アーカイブ全体を一度に、または毎晩 | Scale に batch coordinator とオブジェクトストレージ |
-| [Enterprise](enterprise.md) | 基幹業務、規制データ | Scale に 欠損のない業務連携、社内 LLM、Kubernetes |
+| スタック | 対象 | 動かすもの | サポート |
+|---|---|---|---|
+| [Library](stacks.md#library) | Python アプリ 1 つ | なし: `pip install qaechi-parser` | 無料、コミュニティ |
+| [Lite](stacks.md#lite) | チーム、1 日数千件まで | 小さなサーバー 1 台でパーサーとダッシュボード | 無料、コミュニティ |
+| [Scale](stacks.md#scale) | 複数システム、常時大量 | API、ワーカー、Kafka、自社 DB、sink | 無料、コミュニティ |
+| [Batch](stacks.md#batch) | アーカイブ全体を一度に、または毎晩 | Scale に batch coordinator とオブジェクトストレージ | 無料、コミュニティ |
+| [Enterprise](enterprise.md) | 基幹業務、規制データ | Scale に 欠損のない業務連携、社内 LLM、Kubernetes | 導入のご相談 |
 
 </div>
 
@@ -104,6 +156,20 @@ flowchart LR
 
 パーサーは**提案**し、決めるのはアプリケーションです。根拠のない値は推測せず空欄で返します。
 [アーキテクチャ](how-it-works.md)
+
+## よくある質問 { #faq }
+
+??? question "本当に無料ですか？業務で使えますか？"
+
+    はい。すべてのスタックはオープンソースで、業務や商用でも無料で使えます。処理量や利用者数によるライセンス上の制限もありません。
+
+??? question "サポートはどう受けられますか？"
+
+    自分で運用する場合は、ドキュメントと [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)、[Issues](https://github.com/qaechi/qaechi-parser/issues) でサポートします。構築や運用の支援、障害対応が必要な場合は[導入のご相談](enterprise.md#inquiry)からご連絡ください。
+
+??? question "いつ相談すればよいですか？"
+
+    まずは Lite で自分で始めていただいてかまいません。[こんなときはご相談ください](#when-to-contact)に当てはまる状況になったらご連絡ください。同じ API のまま、書き直さずに拡張できます。
 
 ## プロジェクト
 
