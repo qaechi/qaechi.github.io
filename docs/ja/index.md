@@ -29,6 +29,8 @@ hide: [navigation, toc]
 [:fontawesome-brands-github:](https://github.com/qaechi "GitHub"){ aria-label="GitHub" }
 [:fontawesome-brands-python:](https://pypi.org/project/qaechi-parser/ "PyPI"){ aria-label="PyPI" }
 [:simple-apachemaven:](https://central.sonatype.com/namespace/io.github.qaechi "Maven Central"){ aria-label="Maven Central" }
+[:fontawesome-brands-instagram:](https://www.instagram.com/legacyadaptor/ "Instagram @legacyadaptor"){ aria-label="Instagram @legacyadaptor" }
+[:fontawesome-brands-threads:](https://www.threads.com/@legacyadaptor "Threads @legacyadaptor"){ aria-label="Threads @legacyadaptor" }
 </div>
 
 </div>
@@ -96,11 +98,13 @@ flowchart LR
 
 | リポジトリ | 役割 |
 |---|---|
-| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。[ドキュメント](https://qaechi.github.io/qaechi-parser/) · [PyPI](https://pypi.org/project/qaechi-parser/) |
+| [qaechi-parser](https://github.com/qaechi/qaechi-parser) | 抽出エンジン: ライブラリ、CLI、HTTP サービス、Kafka ワーカー。PDF、PPTX、XLSX、DOCX、HWPX(韓国 Hancom Office)、HTML、CSV を読み、OCR を有効にするとスキャン文書と画像も読みます。値ごとに `quote` と `page` を返します。[ドキュメント](https://qaechi.github.io/qaechi-parser/)、[PyPI](https://pypi.org/project/qaechi-parser/) |
 | [qaechi-stack](https://github.com/qaechi/qaechi-stack) | すぐ動く Lite、Scale スタック。Kafka、pgvector 入りの PostgreSQL、Redis、Grafana、任意の SeaweedFS データレイク、セキュリティスキャン、負荷テスト。リリースごとに検証済みのバージョンの組み合わせ |
-| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook、S3 の Parquet ファイルに書き込み。RAG 用の根拠ベクトルを pgvector に書き、OpenTelemetry メトリクスを出力 · [PyPI](https://pypi.org/project/qaechi-sink/) |
-| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | アーカイブ全体の抽出: 実行ごとにペース調整、再試行、レポートを担う coordinator と、スクリプトや Airflow から実行を始めるクライアントと CLI、Web ページをクロールして実行に渡すクローラー · [PyPI](https://pypi.org/project/qaechi-batch/) · [Batch スタック](stacks.md#batch) |
+| [qaechi-sink](https://github.com/qaechi/qaechi-sink) | 完了したジョブの値と根拠を PostgreSQL、Supabase、MySQL、MongoDB、webhook、S3 の Parquet ファイルに書き込み。RAG 用の根拠ベクトルを pgvector に書き、OpenTelemetry メトリクスを出力、[PyPI](https://pypi.org/project/qaechi-sink/) |
+| [qaechi-batch](https://github.com/qaechi/qaechi-batch) | アーカイブ全体の抽出: 実行ごとにペース調整、再試行、レポートを担う coordinator と、スクリプトや Airflow から実行を始めるクライアントと CLI、Web ページをクロールして実行に渡すクローラー、[PyPI](https://pypi.org/project/qaechi-batch/)、[Batch スタック](stacks.md#batch) |
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
+| [qaechi-java](https://github.com/qaechi/qaechi-java) | Java 17 以上向けライブラリ: 契約のレコード、パーサー HTTP クライアント、トランザクショナルアウトボックス、それぞれの Spring Boot スターター。BOM ひとつでバージョンをそろえます。[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi) |
+| [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | 業務データの変更と解析リクエストを 1 つのトランザクションで保存 (PostgreSQL、MySQL) し、Kafka に届く前にリクエストが消えないようにします。Java のアウトボックスと同じテーブルを使います。[PyPI](https://pypi.org/project/qaechi-outbox/) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリと、qaechi-batch を定期実行する Airflow DAG(サイトをクロールする DAG を含む) |
 
 ## 連絡先
@@ -108,4 +112,5 @@ flowchart LR
 - 質問とアイデア: [GitHub Discussions](https://github.com/qaechi/qaechi-parser/discussions)
 - バグと要望: [Issues](https://github.com/qaechi/qaechi-parser/issues/new/choose)
 - セキュリティ: [非公開で報告](https://github.com/qaechi/qaechi-parser/security/advisories/new)
+- 短い動画と新しい投稿: [Instagram](https://www.instagram.com/legacyadaptor/)、[Threads](https://www.threads.com/@legacyadaptor) (@legacyadaptor)
 - エンタープライズ導入: [ceo.cntsoft@gmail.com](mailto:ceo.cntsoft@gmail.com?subject=qaechi%20enterprise)

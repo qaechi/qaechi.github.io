@@ -314,7 +314,7 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-links > p { display: contents; }
 .md-typeset .qaechi-hero .qaechi-links a { display: inline-flex; align-items: center; justify-content: center;
   width: 2.2rem; height: 2.2rem; border-radius: 50%; color: #aeb6bf; border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .04); transition: all .2s; }
+  background: rgba(255, 255, 255, .04); transition: color .2s, border-color .2s, background-color .2s; }
 .md-typeset .qaechi-hero .qaechi-links a:hover, .md-typeset .qaechi-hero .qaechi-links a:focus {
   color: var(--qaechi-highlight); border-color: var(--qaechi-highlight); background: rgba(255, 216, 77, .08); }
 .md-typeset .qaechi-hero .qaechi-links .twemoji { height: 1.05rem; }
