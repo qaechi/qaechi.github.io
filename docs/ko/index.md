@@ -38,9 +38,9 @@ hide: [navigation, toc]
 </div>
 
 <div class="qaechi-feats">
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="10" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>누르면 원문이 표시됩니다</h3><p>값 옆의 page 3을 누르면 그 페이지의 해당 문장에 형광펜이 칠해집니다.</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>없으면 비워 둡니다</h3><p>문서에 적히지 않은 값은 추측하지 않고 "근거 없음"으로 남깁니다.</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="19.1" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>근거와 함께 저장합니다</h3><p>승인한 값은 출처 문서와 페이지가 붙은 채로 업무 DB에 들어갑니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:208%;--l:-108%;--t:-22%"><video data-from="11" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>누르면 원문이 표시됩니다</h3><p>값 옆의 page 3을 누르면 근거가 된 원문 문장이 값 바로 아래에 나타납니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:185%;--l:-90%;--t:-54%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>없으면 비워 둡니다</h3><p>문서에 적히지 않은 값은 추측하지 않고 "근거 없음"으로 남깁니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:145%;--l:-27%;--t:-15%"><video data-from="19.8" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>근거와 함께 저장합니다</h3><p>승인한 값은 출처 문서와 페이지가 붙은 채로 업무 DB에 들어갑니다.</p></div>
 </div>
 
 <div class="qaechi-both">
