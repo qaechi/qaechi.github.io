@@ -31,16 +31,16 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-label="確認アプリに文書をアップロードすると値が入って値ごとに原文の文とページが表示され、保存した値をあとで金額と条項の内容で検索し、原文を開かずに根拠とともに見つける動画"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="動画の区間"><button type="button" data-i="0"><i><b></b></i>アップロード</button><button type="button" data-i="1"><i><b></b></i>抽出</button><button type="button" data-i="2"><i><b></b></i>根拠の確認</button><button type="button" data-i="3"><i><b></b></i>空欄</button><button type="button" data-i="4"><i><b></b></i>保存</button><button type="button" data-i="5"><i><b></b></i>検索</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-label="確認アプリに文書をアップロードすると値が入って値ごとに原文の文とページが表示され、AI 評価モデルが値を原文と照合して根拠と一致と応答し、保存した値をあとで金額と条項の内容で検索し、原文を開かずに根拠とともに見つける動画"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="動画の区間"><button type="button" data-i="0"><i><b></b></i>アップロード</button><button type="button" data-i="1"><i><b></b></i>抽出</button><button type="button" data-i="2"><i><b></b></i>AI 評価</button><button type="button" data-i="3"><i><b></b></i>根拠の確認</button><button type="button" data-i="4"><i><b></b></i>空欄</button><button type="button" data-i="5"><i><b></b></i>保存</button><button type="button" data-i="6"><i><b></b></i>検索</button></div>
 <figcaption>qaechi API で作った確認アプリの例です。会社名、金額、文書の内容は例です。</figcaption>
 </figure>
 </div>
 
 <div class="qaechi-feats">
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="6.6" data-to="10.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>押すと原文が表示されます</h3><p>値の横の page 3 を押すと、そのページの該当する文に蛍光ペンが引かれます。</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="10.6" data-to="13.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>なければ空欄にします</h3><p>文書に書かれていない値は推測せず、「根拠なし」として残します。</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="15.7" data-to="17.4" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>根拠ごと保存します</h3><p>承認した値は、出典の文書とページがついたまま業務 DB に入ります。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="10" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>押すと原文が表示されます</h3><p>値の横の page 3 を押すと、そのページの該当する文に蛍光ペンが引かれます。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>なければ空欄にします</h3><p>文書に書かれていない値は推測せず、「根拠なし」として残します。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="19.1" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>根拠ごと保存します</h3><p>承認した値は、出典の文書とページがついたまま業務 DB に入ります。</p></div>
 </div>
 
 <div class="qaechi-both">

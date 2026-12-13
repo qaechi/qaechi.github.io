@@ -31,16 +31,16 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-label="검수 앱에서 문서를 올리면 값이 채워지고 값마다 원문 문장과 페이지가 표시되며, 저장한 값을 나중에 금액과 조항 내용으로 검색해 원문을 열지 않고 근거와 함께 찾는 영상"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="영상 구간"><button type="button" data-i="0"><i><b></b></i>업로드</button><button type="button" data-i="1"><i><b></b></i>추출</button><button type="button" data-i="2"><i><b></b></i>근거 확인</button><button type="button" data-i="3"><i><b></b></i>빈칸</button><button type="button" data-i="4"><i><b></b></i>저장</button><button type="button" data-i="5"><i><b></b></i>검색</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-label="검수 앱에서 문서를 올리면 값이 채워지고 값마다 원문 문장과 페이지가 표시되고 AI 평가 모델이 값을 원문과 대조해 근거 일치로 응답하며, 저장한 값을 나중에 금액과 조항 내용으로 검색해 원문을 열지 않고 근거와 함께 찾는 영상"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="영상 구간"><button type="button" data-i="0"><i><b></b></i>업로드</button><button type="button" data-i="1"><i><b></b></i>추출</button><button type="button" data-i="2"><i><b></b></i>AI 평가</button><button type="button" data-i="3"><i><b></b></i>근거 확인</button><button type="button" data-i="4"><i><b></b></i>빈칸</button><button type="button" data-i="5"><i><b></b></i>저장</button><button type="button" data-i="6"><i><b></b></i>검색</button></div>
 <figcaption>qaechi API로 만든 검수 앱 예시입니다. 회사명, 금액, 문서 내용은 예시입니다.</figcaption>
 </figure>
 </div>
 
 <div class="qaechi-feats">
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="6.6" data-to="10.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>누르면 원문이 표시됩니다</h3><p>값 옆의 page 3을 누르면 그 페이지의 해당 문장에 형광펜이 칠해집니다.</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="10.6" data-to="13.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>없으면 비워 둡니다</h3><p>문서에 적히지 않은 값은 추측하지 않고 "근거 없음"으로 남깁니다.</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="15.7" data-to="17.4" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>근거와 함께 저장합니다</h3><p>승인한 값은 출처 문서와 페이지가 붙은 채로 업무 DB에 들어갑니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="10" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>누르면 원문이 표시됩니다</h3><p>값 옆의 page 3을 누르면 그 페이지의 해당 문장에 형광펜이 칠해집니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>없으면 비워 둡니다</h3><p>문서에 적히지 않은 값은 추측하지 않고 "근거 없음"으로 남깁니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="19.1" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>근거와 함께 저장합니다</h3><p>승인한 값은 출처 문서와 페이지가 붙은 채로 업무 DB에 들어갑니다.</p></div>
 </div>
 
 <div class="qaechi-both">
