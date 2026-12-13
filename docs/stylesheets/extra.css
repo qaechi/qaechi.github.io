@@ -234,7 +234,7 @@ body, input { -webkit-font-smoothing: antialiased; }
 .qaechi-lang__code { display: inline-block; width: 1.9em; font-size: .85em; opacity: .55; }
 .qaechi-lang__current { font-weight: 700; color: var(--md-accent-fg-color); }
 
-/* ---------- Home (docs/*/index.md, docs/javascripts/qaechi-home.js) ----------
+/* ---------- Home (index.md in each language, docs/javascripts/qaechi-home.js) ----------
    The first screen is the product in use: the headline on the left, a recording of a review app
    built on qaechi on the right, with the video's five parts under it. Below it three cards each loop
    one part of the same clip, then a dark band shows the PC screen and the phone side by side. */
