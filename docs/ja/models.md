@@ -19,7 +19,8 @@ description: qaechi-parser に接続する LLM を 4 つのステップで選び
 | 機密文書、GPU メモリ 24 GB | `qwen3.8:27b` (ローカル、無料) | [Ollama](#connect-ollama) |
 | 機密文書、GPU なしまたはメモリが小さい | `gemma4:12b`、CPU のみなら `gemma4:e4b` | [Ollama](#connect-ollama) |
 | 公開してよい文書でまず試す | `gemini-3.8-flash` (無料枠) | [Gemini](#connect-gemini) |
-| 無料モデルで測定したら `null` が多い | `gpt-6.1-terra` (有料) | [OpenAI](#connect-openai) |
+| 無料モデルで測定したら `null` が多い | `gpt-6.1-terra` または `claude-sonnet-5-5` (有料) | [OpenAI](#connect-openai)、[Claude](#connect-claude) |
+| 抽出は無料のまま、根拠の判定はより強いモデルで | ローカルモデル + 判定だけ `claude-sonnet-5-5` | [判定だけ有料に](#grade-model) |
 
 表で選べたら[ステップ 3](#connect) に進みます。ステップ 1〜4 では各行の選び方とその他のケースを説明します。
 
@@ -100,6 +101,33 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 `OPENAI_BASE_URL` は空のままにします。設定の全体は qaechi-parser のドキュメント
 [Choosing an LLM](https://qaechi.github.io/qaechi-parser/latest/models/) にあります。
 
+### Claude (有料) { #connect-claude }
+
+```bash
+ant auth login                              # または export ANTHROPIC_API_KEY=<Anthropic のキー>
+export QAECHI_LLM_PROVIDER=anthropic
+export QAECHI_LLM_MODEL=claude-sonnet-5-5   # 未設定なら claude-opus-5-5
+qaechi-parser doctor
+```
+
+スタックでは `.env` に `ANTHROPIC_API_KEY` を設定します。コンテナは `ant auth login` のプロファイルを読めません。
+qaechi-parser 2.13.0 以上が必要で、スタックではこのバージョンを含むリリースから使えます。Bedrock、Vertex AI、
+Foundry の Claude はまだ対応していません。
+
+### Azure OpenAI (有料) { #connect-azure }
+
+```bash
+export QAECHI_LLM_PROVIDER=azure
+export AZURE_OPENAI_ENDPOINT=https://<リソース>.openai.azure.com
+export AZURE_OPENAI_API_KEY=<Azure のキー>
+export OPENAI_API_VERSION=2025-04-01-preview
+export QAECHI_LLM_MODEL=<デプロイ名>         # モデル名ではなくデプロイ名
+qaechi-parser doctor
+```
+
+すでに Azure の契約がある企業向けです。Azure はキーでデプロイの一覧を返さないため、デプロイ名の誤りは最初の文書で
+`upstream_error` として現れます。
+
 ## ステップ 4. 自社の文書で確認し、必要なときだけ切り替える { #step-4 }
 
 モデルが弱くても qaechi は誤った値を返しません。根拠が原文に見つからない値は `null` で返すため、弱いモデルは
@@ -112,16 +140,30 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 
 ### 切り替え先の有料モデル (USD / 100 万トークン、入力 / 出力、2026-11 時点) { #paid }
 
-| いつ | OpenAI | Gemini (有料) |
-|---|---|---|
-| 単純な文書を大量に、安く | `gpt-6-luna` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
-| **表、複数ページの文書 (企業向けの推奨)** | `gpt-6.1-terra` 1 / 5 | `gemini-3.8-flash` 0.75 / 3.75 (2026-12-31 までの価格) |
-| 契約、金融など表現が曖昧でページをまたぐ文書 | `gpt-6.2-sol` 2 / 10 | |
-| 上のモデルでも `null` が残る最も難しい文書 | `gpt-6.2-astra` 8 / 40 | |
+| いつ | OpenAI | Claude | Gemini (有料) |
+|---|---|---|---|
+| 単純な文書を大量に、安く | `gpt-6-luna` 0.10 / 0.50 | `claude-haiku-5-5` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
+| **表、複数ページの文書 (企業向けの推奨)** | `gpt-6.1-terra` 1 / 5 | `claude-sonnet-5-5` 2 / 10 | `gemini-3.8-flash` 0.75 / 3.75 (2026-12-31 までの価格) |
+| 契約、金融など表現が曖昧でページをまたぐ文書 | `gpt-6.2-sol` 2 / 10 | `claude-opus-5-5` 4 / 20 | |
+| 上のモデルでも `null` が残る最も難しい文書 | `gpt-6.2-astra` 8 / 40 | `claude-fable-5-2` 8 / 40 | |
 
 - 現在の既定値 `gpt-4o-mini` (0.15 / 0.60) は、キーだけを設定したときに使われます。
-- 価格は [OpenAI](https://developers.openai.com/api/docs/pricing)、[Gemini](https://aistudio.google.com/docs/pricing) の料金ページで改めて確認します。
-- Claude はまだ対応していません ([ロードマップ](https://github.com/qaechi/qaechi-parser#roadmap))。
+- `claude-haiku-5-5` は入力が 10 万トークンを超えるリクエストで 0.50 / 2.50 です。
+- 価格は [OpenAI](https://developers.openai.com/api/docs/pricing)、[Claude](https://platform.claude.com/docs/en/about-claude/pricing)、[Gemini](https://aistudio.google.com/docs/pricing) の料金ページで改めて確認します。
+
+### 判定だけ有料に、抽出は無料のまま { #grade-model }
+
+すべての結果は判定を通ります。2 回目の呼び出しが値と引用、原文を読み、原文が値を裏付けるか (`groundedness`) を答えます。
+判定の入力は短いため、抽出は無料のローカルモデルのまま、判定だけをより強い有料モデルに送れます。
+
+```bash
+export QAECHI_LLM_PROVIDER=ollama              # 抽出: ローカル、無料
+export QAECHI_GRADE_PROVIDER=anthropic         # 判定: Claude
+export QAECHI_GRADE_MODEL=claude-sonnet-5-5
+qaechi-parser doctor                           # Grade の行が加わります
+```
+
+判定モデルも文書の原文を読むため、抽出と同じデータの取り決めが必要です。
 
 ## 参考 { #reference }
 

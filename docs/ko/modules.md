@@ -77,7 +77,7 @@ flowchart TB
     | *(없음)* | 엔진: CSV와 텍스트, 플러그인 |
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX(한글), HTML과 MHTML, HTTP 소스 |
     | `html` | 웹 페이지의 본문 판별 향상(메뉴와 배너 제외) |
-    | `llm` | LLM 추출과 등급 판정: 로컬 모델(Ollama), 또는 OpenAI 호환 엔드포인트 |
+    | `llm` | LLM 추출과 등급 판정: 로컬 모델(Ollama), OpenAI 호환 엔드포인트, Claude, Azure OpenAI. 판정에는 다른 모델을 쓸 수 있습니다 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 지표와 trace |
     | `kafka` | 큐 모드: worker 기동과 API의 작업 발행 |

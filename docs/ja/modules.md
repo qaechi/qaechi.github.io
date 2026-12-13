@@ -76,7 +76,7 @@ flowchart TB
     | *(なし)* | エンジン: CSV とテキスト、プラグイン |
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韓国 Hancom Office)、HTML と MHTML、HTTP ソース |
     | `html` | Web ページの本文判定の向上(メニューやバナーを除外) |
-    | `llm` | LLM 抽出と判定: ローカルモデル (Ollama)、または OpenAI 互換エンドポイント |
+    | `llm` | LLM 抽出と判定: ローカルモデル (Ollama)、OpenAI 互換エンドポイント、Claude、Azure OpenAI。判定には別のモデルも使えます |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry のメトリクスとトレース |
     | `kafka` | キューモード: ワーカーと API からの発行 |

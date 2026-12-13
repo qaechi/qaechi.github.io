@@ -19,7 +19,8 @@ description: 分四步为 qaechi-parser 选择 LLM：确定文档能否外发，
 | 机密文档，GPU 显存 24 GB | `qwen3.8:27b` (本地，免费) | [Ollama](#connect-ollama) |
 | 机密文档，没有 GPU 或显存较小 | `gemma4:12b`，只有 CPU 时用 `gemma4:e4b` | [Ollama](#connect-ollama) |
 | 先用可公开的文档试用 | `gemini-3.8-flash` (免费层级) | [Gemini](#connect-gemini) |
-| 用免费模型测量后 `null` 较多 | `gpt-6.1-terra` (付费) | [OpenAI](#connect-openai) |
+| 用免费模型测量后 `null` 较多 | `gpt-6.1-terra` 或 `claude-sonnet-5-5` (付费) | [OpenAI](#connect-openai)、[Claude](#connect-claude) |
+| 抽取保持免费，依据评估用更强的模型 | 本地模型 + 仅评估用 `claude-sonnet-5-5` | [仅评估用付费模型](#grade-model) |
 
 能直接从表中选定，就跳到 [第 3 步](#connect)。第 1~4 步说明每一行的依据以及其他情况。
 
@@ -97,6 +98,31 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 `OPENAI_BASE_URL` 留空。完整设置见 qaechi-parser 文档
 [Choosing an LLM](https://qaechi.github.io/qaechi-parser/latest/models/)。
 
+### Claude (付费) { #connect-claude }
+
+```bash
+ant auth login                              # 或 export ANTHROPIC_API_KEY=<Anthropic 密钥>
+export QAECHI_LLM_PROVIDER=anthropic
+export QAECHI_LLM_MODEL=claude-sonnet-5-5   # 不设置时为 claude-opus-5-5
+qaechi-parser doctor
+```
+
+在技术栈中，把 `ANTHROPIC_API_KEY` 写入 `.env`。容器无法读取 `ant auth login` 的配置文件。
+需要 qaechi-parser 2.13.0 及以上，技术栈需使用包含该版本的发布。暂不支持 Bedrock、Vertex AI、Foundry 上的 Claude。
+
+### Azure OpenAI (付费) { #connect-azure }
+
+```bash
+export QAECHI_LLM_PROVIDER=azure
+export AZURE_OPENAI_ENDPOINT=https://<资源>.openai.azure.com
+export AZURE_OPENAI_API_KEY=<Azure 密钥>
+export OPENAI_API_VERSION=2025-04-01-preview
+export QAECHI_LLM_MODEL=<部署名称>           # 是部署名称，不是模型名称
+qaechi-parser doctor
+```
+
+适合已有 Azure 合同的企业。Azure 不会用密钥列出部署，所以部署名称有误时会在第一份文档上表现为 `upstream_error`。
+
 ## 第 4 步：用自己的文档验证，只在需要时升级 { #step-4 }
 
 模型较弱时，qaechi 也不会返回错误的值。在原文中找不到依据的值会返回 `null`，所以弱模型表现为
@@ -109,16 +135,30 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 
 ### 可升级的付费模型 (美元 / 100 万 token，输入 / 输出，截至 2026-11) { #paid }
 
-| 何时 | OpenAI | Gemini (付费) |
-|---|---|---|
-| 大量简单文档，低成本 | `gpt-6-luna` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
-| **表格、多页文档 (企业推荐)** | `gpt-6.1-terra` 1 / 5 | `gemini-3.8-flash` 0.75 / 3.75 (2026-12-31 前的价格) |
-| 合同、金融等措辞模糊、跨页引用的文档 | `gpt-6.2-sol` 2 / 10 | |
-| 用上面的模型仍有 `null` 的最难文档 | `gpt-6.2-astra` 8 / 40 | |
+| 何时 | OpenAI | Claude | Gemini (付费) |
+|---|---|---|---|
+| 大量简单文档，低成本 | `gpt-6-luna` 0.10 / 0.50 | `claude-haiku-5-5` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
+| **表格、多页文档 (企业推荐)** | `gpt-6.1-terra` 1 / 5 | `claude-sonnet-5-5` 2 / 10 | `gemini-3.8-flash` 0.75 / 3.75 (2026-12-31 前的价格) |
+| 合同、金融等措辞模糊、跨页引用的文档 | `gpt-6.2-sol` 2 / 10 | `claude-opus-5-5` 4 / 20 | |
+| 用上面的模型仍有 `null` 的最难文档 | `gpt-6.2-astra` 8 / 40 | `claude-fable-5-2` 8 / 40 | |
 
 - 当前默认值 `gpt-4o-mini` (0.15 / 0.60) 在只设置密钥时使用。
-- 请在 [OpenAI](https://developers.openai.com/api/docs/pricing)、[Gemini](https://aistudio.google.com/docs/pricing) 的价格页面再次确认价格。
-- 暂不支持 Claude ([路线图](https://github.com/qaechi/qaechi-parser#roadmap))。
+- `claude-haiku-5-5` 在输入超过 10 万 token 的请求中为 0.50 / 2.50。
+- 请在 [OpenAI](https://developers.openai.com/api/docs/pricing)、[Claude](https://platform.claude.com/docs/en/about-claude/pricing)、[Gemini](https://aistudio.google.com/docs/pricing) 的价格页面再次确认价格。
+
+### 仅评估用付费模型，抽取保持免费 { #grade-model }
+
+每个结果都会经过评估：第二次调用读取值、引用和原文，回答原文是否支持这些值 (`groundedness`)。
+评估的输入很短，所以抽取可以留在免费的本地模型上，只把评估交给更强的付费模型。
+
+```bash
+export QAECHI_LLM_PROVIDER=ollama              # 抽取：本地，免费
+export QAECHI_GRADE_PROVIDER=anthropic         # 评估：Claude
+export QAECHI_GRADE_MODEL=claude-sonnet-5-5
+qaechi-parser doctor                           # 会多出 Grade 一行
+```
+
+评估模型同样会读取文档原文，因此需要与抽取相同的数据协议。
 
 ## 参考 { #reference }
 
