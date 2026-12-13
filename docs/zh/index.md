@@ -31,16 +31,16 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_zh_poster.jpg" src="../assets/home/demo_desktop_zh.mp4" aria-label="在审核应用中上传文档后值被填入、每个值都显示原文句子和页码，之后按金额和条款内容检索已保存的值，无需打开原文即可连同依据一起找到的视频"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="视频片段"><button type="button" data-i="0"><i><b></b></i>上传</button><button type="button" data-i="1"><i><b></b></i>抽取</button><button type="button" data-i="2"><i><b></b></i>核对依据</button><button type="button" data-i="3"><i><b></b></i>留空</button><button type="button" data-i="4"><i><b></b></i>保存</button><button type="button" data-i="5"><i><b></b></i>检索</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_zh_poster.jpg" src="../assets/home/demo_desktop_zh.mp4" aria-label="在审核应用中上传文档后值被填入、每个值都显示原文句子和页码，AI 评估模型将值与原文核对并回答与依据一致，之后按金额和条款内容检索已保存的值，无需打开原文即可连同依据一起找到的视频"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="视频片段"><button type="button" data-i="0"><i><b></b></i>上传</button><button type="button" data-i="1"><i><b></b></i>抽取</button><button type="button" data-i="2"><i><b></b></i>AI 评估</button><button type="button" data-i="3"><i><b></b></i>核对依据</button><button type="button" data-i="4"><i><b></b></i>留空</button><button type="button" data-i="5"><i><b></b></i>保存</button><button type="button" data-i="6"><i><b></b></i>检索</button></div>
 <figcaption>用 qaechi API 做的审核应用示例。公司名、金额和文档内容均为示例。</figcaption>
 </figure>
 </div>
 
 <div class="qaechi-feats">
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="6.6" data-to="10.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>点一下，原文就出现</h3><p>点值旁边的 page 3，那一页对应的句子就会被荧光笔标出。</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="10.6" data-to="13.6" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>没有依据就留空</h3><p>文档里没写的值不会被猜测，而是标为“无依据”留空。</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="15.7" data-to="17.4" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>连同依据一起保存</h3><p>批准的值连同出处文档和页码一起写入业务数据库。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="10" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>点一下，原文就出现</h3><p>点值旁边的 page 3，那一页对应的句子就会被荧光笔标出。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>没有依据就留空</h3><p>文档里没写的值不会被猜测，而是标为“无依据”留空。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="19.1" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>连同依据一起保存</h3><p>批准的值连同出处文档和页码一起写入业务数据库。</p></div>
 </div>
 
 <div class="qaechi-both">

@@ -1,4 +1,4 @@
-/* Home (.qaechi-vhero): the demo video and its six parts.
+/* Home (.qaechi-vhero): the demo video and its seven parts.
    - The bar under the video fills as each part plays; a click on a part jumps there.
    - Each card under it loops one part of the same clip, and only while the card is on screen.
    - Every video stops when it leaves the screen. With reduced motion nothing plays by itself:
@@ -7,7 +7,7 @@
 (() => {
   const hero = document.querySelector(".qaechi-vhero");
   if (!hero) return;
-  const CH = [0, 2.6, 6.6, 10.6, 13.6, 17.6, 27];
+  const CH = [0, 2.6, 6.6, 10, 14, 17, 21, 30.4];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
 
