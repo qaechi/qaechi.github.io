@@ -1,8 +1,9 @@
 {#- One blog post. Laid out like the other pages (content and the table of contents on the right),
-    plus: category above the title, a meta line under it (author, date, and views,
-    reactions and comments once known), tags, the
-    "Try it" box and up to three related posts (same category first, then shared tags). The
-    previous and next posts are in the footer (navigation.footer). -#}
+    plus: a reading progress bar along the top, a dark head band with the category, the title,
+    the description and the meta line (author, date, and views, reactions and comments once
+    known), tags, the author, the "Try it" box and up to three related posts as cards (same
+    category first, then shared tags). The previous and next posts are in the footer
+    (navigation.footer). Progress bar and reveal on scroll: javascripts/qaechi-insights.js. -#}
 {% extends "main.html" %}
 {% block content %}
   {% import "partials/qaechi-blog-t.html" as bt with context %}
@@ -38,28 +39,37 @@
     </div>
   {%- endset %}
 
+  <div class="qaechi-progress" aria-hidden="true" data-qaechi-progress><span></span></div>
   <a href="{{ page.parent.url | url }}" class="qaechi-post-back">&larr; {{ bt.t("all_posts") }}</a>
-  {%- if page.categories %}
-    <div class="qaechi-post-categories">
-      {%- for category in page.categories %}
-        <a href="{{ category.url | url }}">#{{ category.title }}</a>
-      {%- endfor %}
-    </div>
-  {%- endif %}
 
-  {#- The meta line goes right under the post's H1. -#}
+  {#- The head: a dark band with the category, the post's H1 and the meta line, as text (the
+      link-preview card has the same title on it, so it is not repeated here as a picture). -#}
   {%- set parts = page.content.split("</h1>", 1) %}
-  {%- if parts | length == 2 %}
-    {{ parts[0] }}</h1>
+  <header class="qaechi-post-head">
+    {%- if page.categories %}
+      <div class="qaechi-post-categories">
+        {%- for category in page.categories %}
+          <a href="{{ category.url | url }}">#{{ category.title }}</a>
+        {%- endfor %}
+      </div>
+    {%- endif %}
+    {%- if parts | length == 2 %}{{ parts[0] }}</h1>{% else %}<h1>{{ page.title }}</h1>{% endif %}
+    {%- if page.meta.description %}<p class="qaechi-post-head__desc">{{ page.meta.description }}</p>{% endif %}
     {{ meta }}
-    {% include "partials/tags.html" %}
-    {{ parts[1] }}
-  {%- else %}
-    <h1>{{ page.title }}</h1>
-    {{ meta }}
-    {% include "partials/tags.html" %}
-    {{ page.content }}
-  {%- endif %}
+  </header>
+  {% include "partials/tags.html" %}
+  {{ parts[1] if parts | length == 2 else page.content }}
+
+  {%- for author in page.authors %}
+    <aside class="qaechi-author" aria-label="{{ bt.t('written_by') }}">
+      <img src="{{ author.avatar | url }}" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <span class="qaechi-author__label">{{ bt.t("written_by") }}</span>
+        <strong>{%- if author.url %}<a href="{{ author.url | url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</strong>
+        {%- if author.description %}<span class="qaechi-author__role">{{ author.description }}</span>{% endif %}
+      </div>
+    </aside>
+  {%- endfor %}
 
   {% include "partials/qaechi-post-cta.html" %}
 
@@ -79,14 +89,13 @@
   {%- if ns.related %}
     <section class="qaechi-related">
       <h2 id="related-posts">{{ bt.t("related") }}</h2>
-      <ul>
+      <div class="qaechi-cards qaechi-cards--related">
         {%- for post in ns.related %}
-          <li>
-            <a href="{{ post.url | url }}">{{ post.title }}</a>
-            <span><time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time></span>
-          </li>
+          {%- set size = "" %}
+          {%- set card_tag = "h3" %}
+          {% include "partials/post.html" %}
         {%- endfor %}
-      </ul>
+      </div>
     </section>
   {%- endif %}
 

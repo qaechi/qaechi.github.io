@@ -384,3 +384,5 @@ extra_javascript:
   - javascripts/qaechi-brand.js
   # Blog post meta line: views (GoatCounter), reactions and comments (giscus); giscus theme sync.
   - javascripts/qaechi-post-stats.js
+  # Insights: the newest-posts slider, cards that rise in on scroll, the reading progress bar.
+  - javascripts/qaechi-insights.js

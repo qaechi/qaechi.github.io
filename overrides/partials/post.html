@@ -1,36 +1,45 @@
-{#- One post on the blog list (blog plugin): no box; a meta row with the category (#tag, left)
-    and date and stats (right), the title, the excerpt (the text above <!-- more -->) and a "Read more" link. A pinned post
-    (front matter pin: true) is the featured card at the top. -#}
+{#- One post on the blog list (blog plugin), as a card: the cover (front matter image:, the post's
+    card from tools/make_og_images.py) with the date on it, then the category, the title, the
+    description and the numbers. The whole card is one link. `post` is set by the caller;
+    `size` ("lead" for the first post on /blog/) and `card_tag` (the title's heading, h2 by
+    default) are optional. -#}
 {% import "partials/qaechi-blog-t.html" as bt with context %}
-<article class="qaechi-post{% if post.config.pin %} qaechi-post--featured{% endif %}">
-  <div class="qaechi-post__meta">
-    <div class="qaechi-post__tags">
-    {%- for category in post.categories %}
-      <a href="{{ category.url | url }}" class="qaechi-post__category">#{{ category.title }}</a>
-    {%- endfor %}
+{%- set tag = card_tag or "h2" %}
+{%- set s = (config.extra.blog_stats or {}).get(post.url) or {} %}
+{%- macro short(n) -%}{{ "%.1fk" | format(n / 1000) if n >= 1000 else n }}{%- endmacro %}
+<article class="qaechi-card{% if size == 'lead' %} qaechi-card--lead{% endif %}" data-qaechi-reveal>
+  <a class="qaechi-card__cover" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
+    {%- if post.meta.image %}
+      <img src="{{ post.meta.image | url }}" alt="" width="1280" height="640" loading="lazy" decoding="async">
+    {%- endif %}
+    <span class="qaechi-card__over">
+      <time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time>
+      {%- for author in post.authors %}<span>{{ author.name }}</span>{% endfor %}
+    </span>
+  </a>
+  <div class="qaechi-card__body">
+    <div class="qaechi-card__tags">
+      {%- for category in post.categories %}
+        <a href="{{ category.url | url }}" class="qaechi-post__category">#{{ category.title }}</a>
+      {%- endfor %}
+      {%- if post.config.draft %}<span class="md-draft">{{ lang.t("blog.draft") }}</span>{% endif %}
     </div>
-    <div class="qaechi-post__info">
-    <time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time>
-    {%- if post.config.draft %}
-      <span class="md-draft">{{ lang.t("blog.draft") }}</span>
+    <{{ tag }} class="qaechi-card__title"><a href="{{ post.url | url }}">{{ post.title }}</a></{{ tag }}>
+    {%- if post.meta.description %}
+      <p class="qaechi-card__text">{{ post.meta.description }}</p>
     {%- endif %}
-    {#- Views always (once known); reactions and comments when there are any. From .cache/blog-stats.json. -#}
-    {%- set s = (config.extra.blog_stats or {}).get(post.url) or {} %}
-    {%- macro short(n) -%}{{ "%.1fk" | format(n / 1000) if n >= 1000 else n }}{%- endmacro %}
-    {%- if s.views is defined %}
-      <span class="qaechi-post__stat" title="{{ bt.t('Views') }}">{% include ".icons/material/eye-outline.svg" %}{{ short(s.views) }}<span class="qaechi-sr"> {{ bt.t('views') }}</span></span>
-    {%- endif %}
-    {%- if s.reactions %}
-      <span class="qaechi-post__stat" title="{{ bt.t('Reactions') }}">{% include ".icons/material/thumb-up-outline.svg" %}{{ short(s.reactions) }}<span class="qaechi-sr"> {{ bt.t('reactions') }}</span></span>
-    {%- endif %}
-    {%- if s.comments %}
-      <span class="qaechi-post__stat" title="{{ bt.t('Comments') }}">{% include ".icons/material/comment-outline.svg" %}{{ short(s.comments) }}<span class="qaechi-sr"> {{ bt.t('comments') }}</span></span>
-    {%- endif %}
+    <div class="qaechi-card__info">
+      <time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time>
+      {#- Views once known; reactions and comments when there are any (.cache/blog-stats.json). -#}
+      {%- if s.views is defined %}
+        <span class="qaechi-post__stat" title="{{ bt.t('Views') }}">{% include ".icons/material/eye-outline.svg" %}{{ short(s.views) }}<span class="qaechi-sr"> {{ bt.t('views') }}</span></span>
+      {%- endif %}
+      {%- if s.reactions %}
+        <span class="qaechi-post__stat" title="{{ bt.t('Reactions') }}">{% include ".icons/material/thumb-up-outline.svg" %}{{ short(s.reactions) }}<span class="qaechi-sr"> {{ bt.t('reactions') }}</span></span>
+      {%- endif %}
+      {%- if s.comments %}
+        <span class="qaechi-post__stat" title="{{ bt.t('Comments') }}">{% include ".icons/material/comment-outline.svg" %}{{ short(s.comments) }}<span class="qaechi-sr"> {{ bt.t('comments') }}</span></span>
+      {%- endif %}
     </div>
   </div>
-  <div class="qaechi-post__body md-typeset">
-    {{ post.content }}
-  </div>
-  <a href="{{ post.url | url }}" class="qaechi-post__more" aria-label="{{ bt.t('continue') }}: {{ post.title | e }}">
-    {{- bt.t("continue") }} &rarr;</a>
 </article>

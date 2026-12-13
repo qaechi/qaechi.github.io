@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 260" width="808" height="260" role="img" aria-labelledby="t d" font-family='Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif'>
+<title id="t">정답과 일치한 값 / 인용이 붙은 값</title>
+<desc id="d">합성 한국어 문서 24건, CPU만 사용(Core Ultra 5 125H), 각 1회 실행</desc>
+<style>
+  .bg{fill:#ffffff} .t1{fill:#191919} .t2{fill:#666666} .grid{stroke:#e6e6e6} .axis{stroke:#bdbdbd}
+  .s1{fill:#257de0} .s2{fill:#f47230}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .t1{fill:#efefef} .t2{fill:#9c9c9c} .grid{stroke:#2e2e2e} .axis{stroke:#4a4a4a}
+    .s1{fill:#338ced} .s2{fill:#e76624}
+  }
+  text{font-size:13px} .h{font-size:14px;font-weight:600} .v{font-size:12px;font-variant-numeric:tabular-nums}
+</style>
+<rect class="bg" width="808" height="260" rx="8"/>
+<rect class="s1" x="96" y="22" width="12" height="12" rx="2"/>
+<text class="t1" x="114" y="33">qaechi-parser 2.12.0</text>
+<rect class="s2" x="310" y="22" width="12" height="12" rx="2"/>
+<text class="t1" x="328" y="33">수정 후</text>
+<text class="t1 h" x="96" y="74">정답과 일치한 값</text>
+<line class="grid" x1="96.0" y1="88" x2="96.0" y2="200"/>
+<text class="t2 v" x="96.0" y="216" text-anchor="middle">0%</text>
+<line class="grid" x1="203.0" y1="88" x2="203.0" y2="200"/>
+<text class="t2 v" x="203.0" y="216" text-anchor="middle">50%</text>
+<line class="grid" x1="310.0" y1="88" x2="310.0" y2="200"/>
+<text class="t2 v" x="310.0" y="216" text-anchor="middle">100%</text>
+<text class="t1" x="86" y="119.0" text-anchor="end">gemma4:e2b</text>
+<path class="s1" d="M96,96 h69.5114503816794 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-69.5114503816794 z"><title>gemma4:e2b, qaechi-parser 2.12.0: 45 / 131</title></path>
+<text class="t1 v" x="175.5114503816794" y="109">34% (45/131)</text>
+<path class="s2" d="M96,116 h165.89312977099237 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-165.89312977099237 z"><title>gemma4:e2b, 수정 후: 104 / 131</title></path>
+<text class="t1 v" x="271.89312977099235" y="129">79% (104/131)</text>
+<text class="t1" x="86" y="179.0" text-anchor="end">gemma4:e4b</text>
+<path class="s1" d="M96,156 h94.01526717557252 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-94.01526717557252 z"><title>gemma4:e4b, qaechi-parser 2.12.0: 60 / 131</title></path>
+<text class="t1 v" x="200.01526717557252" y="169">46% (60/131)</text>
+<path class="s2" d="M96,176 h196.93129770992363 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-196.93129770992363 z"><title>gemma4:e4b, 수정 후: 123 / 131</title></path>
+<text class="t1 v" x="302.9312977099236" y="189">94% (123/131)</text>
+<line class="axis" x1="96" y1="88" x2="96" y2="200"/>
+<text class="t1 h" x="462" y="74">인용이 붙은 값</text>
+<line class="grid" x1="462.0" y1="88" x2="462.0" y2="200"/>
+<text class="t2 v" x="462.0" y="216" text-anchor="middle">0%</text>
+<line class="grid" x1="569.0" y1="88" x2="569.0" y2="200"/>
+<text class="t2 v" x="569.0" y="216" text-anchor="middle">50%</text>
+<line class="grid" x1="676.0" y1="88" x2="676.0" y2="200"/>
+<text class="t2 v" x="676.0" y="216" text-anchor="middle">100%</text>
+<rect class="s1" x="462" y="96" width="2" height="18"><title>gemma4:e2b, qaechi-parser 2.12.0: 0 / 65</title></rect>
+<text class="t1 v" x="470" y="109">0% (0/65)</text>
+<path class="s2" d="M462,116 h210.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-210.0 z"><title>gemma4:e2b, 수정 후: 121 / 121</title></path>
+<text class="t1 v" x="682.0" y="129">100% (121/121)</text>
+<rect class="s1" x="462" y="156" width="2" height="18"><title>gemma4:e4b, qaechi-parser 2.12.0: 0 / 83</title></rect>
+<text class="t1 v" x="470" y="169">0% (0/83)</text>
+<path class="s2" d="M462,176 h210.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-210.0 z"><title>gemma4:e4b, 수정 후: 130 / 130</title></path>
+<text class="t1 v" x="682.0" y="189">100% (130/130)</text>
+<line class="axis" x1="462" y1="88" x2="462" y2="200"/>
+<text class="t2" x="96" y="246">합성 한국어 문서 24건, CPU만 사용(Core Ultra 5 125H), 각 1회 실행</text>
+</svg>
