@@ -51,41 +51,43 @@ hide: [navigation, toc]
 
 ## 免费自行运行，规模变大时我们一起 { #plans }
 
-<div class="qaechi-plans" markdown>
-
-<div class="qaechi-plan" markdown>
-
-<p class="qaechi-plan__tag"><span>license</span><span>免费</span></p>
-
-### 自行运行
-
-从 Library 到 Batch，所有技术栈均为开源。用于公司业务和大量处理也不收费。
-
-- 完整的 Library、Lite、Scale、Batch 技术栈
-- 每次发布都附带经过验证的版本组合
-- 通过文档和 GitHub Discussions 获得支持
-
-[快速开始（Lite）](start.md){ .md-button .md-button--primary }
-
+<div class="qaechi-pricing" markdown="0">
+<p class="qp-sub">所有技术栈使用同一套 API。代码不变，<mark>只改变规模</mark>。</p>
+<div class="qp-groups" aria-hidden="true"><div class="qp-group"><span class="qp-tag"><span>license</span><span>免费</span><span>Apache-2.0</span></span></div><div class="qp-group"><span class="qp-tag qp-tag--blue"><span>support</span><span>部署咨询</span></span></div></div>
+<div class="qp-cards" role="radiogroup" aria-label="选择技术栈">
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Library" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Library</h3><p class="qp-for">单个 Python 应用</p><div class="qp-price">免费</div><div class="qp-psub qp-psub--code">pip install</div><a class="qp-btn" href="stacks/#library">安装方法</a><dl class="qp-facts"><div><dt>处理规模</dt><dd>按需逐份处理</dd></div><div><dt>服务器</dt><dd>现有应用服务器</dd></div></dl><p class="qp-inc">包含功能</p><ul class="qp-feat"><li>每个值都附原文引用和页码</li><li>在应用进程内运行</li><li>可选 LLM 抽取（llm extra）</li></ul></article>
+<article class="qp-card is-pick" role="radio" aria-checked="true" aria-label="Lite" tabindex="0" data-default><span class="qp-badge">新用户从这里开始</span><span class="qp-radio" aria-hidden="true"></span><h3>Lite</h3><p class="qp-for">团队业务、PoC、内部工具</p><div class="qp-price">免费</div><div class="qp-psub qp-psub--code">stacks/lite</div><a class="qp-btn" href="start/">快速开始</a><dl class="qp-facts"><div><dt>处理规模</dt><dd>每天数千份</dd></div><div><dt>服务器</dt><dd>1 台小型服务器</dd></div></dl><p class="qp-inc">Library 的全部功能，另加</p><ul class="qp-feat"><li>与语言无关的 HTTP API</li><li>提交任务后在后台处理</li><li>Grafana 仪表盘（处理量、p95 延迟、依据确认率）</li><li>存储到 PostgreSQL、MySQL、MongoDB（可选）</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Scale" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Scale</h3><p class="qp-for">多系统对接、持续大批量处理</p><div class="qp-price">免费</div><div class="qp-psub qp-psub--code">stacks/scale</div><a class="qp-btn" href="stacks/#scale">查看配置</a><dl class="qp-facts"><div><dt>处理规模</dt><dd>每天数万份以上</dd></div><div><dt>服务器</dt><dd>1 台大型服务器，或按角色拆分多台</dd></div></dl><p class="qp-inc">Lite 的全部功能，另加</p><ul class="qp-feat"><li>基于 Kafka 的 worker 并行处理</li><li>通过 qaechi-sink 自动写入业务数据库</li><li>幂等处理、重试、dead-letter</li><li>在 pgvector 中保存依据向量（可选）</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Batch" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Batch</h3><p class="qp-for">大批量处理、夜间导入</p><div class="qp-price">免费</div><div class="qp-psub qp-psub--code">qaechi-batch</div><a class="qp-btn" href="stacks/#batch">查看配置</a><dl class="qp-facts"><div><dt>处理规模</dt><dd>每次数十万份</dd></div><div><dt>服务器</dt><dd>多台（仅运行期间）</dd></div></dl><p class="qp-inc">Scale 的全部功能，另加</p><ul class="qp-feat"><li>按清单或文件夹批量提交</li><li>背压控制，按错误码重试</li><li>增量处理，只重跑失败的文档</li><li>JSON、CSV、HTML 运行报告</li></ul></article>
+<article class="qp-card qp-card--ent" role="radio" aria-checked="false" aria-label="Enterprise" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Enterprise</h3><p class="qp-for">核心业务流程</p><div class="qp-price">定制方案</div><div class="qp-psub">从设计到运维</div><a class="qp-btn" href="enterprise/#inquiry">部署咨询</a><dl class="qp-facts"><div><dt>处理规模</dt><dd>不限</dd></div><div><dt>服务器</dt><dd>客户自有平台</dd></div></dl><p class="qp-inc">在 Scale 配置之上</p><ul class="qp-feat"><li>与业务事务联动的零丢失请求处理</li><li>内网隔离、私有 LLM、镜像仓库镜像</li><li>基于 Helm 的 Kubernetes 部署，worker 自动扩缩</li><li>对接 ERP、EDMS、RAG 平台</li><li>基于真实文档的容量评估</li><li>架构与安全评审、故障响应</li></ul></article>
 </div>
-
-<div class="qaechi-plan qaechi-plan--together" markdown>
-
-<p class="qaechi-plan__tag"><span>support</span><span>部署咨询</span></p>
-
-### 一起建设
-
-规模超出自行运行的能力，或要把 qaechi 用于核心业务时，我们从设计、建设到运维全程参与。
-
-- 与业务事务联动的零丢失请求处理
-- 内网隔离、私有 LLM、Kubernetes 扩展
-- 基于真实文档的容量评估
-- 技术支持与故障响应
-
-[部署咨询](enterprise.md#inquiry){ .md-button }
-
-</div>
-
+<div class="qp-foot"><a class="qp-link" href="stacks/#requirements">查看各技术栈的最低配置与服务器部署</a></div>
+<button type="button" class="qp-toggle" aria-expanded="true" aria-controls="qp-compare">比较全部技术栈</button>
+<div class="qp-tablewrap" id="qp-compare"><table class="qp-table">
+<thead><tr><th></th><th data-col="0"><span class="qp-n">Library</span><span class="qp-p">免费</span><a href="stacks/#library">安装方法</a></th><th data-col="1"><span class="qp-n">Lite</span><span class="qp-p">免费</span><a href="start/">快速开始</a></th><th data-col="2"><span class="qp-n">Scale</span><span class="qp-p">免费</span><a href="stacks/#scale">查看配置</a></th><th data-col="3"><span class="qp-n">Batch</span><span class="qp-p">免费</span><a href="stacks/#batch">查看配置</a></th><th data-col="4" class="qp-ent"><span class="qp-n">Enterprise</span><span class="qp-p">定制方案</span><a href="enterprise/#inquiry">部署咨询</a></th></tr></thead><tbody>
+<tr class="qp-grp"><th colspan="6">概览</th></tr>
+<tr><th>适用场景</th><td data-col="0">单个 Python 应用</td><td data-col="1">团队业务、PoC、内部工具</td><td data-col="2">多系统对接、持续大批量处理</td><td data-col="3">大批量处理、夜间导入</td><td data-col="4" class="qp-ent">核心业务流程</td></tr>
+<tr><th>处理规模</th><td data-col="0">按需逐份处理</td><td data-col="1">每天数千份</td><td data-col="2">每天数万份以上</td><td data-col="3">每次数十万份</td><td data-col="4" class="qp-ent">不限</td></tr>
+<tr><th>服务器配置</th><td data-col="0">现有应用服务器</td><td data-col="1">1 台小型服务器</td><td data-col="2">1 台大型服务器，或按角色拆分多台</td><td data-col="3">多台（仅运行期间）</td><td data-col="4" class="qp-ent">客户自有平台</td></tr>
+<tr class="qp-grp"><th colspan="6">功能</th></tr>
+<tr><th>原文引用和页码</th><td data-col="0"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>HTTP API</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>处理仪表盘</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>结果存入数据库</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1">可选</td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>Kafka worker 并行处理</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>自动写入业务数据库（sink）</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>批量运行与报告</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="2">可选</td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>与业务事务零丢失联动</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr class="qp-grp"><th colspan="6">最低配置 <small>（括号内为推荐）</small></th></tr>
+<tr><th>容器</th><td data-col="0">不需要</td><td data-col="1">Docker 27+、Compose v2</td><td data-col="2">Compose v2 或 Kubernetes 1.30+</td><td data-col="3">Docker 或 Kubernetes 1.30+</td><td data-col="4" class="qp-ent">Kubernetes 1.30+</td></tr>
+<tr><th>CPU</th><td data-col="0">1 vCPU (2)</td><td data-col="1">2 vCPU (4)</td><td data-col="2">单机 4 vCPU (8)</td><td data-col="3">按组件</td><td data-col="4" class="qp-ent">按组件</td></tr>
+<tr><th>内存</th><td data-col="0">1 GB (2)</td><td data-col="1">4 GB (8)</td><td data-col="2">单机 8 GB (16)</td><td data-col="3">按组件</td><td data-col="4" class="qp-ent">按组件</td></tr>
+<tr class="qp-grp"><th colspan="6">支持</th></tr>
+<tr><th>文档、GitHub Discussions</th><td data-col="0"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>基于真实文档的容量评估</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+<tr><th>技术支持与故障响应</th><td data-col="0"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="不包含"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="包含"></span></td></tr>
+</tbody></table></div>
+<div class="qp-faq"><div><h4>可以免费用于公司业务吗？</h4><p>可以。从 Library 到 Batch 均为 Apache-2.0 开源，用于公司业务和大量处理也不收费。</p></div><div><h4>换到其他技术栈需要改代码吗？</h4><p>不需要。所有技术栈使用同一套 API 和消息规范（qaechi-contracts），升级到更高的技术栈代码也不变。</p></div><div><h4>部署咨询需要提供哪些信息？</h4><p>请告诉我们文档类型、处理规模和运行环境，我们会在首次回复中提出配置方案和时间安排。</p></div></div>
 </div>
 
 ### 这些情况请联系我们 { #when-to-contact }
