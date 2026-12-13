@@ -164,6 +164,11 @@ body, input { -webkit-font-smoothing: antialiased; }
   .md-header__source, .md-header__button[for="__drawer"] { display: none; }
   .md-header__button.md-logo { display: inline-block; }
 }
+/* Below 60em the drawer button sits right before the title: about .9rem between the icon and the
+   text instead of Material's 1.6rem. */
+@media screen and (max-width: 59.984375em) {
+  [dir="ltr"] .md-header__title { margin-left: .3rem; }
+}
 @media screen and (min-width: 60em) {
   /* Menu right after the brand, the free space after it: logo, qaechi, menu ... language, theme,
      search, GitHub. margin-right: auto pushes the icons to the right edge. */
@@ -278,9 +283,16 @@ body, input { -webkit-font-smoothing: antialiased; }
 .qaechi-plan { display: flex; flex-direction: column; padding: 1.3rem 1.4rem 1.4rem; border-radius: .9rem;
   border: 1px solid var(--md-default-fg-color--lightest); }
 .qaechi-plan--together { background: var(--qaechi-panel); }
-.md-typeset .qaechi-plan p.qaechi-plan__tag { align-self: flex-start; margin: 0; padding: .15em .65em; border-radius: 1em;
-  font-size: .62rem; font-weight: 700; background: var(--qaechi-highlight); color: var(--qaechi-ink); }
-.md-typeset .qaechi-plan--together p.qaechi-plan__tag { background: var(--md-default-fg-color); color: var(--md-default-bg-color); }
+/* plan tag: a two-part README badge ("license | free", "support | contact us") */
+.md-typeset .qaechi-plan p.qaechi-plan__tag { display: inline-flex; align-self: flex-start; margin: 0; overflow: hidden;
+  border-radius: .2rem; font-size: .62rem; line-height: 1; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.md-typeset .qaechi-plan p.qaechi-plan__tag span { padding: .45em .6em; }
+.md-typeset .qaechi-plan p.qaechi-plan__tag span:first-child { background: #3a3f46; color: #fff;
+  font-family: var(--md-code-font-family, monospace); font-weight: 500; }
+.md-typeset .qaechi-plan p.qaechi-plan__tag span:last-child { background: var(--qaechi-highlight); color: var(--qaechi-ink); font-weight: 700; }
+.md-typeset .qaechi-plan--together p.qaechi-plan__tag span:last-child { background: #4c7dff; color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset .qaechi-plan p.qaechi-plan__tag { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+[data-md-color-scheme="slate"] .md-typeset .qaechi-plan p.qaechi-plan__tag span:first-child { background: #2a323c; }
 .md-typeset .qaechi-plan h3 { margin: .7rem 0 .4rem; font-size: 1.05rem; font-weight: 700; }
 .md-typeset .qaechi-plan p { margin: 0; color: var(--md-default-fg-color--light); }
 .md-typeset .qaechi-plan ul { flex: 1; margin: .8rem 0 1.1rem; }
@@ -288,6 +300,13 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-plan .md-button { align-self: flex-start; margin: 0; font-size: .72rem; border-radius: .5rem; }
 .md-typeset .qaechi-plan .md-button--primary { color: var(--qaechi-ink); background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); }
 .md-typeset .qaechi-plan .md-button:not(.md-button--primary) { color: var(--md-default-fg-color); border-color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-plan .md-button:not(.md-button--primary):is(:hover, :focus) { color: var(--qaechi-ink); background: var(--qaechi-highlight);
+  border-color: var(--qaechi-highlight); }
+/* dark: the outline button keeps up with the yellow one beside it */
+[data-md-color-scheme="slate"] .md-typeset .qaechi-plan .md-button:not(.md-button--primary) { color: #f2f4f7; border-color: rgba(242, 244, 247, .75);
+  background: rgba(255, 255, 255, .04); }
+[data-md-color-scheme="slate"] .md-typeset .qaechi-plan .md-button:not(.md-button--primary):is(:hover, :focus) { color: var(--qaechi-ink);
+  background: var(--qaechi-highlight); border-color: var(--qaechi-highlight); }
 .md-typeset .qaechi-plan > p:last-child { display: flex; }
 .md-typeset .qaechi-when ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.6rem; margin-left: 1.2em; }
 .md-typeset .qaechi-when li { margin: 0; }
