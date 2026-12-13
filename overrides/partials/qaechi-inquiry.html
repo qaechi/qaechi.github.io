@@ -1,4 +1,5 @@
-{#- Enterprise inquiry form (used by overrides/enterprise.html).
+{#- Enterprise inquiry form (used by overrides/enterprise.html). The cost note that used to sit
+    under the form is now the first question on the page itself (docs/*/enterprise.md).
     The site is static (GitHub Pages), so answers go to a form service: with
     config.extra.inquiry_endpoint set (a Formspree form URL, or FormSubmit's /ajax/ URL), the form
     POSTs the answers there as JSON and the service emails them on. Without an endpoint it falls
@@ -40,8 +41,7 @@
     "submit_mail": "메일로 보내기", "copy": "내용 복사", "copied": "복사했습니다",
     "how": "입력하신 내용은 qaechi 도입 담당자에게 바로 전달됩니다.",
     "how_mail": "보내기를 누르면 메일 앱이 열리고 입력한 내용이 본문에 채워집니다. 메일 앱을 쓰지 않으면 ‘내용 복사’ 후 아래 주소로 보내 주십시오.",
-    "subject": "qaechi 도입 문의",
-    "note": "엔터프라이즈 도입 시 업무 도메인 진단과 아키텍처 설계에 대한 협의에 따라 별도 공수 비용이 발생할 수 있음."
+    "subject": "qaechi 도입 문의"
   },
   "en": {
     "aside_title": "How it works",
@@ -71,8 +71,7 @@
     "submit_mail": "Send by email", "copy": "Copy text", "copied": "Copied",
     "how": "Your answers go straight to the qaechi enterprise team.",
     "how_mail": "Send opens your mail app with your answers in the body. If you use webmail, copy the text and send it to the address below.",
-    "subject": "qaechi enterprise inquiry",
-    "note": "Separate consulting fees for business domain assessment and architecture design may apply to enterprise engagements, as agreed."
+    "subject": "qaechi enterprise inquiry"
   },
   "ja": {
     "aside_title": "ご相談の流れ",
@@ -102,8 +101,7 @@
     "submit_mail": "メールで送信", "copy": "内容をコピー", "copied": "コピーしました",
     "how": "ご入力内容は qaechi の導入担当者へ直接届きます。",
     "how_mail": "送信するとメールアプリが開き、入力内容が本文に入ります。メールアプリを使わない場合は「内容をコピー」して下記アドレスへお送りください。",
-    "subject": "qaechi 導入のご相談",
-    "note": "エンタープライズ導入では、業務ドメインの診断とアーキテクチャ設計について、協議により別途工数費用が発生する場合があります。"
+    "subject": "qaechi 導入のご相談"
   },
   "zh": {
     "aside_title": "咨询流程",
@@ -133,8 +131,7 @@
     "submit_mail": "通过邮件发送", "copy": "复制内容", "copied": "已复制",
     "how": "您填写的内容将直接发送给 qaechi 企业版团队。",
     "how_mail": "点击发送后将打开邮件应用，并自动填入所填内容。若使用网页邮箱，请复制内容后发送至下方地址。",
-    "subject": "qaechi 企业版咨询",
-    "note": "企业版实施时，业务领域诊断与架构设计可能根据协商另行产生工作量费用。"
+    "subject": "qaechi 企业版咨询"
   }
 } -%}
 {%- set t = T[lc] -%}
@@ -166,17 +163,14 @@
   </fieldset>
 {%- endmacro -%}
 
+{#- The three steps run across the top; the form sits on the left, direct email on the right. -#}
+<ol class="qaechi-inquiry__steps" aria-label="{{ t.aside_title }}">
+  {%- for s in t.steps %}
+    <li><strong>{{ s[0] }}</strong><span>{{ s[1] }}</span></li>
+  {%- endfor %}
+</ol>
+
 <div class="qaechi-inquiry">
-  <aside class="qaechi-inquiry__aside">
-    <p class="qaechi-inquiry__aside-title">{{ t.aside_title }}</p>
-    <ol class="qaechi-inquiry__steps">
-      {%- for s in t.steps %}
-        <li><strong>{{ s[0] }}</strong><span>{{ s[1] }}</span></li>
-      {%- endfor %}
-    </ol>
-    <p class="qaechi-inquiry__direct">{{ t.direct }}<br><a href="mailto:{{ to }}?subject={{ t.subject | urlencode }}">{{ to }}</a></p>
-    <p class="qaechi-inquiry__direct"><a href="../stacks/">{{ t.stacks_link }} →</a></p>
-  </aside>
 
   <form class="qaechi-form" id="qaechi-inquiry" data-to="{{ to }}" data-endpoint="{{ endpoint }}" data-subject="{{ t.subject }}"
         data-copied="{{ t.copied }}" data-sending="{{ t.sending }}" data-sent="{{ t.sent }}" data-failed="{{ t.failed }}" novalidate>
@@ -234,9 +228,12 @@
     </div>
     <p class="qaechi-form__how">{{ t.how if endpoint else t.how_mail }} <a href="mailto:{{ to }}">{{ to }}</a></p>
   </form>
-</div>
 
-<p class="qaechi-inquiry__note">※ {{ t.note }}</p>
+  <aside class="qaechi-inquiry__aside">
+    <p class="qaechi-inquiry__direct">{{ t.direct }}<br><a href="mailto:{{ to }}?subject={{ t.subject | urlencode }}">{{ to }}</a></p>
+    <p class="qaechi-inquiry__direct"><a href="../stacks/">{{ t.stacks_link }}</a></p>
+  </aside>
+</div>
 
 <script>
   (function () {
