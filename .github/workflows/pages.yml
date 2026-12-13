@@ -43,6 +43,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: mkdocs build --strict
+      # Pull requests: keep the built site so the reviewer can open it before approving (CONTRIBUTING.md).
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'pull_request'
+        with:
+          name: site-preview
+          path: site
+          retention-days: 14
       - name: List new and changed URLs for IndexNow
         id: indexnow
         if: github.event_name != 'pull_request'

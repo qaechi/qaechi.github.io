@@ -36,7 +36,9 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-Pushing to `main` deploys the site with `.github/workflows/pages.yml`. The site uses system fonts
+Merging to `main` deploys the site with `.github/workflows/pages.yml`. Every change goes through a
+pull request approved by a code owner (`.github/CODEOWNERS`); [CONTRIBUTING.md](CONTRIBUTING.md) is the
+guide for posting to the blog, and [BLOG-STYLE.md](BLOG-STYLE.md) the writing style. The site uses system fonts
 only and Mermaid diagrams; `docs/schemas/v1/` mirrors the JSON Schemas of qaechi-contracts.
 
 Languages: English at the root, `docs/ko/`, `docs/ja/`, `docs/zh/` with the same page list. The nav has
