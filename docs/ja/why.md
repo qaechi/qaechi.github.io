@@ -141,7 +141,7 @@ PyPI Trusted Publishing と来歴証明
 | データベース | PostgreSQL、Supabase、Neon、Amazon RDS と Aurora、MySQL、MariaDB、MongoDB、Atlas、DocumentDB |
 | ストレージと検索 | AWS S3 と S3 互換ストレージ(SeaweedFS、Ceph、Cloudflare R2)、DuckDB、Athena、Spark 向けの Parquet、RAG 向けの pgvector |
 | スケジューリング | Apache Airflow(サンプル DAG)、cron などあらゆるスクリプトから batch CLI と HTTP API で |
-| モデル | OpenAI 互換のエンドポイントなら、クラウドでも社内でも |
+| モデル | ローカルモデル (Ollama)、OpenAI 互換エンドポイント、Claude、Azure OpenAI。判定には別のモデルも使えます |
 | 可観測性 | OpenTelemetry: Grafana、Prometheus、VictoriaMetrics、Tempo、Elastic、Datadog など |
 | デプロイ | 現在は Docker Compose、エンタープライズでは Helm と自動スケールつきの Kubernetes |
 

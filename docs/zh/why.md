@@ -128,7 +128,7 @@ PyPI Trusted Publishing 和来源证明
 | 数据库 | PostgreSQL、Supabase、Neon、Amazon RDS 和 Aurora、MySQL、MariaDB、MongoDB、Atlas、DocumentDB |
 | 存储与检索 | AWS S3 及 S3 兼容存储（SeaweedFS、Ceph、Cloudflare R2）、供 DuckDB、Athena、Spark 使用的 Parquet、用于 RAG 的 pgvector |
 | 调度 | Apache Airflow（示例 DAG）、cron 或任何脚本，通过 batch CLI 和 HTTP API |
-| 模型 | 任何 OpenAI 兼容的端点，云端或本地均可 |
+| 模型 | 本地模型（Ollama）、任何 OpenAI 兼容端点、Claude 或 Azure OpenAI。评估可以使用另一个模型 |
 | 可观测性 | OpenTelemetry：Grafana、Prometheus、VictoriaMetrics、Tempo、Elastic、Datadog 等 |
 | 部署 | 目前为 Docker Compose；企业版提供带 Helm 和自动扩缩容的 Kubernetes |
 
