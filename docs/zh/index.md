@@ -40,6 +40,7 @@ hide: [navigation, toc]
 <div class="qaechi-feats">
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:208%;--l:-108%;--t:-22%"><video data-from="11" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>点一下，原文就出现</h3><p>点值旁边的 page 3，作为依据的原文句子就会显示在该值下方。</p></div>
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:185%;--l:-90%;--t:-54%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>没有依据就留空</h3><p>文档里没写的值不会被猜测，而是标为“无依据”留空。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:178%;--l:-73%;--t:-44%"><video data-from="8.4" data-to="10" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>AI 再评一次</h3><p>AI 评估模型把各个值与原文比对，用 yes 或 no 回答依据是否成立。原文比对另外还按规则检查一遍。</p></div>
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:145%;--l:-27%;--t:-15%"><video data-from="19.8" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>连同依据一起保存</h3><p>批准的值连同出处文档和页码一起写入业务数据库。</p></div>
 </div>
 

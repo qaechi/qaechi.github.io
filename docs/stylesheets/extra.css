@@ -346,7 +346,7 @@ body, input { -webkit-font-smoothing: antialiased; }
 .qaechi-chapters button:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 3px; border-radius: 2px; }
 
 /* three cards, each looping one part of the clip, cropped to the part that matters */
-.qaechi-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 2.4rem 0 2.8rem; }
+.qaechi-feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin: 2.4rem 0 2.8rem; }
 .qaechi-feat { overflow: hidden; border-radius: .9rem; background: var(--qaechi-panel); }
 .qaechi-feat__clip { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #eef0f3; }
 .qaechi-feat__clip video { position: absolute; width: var(--w, 250%); max-width: none; left: var(--l, -60%); top: var(--t, -20%); }
@@ -368,12 +368,13 @@ body, input { -webkit-font-smoothing: antialiased; }
 @media screen and (max-width: 60em) {
   .qaechi-vhero, .qaechi-both { grid-template-columns: minmax(0, 1fr); }
   .qaechi-vhero { gap: 1.6rem; padding-top: 1.6rem; }
-  .qaechi-feats { grid-template-columns: minmax(0, 1fr); }
+  .qaechi-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qaechi-both { padding-top: 2.8rem; padding-bottom: 2.8rem; }
 }
 @media screen and (max-width: 37.5em) {
   .md-typeset .qaechi-vhero h1 { font-size: 1.6rem; }
   .qaechi-chapters button { font-size: .54rem; }
+  .qaechi-feats { grid-template-columns: minmax(0, 1fr); }
   .qaechi-both__devs .qaechi-phone { width: 6.5rem; }
 }
 
