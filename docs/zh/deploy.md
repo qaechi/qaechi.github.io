@@ -97,7 +97,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.8 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.9 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -108,7 +108,7 @@ qaechi-stack 的 PostgreSQL 镜像已包含 pgvector。
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.8 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.9 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 设置密码和内部令牌
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -151,6 +151,7 @@ QAECHI_LLM_MODEL=qwen3.8:27b     # 按 GPU 内存选择，参见模型选型
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema | Java 模块 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.6.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
