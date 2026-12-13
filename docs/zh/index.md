@@ -38,9 +38,9 @@ hide: [navigation, toc]
 </div>
 
 <div class="qaechi-feats">
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="10" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>点一下，原文就出现</h3><p>点值旁边的 page 3，那一页对应的句子就会被荧光笔标出。</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>没有依据就留空</h3><p>文档里没写的值不会被猜测，而是标为“无依据”留空。</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="19.1" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>连同依据一起保存</h3><p>批准的值连同出处文档和页码一起写入业务数据库。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:208%;--l:-108%;--t:-22%"><video data-from="11" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>点一下，原文就出现</h3><p>点值旁边的 page 3，作为依据的原文句子就会显示在该值下方。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:185%;--l:-90%;--t:-54%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>没有依据就留空</h3><p>文档里没写的值不会被猜测，而是标为“无依据”留空。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:145%;--l:-27%;--t:-15%"><video data-from="19.8" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_zh.mp4" aria-hidden="true"></video></div><h3>连同依据一起保存</h3><p>批准的值连同出处文档和页码一起写入业务数据库。</p></div>
 </div>
 
 <div class="qaechi-both">

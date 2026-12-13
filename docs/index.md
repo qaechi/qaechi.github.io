@@ -38,9 +38,9 @@ hide: [navigation, toc]
 </div>
 
 <div class="qaechi-feats">
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:175%;--l:-8%;--t:-12%"><video data-from="10" data-to="14" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>Click a value, see the sentence</h3><p>Click page 3 next to a value and the sentence on that page is highlighted.</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:250%;--l:-125%;--t:-60%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>No evidence, no value</h3><p>A value the document does not state is not guessed. It is left empty and marked No evidence.</p></div>
-<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:150%;--l:-22%;--t:-6%"><video data-from="19.1" data-to="20.8" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>Saved with its source</h3><p>Approved values go into your database with the document and page attached.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:208%;--l:-108%;--t:-22%"><video data-from="11" data-to="14" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>Click a value, see the sentence</h3><p>Click page 3 next to a value and the source sentence appears right under it.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:185%;--l:-90%;--t:-54%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>No evidence, no value</h3><p>A value the document does not state is not guessed. It is left empty and marked No evidence.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:145%;--l:-27%;--t:-15%"><video data-from="19.8" data-to="20.8" muted playsinline preload="metadata" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><h3>Saved with its source</h3><p>Approved values go into your database with the document and page attached.</p></div>
 </div>
 
 <div class="qaechi-both">
