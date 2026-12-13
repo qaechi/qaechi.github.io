@@ -40,6 +40,7 @@ hide: [navigation, toc]
 <div class="qaechi-feats">
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:208%;--l:-108%;--t:-22%"><video data-from="11" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>押すと原文が表示されます</h3><p>値の横の page 3 を押すと、根拠になった原文の文が値のすぐ下に表示されます。</p></div>
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:185%;--l:-90%;--t:-54%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>なければ空欄にします</h3><p>文書に書かれていない値は推測せず、「根拠なし」として残します。</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:178%;--l:-73%;--t:-44%"><video data-from="8.4" data-to="10" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>AI がもう一度採点します</h3><p>AI 評価モデルが値を原文と照合し、根拠が合っているかを yes か no で返します。原文の照合はこれとは別に、ルールでも確認します。</p></div>
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:145%;--l:-27%;--t:-15%"><video data-from="19.8" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ja.mp4" aria-hidden="true"></video></div><h3>根拠ごと保存します</h3><p>承認した値は、出典の文書とページがついたまま業務 DB に入ります。</p></div>
 </div>
 

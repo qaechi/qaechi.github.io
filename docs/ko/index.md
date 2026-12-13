@@ -40,6 +40,7 @@ hide: [navigation, toc]
 <div class="qaechi-feats">
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:208%;--l:-108%;--t:-22%"><video data-from="11" data-to="14" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>누르면 원문이 표시됩니다</h3><p>값 옆의 page 3을 누르면 근거가 된 원문 문장이 값 바로 아래에 나타납니다.</p></div>
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:185%;--l:-90%;--t:-54%"><video data-from="14" data-to="17" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>없으면 비워 둡니다</h3><p>문서에 적히지 않은 값은 추측하지 않고 "근거 없음"으로 남깁니다.</p></div>
+<div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:178%;--l:-73%;--t:-44%"><video data-from="8.4" data-to="10" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>AI가 한 번 더 채점합니다</h3><p>AI 평가 모델이 값을 원문과 대조해 근거가 맞는지 yes 또는 no로 답합니다. 원문 대조는 이와 별도로 규칙으로도 확인합니다.</p></div>
 <div class="qaechi-feat"><div class="qaechi-feat__clip" style="--w:145%;--l:-27%;--t:-15%"><video data-from="19.8" data-to="20.8" muted playsinline preload="metadata" src="../assets/home/demo_desktop_ko.mp4" aria-hidden="true"></video></div><h3>근거와 함께 저장합니다</h3><p>승인한 값은 출처 문서와 페이지가 붙은 채로 업무 DB에 들어갑니다.</p></div>
 </div>
 
