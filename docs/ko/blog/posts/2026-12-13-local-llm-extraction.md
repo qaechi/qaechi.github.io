@@ -1,6 +1,6 @@
 ---
 date:
-  created: 2026-12-14T00:00:00+09:00
+  created: 2026-12-13T00:00:00+09:00
 slug: local-llm-extraction
 image: assets/blog/local-llm-extraction/og.ko.png
 title: "로컬 LLM 추출 뜻, 무료 모델에는 더 큰 모델보다 인용 필수가 먼저인 이유"

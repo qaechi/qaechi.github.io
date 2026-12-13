@@ -1,6 +1,6 @@
 ---
 date:
-  created: 2026-12-14T00:00:00+09:00
+  created: 2026-12-13T00:00:00+09:00
 slug: local-llm-extraction
 image: assets/blog/local-llm-extraction/og.png
 title: "Local LLM extraction: what it means, and why free models need a required quote before a bigger model"
@@ -109,7 +109,7 @@ So each value is now held against its own quote. A number has to be written in t
 they disagree the value is kept, a note names the field, and the document's verdict drops to `unknown`. A
 reviewer can start with the values that have a note.
 
-![Part of the final run log and the notes in the same quotation's result: four fields, vendor, supply amount, VAT and total, carry a note that the value is not what its quote says](../../../assets/blog/local-llm-extraction/notes.png){ width="1039" }
+![Part of the final run log and the notes in the same quotation's result: four fields, vendor, supply amount, VAT and total, carry a note that the value is not what its quote says](../../assets/blog/local-llm-extraction/notes.png){ width="1039" }
 
 *gemma4:e2b's run log after the fix, and the result for the same quotation. The vendor and supply amount are
 wrong; the VAT and total are right, but their quotes are labels, so they carry a note too.*
