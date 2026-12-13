@@ -31,8 +31,8 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="assets/home/demo_desktop_en_poster.jpg" src="assets/home/demo_desktop_en.mp4" aria-label="A review app: a document is uploaded, values are filled in, and each value shows its sentence and page"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="Parts of the video"><button type="button" data-i="0"><i><b></b></i>Upload</button><button type="button" data-i="1"><i><b></b></i>Extract</button><button type="button" data-i="2"><i><b></b></i>Evidence</button><button type="button" data-i="3"><i><b></b></i>Blank</button><button type="button" data-i="4"><i><b></b></i>Save</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="assets/home/demo_desktop_en_poster.jpg" src="assets/home/demo_desktop_en.mp4" aria-label="A review app: a document is uploaded, values are filled in, and each value shows its sentence and page, and later the saved row is found again by amount and by what its clause says, with its quote, without opening the file"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="Parts of the video"><button type="button" data-i="0"><i><b></b></i>Upload</button><button type="button" data-i="1"><i><b></b></i>Extract</button><button type="button" data-i="2"><i><b></b></i>Evidence</button><button type="button" data-i="3"><i><b></b></i>Blank</button><button type="button" data-i="4"><i><b></b></i>Save</button><button type="button" data-i="5"><i><b></b></i>Search</button></div>
 <figcaption>A review app built on the qaechi API. Company names, amounts and the document are examples.</figcaption>
 </figure>
 </div>
@@ -54,7 +54,7 @@ hide: [navigation, toc]
 
 <div class="qaechi-plan" markdown>
 
-<p class="qaechi-plan__tag">Free</p>
+<p class="qaechi-plan__tag"><span>license</span><span>Free</span></p>
 
 ### Run it yourself
 
@@ -70,7 +70,7 @@ Every stack from Library to Batch is open source. Company use and high volume co
 
 <div class="qaechi-plan qaechi-plan--together" markdown>
 
-<p class="qaechi-plan__tag">Contact us</p>
+<p class="qaechi-plan__tag"><span>support</span><span>Contact us</span></p>
 
 ### Build it with us
 

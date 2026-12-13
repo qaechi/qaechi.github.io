@@ -31,8 +31,8 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-label="검수 앱에서 문서를 올리면 값이 채워지고, 값마다 원문 문장과 페이지가 표시되는 영상"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="영상 구간"><button type="button" data-i="0"><i><b></b></i>업로드</button><button type="button" data-i="1"><i><b></b></i>추출</button><button type="button" data-i="2"><i><b></b></i>근거 확인</button><button type="button" data-i="3"><i><b></b></i>빈칸</button><button type="button" data-i="4"><i><b></b></i>저장</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ko_poster.jpg" src="../assets/home/demo_desktop_ko.mp4" aria-label="검수 앱에서 문서를 올리면 값이 채워지고 값마다 원문 문장과 페이지가 표시되며, 저장한 값을 나중에 금액과 조항 내용으로 검색해 원문을 열지 않고 근거와 함께 찾는 영상"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="영상 구간"><button type="button" data-i="0"><i><b></b></i>업로드</button><button type="button" data-i="1"><i><b></b></i>추출</button><button type="button" data-i="2"><i><b></b></i>근거 확인</button><button type="button" data-i="3"><i><b></b></i>빈칸</button><button type="button" data-i="4"><i><b></b></i>저장</button><button type="button" data-i="5"><i><b></b></i>검색</button></div>
 <figcaption>qaechi API로 만든 검수 앱 예시입니다. 회사명, 금액, 문서 내용은 예시입니다.</figcaption>
 </figure>
 </div>
@@ -54,7 +54,7 @@ hide: [navigation, toc]
 
 <div class="qaechi-plan" markdown>
 
-<p class="qaechi-plan__tag">무료</p>
+<p class="qaechi-plan__tag"><span>license</span><span>무료</span></p>
 
 ### 직접 운영
 
@@ -70,7 +70,7 @@ Library부터 Batch까지 모든 스택을 오픈소스로 씁니다. 회사 업
 
 <div class="qaechi-plan qaechi-plan--together" markdown>
 
-<p class="qaechi-plan__tag">도입 문의</p>
+<p class="qaechi-plan__tag"><span>support</span><span>도입 문의</span></p>
 
 ### 함께 구축
 

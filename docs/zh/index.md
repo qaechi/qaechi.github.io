@@ -31,8 +31,8 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_zh_poster.jpg" src="../assets/home/demo_desktop_zh.mp4" aria-label="在审核应用中上传文档后值被填入，每个值都显示原文句子和页码的视频"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="视频片段"><button type="button" data-i="0"><i><b></b></i>上传</button><button type="button" data-i="1"><i><b></b></i>抽取</button><button type="button" data-i="2"><i><b></b></i>核对依据</button><button type="button" data-i="3"><i><b></b></i>留空</button><button type="button" data-i="4"><i><b></b></i>保存</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_zh_poster.jpg" src="../assets/home/demo_desktop_zh.mp4" aria-label="在审核应用中上传文档后值被填入、每个值都显示原文句子和页码，之后按金额和条款内容检索已保存的值，无需打开原文即可连同依据一起找到的视频"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="视频片段"><button type="button" data-i="0"><i><b></b></i>上传</button><button type="button" data-i="1"><i><b></b></i>抽取</button><button type="button" data-i="2"><i><b></b></i>核对依据</button><button type="button" data-i="3"><i><b></b></i>留空</button><button type="button" data-i="4"><i><b></b></i>保存</button><button type="button" data-i="5"><i><b></b></i>检索</button></div>
 <figcaption>用 qaechi API 做的审核应用示例。公司名、金额和文档内容均为示例。</figcaption>
 </figure>
 </div>
@@ -54,7 +54,7 @@ hide: [navigation, toc]
 
 <div class="qaechi-plan" markdown>
 
-<p class="qaechi-plan__tag">免费</p>
+<p class="qaechi-plan__tag"><span>license</span><span>免费</span></p>
 
 ### 自行运行
 
@@ -70,7 +70,7 @@ hide: [navigation, toc]
 
 <div class="qaechi-plan qaechi-plan--together" markdown>
 
-<p class="qaechi-plan__tag">部署咨询</p>
+<p class="qaechi-plan__tag"><span>support</span><span>部署咨询</span></p>
 
 ### 一起建设
 

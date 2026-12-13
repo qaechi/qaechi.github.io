@@ -31,8 +31,8 @@ hide: [navigation, toc]
 
 </div>
 <figure class="qaechi-vhero__demo">
-<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-label="確認アプリに文書をアップロードすると値が入り、値ごとに原文の文とページが表示される動画"></video></div>
-<div class="qaechi-chapters" role="group" aria-label="動画の区間"><button type="button" data-i="0"><i><b></b></i>アップロード</button><button type="button" data-i="1"><i><b></b></i>抽出</button><button type="button" data-i="2"><i><b></b></i>根拠の確認</button><button type="button" data-i="3"><i><b></b></i>空欄</button><button type="button" data-i="4"><i><b></b></i>保存</button></div>
+<div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com/documents/new</span></div><video class="qaechi-vhero__video" muted playsinline loop preload="auto" poster="../assets/home/demo_desktop_ja_poster.jpg" src="../assets/home/demo_desktop_ja.mp4" aria-label="確認アプリに文書をアップロードすると値が入って値ごとに原文の文とページが表示され、保存した値をあとで金額と条項の内容で検索し、原文を開かずに根拠とともに見つける動画"></video></div>
+<div class="qaechi-chapters" role="group" aria-label="動画の区間"><button type="button" data-i="0"><i><b></b></i>アップロード</button><button type="button" data-i="1"><i><b></b></i>抽出</button><button type="button" data-i="2"><i><b></b></i>根拠の確認</button><button type="button" data-i="3"><i><b></b></i>空欄</button><button type="button" data-i="4"><i><b></b></i>保存</button><button type="button" data-i="5"><i><b></b></i>検索</button></div>
 <figcaption>qaechi API で作った確認アプリの例です。会社名、金額、文書の内容は例です。</figcaption>
 </figure>
 </div>
@@ -54,7 +54,7 @@ hide: [navigation, toc]
 
 <div class="qaechi-plan" markdown>
 
-<p class="qaechi-plan__tag">無料</p>
+<p class="qaechi-plan__tag"><span>license</span><span>無料</span></p>
 
 ### 自分で運用
 
@@ -70,7 +70,7 @@ Library から Batch まで、すべてのスタックをオープンソース�
 
 <div class="qaechi-plan qaechi-plan--together" markdown>
 
-<p class="qaechi-plan__tag">導入のご相談</p>
+<p class="qaechi-plan__tag"><span>support</span><span>導入のご相談</span></p>
 
 ### 一緒に構築
 
