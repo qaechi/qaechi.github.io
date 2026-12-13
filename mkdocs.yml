@@ -378,6 +378,8 @@ extra_javascript:
   # Home: the demo video's parts, and the clips that play only while on screen (does nothing on other pages).
   - javascripts/qaechi-home.js
   - javascripts/qaechi-overview.js
+  # Home plans: a click on a stack card (or its table head) selects it; the comparison table folds.
+  - javascripts/qaechi-pricing.js
   # Links into a content tab or a collapsed block open it first.
   - javascripts/qaechi-tabs.js
   # Brand page: a click on a color chip copies its hex.

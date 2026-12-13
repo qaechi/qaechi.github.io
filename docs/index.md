@@ -49,43 +49,45 @@ hide: [navigation, toc]
 <div class="qaechi-both__devs"><div class="qaechi-browser"><div class="qaechi-browser__bar" aria-hidden="true"><b></b><b></b><b></b><span>review.example.com</span></div><video muted playsinline loop preload="metadata" poster="assets/home/demo_desktop_en_poster.jpg" src="assets/home/demo_desktop_en.mp4" aria-hidden="true"></video></div><div class="qaechi-phone"><video muted playsinline loop preload="metadata" poster="assets/home/demo_mobile_en_poster.jpg" src="assets/home/demo_mobile_en.mp4" aria-hidden="true"></video></div></div>
 </div>
 
-## Run it yourself for free, and bring us in as you grow { #plans }
+## Open source to start. Enterprise support as you scale. { #plans }
 
-<div class="qaechi-plans" markdown>
-
-<div class="qaechi-plan" markdown>
-
-<p class="qaechi-plan__tag"><span>license</span><span>Free</span></p>
-
-### Run it yourself
-
-Every stack from Library to Batch is open source. Company use and high volume cost nothing.
-
-- The whole Library, Lite, Scale and Batch stacks
-- A tested set of versions in every release
-- Help through the docs and GitHub Discussions
-
-[Quick start (Lite)](start.md){ .md-button .md-button--primary }
-
+<div class="qaechi-pricing" markdown="0">
+<p class="qp-sub">Every stack speaks the same API. Your code stays the same; <mark>only the scale changes</mark>.</p>
+<div class="qp-groups" aria-hidden="true"><div class="qp-group"><span class="qp-tag"><span>license</span><span>Free</span><span>Apache-2.0</span></span></div><div class="qp-group"><span class="qp-tag qp-tag--blue"><span>support</span><span>Contact us</span></span></div></div>
+<div class="qp-cards" role="radiogroup" aria-label="Choose a stack">
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Library" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Library</h3><p class="qp-for">One Python application</p><div class="qp-price">Free</div><div class="qp-psub qp-psub--code">pip install</div><a class="qp-btn" href="stacks/#library">How to install</a><dl class="qp-facts"><div><dt>Volume</dt><dd>Per request</dd></div><div><dt>Servers</dt><dd>Your existing app server</dd></div></dl><p class="qp-inc">Includes</p><ul class="qp-feat"><li>A source quote and page for every value</li><li>Runs inside your application process</li><li>Optional LLM extraction (llm extra)</li></ul></article>
+<article class="qp-card is-pick" role="radio" aria-checked="true" aria-label="Lite" tabindex="0" data-default><span class="qp-badge">Start here</span><span class="qp-radio" aria-hidden="true"></span><h3>Lite</h3><p class="qp-for">A team, a PoC, internal tools</p><div class="qp-price">Free</div><div class="qp-psub qp-psub--code">stacks/lite</div><a class="qp-btn" href="start/">Quick start</a><dl class="qp-facts"><div><dt>Volume</dt><dd>Up to thousands a day</dd></div><div><dt>Servers</dt><dd>1 small server</dd></div></dl><p class="qp-inc">Everything in Library, plus</p><ul class="qp-feat"><li>HTTP API for any language</li><li>Jobs run in the background</li><li>Grafana dashboards (throughput, p95 latency, grounding rate)</li><li>PostgreSQL, MySQL or MongoDB storage (optional)</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Scale" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Scale</h3><p class="qp-for">Many systems, steady high volume</p><div class="qp-price">Free</div><div class="qp-psub qp-psub--code">stacks/scale</div><a class="qp-btn" href="stacks/#scale">See the setup</a><dl class="qp-facts"><div><dt>Volume</dt><dd>Tens of thousands a day and more</dd></div><div><dt>Servers</dt><dd>1 large server, or several by role</dd></div></dl><p class="qp-inc">Everything in Lite, plus</p><ul class="qp-feat"><li>Parallel workers on Kafka</li><li>qaechi-sink loads results into your database</li><li>Idempotency, retries, dead-letter</li><li>Grounding vectors in pgvector (optional)</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Batch" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Batch</h3><p class="qp-for">Bulk or nightly loads</p><div class="qp-price">Free</div><div class="qp-psub qp-psub--code">qaechi-batch</div><a class="qp-btn" href="stacks/#batch">See the setup</a><dl class="qp-facts"><div><dt>Volume</dt><dd>Hundreds of thousands per run</dd></div><div><dt>Servers</dt><dd>Several, for the run only</dd></div></dl><p class="qp-inc">Everything in Scale, plus</p><ul class="qp-feat"><li>Submit a manifest or a folder</li><li>Backpressure and retries by error code</li><li>Incremental runs, retry only the failures</li><li>Run reports in JSON, CSV and HTML</li></ul></article>
+<article class="qp-card qp-card--ent" role="radio" aria-checked="false" aria-label="Enterprise" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Enterprise</h3><p class="qp-for">Core business processes</p><div class="qp-price">Custom</div><div class="qp-psub">Design to operation</div><a class="qp-btn" href="enterprise/#inquiry">Contact us</a><dl class="qp-facts"><div><dt>Volume</dt><dd>Unlimited</dd></div><div><dt>Servers</dt><dd>Your platform</dd></div></dl><p class="qp-inc">On top of Scale</p><ul class="qp-feat"><li>Lossless requests tied to business transactions</li><li>Air-gapped networks, private LLMs, image mirrors</li><li>Kubernetes with Helm, worker autoscaling</li><li>ERP, EDMS and RAG platform integration</li><li>Capacity sizing on your real documents</li><li>Architecture and security review, incident response</li></ul></article>
 </div>
-
-<div class="qaechi-plan qaechi-plan--together" markdown>
-
-<p class="qaechi-plan__tag"><span>support</span><span>Contact us</span></p>
-
-### Build it with us
-
-When the scale is more than you want to run alone, or qaechi goes into a core business process, we work with you from design through build and operation.
-
-- Lossless requests tied to your business transactions
-- Air-gapped networks, private LLMs, scaling on Kubernetes
-- Capacity sizing on your real documents
-- Technical support and incident response
-
-[Contact us](enterprise.md#inquiry){ .md-button }
-
-</div>
-
+<div class="qp-foot"><a class="qp-link" href="stacks/#requirements">See minimum specs and server placement</a></div>
+<button type="button" class="qp-toggle" aria-expanded="true" aria-controls="qp-compare">Compare all stacks</button>
+<div class="qp-tablewrap" id="qp-compare"><table class="qp-table">
+<thead><tr><th></th><th data-col="0"><span class="qp-n">Library</span><span class="qp-p">Free</span><a href="stacks/#library">How to install</a></th><th data-col="1"><span class="qp-n">Lite</span><span class="qp-p">Free</span><a href="start/">Quick start</a></th><th data-col="2"><span class="qp-n">Scale</span><span class="qp-p">Free</span><a href="stacks/#scale">See the setup</a></th><th data-col="3"><span class="qp-n">Batch</span><span class="qp-p">Free</span><a href="stacks/#batch">See the setup</a></th><th data-col="4" class="qp-ent"><span class="qp-n">Enterprise</span><span class="qp-p">Custom</span><a href="enterprise/#inquiry">Contact us</a></th></tr></thead><tbody>
+<tr class="qp-grp"><th colspan="6">Overview</th></tr>
+<tr><th>Best for</th><td data-col="0">One Python application</td><td data-col="1">A team, a PoC, internal tools</td><td data-col="2">Many systems, steady high volume</td><td data-col="3">Bulk or nightly loads</td><td data-col="4" class="qp-ent">Core business processes</td></tr>
+<tr><th>Volume</th><td data-col="0">Per request</td><td data-col="1">Up to thousands a day</td><td data-col="2">Tens of thousands a day and more</td><td data-col="3">Hundreds of thousands per run</td><td data-col="4" class="qp-ent">Unlimited</td></tr>
+<tr><th>Servers</th><td data-col="0">Your existing app server</td><td data-col="1">1 small server</td><td data-col="2">1 large server, or several by role</td><td data-col="3">Several, for the run only</td><td data-col="4" class="qp-ent">Your platform</td></tr>
+<tr class="qp-grp"><th colspan="6">Features</th></tr>
+<tr><th>Source quote and page</th><td data-col="0"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>HTTP API</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Dashboards</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Results stored in a database</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1">Optional</td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Parallel workers on Kafka</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Automatic loading into your database (sink)</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Bulk runs and reports</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="2">Optional</td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Lossless business transactions</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr class="qp-grp"><th colspan="6">Minimum specs <small>(recommended in brackets)</small></th></tr>
+<tr><th>Containers</th><td data-col="0">Not needed</td><td data-col="1">Docker 27+, Compose v2</td><td data-col="2">Compose v2 or Kubernetes 1.30+</td><td data-col="3">Docker or Kubernetes 1.30+</td><td data-col="4" class="qp-ent">Kubernetes 1.30+</td></tr>
+<tr><th>CPU</th><td data-col="0">1 vCPU (2)</td><td data-col="1">2 vCPU (4)</td><td data-col="2">One host: 4 vCPU (8)</td><td data-col="3">Per component</td><td data-col="4" class="qp-ent">Per component</td></tr>
+<tr><th>Memory</th><td data-col="0">1 GB (2)</td><td data-col="1">4 GB (8)</td><td data-col="2">One host: 8 GB (16)</td><td data-col="3">Per component</td><td data-col="4" class="qp-ent">Per component</td></tr>
+<tr class="qp-grp"><th colspan="6">Support</th></tr>
+<tr><th>Docs, GitHub Discussions</th><td data-col="0"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Capacity sizing on your documents</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+<tr><th>Technical support and incident response</th><td data-col="0"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="not included"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="included"></span></td></tr>
+</tbody></table></div>
+<div class="qp-faq"><div><h4>Can we use it at work for free?</h4><p>Yes. Every stack from Library to Batch is Apache-2.0 open source, and company use and high volume cost nothing.</p></div><div><h4>Do we change code when moving up a stack?</h4><p>No. Every stack uses the same API and message contracts (qaechi-contracts), so your code stays the same.</p></div><div><h4>What should an enterprise inquiry include?</h4><p>Tell us your document types, volume and environment, and our first reply proposes a setup and a schedule.</p></div></div>
 </div>
 
 ### When to contact us { #when-to-contact }

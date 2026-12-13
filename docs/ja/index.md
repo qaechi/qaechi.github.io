@@ -51,41 +51,43 @@ hide: [navigation, toc]
 
 ## 無料で自分で運用し、規模が大きくなったら一緒に { #plans }
 
-<div class="qaechi-plans" markdown>
-
-<div class="qaechi-plan" markdown>
-
-<p class="qaechi-plan__tag"><span>license</span><span>無料</span></p>
-
-### 自分で運用
-
-Library から Batch まで、すべてのスタックをオープンソースで使えます。業務利用や大量処理でも費用はかかりません。
-
-- Library、Lite、Scale、Batch のスタック全体
-- リリースごとに検証済みのバージョンの組み合わせ
-- ドキュメントと GitHub Discussions でのサポート
-
-[クイックスタート (Lite)](start.md){ .md-button .md-button--primary }
-
+<div class="qaechi-pricing" markdown="0">
+<p class="qp-sub">すべてのスタックが同じ API を使います。コードはそのまま、<mark>規模だけが変わります</mark>。</p>
+<div class="qp-groups" aria-hidden="true"><div class="qp-group"><span class="qp-tag"><span>license</span><span>無料</span><span>Apache-2.0</span></span></div><div class="qp-group"><span class="qp-tag qp-tag--blue"><span>support</span><span>導入のご相談</span></span></div></div>
+<div class="qp-cards" role="radiogroup" aria-label="スタックの選択">
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Library" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Library</h3><p class="qp-for">単一の Python アプリケーション</p><div class="qp-price">無料</div><div class="qp-psub qp-psub--code">pip install</div><a class="qp-btn" href="stacks/#library">インストール方法</a><dl class="qp-facts"><div><dt>処理規模</dt><dd>都度処理</dd></div><div><dt>サーバー</dt><dd>既存のアプリケーションサーバー</dd></div></dl><p class="qp-inc">含まれる機能</p><ul class="qp-feat"><li>すべての値に原文の引用とページ</li><li>アプリケーションのプロセス内で動作</li><li>LLM 抽出は任意 (llm extra)</li></ul></article>
+<article class="qp-card is-pick" role="radio" aria-checked="true" aria-label="Lite" tabindex="0" data-default><span class="qp-badge">はじめての方はここから</span><span class="qp-radio" aria-hidden="true"></span><h3>Lite</h3><p class="qp-for">チーム業務、PoC、社内ツール</p><div class="qp-price">無料</div><div class="qp-psub qp-psub--code">stacks/lite</div><a class="qp-btn" href="start/">クイックスタート</a><dl class="qp-facts"><div><dt>処理規模</dt><dd>1 日数千件</dd></div><div><dt>サーバー</dt><dd>小型サーバー 1 台</dd></div></dl><p class="qp-inc">Library のすべての機能に加えて</p><ul class="qp-feat"><li>言語を問わない HTTP API</li><li>ジョブ登録後にバックグラウンドで処理</li><li>Grafana ダッシュボード (処理件数、p95 遅延、根拠確認率)</li><li>PostgreSQL、MySQL、MongoDB に保存 (任意)</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Scale" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Scale</h3><p class="qp-for">複数システム連携、常時大量処理</p><div class="qp-price">無料</div><div class="qp-psub qp-psub--code">stacks/scale</div><a class="qp-btn" href="stacks/#scale">構成を見る</a><dl class="qp-facts"><div><dt>処理規模</dt><dd>1 日数万件以上</dd></div><div><dt>サーバー</dt><dd>大型サーバー 1 台、または役割別の複数台</dd></div></dl><p class="qp-inc">Lite のすべての機能に加えて</p><ul class="qp-feat"><li>Kafka によるワーカーの並列処理</li><li>qaechi-sink で業務 DB へ自動取り込み</li><li>冪等処理、再試行、dead-letter</li><li>pgvector に根拠ベクトルを保存 (任意)</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Batch" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Batch</h3><p class="qp-for">大量一括処理、夜間取り込み</p><div class="qp-price">無料</div><div class="qp-psub qp-psub--code">qaechi-batch</div><a class="qp-btn" href="stacks/#batch">構成を見る</a><dl class="qp-facts"><div><dt>処理規模</dt><dd>1 回数十万件</dd></div><div><dt>サーバー</dt><dd>複数台 (実行中のみ)</dd></div></dl><p class="qp-inc">Scale のすべての機能に加えて</p><ul class="qp-feat"><li>マニフェストやフォルダー単位で一括投入</li><li>バックプレッシャーとエラーコード別の再試行</li><li>増分処理、失敗した文書だけを再処理</li><li>JSON、CSV、HTML の実行レポート</li></ul></article>
+<article class="qp-card qp-card--ent" role="radio" aria-checked="false" aria-label="Enterprise" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Enterprise</h3><p class="qp-for">基幹業務プロセス</p><div class="qp-price">個別構成</div><div class="qp-psub">設計から運用まで</div><a class="qp-btn" href="enterprise/#inquiry">導入のご相談</a><dl class="qp-facts"><div><dt>処理規模</dt><dd>制限なし</dd></div><div><dt>サーバー</dt><dd>自社基盤</dd></div></dl><p class="qp-inc">Scale 構成に加えて</p><ul class="qp-feat"><li>業務トランザクションと連携した欠損のないリクエスト処理</li><li>閉域網、社内 LLM、イメージミラー</li><li>Helm による Kubernetes 構成、ワーカーの自動拡張</li><li>ERP、EDMS、RAG 基盤との連携</li><li>実際の文書にもとづく容量の見積もり</li><li>アーキテクチャとセキュリティのレビュー、障害対応</li></ul></article>
 </div>
-
-<div class="qaechi-plan qaechi-plan--together" markdown>
-
-<p class="qaechi-plan__tag"><span>support</span><span>導入のご相談</span></p>
-
-### 一緒に構築
-
-自分で運用するには大きな規模のときや、基幹業務に組み込むときは、設計から構築、運用までご一緒します。
-
-- 業務トランザクションと連携した欠損のないリクエスト処理
-- 閉域網、社内 LLM、Kubernetes での拡張
-- 実際の文書にもとづく容量の見積もり
-- 技術サポートと障害対応
-
-[導入のご相談](enterprise.md#inquiry){ .md-button }
-
-</div>
-
+<div class="qp-foot"><a class="qp-link" href="stacks/#requirements">スタック別の最小要件とサーバー配置を見る</a></div>
+<button type="button" class="qp-toggle" aria-expanded="true" aria-controls="qp-compare">すべてのスタックを比較</button>
+<div class="qp-tablewrap" id="qp-compare"><table class="qp-table">
+<thead><tr><th></th><th data-col="0"><span class="qp-n">Library</span><span class="qp-p">無料</span><a href="stacks/#library">インストール方法</a></th><th data-col="1"><span class="qp-n">Lite</span><span class="qp-p">無料</span><a href="start/">クイックスタート</a></th><th data-col="2"><span class="qp-n">Scale</span><span class="qp-p">無料</span><a href="stacks/#scale">構成を見る</a></th><th data-col="3"><span class="qp-n">Batch</span><span class="qp-p">無料</span><a href="stacks/#batch">構成を見る</a></th><th data-col="4" class="qp-ent"><span class="qp-n">Enterprise</span><span class="qp-p">個別構成</span><a href="enterprise/#inquiry">導入のご相談</a></th></tr></thead><tbody>
+<tr class="qp-grp"><th colspan="6">概要</th></tr>
+<tr><th>適用対象</th><td data-col="0">単一の Python アプリケーション</td><td data-col="1">チーム業務、PoC、社内ツール</td><td data-col="2">複数システム連携、常時大量処理</td><td data-col="3">大量一括処理、夜間取り込み</td><td data-col="4" class="qp-ent">基幹業務プロセス</td></tr>
+<tr><th>処理規模</th><td data-col="0">都度処理</td><td data-col="1">1 日数千件</td><td data-col="2">1 日数万件以上</td><td data-col="3">1 回数十万件</td><td data-col="4" class="qp-ent">制限なし</td></tr>
+<tr><th>サーバー構成</th><td data-col="0">既存のアプリケーションサーバー</td><td data-col="1">小型サーバー 1 台</td><td data-col="2">大型サーバー 1 台、または役割別の複数台</td><td data-col="3">複数台 (実行中のみ)</td><td data-col="4" class="qp-ent">自社基盤</td></tr>
+<tr class="qp-grp"><th colspan="6">機能</th></tr>
+<tr><th>原文の引用とページ</th><td data-col="0"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>HTTP API</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>処理ダッシュボード</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>結果の DB 保存</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1">任意</td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>Kafka ワーカーの並列処理</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>業務 DB への自動取り込み (sink)</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>一括実行とレポート</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="2">任意</td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>業務トランザクションとの欠損のない連携</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr class="qp-grp"><th colspan="6">最小要件 <small>(括弧内は推奨)</small></th></tr>
+<tr><th>コンテナ</th><td data-col="0">不要</td><td data-col="1">Docker 27+、Compose v2</td><td data-col="2">Compose v2 または Kubernetes 1.30+</td><td data-col="3">Docker または Kubernetes 1.30+</td><td data-col="4" class="qp-ent">Kubernetes 1.30+</td></tr>
+<tr><th>CPU</th><td data-col="0">1 vCPU (2)</td><td data-col="1">2 vCPU (4)</td><td data-col="2">単一サーバー 4 vCPU (8)</td><td data-col="3">コンポーネント別</td><td data-col="4" class="qp-ent">コンポーネント別</td></tr>
+<tr><th>メモリ</th><td data-col="0">1 GB (2)</td><td data-col="1">4 GB (8)</td><td data-col="2">単一サーバー 8 GB (16)</td><td data-col="3">コンポーネント別</td><td data-col="4" class="qp-ent">コンポーネント別</td></tr>
+<tr class="qp-grp"><th colspan="6">サポート</th></tr>
+<tr><th>ドキュメント、GitHub Discussions</th><td data-col="0"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="含む"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>実際の文書にもとづく容量の見積もり</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+<tr><th>技術サポートと障害対応</th><td data-col="0"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="含まない"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="含む"></span></td></tr>
+</tbody></table></div>
+<div class="qp-faq"><div><h4>業務で無料で使えますか?</h4><p>はい。Library から Batch まで Apache-2.0 のオープンソースで、業務利用や大量処理でも費用はかかりません。</p></div><div><h4>スタックを移るとコードの修正が必要ですか?</h4><p>いいえ。すべてのスタックが同じ API と同じメッセージ規格 (qaechi-contracts) を使うため、上位のスタックに移ってもコードはそのままです。</p></div><div><h4>導入のご相談には何を書けばよいですか?</h4><p>文書の種類、処理規模、運用環境をお知らせいただければ、最初の返信で構成とスケジュールをご提案します。</p></div></div>
 </div>
 
 ### こんなときはご相談ください { #when-to-contact }

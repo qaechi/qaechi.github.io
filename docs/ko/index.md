@@ -51,41 +51,43 @@ hide: [navigation, toc]
 
 ## 무료로 직접 운영하고, 규모가 커지면 함께합니다 { #plans }
 
-<div class="qaechi-plans" markdown>
-
-<div class="qaechi-plan" markdown>
-
-<p class="qaechi-plan__tag"><span>license</span><span>무료</span></p>
-
-### 직접 운영
-
-Library부터 Batch까지 모든 스택을 오픈소스로 씁니다. 회사 업무와 대량 처리에도 비용이 들지 않습니다.
-
-- Library, Lite, Scale, Batch 스택 전체
-- 릴리스마다 검증된 버전 조합
-- 문서와 GitHub Discussions로 지원
-
-[바로 시작하기 (Lite)](start.md){ .md-button .md-button--primary }
-
+<div class="qaechi-pricing" markdown="0">
+<p class="qp-sub">모든 스택이 같은 API를 씁니다. 코드는 그대로, <mark>규모만 바뀝니다</mark>.</p>
+<div class="qp-groups" aria-hidden="true"><div class="qp-group"><span class="qp-tag"><span>license</span><span>무료</span><span>Apache-2.0</span></span></div><div class="qp-group"><span class="qp-tag qp-tag--blue"><span>support</span><span>도입 문의</span></span></div></div>
+<div class="qp-cards" role="radiogroup" aria-label="스택 선택">
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Library" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Library</h3><p class="qp-for">단일 Python 애플리케이션</p><div class="qp-price">무료</div><div class="qp-psub qp-psub--code">pip install</div><a class="qp-btn" href="stacks/#library">설치 방법</a><dl class="qp-facts"><div><dt>처리 규모</dt><dd>건별 처리</dd></div><div><dt>서버</dt><dd>기존 애플리케이션 서버</dd></div></dl><p class="qp-inc">포함 기능</p><ul class="qp-feat"><li>모든 값에 원문 인용과 페이지</li><li>애플리케이션 프로세스 안에서 동작</li><li>LLM 추출 선택 (llm extra)</li></ul></article>
+<article class="qp-card is-pick" role="radio" aria-checked="true" aria-label="Lite" tabindex="0" data-default><span class="qp-badge">처음이라면 여기서</span><span class="qp-radio" aria-hidden="true"></span><h3>Lite</h3><p class="qp-for">팀 단위 업무, PoC, 사내 도구</p><div class="qp-price">무료</div><div class="qp-psub qp-psub--code">stacks/lite</div><a class="qp-btn" href="start/">바로 시작하기</a><dl class="qp-facts"><div><dt>처리 규모</dt><dd>일 수천 건</dd></div><div><dt>서버</dt><dd>소형 서버 1대</dd></div></dl><p class="qp-inc">Library의 모든 기능, 그리고</p><ul class="qp-feat"><li>언어 무관 HTTP API</li><li>작업 등록 후 백그라운드 처리</li><li>Grafana 대시보드 (처리 건수, p95 지연, 근거 확인 비율)</li><li>PostgreSQL, MySQL, MongoDB 저장 (선택)</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Scale" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Scale</h3><p class="qp-for">다수 시스템 연계, 상시 대용량 처리</p><div class="qp-price">무료</div><div class="qp-psub qp-psub--code">stacks/scale</div><a class="qp-btn" href="stacks/#scale">구성 보기</a><dl class="qp-facts"><div><dt>처리 규모</dt><dd>일 수만 건 이상</dd></div><div><dt>서버</dt><dd>대형 서버 1대 또는 역할별 다중 서버</dd></div></dl><p class="qp-inc">Lite의 모든 기능, 그리고</p><ul class="qp-feat"><li>Kafka 기반 worker 병렬 처리</li><li>qaechi-sink로 운영 DB 자동 적재</li><li>멱등 처리, 재시도, dead-letter</li><li>pgvector 근거 벡터 저장 (선택)</li></ul></article>
+<article class="qp-card" role="radio" aria-checked="false" aria-label="Batch" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Batch</h3><p class="qp-for">대량 일괄 처리, 야간 적재</p><div class="qp-price">무료</div><div class="qp-psub qp-psub--code">qaechi-batch</div><a class="qp-btn" href="stacks/#batch">구성 보기</a><dl class="qp-facts"><div><dt>처리 규모</dt><dd>실행당 수십만 건</dd></div><div><dt>서버</dt><dd>다중 서버 (실행 시간 동안만)</dd></div></dl><p class="qp-inc">Scale의 모든 기능, 그리고</p><ul class="qp-feat"><li>매니페스트, 폴더 단위 일괄 제출</li><li>백프레셔와 오류 코드별 재시도</li><li>증분 처리, 실패 문서만 재처리</li><li>JSON, CSV, HTML 실행 리포트</li></ul></article>
+<article class="qp-card qp-card--ent" role="radio" aria-checked="false" aria-label="Enterprise" tabindex="-1"><span class="qp-radio" aria-hidden="true"></span><h3>Enterprise</h3><p class="qp-for">핵심 업무 프로세스</p><div class="qp-price">맞춤 구성</div><div class="qp-psub">설계부터 운영까지</div><a class="qp-btn" href="enterprise/#inquiry">도입 문의</a><dl class="qp-facts"><div><dt>처리 규모</dt><dd>제한 없음</dd></div><div><dt>서버</dt><dd>고객사 플랫폼</dd></div></dl><p class="qp-inc">Scale 구성 위에</p><ul class="qp-feat"><li>업무 트랜잭션과 연계한 무손실 요청 처리</li><li>폐쇄망, 사내 LLM, 이미지 미러</li><li>Helm 기반 Kubernetes, worker 자동 확장</li><li>ERP, EDMS, RAG 플랫폼 연계</li><li>실제 문서 기준 용량 산정</li><li>아키텍처와 보안 검토, 장애 대응</li></ul></article>
 </div>
-
-<div class="qaechi-plan qaechi-plan--together" markdown>
-
-<p class="qaechi-plan__tag"><span>support</span><span>도입 문의</span></p>
-
-### 함께 구축
-
-직접 운영하기 어려운 규모이거나 핵심 업무에 넣을 때는 설계부터 구축, 운영까지 함께합니다.
-
-- 업무 트랜잭션과 연계한 무손실 요청 처리
-- 폐쇄망, 사내 LLM, Kubernetes 확장
-- 실제 문서 기준의 용량 산정
-- 기술 지원과 장애 대응
-
-[도입 문의](enterprise.md#inquiry){ .md-button }
-
-</div>
-
+<div class="qp-foot"><a class="qp-link" href="stacks/#requirements">스택별 최소 사양과 서버 배치 보기</a></div>
+<button type="button" class="qp-toggle" aria-expanded="true" aria-controls="qp-compare">모든 스택 비교</button>
+<div class="qp-tablewrap" id="qp-compare"><table class="qp-table">
+<thead><tr><th></th><th data-col="0"><span class="qp-n">Library</span><span class="qp-p">무료</span><a href="stacks/#library">설치 방법</a></th><th data-col="1"><span class="qp-n">Lite</span><span class="qp-p">무료</span><a href="start/">바로 시작하기</a></th><th data-col="2"><span class="qp-n">Scale</span><span class="qp-p">무료</span><a href="stacks/#scale">구성 보기</a></th><th data-col="3"><span class="qp-n">Batch</span><span class="qp-p">무료</span><a href="stacks/#batch">구성 보기</a></th><th data-col="4" class="qp-ent"><span class="qp-n">Enterprise</span><span class="qp-p">맞춤 구성</span><a href="enterprise/#inquiry">도입 문의</a></th></tr></thead><tbody>
+<tr class="qp-grp"><th colspan="6">개요</th></tr>
+<tr><th>적용 대상</th><td data-col="0">단일 Python 애플리케이션</td><td data-col="1">팀 단위 업무, PoC, 사내 도구</td><td data-col="2">다수 시스템 연계, 상시 대용량 처리</td><td data-col="3">대량 일괄 처리, 야간 적재</td><td data-col="4" class="qp-ent">핵심 업무 프로세스</td></tr>
+<tr><th>처리 규모</th><td data-col="0">건별 처리</td><td data-col="1">일 수천 건</td><td data-col="2">일 수만 건 이상</td><td data-col="3">실행당 수십만 건</td><td data-col="4" class="qp-ent">제한 없음</td></tr>
+<tr><th>서버 구성</th><td data-col="0">기존 애플리케이션 서버</td><td data-col="1">소형 서버 1대</td><td data-col="2">대형 서버 1대 또는 역할별 다중 서버</td><td data-col="3">다중 서버 (실행 시간 동안만)</td><td data-col="4" class="qp-ent">고객사 플랫폼</td></tr>
+<tr class="qp-grp"><th colspan="6">기능</th></tr>
+<tr><th>원문 인용과 페이지</th><td data-col="0"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>HTTP API</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>처리 대시보드</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>결과 DB 저장</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1">선택</td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>Kafka worker 병렬 처리</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>운영 DB 자동 적재 (sink)</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>일괄 실행과 리포트</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="2">선택</td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>업무 트랜잭션 무손실 연계</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr class="qp-grp"><th colspan="6">최소 사양 <small>(괄호는 권장)</small></th></tr>
+<tr><th>컨테이너</th><td data-col="0">불필요</td><td data-col="1">Docker 27+, Compose v2</td><td data-col="2">Compose v2 또는 Kubernetes 1.30+</td><td data-col="3">Docker 또는 Kubernetes 1.30+</td><td data-col="4" class="qp-ent">Kubernetes 1.30+</td></tr>
+<tr><th>CPU</th><td data-col="0">1 vCPU (2)</td><td data-col="1">2 vCPU (4)</td><td data-col="2">단일 서버 4 vCPU (8)</td><td data-col="3">구성 요소별</td><td data-col="4" class="qp-ent">구성 요소별</td></tr>
+<tr><th>메모리</th><td data-col="0">1 GB (2)</td><td data-col="1">4 GB (8)</td><td data-col="2">단일 서버 8 GB (16)</td><td data-col="3">구성 요소별</td><td data-col="4" class="qp-ent">구성 요소별</td></tr>
+<tr class="qp-grp"><th colspan="6">지원</th></tr>
+<tr><th>문서, GitHub Discussions</th><td data-col="0"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="1"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="2"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="3"><span class="qp-yes" role="img" aria-label="포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>실제 문서 기준 용량 산정</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+<tr><th>기술 지원과 장애 대응</th><td data-col="0"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="1"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="2"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="3"><span class="qp-no" role="img" aria-label="미포함"></span></td><td data-col="4" class="qp-ent"><span class="qp-yes" role="img" aria-label="포함"></span></td></tr>
+</tbody></table></div>
+<div class="qp-faq"><div><h4>회사 업무에 무료로 써도 됩니까?</h4><p>네. Library부터 Batch까지 모두 Apache-2.0 오픈소스이며, 회사 업무와 대량 처리에도 비용이 들지 않습니다.</p></div><div><h4>스택을 옮기면 코드를 고쳐야 합니까?</h4><p>아닙니다. 모든 스택이 같은 API와 같은 메시지 규격(qaechi-contracts)을 쓰므로 상위 스택으로 옮겨도 코드는 그대로입니다.</p></div><div><h4>엔터프라이즈 문의에는 무엇을 적어야 합니까?</h4><p>문서 유형, 처리 규모, 운영 환경을 적어 주시면 첫 회신에서 구성과 일정을 제안드립니다.</p></div></div>
 </div>
 
 ### 이럴 때 문의해 주십시오 { #when-to-contact }
