@@ -1,0 +1,3 @@
+# Every change to main needs an approval from a code owner (ruleset "Protect main").
+# A merge to main deploys the site, so this is the publishing approval.
+* @ddaeyongee
