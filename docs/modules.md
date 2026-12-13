@@ -76,7 +76,7 @@ flowchart TB
     | *(none)* | The engine: CSV and text, plugins |
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML and MHTML, HTTP sources |
     | `html` | Better main-content detection in web pages (leaves out navigation and banners) |
-    | `llm` | LLM extraction and grading: local models (Ollama), or any OpenAI-compatible endpoint |
+    | `llm` | LLM extraction and grading: local models (Ollama), any OpenAI-compatible endpoint, Claude or Azure OpenAI. The grade can use a different model |
     | `server` | The HTTP API |
     | `otel` | OpenTelemetry metrics and traces |
     | `kafka` | Queue mode: the worker and publishing from the API |

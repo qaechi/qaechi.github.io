@@ -19,7 +19,8 @@ description: Pick the LLM behind qaechi-parser in four steps. Decide whether doc
 | Confidential documents, 24 GB GPU memory | `qwen3.8:27b` (local, free) | [Ollama](#connect-ollama) |
 | Confidential documents, no GPU or a small one | `gemma4:12b`; on CPU only, `gemma4:e4b` | [Ollama](#connect-ollama) |
 | Trying it out on public documents | `gemini-3.8-flash` (free tier) | [Gemini](#connect-gemini) |
-| A free model returned too many `null`s in your test | `gpt-6.1-terra` (paid) | [OpenAI](#connect-openai) |
+| A free model returned too many `null`s in your test | `gpt-6.1-terra` or `claude-sonnet-5-5` (paid) | [OpenAI](#connect-openai), [Claude](#connect-claude) |
+| Free extraction, but a stronger check of the evidence | local model + `claude-sonnet-5-5` for the grade only | [Grade with a paid model](#grade-model) |
 
 If a row fits, go straight to [step 3](#connect). Steps 1 to 4 explain how each row was chosen and cover the other cases.
 
@@ -100,6 +101,33 @@ export QAECHI_LLM_MODEL=gpt-6.1-terra
 Leave `OPENAI_BASE_URL` unset. All settings are in the qaechi-parser docs:
 [Choosing an LLM](https://qaechi.github.io/qaechi-parser/latest/models/).
 
+### Claude (paid) { #connect-claude }
+
+```bash
+ant auth login                              # or: export ANTHROPIC_API_KEY=<Anthropic key>
+export QAECHI_LLM_PROVIDER=anthropic
+export QAECHI_LLM_MODEL=claude-sonnet-5-5   # without it: claude-opus-5-5
+qaechi-parser doctor
+```
+
+In the stack, put `ANTHROPIC_API_KEY` in `.env` (a container cannot read an `ant auth login` profile).
+Needs qaechi-parser 2.13.0 or later, and in the stack a release that includes it. Claude on Bedrock,
+Vertex AI or Foundry is not supported yet.
+
+### Azure OpenAI (paid) { #connect-azure }
+
+```bash
+export QAECHI_LLM_PROVIDER=azure
+export AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com
+export AZURE_OPENAI_API_KEY=<Azure key>
+export OPENAI_API_VERSION=2025-04-01-preview
+export QAECHI_LLM_MODEL=<deployment name>   # the deployment name, not the model name
+qaechi-parser doctor
+```
+
+For companies that already have an Azure contract. Azure does not list deployments to a key, so a wrong
+deployment name shows up on the first document as `upstream_error`.
+
 ## Step 4. Check on your documents, and move up only when needed { #step-4 }
 
 A weak model does not make qaechi return wrong values. A value whose evidence is not found in the source comes back
@@ -112,16 +140,31 @@ as `null`, so a weak model shows up as **more `null`s and more quote mismatches*
 
 ### Paid models to move up to (USD per 1M tokens, input / output, as of 2026-11) { #paid }
 
-| When | OpenAI | Gemini (paid) |
-|---|---|---|
-| Many simple documents, at low cost | `gpt-6-luna` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
-| **Tables, multi-page documents (our pick for companies)** | `gpt-6.1-terra` 1 / 5 | `gemini-3.8-flash` 0.75 / 3.75 (price until 2026-12-31) |
-| Contracts and finance: ambiguous wording, references across pages | `gpt-6.2-sol` 2 / 10 | |
-| The hardest documents, still `null` with the models above | `gpt-6.2-astra` 8 / 40 | |
+| When | OpenAI | Claude | Gemini (paid) |
+|---|---|---|---|
+| Many simple documents, at low cost | `gpt-6-luna` 0.10 / 0.50 | `claude-haiku-5-5` 0.10 / 0.50 | `gemini-3.5-flash-lite` 0.30 / 2.50 |
+| **Tables, multi-page documents (our pick for companies)** | `gpt-6.1-terra` 1 / 5 | `claude-sonnet-5-5` 2 / 10 | `gemini-3.8-flash` 0.75 / 3.75 (price until 2026-12-31) |
+| Contracts and finance: ambiguous wording, references across pages | `gpt-6.2-sol` 2 / 10 | `claude-opus-5-5` 4 / 20 | |
+| The hardest documents, still `null` with the models above | `gpt-6.2-astra` 8 / 40 | `claude-fable-5-2` 8 / 40 | |
 
 - The current default, `gpt-4o-mini` (0.15 / 0.60), is used when you set only a key.
-- Check prices again on the [OpenAI](https://developers.openai.com/api/docs/pricing) and [Gemini](https://aistudio.google.com/docs/pricing) pricing pages.
-- Claude is not supported yet ([roadmap](https://github.com/qaechi/qaechi-parser#roadmap)).
+- `claude-haiku-5-5` costs 0.50 / 2.50 for a request over 100K input tokens.
+- Check prices again on the [OpenAI](https://developers.openai.com/api/docs/pricing), [Claude](https://platform.claude.com/docs/en/about-claude/pricing) and [Gemini](https://aistudio.google.com/docs/pricing) pricing pages.
+
+### Grade with a paid model, extract for free { #grade-model }
+
+Every result is graded: a second call reads the values with their quotes and the source and answers whether the
+source supports them (`groundedness`). The grade input is short, so extraction can stay on a free local model while
+only the grade goes to a stronger paid one:
+
+```bash
+export QAECHI_LLM_PROVIDER=ollama              # extraction: local, free
+export QAECHI_GRADE_PROVIDER=anthropic         # grade: Claude
+export QAECHI_GRADE_MODEL=claude-sonnet-5-5
+qaechi-parser doctor                           # adds a Grade line
+```
+
+The grade model reads each document's text too, so it needs the same data agreement as extraction.
 
 ## Reference { #reference }
 

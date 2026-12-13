@@ -76,7 +76,7 @@ flowchart TB
     | *（无）* | 引擎：CSV 和文本、插件 |
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韩国 Hancom Office)、HTML 和 MHTML、HTTP 来源 |
     | `html` | 更好地识别网页正文（去掉导航和横幅） |
-    | `llm` | LLM 抽取和评级：本地模型（Ollama），或任何 OpenAI 兼容端点 |
+    | `llm` | LLM 抽取和评级：本地模型（Ollama）、任何 OpenAI 兼容端点、Claude 或 Azure OpenAI。评估可以使用另一个模型 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 指标和链路追踪 |
     | `kafka` | 队列模式：worker 和 API 的发布 |
