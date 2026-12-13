@@ -629,48 +629,124 @@ body, input { -webkit-font-smoothing: antialiased; }
 .qaechi-menu__plain:hover, .qaechi-menu__plain:focus { color: var(--md-primary-bg-color); }
 .qaechi-menu__item--active .qaechi-menu__plain:hover { color: var(--qaechi-highlight); }
 
-/* List (overrides/blog.html): intro, category chips, one card per post (partials/post.html). */
-/* Centered at 46rem, but never closer to the screen edge than Material's own .8rem side margin. */
-.qaechi-blog .md-content__inner { max-width: 46rem; margin-left: max(.8rem, calc((100% - 46rem) / 2));
-  margin-right: max(.8rem, calc((100% - 46rem) / 2)); }
-.md-typeset.qaechi-blog__header h1 { margin-bottom: .4em; }
-.md-typeset.qaechi-blog__header > p { color: var(--md-default-fg-color--light); }
-.qaechi-blog__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.6rem; }
+/* ---------- Insights list (overrides/blog.html) ----------
+   Newest posts in a slider, then every post as a cover card (partials/post.html), then the most
+   read. Covers are the posts' link-preview cards (dark, title on them), so they read as one set.
+   Motion: javascripts/qaechi-insights.js; none with prefers-reduced-motion. */
+.qaechi-blog .md-content__inner { max-width: 64rem; margin-left: max(.8rem, calc((100% - 64rem) / 2));
+  margin-right: max(.8rem, calc((100% - 64rem) / 2)); }
+.md-typeset.qaechi-blog__header h1 { margin-bottom: .3em; font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800;
+  letter-spacing: -.02em; }
+.md-typeset.qaechi-blog__header > p { max-width: 40rem; color: var(--md-default-fg-color--light); }
+
+/* Slider: text on the left, the cover on the right, on a quiet band. */
+.qaechi-hero { position: relative; margin: 1.4rem 0 2.6rem; padding: clamp(1.2rem, 3.5vw, 2.6rem);
+  border-radius: 1rem; background: var(--qaechi-panel); border: 1px solid var(--md-default-fg-color--lightest); }
+.qaechi-hero__slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center;
+  gap: clamp(1rem, 4vw, 2.8rem); }
+.qaechi-hero__slide[hidden] { display: none; }
+.qaechi-hero__slide:not([hidden]) { animation: qaechi-slide-in .5s ease both; }
+.qaechi-hero__kicker { display: flex; flex-wrap: wrap; gap: .3rem .7rem; margin: 0 0 .7rem; font-size: .7rem;
+  font-weight: 700; color: var(--md-default-fg-color--light); }
+.qaechi-hero__new { padding: .05rem .45rem; border-radius: .3rem; color: var(--qaechi-ink); background: var(--qaechi-highlight); }
+.md-typeset .qaechi-hero__title { margin: 0 0 .7rem; font-size: clamp(1.25rem, 2.7vw, 1.9rem); font-weight: 800;
+  line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.md-typeset .qaechi-hero__title:lang(ko) { word-break: keep-all; }
+.md-typeset .qaechi-hero__title a { color: var(--md-default-fg-color); }
+.md-typeset .qaechi-hero__title a:hover { text-decoration: underline; text-decoration-thickness: .12em;
+  text-decoration-color: var(--qaechi-highlight); text-underline-offset: .18em; }
+.md-typeset .qaechi-hero__desc { margin: 0 0 .8rem; font-size: .78rem; color: var(--md-default-fg-color--light);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.md-typeset .qaechi-hero__date { margin: 0; font-size: .66rem; color: var(--md-default-fg-color--light); }
+.qaechi-hero__cover { display: block; overflow: hidden; border-radius: .7rem; aspect-ratio: 2 / 1;
+  box-shadow: 0 .6rem 1.6rem rgba(16, 20, 24, .18); }
+.qaechi-hero__cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.qaechi-hero__cover:hover img { transform: scale(1.03); }
+.qaechi-hero__controls { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.3rem; }
+.qaechi-hero__arrow { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; cursor: pointer;
+  color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lightest);
+  transition: border-color .15s, background-color .15s; }
+.qaechi-hero__arrow:hover, .qaechi-hero__arrow:focus-visible { border-color: var(--md-default-fg-color--light); }
+.qaechi-hero__arrow svg { width: 1rem; height: 1rem; fill: currentColor; }
+.qaechi-hero__bars { display: flex; gap: .35rem; }
+.qaechi-hero__bar { position: relative; width: 2.2rem; height: 1.2rem; padding: 0; cursor: pointer; background: none; border: 0; }
+.qaechi-hero__bar span { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; overflow: hidden;
+  border-radius: 2px; background: var(--md-default-fg-color--lighter); }
+.qaechi-hero__bar span::after { content: ""; position: absolute; inset: 0; transform: scaleX(0); transform-origin: left;
+  background: var(--md-default-fg-color); }
+.qaechi-hero__bar[aria-current] span::after { transform: scaleX(1); }
+/* While the slider advances by itself, the current bar fills over the dwell time. */
+.qaechi-hero--run .qaechi-hero__bar[aria-current] span::after { animation: qaechi-fill var(--qaechi-dwell, 7s) linear both; }
+@keyframes qaechi-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes qaechi-slide-in { from { opacity: 0; transform: translateX(1.2rem); } to { opacity: 1; transform: none; } }
+
+/* A shelf: a heading with one highlighted word, then its posts. */
+.qaechi-shelf { margin: 2.4rem 0 1rem; }
+.qaechi-shelf__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 1.2rem;
+  margin-bottom: 1.2rem; }
+.md-typeset .qaechi-shelf__title { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 800; letter-spacing: -.02em; }
+.md-typeset .qaechi-shelf__title mark { padding: 0 .08em; color: inherit; border-radius: 0;
+  background: linear-gradient(transparent 55%, var(--qaechi-highlight) 55%); }
+[data-md-color-scheme="slate"] .md-typeset .qaechi-shelf__title mark { background: linear-gradient(transparent 55%, rgba(255, 216, 77, .45) 55%); }
+.qaechi-blog__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
 .md-typeset .qaechi-blog__chip, .qaechi-blog__chip { display: inline-block; padding: .25rem .75rem; border-radius: 1rem;
   border: 1px solid var(--md-default-fg-color--lighter); font-size: .66rem; font-weight: 600;
   color: var(--md-default-fg-color); transition: border-color .15s, background-color .15s; }
 .qaechi-blog__chip:hover, .qaechi-blog__chip:focus { border-color: var(--md-accent-fg-color); color: var(--md-default-fg-color); }
 .md-typeset .qaechi-blog__chip--active, .md-typeset .qaechi-blog__chip--active:hover { background: var(--qaechi-highlight); border-color: var(--qaechi-highlight);
   color: var(--qaechi-ink); }
-/* Posts are a plain list: no box or background, a hairline between them. */
-.qaechi-blog__posts { display: grid; }
 
-.qaechi-post { position: relative; padding: 1.4rem 0 1.3rem; }
-.qaechi-post + .qaechi-post { border-top: 1px solid var(--md-default-fg-color--lightest); }
-.qaechi-post__meta, .qaechi-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem;
-  font-size: .64rem; color: var(--md-default-fg-color--light); }
-/* List meta row: #category on the left, date, reading time and stats on the right. */
-.qaechi-post__meta { justify-content: space-between; }
-.qaechi-post__tags, .qaechi-post__info { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
-.qaechi-post__info { margin-left: auto; }
-/* Category as a highlighter-marked #tag (list and post page). */
+/* Cards: the cover, then the text. No box around them; the cover carries the weight. */
+.qaechi-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.4rem; }
+.qaechi-card { position: relative; min-width: 0; }
+.qaechi-card--lead { grid-column: span 2; }
+.qaechi-card__cover { position: relative; display: block; overflow: hidden; border-radius: .7rem; aspect-ratio: 2 / 1;
+  background: var(--qaechi-ink); }
+.qaechi-card__cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+/* Date and author over the cover's foot, shown on hover and keyboard focus. */
+.qaechi-card__over { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; gap: .5rem;
+  padding: 1.4rem .8rem .55rem; font-size: .62rem; font-weight: 600; color: #fff;
+  background: linear-gradient(transparent, rgba(16, 20, 24, .75)); opacity: 0; transition: opacity .25s; }
+.qaechi-card:hover .qaechi-card__cover img, .qaechi-card:focus-within .qaechi-card__cover img { transform: scale(1.04); }
+.qaechi-card:hover .qaechi-card__over, .qaechi-card:focus-within .qaechi-card__over { opacity: 1; }
+.qaechi-card__body { padding-top: .8rem; }
+.qaechi-card__tags { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 1rem; }
+.md-typeset .qaechi-card__title { margin: .35rem 0 .35rem; font-size: .95rem; font-weight: 700; line-height: 1.4;
+  letter-spacing: -.01em; }
+.md-typeset .qaechi-card__title:lang(ko) { word-break: keep-all; }
+.qaechi-card--lead .qaechi-card__title { font-size: 1.2rem; }
+.md-typeset .qaechi-card__title a { color: var(--md-default-fg-color); }
+.md-typeset .qaechi-card__title a::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
+.md-typeset .qaechi-card__title a:hover, .qaechi-card:focus-within .qaechi-card__title a { text-decoration: underline;
+  text-decoration-thickness: .12em; text-decoration-color: var(--qaechi-highlight); text-underline-offset: .2em; }
+.md-typeset .qaechi-card__text { margin: 0 0 .5rem; font-size: .7rem; line-height: 1.6; color: var(--md-default-fg-color--light);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.qaechi-card__info { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; font-size: .62rem;
+  color: var(--md-default-fg-color--light); }
+/* Category as a highlighter-marked #tag (cards and post page); above the card's link layer. */
 .qaechi-post__category, .md-typeset .qaechi-post-categories a { position: relative; z-index: 1; padding: 0 .1rem;
-  font-size: .68rem; font-weight: 700; color: var(--md-default-fg-color);
+  font-size: .66rem; font-weight: 700; color: var(--md-default-fg-color);
   background: linear-gradient(transparent 58%, var(--qaechi-tag-mark) 58%); }
 .qaechi-post__category:hover, .md-typeset .qaechi-post-categories a:hover { color: var(--md-default-fg-color);
   background: linear-gradient(transparent 58%, var(--qaechi-tag-mark-hover) 58%); }
-/* The excerpt starts with the post's heading (a link to the post): that is the card title. */
-.qaechi-post__body > h2:first-child { margin: .35rem 0 .4rem; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
-.qaechi-post--featured .qaechi-post__body > h2:first-child { font-size: 1.45rem; }
-.qaechi-post__body > h2:first-child a { color: var(--md-default-fg-color); }
-.qaechi-post__body > h2:first-child a::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
-.qaechi-post__body > h2:first-child .headerlink { display: none; }
-.qaechi-post__body > p { margin: 0 0 .6rem; font-size: .74rem; color: var(--md-default-fg-color--light);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.qaechi-post__body > h2:first-child a:hover { color: var(--md-default-fg-color); text-decoration: underline;
-  text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.md-typeset .qaechi-post__more, .qaechi-post__more { position: relative; font-size: .68rem; font-weight: 700; color: var(--md-default-fg-color); }
-.qaechi-post__more:hover { color: var(--md-default-fg-color); text-decoration: underline; text-underline-offset: .2em; }
+
+/* Most read: rank number, small cover, title. */
+.qaechi-rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.qaechi-rank__item { position: relative; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .8rem; align-items: center; }
+.qaechi-rank__cover { display: block; overflow: hidden; border-radius: .5rem; aspect-ratio: 1; background: var(--qaechi-ink); }
+.qaechi-rank__cover img { width: 100%; height: 100%; object-fit: cover; object-position: 12% 50%; }
+.qaechi-rank__n { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; margin-bottom: .35rem; border-radius: 50%;
+  font-size: .62rem; font-weight: 800; color: var(--md-default-bg-color); background: var(--md-default-fg-color); }
+.md-typeset .qaechi-rank__title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: .78rem; font-weight: 700; line-height: 1.4; color: var(--md-default-fg-color); }
+.md-typeset .qaechi-rank__title::after { content: ""; position: absolute; inset: 0; }
+.md-typeset .qaechi-rank__title:hover { text-decoration: underline; text-decoration-color: var(--qaechi-highlight); }
+.qaechi-rank__views { display: block; margin-top: .3rem; font-size: .62rem; color: var(--md-default-fg-color--light); }
+
+/* Rise into place once, as they scroll into view (only what starts below the fold). */
+.qaechi-wait { opacity: 0; transform: translateY(1.4rem); }
+.qaechi-wait.qaechi-in { opacity: 1; transform: none;
+  transition: opacity .6s ease var(--qaechi-delay, 0s), transform .7s cubic-bezier(.2, .7, .2, 1) var(--qaechi-delay, 0s); }
 
 /* "Try it" box (partials/qaechi-post-cta.html), after every post and under the list. */
 .qaechi-post-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 2.4rem 0 1.2rem;
@@ -679,28 +755,60 @@ body, input { -webkit-font-smoothing: antialiased; }
 .md-typeset .qaechi-post-cta p { margin: .15rem 0 .45rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
 .md-typeset .qaechi-post-cta .md-button { flex-shrink: 0; margin: 0; white-space: nowrap; }
 
-/* Post page (overrides/blog-post.html). */
+/* ---------- Post page (overrides/blog-post.html) ---------- */
+/* Reading progress: a highlighter line along the very top of the window. */
+.qaechi-progress { position: fixed; z-index: 10; inset: 0 0 auto 0; height: 3px; pointer-events: none; }
+.qaechi-progress span { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: var(--qaechi-highlight); }
 .md-typeset .qaechi-post-back { display: inline-block; margin-bottom: .8rem; font-size: .66rem; font-weight: 600;
   color: var(--md-default-fg-color--light); }
 .md-typeset .qaechi-post-back:hover { color: var(--md-accent-fg-color); }
-.qaechi-post-categories { display: flex; gap: .7rem; font-size: .64rem; }
-.md-typeset .qaechi-post-categories + h1 { margin-top: .3em; }
-.md-typeset .qaechi-post-meta { margin: -.6em 0 1.4em; font-size: .68rem; }
+/* Head band: the title area as a dark cover, the brand's ink, text in light ink. */
+.md-typeset .qaechi-post-head { margin: 0 0 1.6rem; padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1.2rem, 4vw, 2.4rem);
+  border-radius: .9rem; color: #e8ebef; background: var(--qaechi-ink);
+  background-image: radial-gradient(circle at 100% 0, rgba(255, 216, 77, .16), transparent 45%); }
+[data-md-color-scheme="slate"] .md-typeset .qaechi-post-head { background-color: #161b21;
+  border: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .qaechi-post-head h1 { margin: .35em 0 .45em; color: #fff; font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  font-weight: 800; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.md-typeset .qaechi-post-head h1:lang(ko) { word-break: keep-all; }
+.md-typeset .qaechi-post-head h1 .headerlink { color: rgba(255, 255, 255, .4); }
+.md-typeset .qaechi-post-head__desc { margin: 0 0 1.1rem; max-width: 40rem; font-size: .8rem; color: rgba(232, 235, 239, .75); }
+.md-typeset .qaechi-post-head .qaechi-post-meta { margin: 0; color: rgba(232, 235, 239, .7); }
+.md-typeset .qaechi-post-head .qaechi-post-meta__author { color: #fff; }
+.md-typeset .qaechi-post-head .qaechi-post-categories a { color: #fff; background: linear-gradient(transparent 58%, rgba(255, 216, 77, .45) 58%); }
+.qaechi-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-post-meta { font-size: .68rem; }
 .qaechi-post-meta__author { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--md-default-fg-color); }
 .qaechi-post-meta__author img { width: 1.2rem; height: 1.2rem; border-radius: 50%; }
 .md-typeset .qaechi-post-meta__author a { color: inherit; }
-.md-typeset .qaechi-related { margin-top: 1.6rem; }
-.md-typeset .qaechi-related h2 { font-size: 1rem; }
-.md-typeset .qaechi-related ul { margin-left: 0; list-style: none; }
-.md-typeset .qaechi-related li { display: flex; justify-content: space-between; gap: 1rem; margin-left: 0;
-  padding: .45rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
-.md-typeset .qaechi-related li span { flex-shrink: 0; font-size: .64rem; color: var(--md-default-fg-color--light); }
+/* Written by: the author after the text. */
+.qaechi-author { display: flex; align-items: center; gap: .9rem; margin: 2.6rem 0 0; padding: 1rem 1.1rem;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: .8rem; }
+.qaechi-author img { width: 2.8rem; height: 2.8rem; border-radius: 50%; }
+.qaechi-author div { display: grid; gap: .1rem; }
+.qaechi-author__label, .qaechi-author__role { font-size: .64rem; color: var(--md-default-fg-color--light); }
+.md-typeset .qaechi-author strong a { color: var(--md-default-fg-color); }
+.md-typeset .qaechi-related { margin-top: 2rem; }
+.md-typeset .qaechi-related h2 { font-size: 1.05rem; }
+.qaechi-cards--related .qaechi-card__text { display: none; }
+.md-typeset .qaechi-cards--related .qaechi-card__title { font-size: .8rem; }
 
+@media screen and (max-width: 60em) {
+  .qaechi-cards, .qaechi-rank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qaechi-rank__item:nth-child(3) { display: none; }
+}
 @media screen and (max-width: 37.5em) {
-  .qaechi-post { padding: 1.1rem 0 1rem; }
-  .qaechi-post--featured .qaechi-post__body > h2:first-child { font-size: 1.2rem; }
+  .qaechi-hero__slide { grid-template-columns: 1fr; }
+  .qaechi-hero__cover { order: -1; }
+  .qaechi-cards, .qaechi-rank { grid-template-columns: 1fr; }
+  .qaechi-card--lead { grid-column: auto; }
+  .qaechi-rank__item:nth-child(3) { display: grid; }
   .qaechi-post-cta { flex-direction: column; align-items: stretch; }
   .md-typeset .qaechi-post-cta .md-button { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qaechi-hero__slide:not([hidden]) { animation: none; }
+  .qaechi-card__cover img, .qaechi-hero__cover img { transition: none; }
 }
 
 /* Blog post stats in the meta line (javascripts/qaechi-post-stats.js) and the comments section. */

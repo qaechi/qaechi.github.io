@@ -1,5 +1,10 @@
-{#- Blog list (/blog/, its pages, archive and category views): the intro from the view's own
-    Markdown, category chips, then one card per post (partials/post.html). -#}
+{#- Blog list (/blog/, its pages, archive and category views).
+
+    /blog/ itself, first page: the newest posts in a slider (cover on the right), the category
+    chips, every post as a card, and the most read posts once view counts are known. Other views
+    (page 2+, archive, category): the view's own intro, the chips and the cards.
+    Cards: partials/post.html. Slider, reveal on scroll: javascripts/qaechi-insights.js; without
+    JavaScript the slider shows its first post and everything else is visible as it is. -#}
 {% extends "main.html" %}
 {% block container %}
   {% import "partials/qaechi-blog-t.html" as bt with context %}
@@ -15,31 +20,111 @@
       {%- endif %}
     {%- endfor %}
   {%- endfor %}
+  {%- set front = ns.blog and page.url == ns.blog.url %}
+  {%- set stats = config.extra.blog_stats or {} %}
   <div class="md-content qaechi-blog" data-md-component="content">
     <div class="md-content__inner">
       <header class="md-typeset qaechi-blog__header">
         {{ page.content }}
-        {%- if ns.categories %}
-          <nav class="qaechi-blog__chips" aria-label="{{ categories_title }}">
-            {%- if ns.blog %}
-              <a href="{{ ns.blog.url | url }}" class="qaechi-blog__chip{% if page.url == ns.blog.url %} qaechi-blog__chip--active{% endif %}">{{ bt.t("all") }}</a>
-            {%- endif %}
-            {%- for category in ns.categories.children %}
-              <a href="{{ category.url | url }}" class="qaechi-blog__chip{% if category.active or page.url.startswith(category.url) %} qaechi-blog__chip--active{% endif %}">{{ category.title }}</a>
-            {%- endfor %}
-          </nav>
-        {%- endif %}
       </header>
-      <div class="qaechi-blog__posts">
-        {%- for post in posts %}
-          {% include "partials/post.html" %}
-        {%- endfor %}
-      </div>
-      {%- if pagination %}
-        {% block pagination %}
-          {% include "partials/pagination.html" %}
-        {% endblock %}
+
+      {%- if front and posts %}
+        {%- set slides = posts[:3] %}
+        <section class="qaechi-hero md-typeset" aria-roledescription="carousel" aria-label="{{ bt.t('newest') }}" data-qaechi-hero>
+          <div class="qaechi-hero__track">
+            {%- for post in slides %}
+              <article class="qaechi-hero__slide" aria-roledescription="slide"
+                       aria-label="{{ loop.index }} / {{ slides | length }}"{% if not loop.first %} hidden{% endif %}>
+                <div class="qaechi-hero__text">
+                  <p class="qaechi-hero__kicker">
+                    {%- if loop.first %}<span class="qaechi-hero__new">{{ bt.t("new") }}</span>{% endif %}
+                    {%- for category in post.categories %}<span>#{{ category.title }}</span>{% endfor %}
+                  </p>
+                  <h2 class="qaechi-hero__title"><a href="{{ post.url | url }}">{{ post.title }}</a></h2>
+                  {%- if post.meta.description %}<p class="qaechi-hero__desc">{{ post.meta.description }}</p>{% endif %}
+                  <p class="qaechi-hero__date"><time datetime="{{ post.config.date.created }}">{{ bt.date(post.config.date.created) }}</time></p>
+                </div>
+                <a class="qaechi-hero__cover" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
+                  {%- if post.meta.image %}<img src="{{ post.meta.image | url }}" alt="" width="1280" height="640"{% if not loop.first %} loading="lazy"{% endif %}>{% endif %}
+                </a>
+              </article>
+            {%- endfor %}
+          </div>
+          {%- if slides | length > 1 %}
+            <div class="qaechi-hero__controls">
+              <button type="button" class="qaechi-hero__arrow" data-qaechi-prev aria-label="{{ bt.t('prev') }}">{% include ".icons/material/arrow-left.svg" %}</button>
+              <div class="qaechi-hero__bars">
+                {%- for post in slides %}
+                  <button type="button" class="qaechi-hero__bar" data-qaechi-go="{{ loop.index0 }}"
+                          aria-label="{{ loop.index }} / {{ slides | length }}"{% if loop.first %} aria-current="true"{% endif %}><span></span></button>
+                {%- endfor %}
+              </div>
+              <button type="button" class="qaechi-hero__arrow" data-qaechi-next aria-label="{{ bt.t('next') }}">{% include ".icons/material/arrow-right.svg" %}</button>
+            </div>
+          {%- endif %}
+        </section>
       {%- endif %}
+
+      <section class="qaechi-shelf md-typeset">
+        <div class="qaechi-shelf__head">
+          <h2 class="qaechi-shelf__title">{{ bt.t("all_title") | safe }}</h2>
+          {%- if ns.categories %}
+            <nav class="qaechi-blog__chips" aria-label="{{ categories_title }}">
+              {%- if ns.blog %}
+                <a href="{{ ns.blog.url | url }}" class="qaechi-blog__chip{% if page.url == ns.blog.url %} qaechi-blog__chip--active{% endif %}">{{ bt.t("all") }}</a>
+              {%- endif %}
+              {#- In the order of categories_allowed in mkdocs.yml (LLM first), not alphabetical. -#}
+              {%- set order = ["LLM", "Parsing", "Engineering", "Benchmarks", "Releases"] %}
+              {%- set chips = [] %}
+              {%- for name in order %}{% for c in ns.categories.children if c.title == name %}{% set _ = chips.append(c) %}{% endfor %}{% endfor %}
+              {%- for c in ns.categories.children if c not in chips %}{% set _ = chips.append(c) %}{% endfor %}
+              {%- for category in chips %}
+                <a href="{{ category.url | url }}" class="qaechi-blog__chip{% if category.active or page.url.startswith(category.url) %} qaechi-blog__chip--active{% endif %}">{{ category.title }}</a>
+              {%- endfor %}
+            </nav>
+          {%- endif %}
+        </div>
+        <div class="qaechi-cards">
+          {%- for post in posts %}
+            {%- set size = "lead" if front and loop.first and posts | length > 3 else "" %}
+            {% include "partials/post.html" %}
+          {%- endfor %}
+        </div>
+        {%- if pagination %}
+          {% block pagination %}
+            {% include "partials/pagination.html" %}
+          {% endblock %}
+        {%- endif %}
+      </section>
+
+      {#- Most read: only with view counts for at least three posts (CI writes them daily). -#}
+      {%- set counted = [] %}
+      {%- for post in posts if (stats.get(post.url) or {}).views is defined %}
+        {%- set _ = counted.append({"post": post, "views": stats[post.url].views}) %}
+      {%- endfor %}
+      {%- if front and counted | length >= 3 %}
+        <section class="qaechi-shelf md-typeset">
+          <div class="qaechi-shelf__head">
+            <h2 class="qaechi-shelf__title">{{ bt.t("most_read") | safe }}</h2>
+          </div>
+          <ol class="qaechi-rank">
+            {%- for item in (counted | sort(attribute="views", reverse=true))[:3] %}
+              {%- set post = item.post %}
+              <li class="qaechi-rank__item" data-qaechi-reveal>
+                <a class="qaechi-rank__cover" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
+                  {%- if post.meta.image %}<img src="{{ post.meta.image | url }}" alt="" width="1280" height="640" loading="lazy">{% endif %}
+                </a>
+                <div>
+                  <span class="qaechi-rank__n" aria-hidden="true">{{ loop.index }}</span>
+                  <a class="qaechi-rank__title" href="{{ post.url | url }}">{{ post.title }}</a>
+                  <span class="qaechi-rank__views">{{ "{:,}".format(item.views) }} {{ bt.t("views") }}</span>
+                </div>
+              </li>
+            {%- endfor %}
+          </ol>
+        </section>
+      {%- endif %}
+
       {% include "partials/qaechi-post-cta.html" %}
     </div>
   </div>

@@ -25,6 +25,14 @@
   "cta_link":     {"en": "https://qaechi.github.io/qaechi-parser/latest/getting-started/",
                    "ko": "https://qaechi.github.io/qaechi-parser/latest/ko/"},
   "blog_name":    {"en": "Insights", "ko": "인사이트"},
+  "newest":       {"en": "Newest posts", "ko": "최신 글"},
+  "new":          {"en": "New", "ko": "새 글"},
+  "prev":         {"en": "Previous post", "ko": "이전 글"},
+  "next":         {"en": "Next post", "ko": "다음 글"},
+  "all_title":    {"en": "Every <mark>post</mark>", "ko": "모든 <mark>글</mark>"},
+  "most_read":    {"en": "Most <mark>read</mark>", "ko": "가장 <mark>많이 읽은</mark> 글"},
+  "written_by":   {"en": "Written by", "ko": "글쓴이"},
+  "top":          {"en": "Back to top", "ko": "맨 위로"},
 } -%}
 {%- set code = "ko" if (page.url or "").startswith("ko/") else "en" -%}
 {%- macro t(key) -%}{{ strings[key][code] }}{%- endmacro -%}
