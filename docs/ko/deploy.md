@@ -100,7 +100,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.7 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.8 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -111,7 +111,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.7 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.8 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 비밀번호와 내부 토큰 설정
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -159,6 +159,7 @@ checkout하면 됩니다.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.6.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |

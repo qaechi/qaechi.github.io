@@ -141,7 +141,7 @@ believe each value.
 | Databases | PostgreSQL, Supabase, Neon, Amazon RDS and Aurora, MySQL, MariaDB, MongoDB, Atlas, DocumentDB |
 | Storage and search | AWS S3 and S3-compatible storage (SeaweedFS, Ceph, Cloudflare R2), Parquet for DuckDB, Athena or Spark, pgvector for RAG |
 | Scheduling | Apache Airflow (sample DAGs), cron or any script through the batch CLI and HTTP API |
-| Models | Any OpenAI-compatible endpoint, cloud or local |
+| Models | Local models (Ollama), any OpenAI-compatible endpoint, Claude or Azure OpenAI. The grade can run on a different model |
 | Observability | OpenTelemetry: Grafana, Prometheus, VictoriaMetrics, Tempo, Elastic, Datadog and others |
 | Deployment | Docker Compose today; Kubernetes with Helm and autoscaling for enterprise |
 

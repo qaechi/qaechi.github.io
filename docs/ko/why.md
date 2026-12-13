@@ -140,7 +140,7 @@ PyPI Trusted Publishing과 출처 증명
 | 데이터베이스 | PostgreSQL, Supabase, Neon, Amazon RDS와 Aurora, MySQL, MariaDB, MongoDB, Atlas, DocumentDB |
 | 저장소와 검색 | AWS S3와 S3 호환 저장소(SeaweedFS, Ceph, Cloudflare R2), DuckDB, Athena, Spark용 Parquet, RAG용 pgvector |
 | 스케줄링 | Apache Airflow(샘플 DAG), cron 등 모든 스케줄러에서 batch CLI와 HTTP API로 연동 |
-| 모델 | OpenAI 호환 엔드포인트(클라우드, 사내 모델 모두 지원) |
+| 모델 | 로컬 모델(Ollama), OpenAI 호환 엔드포인트, Claude, Azure OpenAI. 판정에는 다른 모델을 쓸 수 있습니다 |
 | 관측성 | OpenTelemetry: Grafana, Prometheus, VictoriaMetrics, Tempo, Elastic, Datadog 등 |
 | 배포 | 현재 Docker Compose, 엔터프라이즈는 Helm과 오토스케일링을 갖춘 Kubernetes |
 
