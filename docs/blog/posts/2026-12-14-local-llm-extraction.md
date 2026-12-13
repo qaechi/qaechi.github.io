@@ -23,8 +23,8 @@ covered below.
 qaechi-parser supports Ollama as a built-in provider since 2.12.0, so we ran two small models over 24
 synthetic documents on a work laptop with no GPU. In the first run, none of the 148 values the two models
 returned came with a quote from the source. The cause was the output format we send to the model, not the
-model's size. After we fixed the format, exact matches went from 34% to 79% for gemma4:e2b and from 46% to 94%
-for gemma4:e4b.
+model's size. After we fixed the format in qaechi-parser 2.12.1, exact matches went from 34% to 79% for
+gemma4:e2b and from 46% to 94% for gemma4:e4b.
 
 ## What local LLM extraction means
 
@@ -168,7 +168,7 @@ document. Models of 27B and up were not measured on this machine.
    first.
 5. A `groundedness` of `unknown` means some value has a note. Review those documents before the ones marked `yes`.
 
-The fix ships in the next qaechi-parser patch release. On 2.12.0 the quote in step 3 may be empty.
+The fix is in qaechi-parser 2.12.1. On 2.12.0 the quote in step 3 may be empty, so upgrade first.
 
 ## Which setup for which situation
 
