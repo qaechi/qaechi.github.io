@@ -15,6 +15,7 @@ flowchart TB
   subgraph app["在你的应用中（库）"]
     lib["qaechi-parser<br/>库"]
     con["qaechi-contracts<br/>消息模式"]
+    sec["qaechi-security<br/>证件号码识别"]
   end
   subgraph servers["在你的服务器上"]
     api["parser API"]
@@ -29,6 +30,7 @@ flowchart TB
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "相同的消息" .- api
+  sec -. "隐藏号码" .- lib
   api --> k --> w
   w --> db
   k --> sink --> db
@@ -53,6 +55,7 @@ flowchart TB
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`、Spring Boot starter | 面向 parser HTTP API 的 Java 客户端：提交作业、等待完成、读取结果 |
     | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 在一个事务中保存业务变更和解析请求 |
     | qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI。安装 `[crawl]` 后，`qaechi-batch crawl` 保存网页及其附件并生成清单 |
+    | qaechi-security | `pip install qaechi-security` | 在韩文和英文文本中查找居民登记号、卡号、密钥等。可在保存前遮盖，或在调用模型前替换为标记、再在回答中还原。无依赖，无网络调用。parser 的 `security` extra 使用它 |
 
     Java 模块（Java 17 及以上，[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)）版本统一：引入 BOM `io.github.qaechi:qaechi-bom` 即可保持一致。用法：[qaechi-java](https://github.com/qaechi/qaechi-java)。
 
@@ -77,6 +80,7 @@ flowchart TB
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韩国 Hancom Office)、HTML 和 MHTML、HTTP 来源 |
     | `html` | 更好地识别网页正文（去掉导航和横幅） |
     | `llm` | LLM 抽取和评级：本地模型（Ollama）、任何 OpenAI 兼容端点、Claude 或 Azure OpenAI。评估可以使用另一个模型 |
+    | `security` | 发送给模型之前把居民登记号等号码替换为标记，并在结果中还原（`QAECHI_MASK_FOR_MODEL`），使用 qaechi-security |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 指标和链路追踪 |
     | `kafka` | 队列模式：worker 和 API 的发布 |
@@ -117,3 +121,5 @@ flowchart TB
 | 按语义搜索值，并给出引文和页码 | qaechi-sink `[vectors]` | 带 pgvector 的 PostgreSQL、嵌入 API | Scale、Batch |
 | 让文档和模型留在我的网络内 | `[llm]` 加 Ollama 本地模型 | GPU、Mac 或 CPU | 全部（技术栈用 `ollama` profile）。阻断外部通信的封闭网络用 Enterprise |
 | 读取扫描文档和图片，并把 OCR 读出的值交给人工复核 | qaechi-parser `[ocr]` 加 Tesseract | CPU，每页约 1 秒 | 全部（技术栈用 `QAECHI_PARSER_IMAGE_VARIANT=ocr`） |
+| 去掉居民登记号等号码后把文档发给云端模型 | qaechi-parser `[llm,security]` | 无 | 全部（`QAECHI_MASK_FOR_MODEL=external`） |
+| 在保存之前查找或遮盖我自己文本中的号码 | qaechi-security | 无 | Library |

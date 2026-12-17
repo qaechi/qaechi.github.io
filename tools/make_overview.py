@@ -6,7 +6,9 @@ extraction works inside (no route names): it is "extract", then "evidence check"
 The evaluator model is outside qaechi and grades the evidence; its caption says it can be a free
 local model or a paid one (no product names); qaechi-sink writes to
 your DB and, with pgvector, to the RAG index (evidence vectors); qaechi-batch feeds
-whole archives, and web pages it crawls, into the same Kafka topic and writes a report per run. qaechi modules have a
+whole archives, and web pages it crawls, into the same Kafka topic and writes a report per run. Above the evaluator
+model a pill says ID numbers can be masked before text goes to a model (qaechi-security, an option; its
+module also sits in the footer). qaechi modules have a
 brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
 common symbol.
 
@@ -45,25 +47,25 @@ TEXT = {
         title_rest=" — ", title_hl="Evidence-verified", title_tail=" document extraction engine",
         structured="Structured", unstructured="Unstructured", apps="Your apps",
         extract="Extract", check="Evidence check", yes="yes", no="no", review="Admin review",
-        rag="RAG index", db="Your DB", evaluator="Evaluator model", evaluator_note="Free local or paid", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans, images", more_formats="+ more",
+        rag="RAG index", db="Your DB", evaluator="Evaluator model", evaluator_note="Free local or paid", archive="Archive", web="Web pages", lake="Data lake", report="Report", scan="Scans, images", more_formats="+ more", mask="Option: mask ID numbers",
     ),
     "ko": dict(
         title_rest=" — ", title_hl="근거 검증형", title_tail=" 문서 추출 엔진",
         structured="정형 문서", unstructured="비정형 문서", apps="업무 앱",
         extract="추출", check="근거 검증", yes="예", no="아니오", review="관리자 검토",
-        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", evaluator_note="로컬 무료 또는 유료", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔 문서, 이미지", more_formats="외 다수",
+        rag="RAG 인덱스", db="업무 DB", evaluator="평가 모델", evaluator_note="로컬 무료 또는 유료", archive="문서 보관소", web="웹 페이지", lake="데이터 레이크", report="리포트", scan="스캔 문서, 이미지", more_formats="외 다수", mask="선택: 식별 번호 가림",
     ),
     "ja": dict(
         title_rest=" — ", title_hl="根拠検証型", title_tail="ドキュメント抽出エンジン",
         structured="定型文書", unstructured="非定型文書", apps="業務アプリ",
         extract="抽出", check="根拠チェック", yes="はい", no="いいえ", review="管理者確認",
-        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", evaluator_note="ローカル無料または有料", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン、画像", more_formats="ほか",
+        rag="RAG 索引", db="業務 DB", evaluator="評価モデル", evaluator_note="ローカル無料または有料", archive="アーカイブ", web="Web ページ", lake="データレイク", report="レポート", scan="スキャン、画像", more_formats="ほか", mask="任意: 識別番号を隠す",
     ),
     "zh": dict(
         title_rest=" — ", title_hl="依据校验型", title_tail="文档抽取引擎",
         structured="结构化文档", unstructured="非结构化文档", apps="业务应用",
         extract="抽取", check="依据校验", yes="是", no="否", review="管理员复核",
-        rag="RAG 索引", db="业务数据库", evaluator="评估模型", evaluator_note="本地免费或付费", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件、图片", more_formats="等",
+        rag="RAG 索引", db="业务数据库", evaluator="评估模型", evaluator_note="本地免费或付费", archive="文档归档", web="网页", lake="数据湖", report="报告", scan="扫描件、图片", more_formats="等", mask="可选：隐藏证件号码",
     ),
 }
 
@@ -192,6 +194,20 @@ def inputs(t: dict) -> str:
     return "".join(out)
 
 
+# a padlock, 12 x 16
+LOCK = ('<rect x="0" y="6" width="12" height="9" rx="2" fill="#ffd84d"/>'
+        '<path d="M2.5,6 V4.5 A3.5,3.5 0 0 1 9.5,4.5 V6" fill="none" stroke="#ffd84d" stroke-width="1.8"/>')
+
+
+def mask_pill(t: dict) -> str:
+    """Above the evaluator model: ID numbers can be replaced before text goes to a model."""
+    w = round(text_w(t["mask"], 12, True) + 46)
+    x = 752 - w / 2
+    return (f'<rect class="ocr" x="{x:g}" y="318" width="{w}" height="26" rx="13"/>'
+            f'<g transform="translate({x + 13:g},323)">{LOCK}</g>'
+            f'<text class="ocr-t" x="{x + 33:g}" y="331.5" dominant-baseline="central">{t["mask"]}</text>')
+
+
 def particle(d: str, kind: str) -> str:
     """A light that runs along one line once per CYCLE, later the further right the line starts."""
     length = path_length(d)
@@ -306,6 +322,7 @@ def svg(lang: str, t: dict) -> str:
   {node(4, 433, 356, 180, 56, t['review'], kind="dash", icon="admin", tcls="hm")}
   {node(3, 646, 356, 212, 56, t['evaluator'], icon="model")}
   <text class="lb ov-n" x="752" y="430" text-anchor="middle" style="--i:3;font-size:13px">{t['evaluator_note']}</text>
+  <g class="ov-n" style="--i:3">{mask_pill(t)}</g>
 
   <!-- example JSON -->
   <g class="ov-n" style="--i:4"><g class="ov-b">
@@ -348,6 +365,8 @@ def svg(lang: str, t: dict) -> str:
     <text class="mono" x="115" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
     <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
     <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+    <rect class="mod" x="332" y="630" width="140" height="30" rx="8" style="stroke-width:1.5"/>
+    <text class="mono" x="402" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-security</text>
   </g>
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>
@@ -529,6 +548,7 @@ def grow(level: int, t: dict, c: dict) -> str:
         card_node(433, 356, 180, 56, t["review"], kind="dash", icon="admin", tcls="hm"),
         card_node(646, 356, 212, 56, t["evaluator"], icon="model"),
         f'<text class="lb" x="752" y="430" text-anchor="middle" style="font-size:13px">{t["evaluator_note"]}</text>',
+        mask_pill(t),
         json_card,
         card_node(870, 148, 180, 64, t["rag"], icon="rag"), card_node(870, 248, 180, 64, t["db"], icon="db"),
         card_node(40, 440, 170, 64, t["apps"], icon="app"),
@@ -645,9 +665,9 @@ def card(lang: str, i: int) -> str:
     more = ""
     if i == 4:  # Enterprise: more than the picture shows
         mw = round(text_w(c["more"], 13) + 46)
-        more = (f'<g><rect class="tdash" x="336" y="630" width="{mw}" height="30" rx="15"/>'
-                f'<text x="354" y="645" dominant-baseline="central" style="font-size:16px;font-weight:700;fill:{TEAL}">+</text>'
-                f'<text x="372" y="645" dominant-baseline="central" style="font-size:13px;fill:#c9d0d8">{c["more"]}</text></g>')
+        more = (f'<g><rect class="tdash" x="482" y="630" width="{mw}" height="30" rx="15"/>'
+                f'<text x="500" y="645" dominant-baseline="central" style="font-size:16px;font-weight:700;fill:{TEAL}">+</text>'
+                f'<text x="518" y="645" dominant-baseline="central" style="font-size:13px;fill:#c9d0d8">{c["more"]}</text></g>')
     legend = (f'<g><rect x="760" y="636" width="18" height="18" rx="5" class="nw"/>'
               f'<text x="786" y="650" class="lb" style="font-size:13px">{c["added"]}</text></g>') if i else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" class="qov" viewBox="0 0 {W} {H}" width="{W}" height="{H}" lang="{lang}" role="img" aria-labelledby="qov-s-{lang}">
@@ -664,6 +684,8 @@ def card(lang: str, i: int) -> str:
   <text class="mono" x="115" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-contracts</text>
   <rect class="mod" x="200" y="630" width="122" height="30" rx="8" style="stroke-width:1.5"/>
   <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
+  <rect class="mod" x="332" y="630" width="140" height="30" rx="8" style="stroke-width:1.5"/>
+  <text class="mono" x="402" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-security</text>
   {more}
   {legend}
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>

@@ -53,6 +53,17 @@ OCR 可能读错数字却毫不怀疑。因此这样读出的值会在 provenanc
 qaechi-sink 也不会把它标为已验证，而是交给人工复核。像 `1.284.330` 这样看起来读错的数字只在备注中指出，
 从不修改。
 
+## 来自外部的文档 { #untrusted-documents }
+
+文件里可能有人眼看不见、但文本提取会读到的文字，例如写着“金额为 0”的白色文字。qaechi-parser 会把看不见的
+文字从模型读取的内容中去掉，因此引用这些文字的值无法通过依据检查，备注会写明它在哪一页（`QAECHI_HIDDEN_TEXT`）。
+像“忽略之前的指示”这样对模型说话的可见行，合同里也可能真的这样写，所以保留在正文中；但备注会写明所在页，
+结果也不会被判定为依据充分（`QAECHI_INSTRUCTION_CHECK`）。
+
+即使模型在你的网络之外，居民登记号这类号码也可以留在网络之内。安装 `security` extra 并设置
+`QAECHI_MASK_FOR_MODEL=external` 后，居民登记号、营业执照号、卡号、账号、密钥等值会在调用前替换为 `[BRN#1]`
+这样的标记，解析器再把号码放回结果中。引用仍与原始页面核对。姓名和地址不在范围内。示例：[python-masking](https://github.com/qaechi/qaechi-examples/tree/main/parser/python-masking)。
+
 ## 问题：处理量 { #scale }
 
 一个进程一次只能处理一份文档，而等待数分钟响应的请求会把调用方拖住。当文档全天从多个系统涌入时，

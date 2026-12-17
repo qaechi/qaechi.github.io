@@ -184,6 +184,7 @@ flowchart LR
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | 所有模块共用的消息和 API 模式（Python 模型、JSON Schema） |
 | [qaechi-java](https://github.com/qaechi/qaechi-java) | 面向 Java 17 及以上的库：契约记录、解析器 HTTP 客户端、事务性 outbox，以及两者的 Spring Boot starter。一个 BOM 统一版本。[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi) |
 | [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | 在同一事务中保存业务数据变更和解析请求（PostgreSQL、MySQL），请求不会在发往 Kafka 途中丢失。与 Java outbox 共用同一张表。[PyPI](https://pypi.org/project/qaechi-outbox/) |
+| [qaechi-security](https://github.com/qaechi/qaechi-security) | 在韩文和英文文本中查找居民登记号、卡号、密钥等，在保存前遮盖，或不让它们进入模型调用。无依赖，无网络调用。[PyPI](https://pypi.org/project/qaechi-security/) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java 示例应用，以及按计划运行 qaechi-batch 的 Airflow DAG（包括抓取站点的 DAG） |
 
 ## 联系方式

@@ -10,6 +10,7 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [Why qaechi](https://qaechi.github.io/why/): why extracted values need their quote and page, and what that changes
 - [Architecture](https://qaechi.github.io/how-it-works/): engine, quote check, queue and worker pool, outbox
 - [Scanned documents](https://qaechi.github.io/how-it-works/#ocr): OCR with Tesseract, off by default (`QAECHI_OCR=tesseract`, the `-ocr` image tags, or `QAECHI_PARSER_IMAGE_VARIANT=ocr` in a stack); values read by OCR are marked `provenance.ocr` and are never treated as verified, so they go to review
+- [Documents from outside](https://qaechi.github.io/how-it-works/#untrusted-documents): text no one can see is left out of what the model reads (`QAECHI_HIDDEN_TEXT`), visible lines that address the model are flagged (`QAECHI_INSTRUCTION_CHECK`), and with the `security` extra and `QAECHI_MASK_FOR_MODEL=external` ID numbers become marks such as `[BRN#1]` before a call to an external model and come back in the result
 - [Modules](https://qaechi.github.io/modules/): every library and server, where each runs, and which ones each feature needs; the parser's `llm` extra works with local models (Ollama), OpenAI-compatible endpoints, Claude and Azure OpenAI (the grade can use its own model, `QAECHI_GRADE_PROVIDER`), `qaechi-parser doctor` checks the model, and `QAECHI_EMBEDDING_PROVIDER` sets embeddings apart
 
 ## Get started
@@ -40,9 +41,10 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [qaechi-sink on PyPI](https://pypi.org/project/qaechi-sink/): writes results to PostgreSQL, pgvector, MySQL, MongoDB or Parquet
 - [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files, and crawls web pages into a run
 - [qaechi-outbox on PyPI](https://pypi.org/project/qaechi-outbox/): saves a business change and its parse request in one transaction
+- [qaechi-security on PyPI](https://pypi.org/project/qaechi-security/): finds Korean ID numbers, card numbers and secrets in text, covers them, or swaps them for placeholders before a model call and puts them back; no dependencies, no network calls
 - [Java modules on Maven Central](https://central.sonatype.com/namespace/io.github.qaechi): contracts, HTTP client, outbox and Spring Boot starters, one version through `io.github.qaechi:qaechi-bom`
 - [qaechi-stack](https://github.com/qaechi/qaechi-stack): Lite and Scale stacks with Docker Compose, one tested version set per release
-- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python, Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and Airflow DAGs for batch runs and site crawls
+- [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python (one keeps ID numbers away from the model), Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and Airflow DAGs for batch runs and site crawls
 
 ## Optional
 

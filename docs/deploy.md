@@ -159,6 +159,9 @@ set again later.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schemas | Java modules | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.12](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.12) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.11](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.11) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.10](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.10) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
@@ -198,3 +201,5 @@ JSON Schemas (v1), for publishing jobs or reading results in any language:
     - On Supabase, enable Row Level Security on the sink's tables before exposing them through its API.
     - Documents may contain personal data: the parser deletes its temporary copies after each job, and
       logs never contain document text.
+    - When the model runs outside your network, set `QAECHI_MASK_FOR_MODEL=external` (the parser's
+      `security` extra) so ID numbers do not leave with the text: [Documents from outside](how-it-works.md#untrusted-documents).

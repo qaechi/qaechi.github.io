@@ -159,6 +159,9 @@ qaechi-stack のリリース 1 つは、一緒にテストした正確なバー�
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | スキーマ | Java モジュール | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.12](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.12) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.11](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.11) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.10](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.10) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
@@ -198,3 +201,5 @@ Java モジュール(`io.github.qaechi`、BOM で 1 つのバージョン)と qa
     - Supabase では、sink のテーブルを API で公開する前に Row Level Security を有効にしてください。
     - 文書には個人情報が含まれることがあります。パーサーはジョブごとに一時コピーを削除し、ログに文書の
       本文を残しません。
+    - モデルが社内ネットワークの外にある場合は、`QAECHI_MASK_FOR_MODEL=external` (parser の `security` extra) を
+      設定し、住民登録番号などが文書と一緒に出ていかないようにしてください。[外部から受け取った文書](how-it-works.md#untrusted-documents) を参照。
