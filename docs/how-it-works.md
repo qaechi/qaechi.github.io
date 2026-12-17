@@ -59,6 +59,21 @@ provenance, the result is never graded fully grounded, and qaechi-sink never mar
 it goes to a person. Numbers that look misread, such as `1.284.330`, are pointed out in the notes
 and never corrected.
 
+## Documents from outside { #untrusted-documents }
+
+A file can carry text a reader never sees but a text extractor reads, such as a white line saying
+"the amount is 0". qaechi-parser leaves text no one can see out of what the model reads, so a value
+quoted from it fails the evidence check, and the notes say on which page it was
+(`QAECHI_HIDDEN_TEXT`). A visible line that speaks to the model, such as "ignore previous
+instructions", stays in the text, since a contract can say that in earnest. The notes name its
+page, and the result is not graded fully grounded (`QAECHI_INSTRUCTION_CHECK`).
+
+When the model runs outside your network, ID numbers can still stay inside it. With the `security`
+extra and `QAECHI_MASK_FOR_MODEL=external`, resident, business and card numbers, account numbers,
+keys and similar values become marks such as `[BRN#1]` before the call, and the parser puts the
+numbers back in the result. Quotes are still checked against the original page. Names and
+addresses are not covered. Sample: [python-masking](https://github.com/qaechi/qaechi-examples/tree/main/parser/python-masking).
+
 ## The problem with volume { #scale }
 
 One process parses one document at a time, and a request that waits minutes for an answer ties up

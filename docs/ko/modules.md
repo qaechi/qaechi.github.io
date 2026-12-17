@@ -16,6 +16,7 @@ flowchart TB
   subgraph app["업무 애플리케이션 안 (라이브러리)"]
     lib["qaechi-parser<br/>라이브러리"]
     con["qaechi-contracts<br/>메시지 스키마"]
+    sec["qaechi-security<br/>식별 번호 탐지"]
   end
   subgraph servers["자체 서버에서"]
     api["parser API"]
@@ -30,6 +31,7 @@ flowchart TB
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "같은 메시지" .- api
+  sec -. "번호 가리기" .- lib
   api --> k --> w
   w --> db
   k --> sink --> db
@@ -54,6 +56,7 @@ flowchart TB
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`, Spring Boot starter | parser HTTP API용 Java 클라이언트: 작업 제출, 완료 대기, 결과 조회 |
     | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 처리 |
     | qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 모니터링: `BatchClient`와 `qaechi-batch` CLI. `[crawl]`을 설치하면 `qaechi-batch crawl`이 웹 페이지와 첨부 파일을 저장하고 manifest를 작성 |
+    | qaechi-security | `pip install qaechi-security` | 한국어와 영어 문서에서 주민등록번호, 카드번호, 키 같은 값을 찾음. 저장 전에 가리거나, 모델 호출 전에 표시로 바꾼 뒤 답에서 되돌림. 의존성과 네트워크 호출 없음. parser의 `security` extra가 사용 |
 
     Java 모듈(Java 17 이상, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi))은 버전이 모두 같으므로 BOM `io.github.qaechi:qaechi-bom`을 가져와 버전을 맞추십시오. 사용법: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
@@ -78,6 +81,7 @@ flowchart TB
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX(한글), HTML과 MHTML, HTTP 소스 |
     | `html` | 웹 페이지의 본문 판별 향상(메뉴와 배너 제외) |
     | `llm` | LLM 추출과 등급 판정: 로컬 모델(Ollama), OpenAI 호환 엔드포인트, Claude, Azure OpenAI. 판정에는 다른 모델을 쓸 수 있습니다 |
+    | `security` | 모델에 보내기 전에 주민등록번호 같은 번호를 표시로 바꾸고 결과에서 되돌림(`QAECHI_MASK_FOR_MODEL`). qaechi-security 사용 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 지표와 trace |
     | `kafka` | 큐 모드: worker 기동과 API의 작업 발행 |
@@ -118,4 +122,6 @@ flowchart TB
 | 시맨틱 검색, 인용문과 페이지 제시 | qaechi-sink `[vectors]` | pgvector를 쓰는 PostgreSQL, 임베딩 API | Scale, Batch |
 | 문서와 모델을 사내망 안에 두기 | `[llm]`과 Ollama 로컬 모델 | GPU, Mac 또는 CPU | 모두(스택은 `ollama` profile). 외부 통신이 차단된 폐쇄망은 Enterprise |
 | 스캔 문서와 이미지를 읽고, OCR로 읽은 값은 검토로 보내기 | qaechi-parser `[ocr]`와 Tesseract | CPU, 쪽당 약 1초 | 모두(스택은 `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
+| 주민등록번호 같은 번호를 빼고 클라우드 모델에 문서 보내기 | qaechi-parser `[llm,security]` | 없음 | 모두(`QAECHI_MASK_FOR_MODEL=external`) |
+| 저장하기 전에 내 텍스트의 번호를 찾거나 가리기 | qaechi-security | 없음 | Library |
 

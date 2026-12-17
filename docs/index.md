@@ -255,6 +255,16 @@ instead of guessed. [Architecture](how-it-works.md)
     [GitHub](https://github.com/qaechi/qaechi-outbox)
     [PyPI](https://pypi.org/project/qaechi-outbox/)
 
+-   **qaechi-security**
+
+    ---
+
+    Finds ID numbers, card numbers and secrets in Korean and English text, to cover them before
+    storing or to keep them out of a model call. No dependencies, no network calls.
+
+    [GitHub](https://github.com/qaechi/qaechi-security)
+    [PyPI](https://pypi.org/project/qaechi-security/)
+
 -   **qaechi-examples**
 
     ---

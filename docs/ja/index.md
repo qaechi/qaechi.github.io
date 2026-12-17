@@ -185,6 +185,7 @@ flowchart LR
 | [qaechi-contracts](https://github.com/qaechi/qaechi-contracts) | すべてのモジュールが使うメッセージと API のスキーマ(Python モデル、JSON Schema) |
 | [qaechi-java](https://github.com/qaechi/qaechi-java) | Java 17 以上向けライブラリ: 契約のレコード、パーサー HTTP クライアント、トランザクショナルアウトボックス、それぞれの Spring Boot スターター。BOM ひとつでバージョンをそろえます。[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi) |
 | [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | 業務データの変更と解析リクエストを 1 つのトランザクションで保存 (PostgreSQL、MySQL) し、Kafka に届く前にリクエストが消えないようにします。Java のアウトボックスと同じテーブルを使います。[PyPI](https://pypi.org/project/qaechi-outbox/) |
+| [qaechi-security](https://github.com/qaechi/qaechi-security) | 韓国語と英語の文書から住民登録番号、カード番号、キーなどを見つけ、保存前に隠すか、モデル呼び出しから外します。依存関係とネットワーク通信はありません。[PyPI](https://pypi.org/project/qaechi-security/) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples) | Python、Node.js、TypeScript、Java のサンプルアプリと、qaechi-batch を定期実行する Airflow DAG(サイトをクロールする DAG を含む) |
 
 ## 連絡先

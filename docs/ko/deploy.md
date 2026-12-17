@@ -159,6 +159,9 @@ checkout하면 됩니다.
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.12](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.12) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.11](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.11) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.10](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.10) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
@@ -196,3 +199,5 @@ Java 모듈(`io.github.qaechi`, BOM으로 한 버전)과 qaechi-outbox는 스택
     - Supabase에서는 sink 테이블을 API로 노출하기 전에 Row Level Security(RLS)를 활성화합니다.
     - 문서에는 개인 정보가 있을 수 있습니다. 파서는 작업마다 임시 사본을 삭제하고, 로그에 문서 내용을 남기지
       않습니다.
+    - 모델이 사내망 밖에 있으면 `QAECHI_MASK_FOR_MODEL=external`(parser의 `security` extra)을 설정해 주민등록번호
+      같은 번호가 문서와 함께 나가지 않게 합니다. [외부에서 받은 문서](how-it-works.md#untrusted-documents)를 참고합니다.

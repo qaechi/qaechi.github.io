@@ -15,6 +15,7 @@ flowchart TB
   subgraph app["In your application (libraries)"]
     lib["qaechi-parser<br/>library"]
     con["qaechi-contracts<br/>message schemas"]
+    sec["qaechi-security<br/>ID number finder"]
   end
   subgraph servers["On your servers"]
     api["parser API"]
@@ -29,6 +30,7 @@ flowchart TB
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "same messages" .- api
+  sec -. "hides ID numbers" .- lib
   api --> k --> w
   bc -- "runs" --> k
   web["Web pages<br/>(intranet, notices)"] -- "crawl" --> bc
@@ -53,6 +55,7 @@ flowchart TB
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`, Spring Boot starter | Java client for the parser HTTP API: submit a job, wait for it, read the extraction |
     | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | Save a business change and its parse request in one transaction |
     | qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI. With `[crawl]`, `qaechi-batch crawl` saves web pages and their attachments and writes a manifest |
+    | qaechi-security | `pip install qaechi-security` | Finds ID numbers, card numbers and secrets in Korean and English text. Cover them before you store the text, or swap them for marks before a model call and put them back. No dependencies, no network calls; the parser's `security` extra uses it |
 
     The Java modules (Java 17 or later, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) share one version: import the BOM `io.github.qaechi:qaechi-bom` to keep them in step. Usage: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
@@ -77,6 +80,7 @@ flowchart TB
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML and MHTML, HTTP sources |
     | `html` | Better main-content detection in web pages (leaves out navigation and banners) |
     | `llm` | LLM extraction and grading: local models (Ollama), any OpenAI-compatible endpoint, Claude or Azure OpenAI. The grade can use a different model |
+    | `security` | ID numbers become marks before text goes to the model and come back in the result (`QAECHI_MASK_FOR_MODEL`), through qaechi-security |
     | `server` | The HTTP API |
     | `otel` | OpenTelemetry metrics and traces |
     | `kafka` | Queue mode: the worker and publishing from the API |
@@ -117,4 +121,6 @@ flowchart TB
 | Search values by meaning, with quote and page | qaechi-sink `[vectors]` | PostgreSQL with pgvector, an embeddings API | Scale, Batch |
 | Keep documents and models inside my network | `[llm]` with a local model through Ollama | A GPU, a Mac or a CPU | Any (stacks: `ollama` profile). Networks with no outbound access: Enterprise |
 | Read scanned documents and images, and send what OCR read for review | qaechi-parser `[ocr]` and Tesseract | CPU, about 1 s a page | Any (stacks: `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
+| Send documents to a cloud model without their ID numbers | qaechi-parser `[llm,security]` | none | Any (`QAECHI_MASK_FOR_MODEL=external`) |
+| Find or cover ID numbers in my own text before I store it | qaechi-security | none | Library |
 

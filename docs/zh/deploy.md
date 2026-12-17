@@ -151,6 +151,9 @@ QAECHI_LLM_MODEL=qwen3.8:27b     # 按 GPU 内存选择，参见模型选型
 
 | qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | Schema | Java 模块 | qaechi-outbox |
 |---|---|---|---|---|---|---|---|
+| [2026.12.12](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.12) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.11](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.11) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.10](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.10) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
 | [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
@@ -185,3 +188,4 @@ Java 模块（`io.github.qaechi`，通过 BOM 统一版本）和 qaechi-outbox �
     - qaechi-stack 中的每个镜像都固定了版本并在 CI 中扫描；当 qaechi-stack 发布包含安全更新的版本时，请重新构建。
     - 在 Supabase 中，通过其 API 暴露 sink 的表之前，请先启用 Row Level Security。
     - 文档可能包含个人信息：解析器在每个作业后删除临时副本，日志中不会出现文档内容。
+    - 模型在你的网络之外时，设置 `QAECHI_MASK_FOR_MODEL=external`（parser 的 `security` extra），让居民登记号等号码不随文档一起发出。参见[来自外部的文档](how-it-works.md#untrusted-documents)。

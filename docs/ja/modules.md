@@ -15,6 +15,7 @@ flowchart TB
   subgraph app["アプリケーション内(ライブラリ)"]
     lib["qaechi-parser<br/>ライブラリ"]
     con["qaechi-contracts<br/>メッセージスキーマ"]
+    sec["qaechi-security<br/>識別番号の検出"]
   end
   subgraph servers["自社サーバー上"]
     api["parser API"]
@@ -29,6 +30,7 @@ flowchart TB
     obs["VictoriaMetrics, Tempo,<br/>Grafana"]
   end
   con -. "同じメッセージ" .- api
+  sec -. "番号を隠す" .- lib
   api --> k --> w
   w --> db
   k --> sink --> db
@@ -53,6 +55,7 @@ flowchart TB
     | qaechi-client | Maven `io.github.qaechi:qaechi-client`、Spring Boot starter | parser HTTP API の Java クライアント: ジョブの投入、完了待ち、結果の取得 |
     | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 業務の変更と解析リクエストを 1 つのトランザクションで |
     | qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI。`[crawl]` を入れると `qaechi-batch crawl` が Web ページと添付ファイルを保存し、マニフェストを作成 |
+    | qaechi-security | `pip install qaechi-security` | 韓国語と英語の文書から住民登録番号、カード番号、キーなどを見つける。保存前に隠すか、モデル呼び出しの前に印に置き換えて回答で戻す。依存関係とネットワーク通信なし。parser の `security` extra が利用 |
 
     Java モジュール (Java 17 以上、[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) はすべて同じバージョンです。BOM `io.github.qaechi:qaechi-bom` を取り込んでそろえてください。使い方: [qaechi-java](https://github.com/qaechi/qaechi-java)。
 
@@ -77,6 +80,7 @@ flowchart TB
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韓国 Hancom Office)、HTML と MHTML、HTTP ソース |
     | `html` | Web ページの本文判定の向上(メニューやバナーを除外) |
     | `llm` | LLM 抽出と判定: ローカルモデル (Ollama)、OpenAI 互換エンドポイント、Claude、Azure OpenAI。判定には別のモデルも使えます |
+    | `security` | モデルに送る前に住民登録番号などを印に置き換え、結果で戻す (`QAECHI_MASK_FOR_MODEL`)。qaechi-security を使用 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry のメトリクスとトレース |
     | `kafka` | キューモード: ワーカーと API からの発行 |
@@ -117,3 +121,5 @@ flowchart TB
 | 意味で値を検索し、引用とページを示す | qaechi-sink `[vectors]` | pgvector を使う PostgreSQL、埋め込み API | Scale、Batch |
 | 文書とモデルを社内ネットワークに置く | `[llm]` と Ollama のローカルモデル | GPU、Mac または CPU | すべて (スタックは `ollama` プロファイル)。外部通信を遮断した閉域網は Enterprise |
 | スキャン文書と画像を読み、OCR で読んだ値は確認に回す | qaechi-parser `[ocr]` と Tesseract | CPU、1 ページ約 1 秒 | すべて (スタックは `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
+| 住民登録番号などの番号を外してクラウドのモデルに文書を送る | qaechi-parser `[llm,security]` | なし | すべて (`QAECHI_MASK_FOR_MODEL=external`) |
+| 保存する前に自分のテキストの番号を見つける、隠す | qaechi-security | なし | Library |
