@@ -81,7 +81,7 @@ flowchart TB
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX(한글), HTML과 MHTML, HTTP 소스 |
     | `html` | 웹 페이지의 본문 판별 향상(메뉴와 배너 제외) |
     | `llm` | LLM 추출과 등급 판정: 로컬 모델(Ollama), OpenAI 호환 엔드포인트, Claude, Azure OpenAI. 판정에는 다른 모델을 쓸 수 있습니다 |
-    | `security` | 모델에 보내기 전에 주민등록번호 같은 번호를 표시로 바꾸고 결과에서 되돌림(`QAECHI_MASK_FOR_MODEL`). qaechi-security 사용 |
+    | `security` | 모델에 보내기 전에 주민등록번호 같은 번호를 표시로 바꾸고 결과에서 되돌림(`QAECHI_MASK_FOR_MODEL`). 저장하는 인용에서는 가림(`QAECHI_MASK_OUTPUT`). qaechi-security 사용 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 지표와 trace |
     | `kafka` | 큐 모드: worker 기동과 API의 작업 발행 |
@@ -123,5 +123,6 @@ flowchart TB
 | 문서와 모델을 사내망 안에 두기 | `[llm]`과 Ollama 로컬 모델 | GPU, Mac 또는 CPU | 모두(스택은 `ollama` profile). 외부 통신이 차단된 폐쇄망은 Enterprise |
 | 스캔 문서와 이미지를 읽고, OCR로 읽은 값은 검토로 보내기 | qaechi-parser `[ocr]`와 Tesseract | CPU, 쪽당 약 1초 | 모두(스택은 `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 | 주민등록번호 같은 번호를 빼고 클라우드 모델에 문서 보내기 | qaechi-parser `[llm,security]` | 없음 | 모두(`QAECHI_MASK_FOR_MODEL=external`) |
+| 저장하는 결과와 sink 테이블에 식별번호 남기지 않기 | qaechi-parser `[security]` | 없음 | 모두(`QAECHI_MASK_OUTPUT`) |
 | 저장하기 전에 내 텍스트의 번호를 찾거나 가리기 | qaechi-security | 없음 | Library |
 

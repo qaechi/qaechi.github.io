@@ -80,7 +80,7 @@ flowchart TB
     | `parse` | PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML and MHTML, HTTP sources |
     | `html` | Better main-content detection in web pages (leaves out navigation and banners) |
     | `llm` | LLM extraction and grading: local models (Ollama), any OpenAI-compatible endpoint, Claude or Azure OpenAI. The grade can use a different model |
-    | `security` | ID numbers become marks before text goes to the model and come back in the result (`QAECHI_MASK_FOR_MODEL`), through qaechi-security |
+    | `security` | ID numbers become marks before text goes to the model and come back in the result (`QAECHI_MASK_FOR_MODEL`), and are covered in stored quotes (`QAECHI_MASK_OUTPUT`), through qaechi-security |
     | `server` | The HTTP API |
     | `otel` | OpenTelemetry metrics and traces |
     | `kafka` | Queue mode: the worker and publishing from the API |
@@ -122,5 +122,6 @@ flowchart TB
 | Keep documents and models inside my network | `[llm]` with a local model through Ollama | A GPU, a Mac or a CPU | Any (stacks: `ollama` profile). Networks with no outbound access: Enterprise |
 | Read scanned documents and images, and send what OCR read for review | qaechi-parser `[ocr]` and Tesseract | CPU, about 1 s a page | Any (stacks: `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 | Send documents to a cloud model without their ID numbers | qaechi-parser `[llm,security]` | none | Any (`QAECHI_MASK_FOR_MODEL=external`) |
+| Keep ID numbers out of stored results and sink tables | qaechi-parser `[security]` | none | Any (`QAECHI_MASK_OUTPUT`) |
 | Find or cover ID numbers in my own text before I store it | qaechi-security | none | Library |
 

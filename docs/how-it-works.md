@@ -74,6 +74,13 @@ keys and similar values become marks such as `[BRN#1]` before the call, and the 
 numbers back in the result. Quotes are still checked against the original page. Names and
 addresses are not covered. Sample: [python-masking](https://github.com/qaechi/qaechi-examples/tree/main/parser/python-masking).
 
+Stored results can leave the numbers out as well. With `QAECHI_MASK_OUTPUT` the parser covers ID
+numbers in quotes (`900101-1******`) before it caches and stores a result, after the evidence check
+has run on the full quote, so the database and the sink tables never hold them. A value stays as
+read, since your code asked for it, unless the request marks the field `sensitive`. Each covered
+quote is marked `masked`, and the result carries a `security` summary with page numbers and counts,
+never text.
+
 ## The problem with volume { #scale }
 
 One process parses one document at a time, and a request that waits minutes for an answer ties up
