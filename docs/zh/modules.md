@@ -80,7 +80,7 @@ flowchart TB
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韩国 Hancom Office)、HTML 和 MHTML、HTTP 来源 |
     | `html` | 更好地识别网页正文（去掉导航和横幅） |
     | `llm` | LLM 抽取和评级：本地模型（Ollama）、任何 OpenAI 兼容端点、Claude 或 Azure OpenAI。评估可以使用另一个模型 |
-    | `security` | 发送给模型之前把居民登记号等号码替换为标记，并在结果中还原（`QAECHI_MASK_FOR_MODEL`），使用 qaechi-security |
+    | `security` | 发送给模型之前把居民登记号等号码替换为标记，并在结果中还原（`QAECHI_MASK_FOR_MODEL`），在保存的引用中遮盖（`QAECHI_MASK_OUTPUT`），使用 qaechi-security |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry 指标和链路追踪 |
     | `kafka` | 队列模式：worker 和 API 的发布 |
@@ -122,4 +122,5 @@ flowchart TB
 | 让文档和模型留在我的网络内 | `[llm]` 加 Ollama 本地模型 | GPU、Mac 或 CPU | 全部（技术栈用 `ollama` profile）。阻断外部通信的封闭网络用 Enterprise |
 | 读取扫描文档和图片，并把 OCR 读出的值交给人工复核 | qaechi-parser `[ocr]` 加 Tesseract | CPU，每页约 1 秒 | 全部（技术栈用 `QAECHI_PARSER_IMAGE_VARIANT=ocr`） |
 | 去掉居民登记号等号码后把文档发给云端模型 | qaechi-parser `[llm,security]` | 无 | 全部（`QAECHI_MASK_FOR_MODEL=external`） |
+| 不在保存的结果和 sink 表中留下证件号码 | qaechi-parser `[security]` | 无 | 全部（`QAECHI_MASK_OUTPUT`） |
 | 在保存之前查找或遮盖我自己文本中的号码 | qaechi-security | 无 | Library |

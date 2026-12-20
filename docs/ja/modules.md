@@ -80,7 +80,7 @@ flowchart TB
     | `parse` | PDF、PPTX、XLSX、DOCX、HWPX(韓国 Hancom Office)、HTML と MHTML、HTTP ソース |
     | `html` | Web ページの本文判定の向上(メニューやバナーを除外) |
     | `llm` | LLM 抽出と判定: ローカルモデル (Ollama)、OpenAI 互換エンドポイント、Claude、Azure OpenAI。判定には別のモデルも使えます |
-    | `security` | モデルに送る前に住民登録番号などを印に置き換え、結果で戻す (`QAECHI_MASK_FOR_MODEL`)。qaechi-security を使用 |
+    | `security` | モデルに送る前に住民登録番号などを印に置き換え、結果で戻す (`QAECHI_MASK_FOR_MODEL`)。保存する引用では隠す (`QAECHI_MASK_OUTPUT`)。qaechi-security を使用 |
     | `server` | HTTP API |
     | `otel` | OpenTelemetry のメトリクスとトレース |
     | `kafka` | キューモード: ワーカーと API からの発行 |
@@ -122,4 +122,5 @@ flowchart TB
 | 文書とモデルを社内ネットワークに置く | `[llm]` と Ollama のローカルモデル | GPU、Mac または CPU | すべて (スタックは `ollama` プロファイル)。外部通信を遮断した閉域網は Enterprise |
 | スキャン文書と画像を読み、OCR で読んだ値は確認に回す | qaechi-parser `[ocr]` と Tesseract | CPU、1 ページ約 1 秒 | すべて (スタックは `QAECHI_PARSER_IMAGE_VARIANT=ocr`) |
 | 住民登録番号などの番号を外してクラウドのモデルに文書を送る | qaechi-parser `[llm,security]` | なし | すべて (`QAECHI_MASK_FOR_MODEL=external`) |
+| 保存する結果と sink のテーブルに識別番号を残さない | qaechi-parser `[security]` | なし | すべて (`QAECHI_MASK_OUTPUT`) |
 | 保存する前に自分のテキストの番号を見つける、隠す | qaechi-security | なし | Library |
