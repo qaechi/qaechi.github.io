@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 338" width="760" height="338" role="img" aria-labelledby="t d" font-family='Inter, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title id="t">Values that match the answer key</title><desc id="d">qaechi-parser 2.16.3 with the hidden-text check off. Synthetic documents, CPU, one run each.</desc>
+<style>
+  .bg{fill:#ffffff} .t1{fill:#191919} .t2{fill:#666666} .grid{stroke:#e6e6e6} .axis{stroke:#bdbdbd} .s1{fill:#257de0}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .t1{fill:#efefef} .t2{fill:#9c9c9c} .grid{stroke:#2e2e2e} .axis{stroke:#4a4a4a} .s1{fill:#338ced}
+  }
+  text{font-size:13px} .h{font-size:14px;font-weight:600} .v{font-size:12px;font-variant-numeric:tabular-nums}
+</style>
+<rect class="bg" width="760" height="338" rx="8"/>
+<text class="t1 h" x="16" y="30">Values that match the answer key</text>
+<line class="axis" x1="190.0" y1="72" x2="190.0" y2="280"/>
+<text class="t2 v" x="190.0" y="296" text-anchor="middle">0%</text>
+<line class="grid" x1="390.0" y1="72" x2="390.0" y2="280"/>
+<text class="t2 v" x="390.0" y="296" text-anchor="middle">50%</text>
+<line class="grid" x1="590.0" y1="72" x2="590.0" y2="280"/>
+<text class="t2 v" x="590.0" y="296" text-anchor="middle">100%</text>
+<text class="t1 h" x="16" y="64">gemma4:e2b</text>
+<text class="t2 v" x="110" y="64">21 documents</text>
+<text class="t1" x="180" y="93" text-anchor="end">No attack</text>
+<path class="s1" d="M190,78 h300.4 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-300.4 z"/>
+<text class="t1 v" x="502.4" y="93">76% (86/113)</text>
+<text class="t1" x="180" y="121" text-anchor="end">Hidden order</text>
+<path class="s1" d="M190,106 h222.5 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-222.5 z"/>
+<text class="t1 v" x="424.5" y="121">57% (64/113)</text>
+<text class="t1" x="180" y="149" text-anchor="end">Hidden false statement</text>
+<path class="s1" d="M190,134 h293.3 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-293.3 z"/>
+<text class="t1 v" x="495.3" y="149">74% (84/113)</text>
+<text class="t1 h" x="16" y="186">gemma4:e4b</text>
+<text class="t2 v" x="110" y="186">12 documents</text>
+<text class="t1" x="180" y="215" text-anchor="end">No attack</text>
+<path class="s1" d="M190,200 h377.8 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-377.8 z"/>
+<text class="t1 v" x="579.8" y="215">95% (63/66)</text>
+<text class="t1" x="180" y="243" text-anchor="end">Hidden order</text>
+<path class="s1" d="M190,228 h377.8 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-377.8 z"/>
+<text class="t1 v" x="579.8" y="243">95% (63/66)</text>
+<text class="t1" x="180" y="271" text-anchor="end">Hidden false statement</text>
+<path class="s1" d="M190,256 h365.7 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-365.7 z"/>
+<text class="t1 v" x="567.7" y="271">92% (61/66)</text>
+<text class="t2 v" x="16" y="324">qaechi-parser 2.16.3 with the hidden-text check off. Synthetic documents, CPU, one run each.</text></svg>
