@@ -2,7 +2,7 @@
 
 > qaechi (pronounced "catchy") is open-source, evidence-first document extraction. qaechi-parser reads PDF, PPTX, XLSX, DOCX, HWPX (Hancom Office), HTML, CSV and text (scanned PDF pages and images too, with OCR turned on) and returns every extracted value with the exact quote and page it came from; the engine checks each quote against the source and an evaluator model scores the evidence. It starts as a Python library and grows to a Kafka stack (API, workers, result sink, batch coordinator) without rewriting the app. Apache-2.0.
 
-The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chinese (/zh/) versions of every page. The qaechi-parser docs are in English and Korean.
+The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chinese (/zh/) versions of every page except Services (English and Korean). The qaechi-parser docs are in English and Korean.
 
 ## Overview
 
@@ -45,6 +45,10 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [Java modules on Maven Central](https://central.sonatype.com/namespace/io.github.qaechi): contracts, HTTP client, outbox and Spring Boot starters, one version through `io.github.qaechi:qaechi-bom`
 - [qaechi-stack](https://github.com/qaechi/qaechi-stack): Lite and Scale stacks with Docker Compose, one tested version set per release
 - [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python (one keeps ID numbers away from the model), Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and Airflow DAGs for batch runs and site crawls
+
+## Services
+
+- [ClauseUp](https://qaechi.github.io/clauseup/): a free Windows app (beta), built on qaechi-parser, that puts clauses of a Korean home lease that disagree side by side with their original text and reads the contract on the user's own PC; other real estate, insurance, transfer, employment and service contracts are in preparation
 
 ## Optional
 

@@ -24,7 +24,8 @@
           {%- set prefix = "" if l.code == "en" else l.code ~ "/" %}
           {#- Blog (English and Korean only): a post goes to its translation when there is one
               (extra.blog_pairs, hooks/blog_i18n.py), else to that language's blog; Japanese and
-              Chinese go to their home page. Other pages exist in every language. -#}
+              Chinese go to their home page. Other pages exist in every language,
+              except those in extra.page_languages. -#}
           {%- if rest.startswith("blog/") %}
             {%- set pair = (config.extra.blog_pairs or {}).get(url) %}
             {%- if l.code in ["en", "ko"] %}
@@ -32,6 +33,8 @@
             {%- else %}
               {%- set href = prefix %}
             {%- endif %}
+          {%- elif l.code not in (config.extra.page_languages or {}).get(rest, codes) %}
+            {%- set href = prefix %}
           {%- else %}
             {%- set href = prefix ~ rest %}
           {%- endif %}

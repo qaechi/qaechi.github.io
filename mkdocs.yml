@@ -119,6 +119,7 @@ plugins:
 # Exception: the blog, titled Insights (URL /blog/). Its section (holding docs/blog/index.md; the
 # plugin adds Archive and Categories under it) is a plain link in the header menu. English and Korean
 # have a blog each (docs/blog/, docs/ko/blog/); Japanese and Chinese link to the English one (/blog/).
+# Exception: Services (English and Korean only; see extra.page_languages).
 nav:
   - English:
       - Overview:
@@ -134,6 +135,8 @@ nav:
       - Technical docs:
           - Architecture: how-it-works.md
           - Modules: modules.md
+      - Services:
+          - "ClauseUp: contract check": clauseup.md
       - Insights:
           - blog/index.md
       - Enterprise: enterprise.md
@@ -151,6 +154,8 @@ nav:
       - 기술 문서:
           - 아키텍처: ko/how-it-works.md
           - 모듈 구성: ko/modules.md
+      - 서비스:
+          - "ClauseUp 계약서 확인": ko/clauseup.md
       - 인사이트:
           - ko/blog/index.md
       - 엔터프라이즈: ko/enterprise.md
@@ -247,6 +252,12 @@ extra:
     - { code: ko, lang: ko, name: 한국어 }
     - { code: ja, lang: ja, name: 日本語 }
     - { code: zh, lang: zh-Hans, name: 中文 (简体) }
+  # Pages that do not exist in every language (path without the language prefix): the picker sends the
+  # other languages to their home page, and hreflang lists only these.
+  page_languages:
+    clauseup/: [en, ko]
+    clauseup/support/: [en, ko]
+    clauseup/privacy/: [en, ko]
   # Profiles of the same organization, for the home page's structured data (overrides/main.html).
   # One per repository, PyPI package and Maven Central artifact (they link back here as their homepage), so search engines
   # tie them all to one entity. Add a line when a new module is published.
