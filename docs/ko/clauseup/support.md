@@ -6,9 +6,9 @@ hide: [toc]
 
 # ClauseUp 문의와 결과 신고
 
-[메일 보내기](mailto:ceo.cntsoft@gmail.com?subject=ClauseUp%20%EB%AC%B8%EC%9D%98){ .md-button .md-button--primary }
+[메일 보내기](mailto:ddaeyongee@gmail.com?subject=ClauseUp%20%EB%AC%B8%EC%9D%98){ .md-button .md-button--primary }
 
-메일 앱이 열리지 않으면 `ceo.cntsoft@gmail.com`으로 보내 주세요.
+메일 앱이 열리지 않으면 `ddaeyongee@gmail.com`으로 보내 주세요.
 
 **계약서 파일이나 계약서가 보이는 사진은 보내지 마세요.** 문장을 적을 때는 이름, 주소, 연락처, 계좌번호를 지우고 금액과 날짜를 다른 값으로 바꿔 주세요.
 
