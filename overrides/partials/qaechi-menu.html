@@ -6,7 +6,13 @@
     `インサイト: /blog/` in a language without its own blog.
     Opens on hover and on keyboard focus; hidden below 60em, where the drawer has the nav. -#}
 {%- set section = nav.items | selectattr("active") | first -%}
-{%- if not section -%}{%- set section = nav.items | first -%}{%- endif -%}
+{#- A page outside the nav (ClauseUp contact): the language is the first URL segment, English otherwise;
+    the nav has its sections in the order of extra.languages. -#}
+{%- if not section -%}
+  {%- set codes = config.extra.languages | map(attribute="code") | list -%}
+  {%- set head = (page.url or "").split("/")[0] if page else "" -%}
+  {%- set section = nav.items[codes.index(head) if head in codes else 0] -%}
+{%- endif -%}
 <nav class="qaechi-menu" aria-label="{{ lang.t('tabs') }}">
   <ul class="qaechi-menu__list">
     {%- for item in section.children %}

@@ -7,7 +7,13 @@
     (h2) under it, so the table of contents is one tap away without a separate level.
     Another language: the language picker in the header. -#}
 {%- set section = nav.items | selectattr("active") | first -%}
-{%- if not section -%}{%- set section = nav.items | first -%}{%- endif -%}
+{#- A page outside the nav (ClauseUp contact): the language is the first URL segment, English otherwise;
+    the nav has its sections in the order of extra.languages. -#}
+{%- if not section -%}
+  {%- set codes = config.extra.languages | map(attribute="code") | list -%}
+  {%- set head = (page.url or "").split("/")[0] if page else "" -%}
+  {%- set section = nav.items[codes.index(head) if head in codes else 0] -%}
+{%- endif -%}
 {%- set home = config.extra.homepage | d(nav.homepage.url, true) -%}
 {#- The page's sections: the h2s under its single h1 (or the top level when there is no h1). -#}
 {%- set toc = page.toc | list if page and page.toc else [] -%}
