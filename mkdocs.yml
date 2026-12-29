@@ -251,6 +251,7 @@ extra:
   # other languages to their home page, and hreflang lists only these.
   page_languages:
     clauseup/support/: [en, ko]
+    clauseup/privacy/: [en, ko]
   # Profiles of the same organization, for the home page's structured data (overrides/main.html).
   # One per repository, PyPI package and Maven Central artifact (they link back here as their homepage), so search engines
   # tie them all to one entity. Add a line when a new module is published.
