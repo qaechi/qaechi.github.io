@@ -6,9 +6,9 @@ hide: [toc]
 
 # ClauseUp: contact and result reports
 
-[Send an email](mailto:ceo.cntsoft@gmail.com?subject=ClauseUp){ .md-button .md-button--primary }
+[Send an email](mailto:ddaeyongee@gmail.com?subject=ClauseUp){ .md-button .md-button--primary }
 
-If no mail app opens, write to `ceo.cntsoft@gmail.com`.
+If no mail app opens, write to `ddaeyongee@gmail.com`.
 
 **Do not send a contract or a picture that shows one.** When you quote a sentence, remove names, addresses, phone and account numbers, and change the amounts and dates.
 
