@@ -16,6 +16,7 @@ flowchart TB
     lib["qaechi-parser<br/>库"]
     con["qaechi-contracts<br/>消息模式"]
     sec["qaechi-security<br/>证件号码识别"]
+    ev["qaechi-eval<br/>抽取结果评分"]
   end
   subgraph servers["在你的服务器上"]
     api["parser API"]
@@ -31,6 +32,7 @@ flowchart TB
   end
   con -. "相同的消息" .- api
   sec -. "隐藏号码" .- lib
+  ev -. "评分" .- lib
   api --> k --> w
   w --> db
   k --> sink --> db
@@ -56,6 +58,7 @@ flowchart TB
     | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 在一个事务中保存业务变更和解析请求 |
     | qaechi-batch（客户端） | `pip install qaechi-batch` | 在 Python、脚本或 Airflow 任务中启动并跟踪批处理运行：`BatchClient` 和 `qaechi-batch` CLI。安装 `[crawl]` 后，`qaechi-batch crawl` 保存网页及其附件并生成清单 |
     | qaechi-security | `pip install qaechi-security` | 在韩文和英文文本中查找居民登记号、卡号、密钥等。可在保存前遮盖，或在调用模型前替换为标记、再在回答中还原。无依赖，无网络调用。parser 的 `security` extra 使用它 |
+    | qaechi-eval | `pip install "qaechi-eval[parse]"` | 把自己文档的抽取结果与标准答案对比评分，并列出更换模型或提示词后发生变化的字段。由模型逐个判定值的功能仍处于实验阶段，判定出错的比例用 `judge-check` 测量。每次执行一条命令后退出 |
 
     Java 模块（Java 17 及以上，[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)）版本统一：引入 BOM `io.github.qaechi:qaechi-bom` 即可保持一致。用法：[qaechi-java](https://github.com/qaechi/qaechi-java)。
 
@@ -124,3 +127,4 @@ flowchart TB
 | 去掉居民登记号等号码后把文档发给云端模型 | qaechi-parser `[llm,security]` | 无 | 全部（`QAECHI_MASK_FOR_MODEL=external`） |
 | 不在保存的结果和 sink 表中留下证件号码 | qaechi-parser `[security]` | 无 | 全部（`QAECHI_MASK_OUTPUT`） |
 | 在保存之前查找或遮盖我自己文本中的号码 | qaechi-security | 无 | Library |
+| 用自己的文档测量准确率，并在更换模型前比较两次结果 | qaechi-eval `[parse]` | 无，或要测量的模型 | Library、Lite（`eval` profile）。Scale 和 Batch 使用相同的解析器和模型，在 Lite 上测量即可 |

@@ -265,6 +265,16 @@ instead of guessed. [Architecture](how-it-works.md)
     [GitHub](https://github.com/qaechi/qaechi-security)
     [PyPI](https://pypi.org/project/qaechi-security/)
 
+-   **qaechi-eval**
+
+    ---
+
+    Scores extraction on your own documents against an answer sheet, and shows which fields
+    changed after you switch the model. A model judge for single values is experimental.
+
+    [GitHub](https://github.com/qaechi/qaechi-eval)
+    [PyPI](https://pypi.org/project/qaechi-eval/)
+
 -   **qaechi-examples**
 
     ---

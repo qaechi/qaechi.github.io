@@ -17,6 +17,7 @@ flowchart TB
     lib["qaechi-parser<br/>라이브러리"]
     con["qaechi-contracts<br/>메시지 스키마"]
     sec["qaechi-security<br/>식별 번호 탐지"]
+    ev["qaechi-eval<br/>추출 결과 채점"]
   end
   subgraph servers["자체 서버에서"]
     api["parser API"]
@@ -32,6 +33,7 @@ flowchart TB
   end
   con -. "같은 메시지" .- api
   sec -. "번호 가리기" .- lib
+  ev -. "채점" .- lib
   api --> k --> w
   w --> db
   k --> sink --> db
@@ -57,6 +59,7 @@ flowchart TB
     | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 처리 |
     | qaechi-batch (클라이언트) | `pip install qaechi-batch` | Python, 스크립트, Airflow 태스크에서 배치 실행을 시작하고 모니터링: `BatchClient`와 `qaechi-batch` CLI. `[crawl]`을 설치하면 `qaechi-batch crawl`이 웹 페이지와 첨부 파일을 저장하고 manifest를 작성 |
     | qaechi-security | `pip install qaechi-security` | 한국어와 영어 문서에서 주민등록번호, 카드번호, 키 같은 값을 찾음. 저장 전에 가리거나, 모델 호출 전에 표시로 바꾼 뒤 답에서 되돌림. 의존성과 네트워크 호출 없음. parser의 `security` extra가 사용 |
+    | qaechi-eval | `pip install "qaechi-eval[parse]"` | 내 문서의 추출 결과를 정답지와 비교해 채점하고, 모델이나 프롬프트를 바꾼 뒤 달라진 필드를 보여 줌. 값 하나씩 모델이 판정하는 기능은 실험 단계이며, 판정이 틀리는 비율을 `judge-check`로 측정. 명령을 한 번 실행하고 종료 |
 
     Java 모듈(Java 17 이상, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi))은 버전이 모두 같으므로 BOM `io.github.qaechi:qaechi-bom`을 가져와 버전을 맞추십시오. 사용법: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
@@ -125,4 +128,5 @@ flowchart TB
 | 주민등록번호 같은 번호를 빼고 클라우드 모델에 문서 보내기 | qaechi-parser `[llm,security]` | 없음 | 모두(`QAECHI_MASK_FOR_MODEL=external`) |
 | 저장하는 결과와 sink 테이블에 식별번호 남기지 않기 | qaechi-parser `[security]` | 없음 | 모두(`QAECHI_MASK_OUTPUT`) |
 | 저장하기 전에 내 텍스트의 번호를 찾거나 가리기 | qaechi-security | 없음 | Library |
+| 내 문서로 정확도를 측정하고, 모델을 바꾸기 전에 두 결과를 비교 | qaechi-eval `[parse]` | 없음 또는 측정할 모델 | Library, Lite(`eval` 프로필). Scale과 Batch는 파서와 모델이 같으므로 Lite에서 측정 |
 

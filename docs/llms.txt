@@ -42,6 +42,7 @@ The site is in English at the root, with Korean (/ko/), Japanese (/ja/) and Chin
 - [qaechi-batch on PyPI](https://pypi.org/project/qaechi-batch/): runs extraction over thousands of files, and crawls web pages into a run
 - [qaechi-outbox on PyPI](https://pypi.org/project/qaechi-outbox/): saves a business change and its parse request in one transaction
 - [qaechi-security on PyPI](https://pypi.org/project/qaechi-security/): finds Korean ID numbers, card numbers and secrets in text, covers them, or swaps them for placeholders before a model call and puts them back; no dependencies, no network calls
+- [qaechi-eval on PyPI](https://pypi.org/project/qaechi-eval/): scores extraction results against an answer sheet, compares two runs field by field, and measures how often a model judge is wrong (the judge is experimental); a command line tool, also the `eval` profile of the Lite stack
 - [Java modules on Maven Central](https://central.sonatype.com/namespace/io.github.qaechi): contracts, HTTP client, outbox and Spring Boot starters, one version through `io.github.qaechi:qaechi-bom`
 - [qaechi-stack](https://github.com/qaechi/qaechi-stack): Lite and Scale stacks with Docker Compose, one tested version set per release
 - [qaechi-examples](https://github.com/qaechi/qaechi-examples): sample apps in Python (one keeps ID numbers away from the model), Node.js, TypeScript and Java, outbox samples for Spring Boot and Python, and Airflow DAGs for batch runs and site crawls
