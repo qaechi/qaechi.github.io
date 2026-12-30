@@ -16,6 +16,7 @@ flowchart TB
     lib["qaechi-parser<br/>ライブラリ"]
     con["qaechi-contracts<br/>メッセージスキーマ"]
     sec["qaechi-security<br/>識別番号の検出"]
+    ev["qaechi-eval<br/>抽出結果の採点"]
   end
   subgraph servers["自社サーバー上"]
     api["parser API"]
@@ -31,6 +32,7 @@ flowchart TB
   end
   con -. "同じメッセージ" .- api
   sec -. "番号を隠す" .- lib
+  ev -. "採点" .- lib
   api --> k --> w
   w --> db
   k --> sink --> db
@@ -56,6 +58,7 @@ flowchart TB
     | qaechi-outbox | `pip install qaechi-outbox`、Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | 業務の変更と解析リクエストを 1 つのトランザクションで |
     | qaechi-batch (クライアント) | `pip install qaechi-batch` | Python、スクリプト、Airflow タスクからバッチ実行を開始・追跡: `BatchClient` と `qaechi-batch` CLI。`[crawl]` を入れると `qaechi-batch crawl` が Web ページと添付ファイルを保存し、マニフェストを作成 |
     | qaechi-security | `pip install qaechi-security` | 韓国語と英語の文書から住民登録番号、カード番号、キーなどを見つける。保存前に隠すか、モデル呼び出しの前に印に置き換えて回答で戻す。依存関係とネットワーク通信なし。parser の `security` extra が利用 |
+    | qaechi-eval | `pip install "qaechi-eval[parse]"` | 自分の文書の抽出結果を正解データと比べて採点し、モデルやプロンプトを変えた後に変わったフィールドを示す。値を 1 つずつモデルが判定する機能は実験段階で、判定を誤る割合は `judge-check` で測る。コマンドを 1 回実行して終了 |
 
     Java モジュール (Java 17 以上、[Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) はすべて同じバージョンです。BOM `io.github.qaechi:qaechi-bom` を取り込んでそろえてください。使い方: [qaechi-java](https://github.com/qaechi/qaechi-java)。
 
@@ -124,3 +127,4 @@ flowchart TB
 | 住民登録番号などの番号を外してクラウドのモデルに文書を送る | qaechi-parser `[llm,security]` | なし | すべて (`QAECHI_MASK_FOR_MODEL=external`) |
 | 保存する結果と sink のテーブルに識別番号を残さない | qaechi-parser `[security]` | なし | すべて (`QAECHI_MASK_OUTPUT`) |
 | 保存する前に自分のテキストの番号を見つける、隠す | qaechi-security | なし | Library |
+| 自分の文書で精度を測り、モデルを切り替える前に 2 つの結果を比べる | qaechi-eval `[parse]` | なし、または測定するモデル | Library、Lite (`eval` プロファイル)。Scale と Batch はパーサーとモデルが同じなので Lite で測定 |

@@ -8,7 +8,7 @@ local model or a paid one (no product names); qaechi-sink writes to
 your DB and, with pgvector, to the RAG index (evidence vectors); qaechi-batch feeds
 whole archives, and web pages it crawls, into the same Kafka topic and writes a report per run. Above the evaluator
 model a pill says ID numbers can be masked before text goes to a model (qaechi-security, an option; its
-module also sits in the footer). qaechi modules have a
+module also sits in the footer, next to qaechi-eval, which scores results and is not in the flow). qaechi modules have a
 brand-yellow border; everything else (documents, apps, Kafka, RAG, databases) is grey with a
 common symbol.
 
@@ -70,6 +70,9 @@ TEXT = {
 }
 
 W, H = 1090, 680
+# In the footer after qaechi-security. The Enterprise card has its "and more" pill there instead.
+EVAL_PILL = ('<rect class="mod" x="482" y="630" width="112" height="30" rx="8" style="stroke-width:1.5"/>'
+             '<text class="mono" x="538" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-eval</text>')
 GREY = "#8b96a3"
 
 # 28x28 symbols, drawn at the origin.
@@ -367,6 +370,7 @@ def svg(lang: str, t: dict) -> str:
     <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
     <rect class="mod" x="332" y="630" width="140" height="30" rx="8" style="stroke-width:1.5"/>
     <text class="mono" x="402" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-security</text>
+    {EVAL_PILL}
   </g>
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>
@@ -686,7 +690,7 @@ def card(lang: str, i: int) -> str:
   <text class="mono" x="261" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-stack</text>
   <rect class="mod" x="332" y="630" width="140" height="30" rx="8" style="stroke-width:1.5"/>
   <text class="mono" x="402" y="645" text-anchor="middle" dominant-baseline="central" style="font-size:13px">qaechi-security</text>
-  {more}
+  {more or EVAL_PILL}
   {legend}
   <text x="1050" y="650" class="lb" style="font-size:14px;fill:#ffd84d" text-anchor="end">qaechi.github.io</text>
 </svg>

@@ -16,6 +16,7 @@ flowchart TB
     lib["qaechi-parser<br/>library"]
     con["qaechi-contracts<br/>message schemas"]
     sec["qaechi-security<br/>ID number finder"]
+    ev["qaechi-eval<br/>result scoring"]
   end
   subgraph servers["On your servers"]
     api["parser API"]
@@ -31,6 +32,7 @@ flowchart TB
   end
   con -. "same messages" .- api
   sec -. "hides ID numbers" .- lib
+  ev -. "scores" .- lib
   api --> k --> w
   bc -- "runs" --> k
   web["Web pages<br/>(intranet, notices)"] -- "crawl" --> bc
@@ -56,6 +58,7 @@ flowchart TB
     | qaechi-outbox | `pip install qaechi-outbox`, Maven `io.github.qaechi:qaechi-outbox-spring-boot-starter` | Save a business change and its parse request in one transaction |
     | qaechi-batch (client) | `pip install qaechi-batch` | Start and follow batch runs from Python, a script or an Airflow task: `BatchClient` and the `qaechi-batch` CLI. With `[crawl]`, `qaechi-batch crawl` saves web pages and their attachments and writes a manifest |
     | qaechi-security | `pip install qaechi-security` | Finds ID numbers, card numbers and secrets in Korean and English text. Cover them before you store the text, or swap them for marks before a model call and put them back. No dependencies, no network calls; the parser's `security` extra uses it |
+    | qaechi-eval | `pip install "qaechi-eval[parse]"` | Scores extraction on your own documents against an answer sheet, and shows which fields changed after you switch the model or prompt. A model judge for single values is experimental: `judge-check` counts how often it is wrong. Runs one command and exits |
 
     The Java modules (Java 17 or later, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi)) share one version: import the BOM `io.github.qaechi:qaechi-bom` to keep them in step. Usage: [qaechi-java](https://github.com/qaechi/qaechi-java).
 
@@ -124,4 +127,5 @@ flowchart TB
 | Send documents to a cloud model without their ID numbers | qaechi-parser `[llm,security]` | none | Any (`QAECHI_MASK_FOR_MODEL=external`) |
 | Keep ID numbers out of stored results and sink tables | qaechi-parser `[security]` | none | Any (`QAECHI_MASK_OUTPUT`) |
 | Find or cover ID numbers in my own text before I store it | qaechi-security | none | Library |
+| Measure accuracy on my documents, and compare two models before switching | qaechi-eval `[parse]` | none, or the model you measure | Library, Lite (`eval` profile). Scale and Batch use the same parser and models, so measure on Lite |
 

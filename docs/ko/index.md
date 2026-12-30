@@ -185,6 +185,7 @@ flowchart LR
 | [qaechi-java](https://github.com/qaechi/qaechi-java) | Java 17 이상용 라이브러리: 계약 레코드, 파서 HTTP 클라이언트, 트랜잭셔널 아웃박스와 각각의 Spring Boot 스타터. BOM 하나로 버전을 맞춤, [Maven Central](https://central.sonatype.com/namespace/io.github.qaechi) |
 | [qaechi-outbox](https://github.com/qaechi/qaechi-outbox) | 업무 데이터 변경과 파싱 요청을 하나의 트랜잭션으로 저장(PostgreSQL, MySQL)해 Kafka로 가는 도중 요청이 사라지지 않게 함. Java 아웃박스와 같은 테이블을 사용, [PyPI](https://pypi.org/project/qaechi-outbox/) |
 | [qaechi-security](https://github.com/qaechi/qaechi-security/blob/main/README.ko.md) | 한국어와 영어 문서에서 주민등록번호, 카드번호, 키 같은 값을 찾아 저장 전에 가리거나 모델 호출에서 뺌. 의존성과 네트워크 호출 없음, [PyPI](https://pypi.org/project/qaechi-security/) |
+| [qaechi-eval](https://github.com/qaechi/qaechi-eval/blob/main/README.ko.md) | 내 문서의 추출 결과를 정답지와 비교해 채점하고, 모델을 바꾼 뒤 달라진 필드를 보여 줌. 값 하나씩 모델이 판정하는 기능은 실험 단계, [PyPI](https://pypi.org/project/qaechi-eval/) |
 | [qaechi-examples](https://github.com/qaechi/qaechi-examples/blob/main/README.ko.md) | Python, Node.js, TypeScript, Java 샘플 애플리케이션과 qaechi-batch를 스케줄 실행하는 Airflow DAG(사이트 크롤링 DAG 포함) |
 
 ## 문의처

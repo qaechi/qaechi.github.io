@@ -100,7 +100,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Lite"
 
     ```bash
-    git clone --branch 2026.12.14 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.15 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # QAECHI_INTERNAL_TOKEN, GRAFANA_ADMIN_PASSWORD
     docker compose --env-file versions.env --env-file .env -f stacks/lite/docker-compose.yml up -d --build --wait
     scripts/smoke.sh
@@ -111,7 +111,7 @@ description: qaechi를 위한 서버 준비, 모듈별 실행 위치, 스택별 
 === "Scale"
 
     ```bash
-    git clone --branch 2026.12.14 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
+    git clone --branch 2026.12.15 https://github.com/qaechi/qaechi-stack && cd qaechi-stack
     cp .env.example .env        # 비밀번호와 내부 토큰 설정
     docker compose --env-file versions.env --env-file .env -f stacks/scale/docker-compose.yml up -d --build --wait
     scripts/smoke.sh scale
@@ -157,23 +157,24 @@ worker도)가 그 Ollama를 쓰게 합니다. 최초 기동 때 파서보다 먼
 qaechi-stack 릴리스 하나는 함께 검증을 마친 버전 조합입니다. 동일한 구성을 다시 기동하려면 해당 태그를
 checkout하면 됩니다.
 
-| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
-|---|---|---|---|---|---|---|---|
-| [2026.12.14](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.14) | 2.16.4 | 1.7.0 | 0.6.1 | 1.4.0 | v1 | 1.3.0 | 1.0.2 |
-| [2026.12.13](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.13) | 2.16.3 | 1.7.0 | 0.6.1 | 1.4.0 | v1 | 1.3.0 | 1.0.2 |
-| [2026.12.12](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.12) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.3.0 | 1.0.2 |
-| [2026.12.11](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.11) | 2.15.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.10](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.10) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.6.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
-| [2026.12.4](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.4) | 2.10.0 | 1.5.0 | 0.5.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
-| [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
-| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
-| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
-| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | 1.1.0 | v1 | – | – |
+| qaechi-stack | qaechi-parser | qaechi-sink | qaechi-batch | qaechi-eval | qaechi-contracts | 스키마 | Java 모듈 | qaechi-outbox |
+|---|---|---|---|---|---|---|---|---|
+| [2026.12.15](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.15) | 2.16.6 | 1.7.0 | 0.6.1 | 0.1.0 | 1.4.0 | v1 | 1.3.0 | 1.0.2 |
+| [2026.12.14](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.14) | 2.16.4 | 1.7.0 | 0.6.1 | – | 1.4.0 | v1 | 1.3.0 | 1.0.2 |
+| [2026.12.13](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.13) | 2.16.3 | 1.7.0 | 0.6.1 | – | 1.4.0 | v1 | 1.3.0 | 1.0.2 |
+| [2026.12.12](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.12) | 2.15.0 | 1.6.0 | 0.6.1 | – | 1.3.0 | v1 | 1.3.0 | 1.0.2 |
+| [2026.12.11](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.11) | 2.15.0 | 1.6.0 | 0.6.1 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.10](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.10) | 2.14.0 | 1.6.0 | 0.6.1 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.9](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.9) | 2.14.0 | 1.6.0 | 0.6.1 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.8](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.8) | 2.13.0 | 1.6.0 | 0.6.1 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.7](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.7) | 2.12.1 | 1.6.0 | 0.6.1 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.6](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.6) | 2.12.0 | 1.6.0 | 0.6.0 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.5](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.5) | 2.11.1 | 1.6.0 | 0.5.0 | – | 1.3.0 | v1 | 1.2.0 | 1.0.2 |
+| [2026.12.4](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.4) | 2.10.0 | 1.5.0 | 0.5.0 | – | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
+| [2026.12.3](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.3) | 2.9.0 | 1.5.0 | 0.4.0 | – | 1.2.0 | v1 | 1.1.0 | 1.0.2 |
+| [2026.12.2](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.2) | 2.7.1 | 1.4.0 | 0.3.0 | – | 1.1.0 | v1 | 1.0.2 | 1.0.2 |
+| [2026.12.1](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.1) | 2.6.2 | 1.3.0 | 0.2.0 | – | 1.1.0 | v1 | – | – |
+| [2026.12.0](https://github.com/qaechi/qaechi-stack/releases/tag/2026.12.0) | 2.6.0 | 1.3.0 | 0.2.0 | – | 1.1.0 | v1 | – | – |
 
 모듈은 qaechi-contracts의 메시지로만 통신하므로, 같은 스키마 버전 안에서는 릴리스가 달라도 함께
 동작합니다. 새 qaechi-batch와 이전 parser를 함께 써도 동작하며, 결과의 실행 ID와 오류 코드 필드만
