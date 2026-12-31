@@ -31,10 +31,19 @@
           <div class="qaechi-menu__panel">
             <ul>
               {%- for child in item.children %}
+                {#- A section here (ClauseUp) is a service: its name links to its first page, the others are listed under it. -#}
+                {%- set head = child.children | first if child.children else child %}
                 <li>
-                  <a href="{{ child.url | url }}" class="qaechi-menu__link{% if child.active %} qaechi-menu__link--active{% endif %}"{% if child.active %} aria-current="page"{% endif %}>
+                  <a href="{{ head.url | url }}" class="qaechi-menu__link{% if head.active %} qaechi-menu__link--active{% endif %}"{% if head.active %} aria-current="page"{% endif %}>
                     {{- child.title -}}
                   </a>
+                  {%- if child.children %}
+                  <ul class="qaechi-menu__sub">
+                    {%- for p in child.children if p != head %}
+                    <li><a href="{{ p.url | url }}" class="qaechi-menu__link qaechi-menu__link--sub{% if p.active %} qaechi-menu__link--active{% endif %}"{% if p.active %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+                    {%- endfor %}
+                  </ul>
+                  {%- endif %}
                 </li>
               {%- endfor %}
             </ul>

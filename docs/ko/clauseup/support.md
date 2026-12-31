@@ -1,6 +1,7 @@
 ---
 title: "ClauseUp 문의와 결과 신고"
 description: ClauseUp의 잘못된 결과, 부적절한 내용, 설치 문제를 알리는 방법과 보내지 말아야 할 것을 안내합니다.
+template: clauseup.html
 hide: [toc]
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "ClauseUp privacy policy"
 description: ClauseUp reads contracts on your PC and does not send them anywhere. What it stores on the PC and when it uses the internet.
+template: clauseup.html
 hide: [toc]
 ---
 

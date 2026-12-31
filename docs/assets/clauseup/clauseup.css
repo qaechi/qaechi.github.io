@@ -17,9 +17,46 @@
 .md-typeset .cu-said { min-height: 1.2rem; margin: .5rem 0 0; color: #c3ccd2; font-size: .72rem; overflow-wrap: anywhere; }
 .md-typeset .cu-hero :focus-visible { outline: 3px solid #6db3ef; outline-offset: 2px; }
 
-.md-typeset figure:has(img[src*="assets/clauseup/screen-"]) { width: 100%; max-width: 100%; margin: 1rem 0 1.6rem; }
-.md-typeset figure img[src*="assets/clauseup/screen-"] { display: block; width: 100%; height: auto; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .4rem; }
-.md-typeset figure:has(img[src*="assets/clauseup/screen-"]) figcaption { max-width: none; margin: .5rem 0 0; font-style: normal; text-align: left; }
+/* On a phone the app cannot be installed: sending the link to the PC comes first. */
+@media (hover: none) and (max-width: 59.9375em) {
+  .md-typeset .cu-actions button.cu-share { order: -1; background: #fff; color: #101418; border-color: #fff; }
+  .md-typeset .cu-actions a:not(.cu-second) { background: none; color: #fff; border-color: #6b7780; }
+}
+
+/* The row of links that the four ClauseUp pages share. */
+.cu-nav { margin: 0 0 1rem; overflow-x: auto; }
+.md-typeset .cu-nav ul { display: flex; gap: .2rem; margin: 0; padding: 0; list-style: none; }
+[dir] .md-typeset .cu-nav li, [dir] .md-typeset ol.cu-steps li { margin: 0; }
+[dir] .md-typeset :is(.cu-nav ul, ol.cu-steps) { margin-inline: 0; }
+.md-typeset .cu-nav a { display: block; padding: .5rem .7rem; border-radius: .45rem; color: var(--md-default-fg-color--light); font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.md-typeset .cu-nav a:hover { background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color); }
+.md-typeset .cu-nav a[aria-current] { background: var(--md-default-fg-color); color: var(--md-default-bg-color); }
+
+.md-typeset h2 { margin: 3.2rem 0 1rem; color: var(--md-default-fg-color); font-size: 1.35rem; font-weight: 750; letter-spacing: -.02em; }
+.md-typeset h3 { margin: 2rem 0 .7rem; font-weight: 700; }
+.md-typeset h1:not(.cu-hero h1) { color: var(--md-default-fg-color); font-weight: 800; letter-spacing: -.03em; }
+.md-typeset .md-button { border-radius: .55rem; }
+.md-typeset .md-button:not(:hover, :focus) { border-color: var(--md-default-fg-color); color: var(--md-default-fg-color); }
+.md-typeset .cu-hero + h2 { margin-top: 2.4rem; }
+
+/* The pictures of the app: tabs with a script, one under the other without. */
+.cu-tablist { display: flex; gap: .3rem; margin: 0 0 1rem; padding: .25rem; border-radius: .6rem; background: var(--md-default-fg-color--lightest); width: fit-content; max-width: 100%; overflow-x: auto; }
+.md-typeset .cu-tablist button { padding: .55rem .9rem; border-radius: .45rem; color: var(--md-default-fg-color); font-size: .76rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.md-typeset .cu-tablist button[aria-selected="true"] { background: var(--md-default-bg-color); box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
+.md-typeset :is(.cu-tablist button, .cu-nav a, .cu-shot):focus-visible { outline: 3px solid #1f7bc4; outline-offset: 2px; }
+.cu-tabs--on .cu-view > h3 { display: none; }
+.md-typeset .cu-view > p { max-width: 44rem; margin: 0 0 .9rem; min-height: 1.6em; }
+.cu-shot { display: block; overflow-x: auto; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .5rem; }
+.md-typeset .cu-shot img { display: block; width: 100%; height: auto; }
+.md-typeset .cu-note { margin: .6rem 0 0; color: var(--md-default-fg-color--light); font-size: .68rem; }
+
+/* Installing is a sequence, so its steps are numbered. */
+.md-typeset ol.cu-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin: 0 0 1.6rem; padding: 0; list-style: none; counter-reset: step; }
+.md-typeset .cu-steps li { display: flex; flex-direction: column; gap: .3rem; margin: 0; padding: .8rem 0 0; border-top: 2px solid var(--md-default-fg-color); counter-increment: step; }
+.cu-steps b { font-size: .86rem; }
+.cu-steps b::before { content: counter(step) ". "; }
+.cu-steps span { font-size: .76rem; line-height: 1.6; }
+.md-typeset .cu-steps a { margin-top: .2rem; font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 
 /* The lease, with the two clauses that disagree pulled out wider than the page. */
 .cu-paper { align-self: stretch; width: 68%; margin: -2rem auto; padding: 1.6rem 1.2rem; background: #dfe5e8; color: #101418; font: .56rem/1.7 "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif; }
@@ -33,19 +70,27 @@
 .cu-pull b { padding: .05em .35em .1em; border-radius: 3px; background: #101418; color: #ffd84d; }
 .md-typeset .cu-gloss { margin: 0 auto; color: #a9b5bd; font-size: .7rem; }
 
-.cu-shows { margin: 1rem 0 2.4rem; border-top: 1px solid var(--md-default-fg-color); }
+.cu-shows { margin: 1rem 0 1.6rem; border-top: 1px solid var(--md-default-fg-color); }
 .md-typeset .cu-shows > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
 .md-typeset .cu-shows dt { font-weight: 700; }
 .md-typeset .cu-shows dd { margin: 0; }
-.md-typeset :is(.cu-hero, .cu-shows, .cu-paper):lang(ko) { word-break: keep-all; }
+.md-typeset :is(.cu-hero, .cu-shows, .cu-paper, .cu-steps, .cu-view):lang(ko) { word-break: keep-all; }
 .md-content__inner:has(.cu-hero) .md-source-file { display: none; }
 
 @media screen and (max-width: 59.9375em) {
-  .md-typeset .cu-hero { grid-template-columns: minmax(0, 1fr); gap: .6rem; margin: -1.2rem -.8rem 2.2rem; padding: 1.3rem 1rem 0; border-radius: 0; }
+  .md-typeset .cu-hero { grid-template-columns: minmax(0, 1fr); gap: .6rem; margin: 0 -.8rem 2.2rem; padding: 1.3rem 1rem 0; border-radius: 0; }
   .md-typeset .cu-hero h1 { font-size: clamp(1.6rem, 9.6vw, 2.2rem); }
   .cu-paper { width: 74%; margin: 0 auto -1rem; padding-bottom: 2rem; }
   .cu-paper p:nth-child(-n+2) { display: none; }
   .md-typeset .cu-hero a.cu-pull { margin-inline: -17%; }
   .md-typeset .cu-shows > div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .md-typeset ol.cu-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-typeset h2 { margin-top: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .md-typeset .cu-hero a.cu-pull { transition: none; } }
+@media screen and (max-width: 47.9375em) {
+  .cu-view--wide .cu-shot img { width: 46rem; max-width: none; }
+  .md-typeset .cu-tablist { width: auto; }
+  .md-typeset .cu-tablist button { flex: 1 1 0; padding: .5rem .3rem; font-size: .7rem; line-height: 1.35; white-space: normal; word-break: keep-all; }
+}
+@media screen and (max-width: 29.9375em) { .md-typeset ol.cu-steps { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }

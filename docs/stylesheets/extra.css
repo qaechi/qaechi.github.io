@@ -93,6 +93,7 @@ body, input { -webkit-font-smoothing: antialiased; }
   color: var(--md-default-fg-color--light); }
 .qaechi-drawer__link { display: block; padding: .5rem .8rem; color: var(--md-default-fg-color); }
 .qaechi-drawer__link--top { font-weight: 700; }
+.qaechi-drawer__link--sub { padding-left: 1.7rem; font-size: .74rem; }
 .qaechi-drawer__link:hover, .qaechi-drawer__link:focus { background: var(--md-accent-fg-color--transparent); color: var(--md-default-fg-color); }
 /* Current page: bold, with the highlighter stroke under its title. */
 .qaechi-drawer__link--active { font-weight: 700; }
@@ -216,6 +217,9 @@ body, input { -webkit-font-smoothing: antialiased; }
   white-space: nowrap; color: var(--md-default-fg-color); transition: background-color .15s, color .15s; }
 .qaechi-menu__link:hover, .qaechi-menu__link:focus { background: var(--md-accent-fg-color--transparent); color: var(--md-default-fg-color); }
 .qaechi-menu__link--active, .qaechi-menu__link--active:hover { color: var(--md-accent-fg-color); }
+.qaechi-menu__panel .qaechi-menu__sub { padding-left: .8rem; }
+.qaechi-menu__link--sub { padding-block: .36rem; font-size: .68rem; font-weight: 500; }
+.qaechi-menu__link--sub:not(.qaechi-menu__link--active) { color: var(--md-default-fg-color--light); }
 .qaechi-menu__item--cta { margin-left: .5rem; }
 .qaechi-menu__cta { display: inline-flex; align-items: center; height: 1.6rem; padding: 0 .85rem; border-radius: 1rem;
   border: 1px solid rgba(255, 216, 77, .55); color: var(--qaechi-highlight); font-size: .68rem; font-weight: 700;

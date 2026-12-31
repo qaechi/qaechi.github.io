@@ -61,7 +61,12 @@
           <li class="qaechi-drawer__group">
             <p class="qaechi-drawer__heading">{{ item.title }}</p>
             <ul>
-              {%- for child in item.children %}{{ page_link(child, "qaechi-drawer__link") }}{%- endfor %}
+              {%- for child in item.children %}
+                {%- if child.children %}
+                  {#- A service: its name links to its first page, the others are indented under it. -#}
+                  {%- for p in child.children %}{{ page_link(p, "qaechi-drawer__link" ~ ("" if loop.first else " qaechi-drawer__link--sub"), child.title if loop.first else none) }}{%- endfor %}
+                {%- else %}{{ page_link(child, "qaechi-drawer__link") }}{%- endif %}
+              {%- endfor %}
             </ul>
           </li>
         {%- else %}
