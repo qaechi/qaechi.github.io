@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../../assets/clauseup/favicon.svg">
+<link rel="apple-touch-icon" href="../../../assets/clauseup/apple-touch-icon.png">
+<link rel="canonical" href="https://qaechi.github.io/ko/clauseup/">
+    <meta name="description" content="지어낸 월세 계약서를 AI가 읽은 실제 결과. 서로 다르게 적힌 조항을 원문과 함께 봅니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ClauseUp 클로즈업 체험판">
+    <meta property="og:description" content="지어낸 월세 계약서를 AI가 읽은 실제 결과입니다. 서로 다르게 적힌 조항을 원문과 함께 봅니다.">
+    <meta property="og:url" content="https://qaechi.github.io/ko/clauseup/demo/">
+    <meta property="og:image" content="https://qaechi.github.io/assets/clauseup/og-ko.png">
+<title>ClauseUp 클로즈업 체험판</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --desk: #dfe5e8; --sheet: #fff; --ink: #101418; --soft: #4d5a63; --line: #c9d1d6;
+  --mark: #ffd84d; --quiet: #edf1f3;
+  --paper: #fff; --type: #101418;
+  --sans: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --serif: "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --desk: #0c1013; --sheet: #171d22; --ink: #eef2f4; --soft: #a9b5bd; --line: #333e46; --quiet: #232c33; --paper: #f1f3f4; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.55 var(--sans); word-break: keep-all; overflow-wrap: anywhere; }
+button, summary { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #1769aa; outline-offset: 2px; }
+/* The contract: a small whole page, then a close-up of one clause. */
+.view { position: relative; overflow: hidden; background: var(--desk); }
+.paper { position: absolute; left: 0; top: 0; width: 420px; padding: 34px 30px; background: var(--paper); color: var(--type);
+  font: 16px/1.7 var(--serif); transform-origin: 0 0; box-shadow: 0 2px 14px rgb(16 20 24 / .22); }
+.paper p { margin: 0 0 7px; }
+.paper .title { font-size: 25px; font-weight: 700; text-align: center; margin: 0 0 16px; }
+.paper .sub { font-weight: 700; margin-top: 18px; }
+.paper mark { background: none; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.paper mark.on { background: var(--mark); }
+.moves .paper { transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.whole { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; border: 1px solid #101418; border-radius: 22px; background: #101418; color: #fff; font-weight: 600; font-size: 14px; }
+.start .whole { display: none; }
+
+/* Start: two clauses that disagree, pulled out of the page at the size they can be read */
+.go { display: block; width: 100%; min-height: 56px; border: 0; border-radius: 12px; background: var(--mark); color: #101418; font-weight: 700; font-size: 18px; }
+.start { --desk: #101418; background: #101418; color: #fff; display: flex; flex-direction: column; min-height: 100svh; }
+.top { padding: 20px 20px 0; }
+.logo svg { display: block; height: 32px; width: auto; }
+.top h1 { font-size: clamp(33px, 10.4vw, 44px); line-height: 1.16; letter-spacing: -.04em; margin: 22px 0 10px; font-weight: 800; text-wrap: balance; }
+.top h1 span { white-space: nowrap; }
+.top p { margin: 0; color: #c3ccd2; font-size: 16px; }
+.bottom { padding: 0 20px calc(18px + env(safe-area-inset-bottom)); }
+.bottom p { margin: 10px 0 0; text-align: center; color: #a9b5bd; font-size: 14px; }
+.start .go { background: #fff; }
+.start .view { flex: 1 1 auto; min-height: 320px; margin: 6px 0 12px; }
+.start .paper { box-shadow: none; background: #dfe5e8; }
+.start .result, body:not(.start) :is(.top, .bottom, .pull) { display: none; }
+.pull { position: absolute; left: 14px; right: 14px; display: grid; grid-template-columns: 50px 1fr; gap: 10px; align-items: baseline; padding: 11px 14px; border: 0; border-radius: 3px;
+  background: var(--mark); color: #101418; text-align: left; box-shadow: 0 8px 22px rgb(0 0 0 / .38); transform-origin: 50% 50%; }
+.pull span { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.pull i { font-style: normal; background: #101418; color: var(--mark); padding: 1px 7px 2px; border-radius: 3px; }
+.pull q { quotes: none; font: 700 18px/1.5 var(--serif); }
+.moves .pull { animation: pull .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+.moves .pull + .pull { animation-delay: .16s; }
+@keyframes pull { from { transform: scale(.52, .4); box-shadow: 0 0 0 rgb(0 0 0 / 0); } }
+
+/* Result */
+body:not(.start) .view { position: sticky; top: 0; height: 36svh; min-height: 220px; z-index: 2; border-bottom: 1px solid var(--line); }
+.result { background: var(--sheet); padding: 18px 20px calc(36px + env(safe-area-inset-bottom)); }
+.result h2 { font-size: 21px; line-height: 1.35; letter-spacing: -.02em; margin: 32px 0 4px; }
+.result h2:first-of-type { margin-top: 0; }
+.note { color: var(--soft); font-size: 15px; margin: 0 0 12px; }
+/* Two clauses side by side: the values sit on one line, so the difference is what the eye meets. */
+.pair { margin: 22px 0 28px; }
+.pair h3 { margin: 0 0 8px; font-size: 16px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+.sides button { display: block; padding: 12px 12px 14px 0; border: 0; background: none; text-align: left; vertical-align: top; }
+.sides button + button { padding: 12px 0 14px 14px; border-left: 1px solid var(--line); }
+.sides button { display: flex; flex-direction: column; align-items: flex-start; }
+.sides b { font-size: 21px; line-height: 1.35; letter-spacing: -.02em; margin: 5px 0 8px; }
+.sides q { quotes: none; font: 16px/1.65 var(--serif); }
+.ref { color: var(--soft); font-size: 14px; line-height: 1.75; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+button:hover .ref { color: var(--ink); text-decoration-color: currentColor; }
+.rows { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.rows li { border-bottom: 1px solid var(--line); }
+.rows button { display: grid; grid-template-columns: 112px 1fr auto; gap: 10px; align-items: baseline; width: 100%; min-height: 50px; padding: 11px 0; border: 0; background: none; text-align: left; }
+.rows button > span:first-child { color: var(--soft); }
+.rows b { justify-self: start; }
+/* The same highlighter as on the contract marks the value you are looking at. */
+:is(.sides, .rows) b { box-shadow: 0 0 0 0 var(--mark); }
+[aria-pressed="true"] b { background: var(--mark); color: #101418; box-shadow: 0 0 0 3px var(--mark); }
+.asks { margin: 12px 0; padding: 16px; border-radius: 14px; background: var(--quiet); white-space: pre-line; }
+.copy { min-height: 48px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 12px; background: none; font-weight: 700; }
+details { margin-top: 32px; border: 1px solid var(--line); border-radius: 12px; }
+summary { padding: 14px; font-weight: 700; min-height: 52px; cursor: pointer; }
+details > div { padding: 0 14px 14px; }
+pre { margin: 10px 0; padding: 12px; border-radius: 8px; background: #101418; color: #e8edf0; font: 13px/1.6 ui-monospace, Consolas, monospace; overflow-x: auto; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.send { margin-top: 32px; }
+.send .go { margin-top: 12px; }
+.said { min-height: 24px; margin: 8px 0 0; color: var(--soft); font-size: 15px; }
+.foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+.foot p { margin: 0 0 8px; }
+a { color: inherit; }
+
+@media (min-width: 820px) {
+  body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 480px); min-height: 100vh; }
+  body .view, body:not(.start) .view, body.start .view { position: sticky; top: 0; height: 100vh; border: 0; }
+  body.start { display: grid; grid-template: "t v" 1fr "b v" 1fr / minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 24px; }
+  .top { grid-area: t; align-self: end; padding: 40px 0 0 56px; } .top h1 { font-size: 56px; } .top p { font-size: 18px; max-width: 26em; }
+  .bottom { grid-area: b; align-self: start; padding: 28px 0 0 56px; } .bottom .go { max-width: 340px; } .bottom p { text-align: left; }
+  body.start .view { grid-area: v; margin: 0; } .pull { left: 8%; right: 8%; padding: 16px 20px; } .pull q { font-size: 21px; }
+  .result { padding: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .moves .paper { transition: none; } .moves .pull { animation: none; } }
+</style>
+</head>
+<body class="start">
+<header class="top">
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 64" role="img" aria-label="ClauseUp" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="M43 10.5H25A14.5 14.5 0 0 0 10.5 25v14A14.5 14.5 0 0 0 25 53.5h18"/><rect x="25" y="25" width="37" height="14" rx="7" fill="#FFD84D"/><path d="M91.63 21.75Q89.24 21.75 87.5 22.93Q85.76 24.12 84.82 26.36Q83.87 28.6 83.87 31.74Q83.87 34.98 84.82 37.2Q85.76 39.43 87.5 40.58Q89.24 41.73 91.56 41.73Q93.31 41.73 94.67 41.1Q96.03 40.48 96.9 39.34Q97.78 38.2 98.06 36.62L105.83 36.68Q105.52 39.68 103.72 42.38Q101.93 45.08 98.78 46.76Q95.63 48.45 91.42 48.45Q87.01 48.45 83.51 46.47Q80.02 44.5 78.04 40.72Q76.06 36.94 76.06 31.74Q76.06 26.49 78.08 22.72Q80.09 18.95 83.56 16.99Q87.04 15.03 91.42 15.03Q95.35 15.03 98.45 16.46Q101.56 17.89 103.49 20.64Q105.41 23.38 105.83 27.18H98.06Q97.88 25.52 97.04 24.29Q96.21 23.06 94.81 22.41Q93.41 21.75 91.63 21.75ZM116.16 48H108.6V15.48H116.16ZM130.59 37.86 128.57 38.04Q127.12 38.19 126.28 38.95Q125.43 39.7 125.43 40.89Q125.43 41.67 125.83 42.24Q126.23 42.8 126.95 43.1Q127.68 43.4 128.59 43.4Q129.89 43.4 130.94 42.87Q131.99 42.34 132.6 41.41Q133.2 40.49 133.2 39.32L133.13 31.36Q133.13 30.49 132.75 29.89Q132.36 29.28 131.6 28.97Q130.84 28.66 129.81 28.66Q128.32 28.66 127.38 29.31Q126.44 29.95 126.23 31.16H119.14Q119.34 28.95 120.63 27.15Q121.93 25.36 124.3 24.33Q126.66 23.29 129.96 23.29Q133.05 23.29 135.48 24.24Q137.91 25.19 139.31 27.04Q140.71 28.88 140.71 31.44V48H133.57V44.61H133.39Q132.74 45.82 131.74 46.66Q130.73 47.51 129.38 47.96Q128.03 48.41 126.29 48.41Q123.92 48.41 122.11 47.6Q120.31 46.79 119.28 45.16Q118.25 43.54 118.25 41.22Q118.25 37.4 120.73 35.61Q123.22 33.83 127.28 33.59Q128.03 33.51 131.38 33.39L133.47 33.3L133.52 37.73Q132.43 37.76 130.59 37.86ZM159.48 23.61H167.03V48H159.82V43.49H159.55Q158.71 45.74 156.77 47.03Q154.84 48.31 152.12 48.31Q149.65 48.31 147.75 47.18Q145.86 46.04 144.81 43.96Q143.77 41.88 143.77 39.14V23.61H151.33V37.68Q151.33 39.02 151.8 40Q152.27 40.98 153.16 41.51Q154.05 42.04 155.24 42.04Q156.45 42.04 157.41 41.51Q158.38 40.97 158.93 39.92Q159.48 38.87 159.48 37.47ZM180.66 28.5Q179.72 28.5 178.96 28.76Q178.2 29.01 177.76 29.49Q177.32 29.97 177.32 30.59Q177.29 31.33 177.95 31.88Q178.61 32.43 180.11 32.72L184.77 33.62Q188.42 34.31 190.19 35.94Q191.96 37.56 191.96 40.22Q191.96 42.67 190.53 44.54Q189.1 46.4 186.57 47.43Q184.04 48.46 180.73 48.46Q177.31 48.46 174.81 47.49Q172.31 46.52 170.88 44.73Q169.45 42.94 169.17 40.5H176.74Q177 41.78 178.04 42.47Q179.09 43.16 180.77 43.16Q181.8 43.16 182.59 42.91Q183.38 42.67 183.82 42.19Q184.26 41.71 184.26 41.06Q184.26 40.2 183.52 39.68Q182.77 39.16 181.18 38.84L177.02 38.06Q173.43 37.39 171.6 35.61Q169.76 33.82 169.8 31.06Q169.8 28.62 171.1 26.88Q172.39 25.13 174.81 24.21Q177.23 23.29 180.52 23.29Q183.77 23.29 186.17 24.24Q188.56 25.19 189.91 26.97Q191.25 28.74 191.37 31.16H184.34Q184.18 29.92 183.18 29.21Q182.18 28.5 180.66 28.5ZM193.2 35.9Q193.2 32.14 194.69 29.28Q196.19 26.41 198.92 24.85Q201.65 23.29 205.27 23.29Q208.73 23.29 211.38 24.73Q214.03 26.16 215.52 28.97Q217 31.78 217 35.7V37.66H195.93V33.19H209.94Q209.94 31.91 209.35 30.91Q208.76 29.9 207.73 29.34Q206.7 28.78 205.4 28.78Q204.06 28.78 202.99 29.37Q201.91 29.97 201.3 31.02Q200.69 32.06 200.66 33.34V37.81Q200.66 39.35 201.26 40.53Q201.87 41.71 203 42.35Q204.13 42.98 205.63 42.98Q206.65 42.98 207.5 42.68Q208.35 42.38 208.95 41.88Q209.55 41.37 209.83 40.67H216.91Q216.46 43.02 214.96 44.78Q213.46 46.55 211.03 47.5Q208.61 48.46 205.49 48.46Q201.73 48.46 198.96 46.94Q196.19 45.43 194.69 42.6Q193.2 39.77 193.2 35.9ZM246.73 15.48V36.49Q246.73 40.05 245.02 42.74Q243.31 45.44 240.2 46.93Q237.09 48.41 233.01 48.41Q228.93 48.41 225.84 46.93Q222.74 45.44 221.03 42.74Q219.32 40.05 219.32 36.49V15.48H226.96V35.83Q226.96 37.52 227.73 38.87Q228.5 40.22 229.87 40.99Q231.25 41.76 233.01 41.76Q234.81 41.76 236.19 40.99Q237.57 40.22 238.31 38.87Q239.06 37.52 239.06 35.83V15.48ZM250.02 23.61H257.47V27.78H257.75Q258.3 26.51 259.18 25.53Q260.06 24.55 261.44 23.92Q262.82 23.29 264.64 23.29Q267.32 23.29 269.52 24.67Q271.73 26.04 273.05 28.86Q274.37 31.68 274.37 35.8Q274.37 39.81 273.1 42.66Q271.83 45.5 269.61 46.93Q267.39 48.36 264.61 48.36Q262.84 48.36 261.47 47.76Q260.1 47.16 259.21 46.23Q258.33 45.29 257.75 44.07H257.58V57.16H250.02ZM262.04 42.42Q263.51 42.42 264.54 41.6Q265.58 40.78 266.11 39.28Q266.64 37.79 266.64 35.78Q266.64 33.79 266.11 32.3Q265.58 30.82 264.55 30.02Q263.52 29.23 262.04 29.23Q260.57 29.23 259.53 30.01Q258.49 30.79 257.94 32.27Q257.38 33.75 257.38 35.78Q257.38 37.78 257.94 39.29Q258.49 40.8 259.54 41.61Q260.59 42.42 262.04 42.42Z"/></svg></div>
+  <h1><span>도장 찍기 전에</span> <span>계약서 클로즈업</span></h1>
+  <p id="hook"></p>
+</header>
+
+<section class="view" aria-label="샘플 계약서">
+  <div class="paper" id="paper"></div>
+  <button class="whole" id="whole" type="button">전체 보기</button>
+</section>
+
+<div class="bottom">
+  <button class="go" id="go" type="button">다른 조항도 보기</button>
+  <p>지어낸 샘플 계약서를 AI가 읽은 결과입니다</p>
+</div>
+
+<main class="result" id="result" tabindex="-1">
+  <h2 id="diffTitle"></h2>
+  <div id="pairs"></div>
+  <p class="note" id="rule"></p>
+
+  <h2>임대인에게 보낼 질문</h2>
+  <p class="asks" id="asks"></p>
+  <button class="copy" id="copy" type="button">질문 복사</button>
+  <p class="said" id="copied" role="status"></p>
+
+  <h2 id="foundTitle"></h2>
+  <ul class="rows" id="rows"></ul>
+
+  <h2>이 계약서에 적혀 있지 않은 것</h2>
+  <p id="absent" style="margin:0"></p>
+
+  <details id="dev">
+    <summary>개발자 보기</summary>
+    <div>
+      <p class="note">값과 근거는 오픈소스 qaechi-parser가 뽑고, 조항 비교는 ClauseUp이 합니다. 위에서 항목을 누르면 코드도 바뀝니다.</p>
+      <pre id="code"></pre>
+      <pre id="json"></pre>
+      <pre>pip install "qaechi-parser[parse]"</pre>
+      <a href="https://github.com/qaechi/qaechi-parser">GitHub에서 qaechi-parser 보기</a>
+    </div>
+  </details>
+
+  <section class="send">
+    <h2>내 계약서는 PC에서</h2>
+    <p class="note">ClauseUp은 계약서를 올리지 않고 내 컴퓨터에서 읽습니다. <a href="../#download">Microsoft Store에서 설치</a></p>
+    <button class="go" id="share" type="button">내 PC로 링크 보내기</button>
+    <p class="said" id="said" role="status"></p>
+  </section>
+
+  <div class="foot">
+    <p id="home" hidden><a href="../">ClauseUp 소개</a></p>
+    <p id="how"></p>
+    <p>AI가 만든 결과라 놓치거나 틀릴 수 있습니다. 조항이 유효한지, 누구에게 유리한지는 판단하지 않으며 법률 자문이 아닙니다. 등기부와 보증금 시세는 계약서 밖의 일이라 확인하지 않습니다.</p>
+  </div>
+</main>
+
+<script>
+const D = {"blocks": ["주택 월세 계약서", "임대인 한가람과 임차인 윤새벽은 가온시 새빛로 10, 200호를 아래와 같이 임대차한다.", "제1조 (보증금) 보증금은 5,000,000원으로 한다.", "제2조 (차임) 월세는 45만 원으로 한다.", "제3조 (용도) 임차인은 이 집을 주거 목적으로만 사용한다.", "제4조 (지급일) 월세는 매월 5일에 임대인 계좌로 보낸다.", "제5조 (기간) 기간은 2027년 3월 1일부터 2029년 2월 28일 까지로 한다.", "제6조 (관리비) 관리비는 매월 5만 원이다.", "제7조 (수리) 보일러가 고장 나면 임대인이 수리한다.", "제8조 (반려동물) 임차인은 임대인의 동의를 얻어 반려동물을 키울 수 있다.", "제9조 (주차) 주차는 세대당 1대까지 할 수 있다.", "제10조 (계약 종료) 임차인은 계약이 끝나기 1개월 전까지 연장하지 않겠다고 알린다.", "제11조 (원상회복) 임차인은 계약이 끝나면 집을 처음 상태로 돌려준다. 자연스럽게 낡은 부분은 제외한다.", "특약사항", "1. 본문과 특약이 다를 때에는 특약을 따른다.", "2. 이 집에서는 반려동물을 키울 수 없다.", "3. 계약을 끝내려면 2개월 전까지 알려야 한다.", "4. 에어컨 필터 청소는 임차인이 한다.", "위 계약을 증명하기 위해 계약서 두 통을 만들어 한 통씩 나누어 갖는다."], "model": "gemma4:e2b", "parser": "2.16.5", "seconds": 177.5, "topics": [{"id": "deposit", "kind": "integer", "description": "보증금 총액(원)", "label": "보증금", "said": [{"value": 5000000, "shown": "500만 원", "quote": "보증금은 5,000,000원으로 한다.", "block": 2, "ref": "제1조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "rent", "kind": "integer", "description": "매월 내는 월세(차임) 금액(원)", "label": "월세", "said": [{"value": 450000, "shown": "45만 원", "quote": "월세는 45만 원으로 한다.", "block": 3, "ref": "제2조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "mgmt_fee", "kind": "integer", "description": "매월 내는 관리비 금액(원)", "label": "관리비", "said": [{"value": 50000, "shown": "5만 원", "quote": "관리비는 매월 5만 원이다.", "block": 7, "ref": "제6조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "pay_day", "kind": "integer", "description": "월세를 매월 며칠에 내는지(일)", "label": "월세 내는 날", "said": [{"value": 5, "shown": "매월 5일", "quote": "월세는 매월 5일에 임대인 계좌로 보낸다.", "block": 5, "ref": "제4조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "start_date", "kind": "date", "description": "임대차 시작일", "label": "시작일", "said": [{"value": "2027-03-01", "shown": "2027년 3월 1일", "quote": "기간은 2027년 3월 1일부터 2029년 2월 28일 까지로 한다.", "block": 6, "ref": "제5조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "end_date", "kind": "date", "description": "임대차가 끝나는 날(만기일)", "label": "만기일", "said": [{"value": "2029-02-28", "shown": "2029년 2월 28일", "quote": "기간은 2027년 3월 1일부터 2029년 2월 28일 까지로 한다.", "block": 6, "ref": "제5조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "notice_months", "kind": "integer", "description": "계약을 끝내거나 연장하지 않으려면 만기 몇 개월 전까지 알려야 하는지(개월)", "label": "계약 종료 통지", "said": [{"value": 1, "shown": "만기 1개월 전", "quote": "임차인은 계약이 끝나기 1개월 전까지 연장하지 않겠다고 알린다.", "block": 11, "ref": "제10조"}, {"value": 2, "shown": "만기 2개월 전", "quote": "계약을 끝내려면 2개월 전까지 알려야 한다.", "block": 16, "ref": "특약 3"}], "differs": true, "unsure": false, "ask": "계약 종료 통지: 제10조는 만기 1개월 전, 특약 3은 만기 2개월 전입니다. 언제까지 알리면 되나요?"}, {"id": "cleaning_fee", "kind": "integer", "description": "퇴실할 때 내는 청소비(원). 청소비 문장이 없으면 null", "label": "퇴실 청소비", "said": [], "differs": false, "unsure": false, "ask": ""}, {"id": "parking", "kind": "integer", "description": "임차인이 쓸 수 있는 주차 대수. 주차 문장이 없으면 null", "label": "주차", "said": [{"value": 1, "shown": "1대", "quote": "주차는 세대당 1대까지 할 수 있다.", "block": 10, "ref": "제9조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "pets", "kind": "text", "description": "반려동물을 키울 수 있는지. '가능', '불가', '동의 필요' 중 하나", "label": "반려동물", "said": [{"value": "동의 필요", "shown": "동의 필요", "quote": "임차인은 임대인의 동의를 얻어 반려동물을 키울 수 있다.", "block": 9, "ref": "제8조"}, {"value": "불가", "shown": "불가", "quote": "이 집에서는 반려동물을 키울 수 없다.", "block": 15, "ref": "특약 2"}], "differs": true, "unsure": false, "ask": "반려동물: 제8조는 동의 필요, 특약 2는 불가입니다. 어느 쪽이 맞나요?"}, {"id": "boiler", "kind": "text", "description": "보일러 고장의 수리비를 내는 사람. '임대인', '임차인' 중 하나", "label": "보일러 수리비", "said": [{"value": "임대인", "shown": "임대인 부담", "quote": "보일러가 고장 나면 임대인이 수리한다.", "block": 8, "ref": "제7조"}], "differs": false, "unsure": false, "ask": ""}, {"id": "exit_fee", "kind": "text", "description": "임차인이 만기 전에 나갈 때 중개보수를 내는 사람. '임대인', '임차인' 중 하나", "label": "중도 퇴실 중개보수", "said": [], "differs": false, "unsure": false, "ask": ""}], "rows": [], "site": true};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const view = document.querySelector('.view'), paper = $('paper');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let now = null;
+
+D.blocks.forEach((text, i) => {
+  const p = el('p', i === 0 ? 'title' : /^특약/.test(text) ? 'sub' : '');
+  // Each quote in the clause becomes one mark, so that the highlight is the text the parser returned.
+  const quotes = [...new Set(D.topics.flatMap(t => t.said).filter(s => s.block === i).map(s => s.quote))];
+  let rest = text;
+  for (const q of quotes) {
+    const at = rest.indexOf(q);
+    if (at < 0) continue;
+    p.append(rest.slice(0, at)); const m = el('mark', '', q); m.dataset.q = q; p.append(m); rest = rest.slice(at + q.length);
+  }
+  p.append(rest); paper.append(p);
+});
+
+function place() {
+  const W = view.clientWidth, H = view.clientHeight, w = paper.offsetWidth, h = paper.offsetHeight;
+  let s, x, y;
+  if (now) {
+    s = Math.min((W - 24) / w, 1.35);
+    const p = paper.children[now.block];
+    x = (W - w * s) / 2;
+    y = Math.min(0, Math.max(H - h * s, H / 2 - (p.offsetTop + p.offsetHeight / 2) * s));
+  } else {
+    s = Math.min((H - 28) / h, (W - 28) / w); x = (W - w * s) / 2; y = (H - h * s) / 2;
+  }
+  paper.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+  if (document.body.classList.contains('start')) pullOut(s, y, H);
+  $('whole').hidden = !now;
+}
+// Each strip sits over its own clause; when two clauses are close, they move apart.
+function pullOut(s, y, H) {
+  let low = 0;
+  pulls.forEach((b, i) => {
+    const p = paper.children[b.said.block];
+    const rest = pulls.slice(i + 1).reduce((n, q) => n + q.offsetHeight + 12, 0);
+    low = Math.max(low, Math.min(y + (p.offsetTop + p.offsetHeight / 2) * s - b.offsetHeight / 2, H - rest - b.offsetHeight - 6));
+    b.style.top = `${low}px`; low += b.offsetHeight + 12;
+  });
+}
+function look(topic, said) {
+  now = said || null;
+  document.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(!!now && b.said === said && b.topic === topic)));
+  paper.querySelectorAll('mark').forEach(m => m.classList.toggle('on', !!now && m.dataset.q === now.quote));
+  place();
+  if (now) develop(topic, said);
+}
+function develop(t, s) {
+  $('code').textContent = `# QAECHI_LLM_PROVIDER=ollama\n# QAECHI_LLM_MODEL=${D.model}\nimport qaechi.parser as qp\n\nr = qp.parse("lease.pdf", "lease", \n             fields=[\n  {"name": "${t.id}", "kind": "${t.kind}",\n   "description": "${t.description.replace(/"/g, '\\"')}"}])\n\nf = r.fields["${t.id}"]\nprint(f.value, f.provenance.quote)`;
+  $('json').textContent = JSON.stringify({ [t.id]: { value: s.value, quote: s.quote } }, null, 2);
+}
+function pick(topic, said) {
+  const b = el('button'); b.type = 'button'; b.topic = topic; b.said = said;
+  b.setAttribute('aria-pressed', 'false'); b.onclick = () => look(topic, said);
+  return b;
+}
+
+const diff = D.topics.filter(t => t.differs), same = D.topics.filter(t => t.said.length && !t.differs), none = D.topics.filter(t => !t.said.length);
+$('diffTitle').textContent = `서로 다르게 적힌 조항이 ${diff.length}개 있습니다`;
+for (const t of diff) {
+  const box = el('section', 'pair'); sides = el('div', 'sides'); box.append(el('h3', '', t.label));
+  for (const s of t.said) { const b = pick(t, s); b.append(el('span', 'ref', s.ref), el('b', '', s.shown), el('q', '', s.quote)); sides.append(b); }
+  box.append(sides); $('pairs').append(box);
+}
+$('asks').textContent = ['계약서에 서로 다르게 적힌 곳이 있어 여쭤봅니다.', ...diff.map((t, i) => `${i + 1}. ${t.ask}`)].join('\n\n');
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('asks').textContent); $('copied').textContent = '질문을 복사했습니다.'; }
+  catch { getSelection().selectAllChildren($('asks')); $('copied').textContent = '복사하지 못했습니다. 선택된 글을 직접 복사하세요.'; }
+};
+const rule = D.blocks.find(b => b.includes('특약을 따른다'));
+$('rule').textContent = rule ? `이 계약서의 특약 ${rule[0]}에는 “${rule.slice(3)}”라고 적혀 있습니다.` : '';
+$('foundTitle').textContent = `원문에서 확인한 항목 ${same.length}개`;
+for (const t of same) {
+  const li = el('li'), b = pick(t, t.said[0]);
+  b.append(el('span', '', t.label), el('b', '', t.said[0].shown), el('span', 'ref', t.said[0].ref)); li.append(b); $('rows').append(li);
+}
+$('absent').textContent = none.map(t => t.label).join(', ');
+$('how').textContent = `미리 읽어 둔 실제 결과입니다. qaechi-parser ${D.parser}와 ${D.model} 모델이 GPU 없는 노트북에서 약 ${Math.round(D.seconds / 60)}분 걸려 읽었습니다.`;
+
+function open(topic, said) {
+  document.body.classList.remove('start'); scrollTo(0, 0);
+  $('result').focus({ preventScroll: true });
+  place(); paper.getBoundingClientRect();
+  look(topic, said);
+}
+const first = diff[0], pulls = first.said.map(said => {
+  const b = el('button', 'pull'); b.type = 'button'; b.said = said;
+  const q = el('q'), at = said.shown.split(' ').find(w => /\d/.test(w) && said.quote.includes(w));
+  if (at) { const [head, ...tail] = said.quote.split(at); q.append(head, el('i', '', at), tail.join(at)); } else q.textContent = said.quote;
+  b.append(el('span', '', said.ref), q); b.onclick = () => open(first, said);
+  view.append(b); return b;
+});
+const last = first.label.charCodeAt(first.label.length - 1);
+$('hook').textContent = `이 계약서에는 ${first.label}${(last - 0xac00) % 28 ? '이' : '가'} 두 번, 서로 다르게 적혀 있습니다.`;
+$('go').onclick = () => open(first, first.said[0]);
+$('whole').onclick = () => look();
+$('share').onclick = async () => {
+  const url = D.site ? new URL('../', location.href).href : location.href.split('#')[0];
+  try {
+    if (navigator.share) { await navigator.share({ title: 'ClauseUp 클로즈업', url }); $('said').textContent = '링크를 보냈습니다. PC에서 열어 보세요.'; }
+    else { await navigator.clipboard.writeText(url); $('said').textContent = '링크를 복사했습니다. 메신저의 나와의 채팅에 붙여 넣으세요.'; }
+  } catch (e) {
+    if (e.name !== 'AbortError') $('said').textContent = `링크를 보내지 못했습니다. 이 주소를 직접 복사하세요: ${url}`;
+  }
+};
+develop(diff[0] || same[0], (diff[0] || same[0]).said[0]);
+$('home').hidden = !D.site;
+place(); addEventListener('resize', place);
+// The site links straight to a clause: demo/#notice_months/1
+const [topicId, nth] = location.hash.slice(1).split('/'), asked = D.topics.find(t => t.id === topicId && t.said.length);
+if (asked) open(asked, asked.said[+nth] || asked.said[0]);
+requestAnimationFrame(() => requestAnimationFrame(() => view.classList.add('moves')));
+if (document.fonts) document.fonts.ready.then(place);
+</script>
+</body>
+</html>
