@@ -1,6 +1,7 @@
 ---
 title: "ClauseUp 개인정보처리방침"
 description: ClauseUp은 계약서를 사용자의 PC에서 읽고 외부로 보내지 않습니다. 이 PC에 저장하는 것과 인터넷에 연결하는 경우를 설명합니다.
+template: clauseup.html
 hide: [toc]
 ---
 

@@ -10,10 +10,10 @@ template: clauseup.html
 
 | 버전 | 상태 | 주요 기능 |
 |---|---|---|
-| [1.1.0](#v1-1-0) | Store 업데이트 준비 중 | 개인정보 가명 처리, 평가모델 |
+| [1.1.0](#v1-1-0) | Microsoft Store 심사 중 | 개인정보 가명 처리, 평가모델 |
 | [1.0.0](#v1-0-0) | [Microsoft Store에서 설치 가능](https://apps.microsoft.com/detail/9NVRFV1LGBHB?hl=ko-KR&gl=KR) | 항목 추출, 불일치 조항 비교, 계약서 두 건 비교 |
 
-## 1.1.0 (준비 중) { #v1-1-0 }
+## 1.1.0 (심사 중) { #v1-1-0 }
 
 <figure markdown="0"><img src="../../../assets/clauseup/screen-names.webp" width="1602" height="970" loading="lazy" alt="개인정보 5건을 가명으로 바꿔 AI에 전달했다는 안내와 값마다 확인됨 표시가 있는 결과 화면"><figcaption>1.1.0의 결과 화면. 가명으로 바꾼 건수와 평가모델의 판정을 표시합니다. 계약서는 지어낸 예시입니다.</figcaption></figure>
 

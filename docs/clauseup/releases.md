@@ -10,10 +10,10 @@ As of December 31, 2026. The app shows its version in Settings, under Versions.
 
 | Version | Status | Main features |
 |---|---|---|
-| [1.1.0](#v1-1-0) | Store update in preparation | personal numbers under another name, an evaluation model |
+| [1.1.0](#v1-1-0) | In review at Microsoft Store | personal numbers under another name, an evaluation model |
 | [1.0.0](#v1-0-0) | [In Microsoft Store](https://apps.microsoft.com/detail/9NVRFV1LGBHB) | values with their sentences, conflicting clauses, two contracts compared |
 
-## 1.1.0 (in preparation) { #v1-1-0 }
+## 1.1.0 (in review) { #v1-1-0 }
 
 <figure markdown="0"><img src="../../assets/clauseup/screen-names.webp" width="1602" height="970" loading="lazy" alt="A result that says five personal numbers went to the AI under another name, with a verdict on each value"><figcaption>A result in 1.1.0, with the count of replaced numbers and the verdicts of the evaluation model. The contract is made up.</figcaption></figure>
 

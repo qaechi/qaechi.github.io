@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="{{ 'assets/clauseup/clauseup.css' | url }}">
 {% endblock %}
 
+{% block content %}
+  {%- set ko = page.url.startswith("ko/") -%}
+  {%- set root = "ko/clauseup/" if ko else "clauseup/" -%}
+  <nav class="cu-nav" aria-label="ClauseUp">
+    <ul>
+      {%- for path, en, kr in [("", "Overview", "소개"), ("releases/", "Release notes", "릴리스 노트"), ("support/", "Contact", "문의"), ("privacy/", "Privacy policy", "개인정보처리방침")] %}
+      <li><a href="{{ (root ~ path) | url }}"{% if page.url == root ~ path %} aria-current="page"{% endif %}>{{ kr if ko else en }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {{ super() }}
+{% endblock %}
+
 {% block scripts %}
   {{ super() }}
   <script src="{{ 'assets/clauseup/clauseup.js' | url }}"></script>

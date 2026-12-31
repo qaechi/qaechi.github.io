@@ -1,6 +1,7 @@
 ---
 title: "ClauseUp: contact and result reports"
 description: How to report a wrong result, inappropriate content or a setup problem in ClauseUp, and what not to send.
+template: clauseup.html
 hide: [toc]
 ---
 
