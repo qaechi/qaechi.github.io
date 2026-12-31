@@ -1,0 +1,13 @@
+{#- ClauseUp (service page). Its look lives in assets/clauseup/, so the page can move to its own domain later.
+    Pages opt in with `template: clauseup.html` in their front matter. -#}
+{% extends "main.html" %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/clauseup/clauseup.css' | url }}">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/clauseup/clauseup.js' | url }}"></script>
+{% endblock %}
