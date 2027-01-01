@@ -7,7 +7,7 @@ hide: [toc]
 
 # ClauseUp privacy policy
 
-Effective: December 29, 2026
+Effective: January 2, 2027
 
 ClauseUp reads your contracts on your own PC. Its makers do not receive contracts, results or usage records through the app, and do not share or sell anything the app handles.
 
@@ -39,6 +39,7 @@ The other service sees your IP address and follows its own policy. Contracts and
 | once a day in the app downloaded from the site, or when you check for a new version there | GitHub | the request for the newest version number. You can turn the daily check off in the settings |
 | when you install or update the app from Microsoft Store | Microsoft Store | Microsoft handles this under its own policy. The app itself does not look for new versions |
 | when you download a model or check for a newer one | Ollama | the name of the model |
+| when you open the current text of an article (from 1.2.0) | the Korean Law Information Center (law.go.kr) in your browser | the name of the act and the number of the article, nothing from the contract |
 | when you press Download, Contact or the home page | the qaechi or Ollama site in your browser | nothing is added by the app |
 
 ## When you write to us { #contact }
