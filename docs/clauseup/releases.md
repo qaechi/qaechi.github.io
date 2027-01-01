@@ -6,12 +6,39 @@ template: clauseup.html
 
 # ClauseUp release notes
 
-As of December 31, 2026. The app shows its version in Settings, under Versions.
+As of January 2, 2027. The app shows its version in Settings, under Versions.
 
 | Version | Status | Main features |
 |---|---|---|
+| [1.2.0](#v1-2-0) | In preparation | other contracts, articles of law and standard forms next to the clauses |
 | [1.1.0](#v1-1-0) | In review at Microsoft Store | personal numbers under another name, an evaluation model |
 | [1.0.0](#v1-0-0) | [In Microsoft Store](https://apps.microsoft.com/detail/9NVRFV1LGBHB) | values with their sentences, conflicting clauses, two contracts compared |
+
+## 1.2.0 (in preparation) { #v1-2-0 }
+
+You cannot install it yet. This page will say so when it has passed the review of Microsoft Store.
+
+### Added { #v1-2-0-new }
+
+- **Other contracts:** besides home leases it reads employment, service, supply, sales, shop lease, insurance, transfer and other contracts. Amounts, dates, periods and rates that differ between the articles and the special terms are shown as conflicts.
+- **Articles of law:** next to a clause stands the article on the same subject, word for word, with its date of effect and the number of the act. The app holds 35 articles of 9 Korean acts, checked at the Korean Law Information Center on January 2, 2027.
+- **Standard forms:** shows which items of the government's standard employment contract, standard home lease and standard shop lease are missing from your contract, and adds them to the questions for the other side.
+- **What the AI read:** lists the name the AI received for each personal number. A switch shows the contract text with those names in place of the numbers.
+- **Current text of an article:** a conflict links to its article, and the article opens at the Korean Law Information Center in your browser. Nothing from the contract is sent.
+- **Question before closing:** closing the window asks first and names the work that would stop. Ollama and the running model can be closed along with it.
+
+### Fixed { #v1-2-0-fixed }
+
+- An account number whose label was split over two lines in a narrow table went to the AI as it was.
+- Amounts that differ between the articles and the special terms were sometimes not shown as a conflict.
+- "null" appeared under a value when the evaluation model was off.
+
+### Before you update { #v1-2-0-notes }
+
+- The app does not judge whether a clause breaks the law. Results come from AI and are not legal advice.
+- Accuracy has been measured for home leases only. Check the values of other contracts against the original.
+- Read a contract again to see the replaced numbers and the articles if it was read with an earlier version.
+- A history opened in 1.2.0 does not open in earlier versions.
 
 ## 1.1.0 (in review) { #v1-1-0 }
 
