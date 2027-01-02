@@ -19,7 +19,7 @@ This policy covers the app downloaded from the qaechi site and the app installed
 |---|---|
 | Contract files | only read; not moved, changed or sent |
 | Scans and photos | read with the text recognition of Windows on this PC. Images made for reading are deleted afterwards |
-| Text of the contract and results | stored in the history file on this PC, not encrypted |
+| Text of the contract and results | stored in the history file on this PC, not encrypted. From 1.4.0 it can be encrypted in Settings |
 | Korean resident and foreigner registration numbers, passport, driver's license, bank account and card numbers | numbers that are found are masked before they are stored. Numbers that are not found can remain |
 | Names, addresses, phone numbers, email addresses | stored as written in the contract |
 | Notes, check marks, your templates, profile names, settings | stored on this PC |
