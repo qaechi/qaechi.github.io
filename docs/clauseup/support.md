@@ -31,6 +31,6 @@ If no mail app opens, write to `ddaeyongee@gmail.com`.
 | "Ollama is off" | start Ollama and try again in the app |
 | "There is no text" | take the photo again in good light with the whole page in it |
 | An HWP file does not open | save it as HWPX in Hancom Office |
-| Reading takes long | choose `gemma4:e2b` on the Models screen and close programs that use much memory |
+| Reading takes long | choose `gemma4:e2b` on the Models screen (from 1.3.0 in Settings) and close programs that use much memory |
 
 We do not give legal advice on your contract.
