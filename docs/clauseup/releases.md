@@ -10,9 +10,51 @@ As of January 2, 2027. The app shows its version in Settings, under Versions.
 
 | Version | Status | Main features |
 |---|---|---|
+| [1.4.0](#v1-4-0) | In development | names you choose replaced before the AI reads, encrypted history and backup, more settings |
 | [1.3.0](#v1-3-0) | Getting ready to submit | other contracts, articles of law and standard forms next to the clauses, changing the kind, notice of new versions |
 | [1.1.0](#v1-1-0) | In review at Microsoft Store | personal numbers under another name, an evaluation model |
 | [1.0.0](#v1-0-0) | [In Microsoft Store](https://apps.microsoft.com/detail/9NVRFV1LGBHB) | values with their sentences, conflicting clauses, two contracts compared |
+
+## 1.4.0 (in development) { #v1-4-0 }
+
+You cannot install it yet. It goes to Microsoft Store after 1.3.0 is public, and may change before that.
+
+### Added { #v1-4-0-new }
+
+- **Check before reading:** shows the original beside the text that the AI will get, before it reads anything. Turn it on in Settings, Personal data; it is off at first.
+- **Replacing words yourself:** select a name, address or company in the original, or type it, and the AI gets a name such as `[NAME#1]` instead, wherever the words stand. A number that was replaced by mistake can be given back.
+- **Numbers to check:** long numbers that were not replaced are listed.
+- **Editing replaced words:** a contract that was already read can be read again with other words replaced. The file is not needed.
+- **Words to always replace:** names or companies you save are replaced in every new contract.
+- **Encrypted history:** the names and text of contracts, the values and your notes are encrypted so that only this Windows account can open them. Turn it on in Settings; it is off at first.
+- **Backup:** saves the history of all profiles in one file locked with a password, to be restored on another PC. Restoring adds the contracts that are missing and changes nothing that is there.
+- **Display settings:** text size, typeface of contracts, compact lists, less motion and the first screen. Highlights and switches stay visible in the high contrast mode of Windows.
+- **Performance settings:** new contracts can wait while the PC is on battery, and you choose how long the model stays in memory.
+
+### Changed { #v1-4-0-changed }
+
+- Replaced numbers in a result are grouped by kind, with the number of places. Each press goes to the next place.
+- You choose which kinds of numbers are replaced.
+- When the AI answers "the Company" for a party, the app looks up the name in the contract.
+
+### Accuracy { #v1-4-0-accuracy }
+
+We compared 14 made-up contracts before and after the names of the parties were replaced, with the model gemma4:e2b.
+
+| Condition | Items found correctly |
+|---|---|
+| Nothing replaced | 254 of 256 |
+| Names of the parties replaced | 249 of 256 |
+
+Of the 5 additional errors, 4 are parties that were missed or swapped and 1 is an interest rate. If you replace names, check the parties against the original.
+
+### Before you update { #v1-4-0-notes }
+
+- Names and addresses are not found automatically. Only the words you mark are replaced.
+- Encryption does not stop malware that runs in the same Windows account. After Windows is installed again an encrypted history cannot be opened, so save a backup too.
+- Profile names, categories, dates and saved forms are not encrypted.
+- Without its password a backup cannot be restored. Settings and models are not in it.
+- A history opened in 1.4.0 does not open in earlier versions.
 
 ## 1.3.0 (getting ready to submit) { #v1-3-0 }
 
