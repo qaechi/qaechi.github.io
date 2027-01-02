@@ -26,6 +26,7 @@ You cannot install it yet. This page will say so when it has passed the review o
 - **What the AI read:** lists the name the AI received for each personal number. A switch shows the contract text with those names in place of the numbers.
 - **Current text of an article:** a conflict links to its article, and the article opens at the Korean Law Information Center in your browser. Nothing from the contract is sent.
 - **Question before closing:** closing the window asks first and names the work that would stop. Ollama and the running model can be closed along with it.
+- **Notice of a new version:** shown at the bottom right when one is out. You can put it off, skip that version, or turn the check off in Settings. Nothing about contracts or the PC is sent.
 
 ### Fixed { #v1-2-0-fixed }
 
