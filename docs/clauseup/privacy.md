@@ -36,10 +36,10 @@ The other service sees your IP address and follows its own policy. Contracts and
 
 | When | Where | What is sent |
 |---|---|---|
-| once a day, or when you check for a new version | the qaechi site (GitHub Pages) | the request for the newest version number. You can turn the daily check off in the settings. The app from Microsoft Store does this from 1.2.0 |
+| once a day, or when you check for a new version | the qaechi site (GitHub Pages) | the request for the newest version number. You can turn the daily check off in the settings. The app from Microsoft Store does this from 1.3.0 |
 | when you install or update the app from Microsoft Store | Microsoft Store | Microsoft handles this under its own policy |
 | when you download a model or check for a newer one | Ollama | the name of the model |
-| when you open the current text of an article (from 1.2.0) | the Korean Law Information Center (law.go.kr) in your browser | the name of the act and the number of the article, nothing from the contract |
+| when you open the current text of an article (from 1.3.0) | the Korean Law Information Center (law.go.kr) in your browser | the name of the act and the number of the article, nothing from the contract |
 | when you press Download, Contact or the home page | the qaechi or Ollama site in your browser | nothing is added by the app |
 
 ## When you write to us { #contact }
